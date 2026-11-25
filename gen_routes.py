@@ -4,12 +4,14 @@
 # メタ文言は index.html 内の JS `META` と同期させること。
 # 手順: index.html を差し替え → python3 gen_routes.py → git add -A && git commit && git push
 import re
+import json
+from pathlib import Path
 import sys
 import datetime, glob, os, subprocess
 
 BASE = 'https://leam.co.jp'
 RESERVED = ('', 'mcn', 'line', 'column', 'ecplus', 'ecplus-2', 'ecplus-3', 'fashion',
-            'present', 'mission', 'lineredirect', 'thanks-2')  # 実コンテンツ用ディレクトリ。ここへは絶対に出力しない
+            'present', 'mission', 'lineredirect', 'thanks-2', 'en', 'zh', 'assets', 'figs')  # 実コンテンツ用ディレクトリ。ここへは絶対に出力しない
 
 # /column/ の記事（build_column.py が生成。追加したらここにも足す）
 # 🔴 ベタ書きにすると記事を足すたびに古くなる（2026-09-07、20本を公開したとき
@@ -63,6 +65,25 @@ ROUTES = {
 }
 
 
+# Settings are copied by apply_publish.sh from the ONE editable publish_settings.json.
+_SETTINGS = json.loads((Path(__file__).parent/'publish_settings.json').read_text())
+assert _SETTINGS['origin'] == BASE
+assert _SETTINGS['x_default_path'] in ('/', '/en/')
+XDEFAULT = BASE + _SETTINGS['x_default_path']
+INTL_ALT = {
+ '/': [('ja','/'),('en','/en/'),('zh-Hans','/zh/'),('x-default',None)],
+ '/company': [('ja','/company/'),('en','/en/company/'),('zh-Hans','/zh/company/')],
+ '/contact': [('ja','/contact/'),('en','/en/contact/'),('zh-Hans','/zh/contact/')],
+}
+HREFLANG_RE = r'<!-- home-language-alternates:start -->.*?<!-- home-language-alternates:end -->'
+def intl_ready():
+    return all((Path(__file__).parent/(lang+suffix)/'index.html').is_file()
+               for lang in ('en','zh') for suffix in ('','/company','/contact'))
+def hreflang_block(path):
+    pairs = INTL_ALT.get(path,[]) if intl_ready() else []
+    return '<!-- home-language-alternates:start -->'+''.join('<link rel="alternate" hreflang="%s" href="%s" data-home-alternate>'%(k,XDEFAULT if v is None else BASE+v) for k,v in pairs)+'<!-- home-language-alternates:end -->'
+
+
 def sub_once(html, pattern, repl, label):
     out, n = re.subn(pattern, lambda _: repl, html, count=1, flags=re.S)
     if n != 1:
@@ -70,9 +91,16 @@ def sub_once(html, pattern, repl, label):
     return out
 
 
+def without_home_alternates(src):
+    # Only HOME has matching translations; subpages and the 404 must not inherit them.
+    return sub_once(src,
+                    r'<!-- home-language-alternates:start -->.*?<!-- home-language-alternates:end -->\n',
+                    '', 'HOME hreflang removal')
+
+
 def stamp(src, path, meta):
     url = BASE + path + '/'
-    h = src
+    h = without_home_alternates(src)
     h = sub_once(h, r'<title>.*?</title>', '<title>%s</title>' % meta['t'], path + ' title')
     h = sub_once(h, r'<meta name="description" content="[^"]*">',
                  '<meta name="description" content="%s">' % meta['d'], path + ' description')
@@ -83,7 +111,7 @@ def stamp(src, path, meta):
     h = sub_once(h, r'<meta property="og:url" content="[^"]*">',
                  '<meta property="og:url" content="%s">' % url, path + ' og:url')
     h = sub_once(h, r'<link rel="canonical" href="[^"]*">',
-                 '<link rel="canonical" href="%s">' % url, path + ' canonical')
+                 '<link rel="canonical" href="%s">' % url + hreflang_block(path), path + ' canonical')
     tgt = H1_SWAP.get(path)
     if tgt:
         if tgt not in h:
@@ -101,6 +129,11 @@ def stamp(src, path, meta):
 def main():
     import os
     src = open('index.html', encoding='utf-8').read()
+    new_src = sub_once(src,HREFLANG_RE,hreflang_block('/'),'HOME hreflang')
+    if new_src != src:Path('index.html').write_text(new_src,encoding='utf-8')
+    new_src = re.sub(r"(\['x-default', ')[^']*('\])",lambda m:m[1]+_SETTINGS['x_default_path']+m[2],new_src)
+    if new_src != src:Path('index.html').write_text(new_src,encoding='utf-8')
+    src = new_src
     for path, meta in ROUTES.items():
         d = path.strip('/')
         if d in RESERVED:
@@ -156,11 +189,14 @@ def main():
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 '%s\n</urlset>\n' % items)
     with open('robots.txt', 'w', encoding='utf-8') as f:
-        f.write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)
+        agents = ['*','Googlebot','Bingbot','Applebot','OAI-SearchBot','ChatGPT-User','PerplexityBot','Perplexity-User','Claude-SearchBot','Claude-User','Kimi-SearchBot','Kimi-User','GPTBot','ClaudeBot','Google-Extended','Applebot-Extended','KimiBot','CCBot','Baiduspider','Bytespider','360Spider']
+        f.write(''.join('User-agent: %s\n'%a for a in agents)+'Allow: /\n\n')
+        sitemaps = ['sitemap.xml']+['%s/sitemap.xml'%l for l in ('en','zh') if Path(l,'sitemap.xml').is_file()]
+        f.write(''.join('Sitemap: %s/%s\n'%(BASE,p) for p in sitemaps))
     print('generated sitemap.xml (%d urls) / robots.txt' % len(urls))
-    import shutil
-    shutil.copyfile('index.html', '404.html')  # GH Pages: 未知パスはSPAホームを返す
-    print('generated 404.html (copy of index.html)')
+    with open('404.html', 'w', encoding='utf-8') as f:
+        f.write(without_home_alternates(src))  # GH Pages: 未知パスはSPAホームを返す
+    print('generated 404.html (index.html without HOME hreflang)')
 
 
 if __name__ == '__main__':
