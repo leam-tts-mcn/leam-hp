@@ -31,6 +31,8 @@ EXTRA_SITEMAP = ('/mcn', '/column', '/ecplus') + tuple('/column/%s' % s for s in
 
 # ルート別：そのページの主見出しだけ h2→h1 に昇格（見た目はCSS側で同一に調整済み）
 H1_SWAP = {
+    "/creator-casting": '<h2 class="aio-title">ブランド向け<wbr>クリエイター起用</h2>',
+    "/live": '<h2 class="aio-title">TikTok Shopの<wbr>ライブ配信・<wbr>ライバー起用</h2>',
     '/service': '<h2 class="ph-en">SERVICE</h2>',
     '/member':  '<h2 class="ph-en">MEMBER</h2>',
     '/company': '<h2 class="ph-en">COMPANY</h2>',
@@ -42,6 +44,9 @@ H1_SWAP = {
 HERO_H1_RE = r'<h1 class="hi hi-2">(.*?)</h1>'
 
 ROUTES = {
+    '/creator-casting': {'t': 'クリエイター起用｜TikTok Shopの動画・ライバー手配｜株式会社LEAM', 'd': 'ブランド向けにTikTok Shopクリエイターの起用を支援。自社MCN 250+名・提携含め1,000+名。候補リスト・報酬・進め方・投稿後の振り返りまで。'},
+    '/live': {'t': 'ライブ配信・ライバー起用｜TikTokライブコマース｜株式会社LEAM', 'd': '自社とクリエイターのアカウント、両方のTikTok Shopライブ配信を支援。ライバー選定・条件交渉・台本確認・振り返りまで。予算目安500,000円〜。'},
+
     '/service': {
         't': 'SERVICE｜TikTok Shopコンサル・運用代行・MCN｜株式会社LEAM',
         'd': 'TikTok Shopのコンサルティング・運用代行（動画・広告・ライブ配信）とTikTok Shop特化MCNで、出店から売上づくりまで支援します。',
@@ -123,6 +128,14 @@ def stamp(src, path, meta):
         h, n = re.subn(HERO_H1_RE, r'<h2 class="hi hi-2">\1</h2>', h, count=1)
         if n != 1:
             sys.exit('gen_routes: ヒーロー見出しの降格に失敗 ' + path)
+    # Static readers receive only the current brand page's Service and FAQ schema.
+    payload = re.search(r'<script type="application/json" id="brand-schema-data">(.*?)</script>', src, re.S)
+    if payload is None:
+        sys.exit('gen_routes: brand-schema-data が見つからない')
+    schemas = json.loads(payload.group(1))
+    if path in schemas:
+        block = '<script type="application/ld+json" data-brand-schema>' + json.dumps(schemas[path], ensure_ascii=False) + '</script>\n'
+        h = sub_once(h, r'<!-- shared SVG defs -->', block + '<!-- shared SVG defs -->', path + ' brand schema')
     return h
 
 
