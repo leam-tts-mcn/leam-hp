@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>高単価商品のTikTok Shop｜説明・配送・保証と採算の確認</title>
+<meta name="description" content="高単価商品をTikTok Shopで扱う前に確かめたい販売条件、購入前の説明、搬入・保証・返品費用を含む採算を整理します。動画と商品ページを軸にLIVEを足す判断と初回試験の記録も解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/high-ticket-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="高単価商品のTikTok Shop｜説明・配送・保証と採算の確認">
+<meta property="og:description" content="高単価商品をTikTok Shopで扱う前に確かめたい販売条件、購入前の説明、搬入・保証・返品費用を含む採算を整理します。動画と商品ページを軸にLIVEを足す判断と初回試験の記録も解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/high-ticket-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/high-ticket-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="高単価商品のTikTok Shop｜説明・配送・保証と採算の確認">
+<meta name="twitter:description" content="高単価商品をTikTok Shopで扱う前に確かめたい販売条件、購入前の説明、搬入・保証・返品費用を含む採算を整理します。動画と商品ページを軸にLIVEを足す判断と初回試験の記録も解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/high-ticket-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "高単価商品のTikTok Shop｜説明・配送・保証と採算の確認", "description": "高単価商品をTikTok Shopで扱う前に確かめたい販売条件、購入前の説明、搬入・保証・返品費用を含む採算を整理します。動画と商品ページを軸にLIVEを足す判断と初回試験の記録も解説します。", "inLanguage": "ja", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/high-ticket-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/high-ticket-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：制限付き商品（日本向け）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "高単価商品のTikTok Shop｜説明・配送・保証と採算の確認", "item": "https://leam.co.jp/column/high-ticket-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=high-ticket-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 高単価商品のTikTok Shop｜説明・配送・保証と採算の確認</p><span class="cat">商品選定・高単価</span><h1>高単価商品のTikTok Shop｜説明・配送・保証と採算の確認</h1><div class="meta"><time class="upd" datetime="2026-12-10">更新日：2026年12月10日</time><time datetime="2026-12-10">公開日：2026年12月10日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="運動機器、搬入口、保証書のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><path d="M152 470H603L663 518H192Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M527 468L480 191H607L645 232H532" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="470" y="166" width="158" height="76" rx="12" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><path d="M695 516V121H867V516" fill="none" stroke="#5E6064" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M719 148H843V484" fill="none" stroke="#DFE0E2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="920" y="230" width="165" height="247" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M952 286H1051M952 321H1051M952 356H1019" fill="none" stroke="#D8DADE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1013" cy="418" r="31" fill="#25F4EE"/><path d="M997 417L1010 431L1032 402" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 481L229 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 481L258 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M263 481L287 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M292 481L316 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M321 481L345 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M350 481L374 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M379 481L403 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M408 481L432 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M437 481L461 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M466 481L490 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M495 481L519 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M524 481L548 501" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="486" y="182" width="19" height="15" rx="3" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="518" y="182" width="19" height="15" rx="3" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="550" y="182" width="19" height="15" rx="3" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="582" y="182" width="19" height="15" rx="3" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M879 169H908" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M879 217H899" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M879 265H908" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M879 313H899" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M879 361H908" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M879 409H899" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>商品だけでなく、置き場所・搬入・保証まで購入判断の材料にする（LEAM作成）</figcaption></figure><p class="lead">高単価商品をTikTok Shopで扱うときは、販売条件に加え、購入前の説明と、配送・保証・返品まで含めた採算を確かめてから試験販売へ進みます。商品価格の高さだけでは、利益を残して販売を続けられるかは判断できません。短い動画だけで購入を完結させようとせず、使用場面、仕様、搬入、保証を動画と商品ページでつなぎ、残った質問には必要に応じてLIVEで答えます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>高単価と大型商品を分けた向き不向きの判断</li><li>動画と商品ページで疑問を解き、必要に応じてLIVEを足す設計</li><li>返品・搬入・保証を含む採算と試験販売の記録</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">高単価を一つのジャンルとせず、購入前の疑問で分ける</a></li><li><a href="#s2">向くのは、確かめられる価値と購入後の体制がある商品</a></li><li><a href="#s3">動画と商品ページを軸にし、LIVEは必要に応じて足す</a></li><li><a href="#s4">商品ページは、購入者が自宅で判断できる情報をそろえる</a></li><li><a href="#s5">一注文の手残りは、返品や回収の負担まで分けて見る</a></li><li><a href="#s6">実演は、できることとできないことを同じ画面で伝える</a></li><li><a href="#s7">クリエイターと社内担当の回答範囲を、実演前に決める</a></li><li><a href="#s8">初回試験は条件をそろえ、見られた回数と検討の進み方を分ける</a></li><li><a href="#s9">高単価商品の実演は、受け取りから使い終わる所まで設計する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>高単価を一つのジャンルとせず、購入前の疑問で分ける</h2><p>高単価の定義は商品群で変わります。食品と家電、ジュエリーでは、同じ金額でも比較する対象が異なります。本記事では一律の金額を境界にせず、買う前に説明や検討を必要とする商品として考えます。美容家電やガジェットの比較表・実演・保証の案内は、<a href="https://leam.co.jp/column/beauty-gadgets/">美容家電のTikTok Shop｜比較・実演・保証の準備</a>で扱っています。ここでは、搬入・設置・回収まで含めて、高単価商品を試すかどうかの判断を扱います。</p><p>本記事では、高単価商品の市場規模、伸び、売れ筋の価格分布は扱いません。ジュエリーや家電の一部が売れていても、それはすべての高額商品が売れる根拠にはなりません。大型であることと高価であることも分けて扱います。</p><p>高い理由を説明できるかを確かめます。素材、使う場面、手入れ、保証など、購入者が確認できる違いを整理します。値段が高いからLIVEをすれば売れる、という順序ではなく、疑問を答えられる形へ分解する順序です。</p><p>たとえば家庭用機器なら、部屋に置けるか、搬入できるか、使わないときどうするかが検討材料になります。小型の高価な物なら、真贋や素材、修理の説明が重くなります。同じ台本を使い回さず、商品に合う確認表を作ります。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="購入前の疑問を分ける" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">購入前の疑問を分ける</text><rect x="28" y="96" width="184" height="372" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="96" width="184" height="10" rx="5" fill="#25F4EE"/><text x="120" y="168" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">価値の説明</text><circle cx="58" cy="240" r="6" fill="#25F4EE"/><text x="74" y="250" font-family="sans-serif" font-size="28" fill="#5E6064">使う場面</text><circle cx="58" cy="316" r="6" fill="#25F4EE"/><text x="74" y="326" font-family="sans-serif" font-size="28" fill="#5E6064">素材</text><circle cx="58" cy="392" r="6" fill="#25F4EE"/><text x="74" y="402" font-family="sans-serif" font-size="28" fill="#5E6064">仕様</text><rect x="228" y="96" width="184" height="372" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="228" y="96" width="184" height="10" rx="5" fill="#25F4EE"/><text x="320" y="168" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">受け取り</text><circle cx="258" cy="240" r="6" fill="#25F4EE"/><text x="274" y="250" font-family="sans-serif" font-size="28" fill="#5E6064">寸法</text><circle cx="258" cy="316" r="6" fill="#25F4EE"/><text x="274" y="326" font-family="sans-serif" font-size="28" fill="#5E6064">搬入</text><circle cx="258" cy="392" r="6" fill="#25F4EE"/><text x="274" y="402" font-family="sans-serif" font-size="28" fill="#5E6064">設置</text><rect x="428" y="96" width="184" height="372" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="428" y="96" width="184" height="10" rx="5" fill="#25F4EE"/><text x="520" y="168" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">購入後</text><circle cx="458" cy="240" r="6" fill="#25F4EE"/><text x="474" y="250" font-family="sans-serif" font-size="28" fill="#5E6064">手入れ</text><circle cx="458" cy="316" r="6" fill="#25F4EE"/><text x="474" y="326" font-family="sans-serif" font-size="28" fill="#5E6064">保証</text><circle cx="458" cy="392" r="6" fill="#25F4EE"/><text x="474" y="402" font-family="sans-serif" font-size="28" fill="#5E6064">返品</text></svg><figcaption>図1：購入前の疑問を分ける。価値・受け取り・購入後の3つに分けて答えを用意する（LEAM作成）</figcaption></figure><h2 id="s2"><span class="no en">02</span>向くのは、確かめられる価値と購入後の体制がある商品</h2><p>動画で動きや使用場面を示せることは、販売を検討する材料になります。ただし、実演が目立つことだけで十分ではありません。商品ページで仕様を確認でき、担当者が答えられ、注文後に届く物と説明が一致することが必要です。</p><p>反対に、専門的な調整が要るのに体制がない、故障時の連絡先がない、配送と回収の費用を計算できない商品は、販売より先に準備を整えます。売れる数を増やしてから考えると、一件の対応が後続の販売を止める原因になる場合があります。</p><p>最初の商品は、在庫と仕様が安定し、発送日と保証の範囲を伝えられる物に絞ります。受注後に仕様を決める物は、その販売方式が認められるかも確認します。自社ECで売っていることと、TikTok Shopで扱えることを同じにしません。対象カテゴリと必要書類は日本向けの公式案内で確かめます。確認の進め方は、当社の<a href="https://leam.co.jp/column/prohibited-items/">禁止商品・制限商品の記事</a>にまとめています。</p><div class="tw"><table><thead><tr><th>論点</th><th>試せる状態</th><th>先に整える状態</th></tr></thead><tbody><tr><td>価値</td><td>実物で違いを説明できる</td><td>効果の約束しか訴求がない</td></tr><tr><td>仕様</td><td>寸法・付属品・使い方が確定</td><td>注文後に仕様を決める</td></tr><tr><td>販売条件</td><td>対象カテゴリと必要書類を確認</td><td>他店の販売だけを根拠にする</td></tr><tr><td>物流</td><td>発送、搬入、回収の条件が明確</td><td>購入者の住所を見てから費用を考える</td></tr><tr><td>購入後</td><td>初期不良、修理、問い合わせの窓口がある</td><td>販売担当者しか対応方法を知らない</td></tr></tbody></table></div><p class="cap">高単価商品を試験販売する前の確認（LEAM作成）</p><h2 id="s3"><span class="no en">03</span>動画と商品ページを軸にし、LIVEは必要に応じて足す</h2><p>動画は、何のための商品かを短い場面で伝えます。機器なら使う前の準備、動かす様子、使い終わった後の収納を分けて撮れます。仕様を読み上げるだけでは、買う人が自分の生活へ当てはめる材料が不足します。</p><p>LIVEは、寸法、設置、使い方などの質問に実物で答える場にできます。その場で確かめられない保証や配送の条件は、推測で答えないようにします。出演者と別に、仕様表と窓口を確認する担当がいると、回答の根拠を追いやすくなります。</p><p>商品ページには、後で見直す情報を残します。動画が入口、商品ページが確定した条件、LIVEは必要な場合に残った質問へ答える場、という役割をそろえます。配信中だけの口頭説明に依存すると、配信を見ていない人が必要な条件に届きません。</p><p>単価の帯ごとの動画とLIVEの売れ方は、<a href="https://leam.co.jp/column/live-or-video-creators/">TikTok Shopはライブと動画どちら？単価で変わる売れ方</a>で扱っています。同記事で示すとおり、商品群によってはLIVE経由の売上が中心になるものもあります。本記事では、高単価だから一律にLIVEが有利とは考えず、配信でしか答えられない疑問があるのか、動画とページで足りるのかを商品ごとに見ます。売り方の選択は、配信できる時間と接客体制の負担も含めて決めます。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="説明の受け渡し。動画と商品ページを基本に、必要に応じてLIVEで答える" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">説明の受け渡し</text><circle cx="68" cy="138" r="30" fill="#25F4EE"/><text x="68" y="149" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">1</text><text x="120" y="128" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">動画で理解する</text><text x="120" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">使用場面と操作の流れ</text><path d="M68 176V236" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round"/><path d="M58 234L68 248L78 234Z" fill="#5E6064"/><circle cx="68" cy="283" r="30" fill="#25F4EE"/><text x="68" y="294" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">2</text><text x="120" y="273" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">商品ページで確認する</text><text x="120" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">仕様と取引条件を残す</text><path d="M68 321V379" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 10"/><path d="M58 380L68 394L78 380Z" fill="#5E6064"/><rect x="28" y="402" width="584" height="130" rx="12" fill="#FFFFFF" stroke="#5E6064" stroke-width="3" stroke-dasharray="10 8"/><text x="52" y="452" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">必要に応じてLIVE</text><text x="52" y="500" font-family="sans-serif" font-size="30" fill="#5E6064">残った質問に実物で答え、ページへ反映</text></svg><figcaption>図2：説明の受け渡し。動画が入口、商品ページが確定した条件を受け持ち、残った質問には必要に応じてLIVEで答える（LEAM作成）</figcaption></figure><h2 id="s4"><span class="no en">04</span>商品ページは、購入者が自宅で判断できる情報をそろえる</h2><p>大型商品では、本体の寸法だけでなく、梱包時の大きさや搬入方法を確かめます。自宅の部屋に入ることと、玄関や階段を通ることは別です。設置を伴うなら、どの範囲を販売側が担うかを明記する準備が必要です。配達の期限と送料の上限は、<a href="https://leam.co.jp/column/good-fit/#s7">TikTok Shopに向いている会社・向いていない会社</a>の高単価・大型の節で整理しています。</p><p>購入者が自宅の寸法を確認する必要がある商品なら、どこを測るかを説明します。本体が収まる面積だけではなく、使うための空間と受け取りの条件を商品に沿って確かめます。個別の建物に入るかを画面越しに断定せず、確認する資料と窓口を用意します。</p><p>高価な小型商品では、素材、仕上げ、付属品、保証の証明を確認します。大きく見せた接写だけで終えず、手や身近な物と並べた寸法の説明も使えます。比較対象が付属品と誤解されない構成にします。</p><p>消費者庁は、インターネット上の広告表示について留意点を示しています。価格だけを目立たせず、購入に必要な条件を確認できるページを作ります。小さな注意書きや離れたリンクへ、判断に欠かせない条件を追いやらないようにします。</p><p>購入前の情報を増やす場合も、読む順番を整理します。まず用途と届く物、次に使う条件、最後に配送と購入後の窓口へ進めます。専門用語には短い言い換えを付け、購入者が同じ意味で理解できる状態を目指します。</p><p>保証の説明も、読んだ人が同じ意味で理解できるかを試します。保証期間だけが目立ち、対象外の使い方や連絡方法が見つからない状態では、購入後の認識がずれます。本文と別の資料へ分ける場合も、どこへ行けば条件が読めるかを明確にします。</p><div class="tw"><table><thead><tr><th>情報</th><th>準備する内容</th><th>映像と合わせる確認</th></tr></thead><tbody><tr><td>届く物</td><td>本体と付属品、別売りの物</td><td>映っている物が全部付くと誤認されないか</td></tr><tr><td>使う条件</td><td>寸法、電源、設置場所など該当事項</td><td>使っている環境と説明が合うか</td></tr><tr><td>配送</td><td>日程、地域、設置の範囲</td><td>配信の発言と異ならないか</td></tr><tr><td>故障時</td><td>初期不良、修理、保証の窓口</td><td>保証を広く約束していないか</td></tr><tr><td>返品</td><td>適用ルールと費用の扱い</td><td>一律に返品不可と説明していないか</td></tr></tbody></table></div><p class="cap">高単価商品の購入前情報の確認表（LEAM作成）</p><h2 id="s5"><span class="no en">05</span>一注文の手残りは、返品や回収の負担まで分けて見る</h2><p>単価が高いと、一回の売上は大きく見えます。しかし、原価、クリエイターへの紹介料（アフィリエイト報酬）、送料、回収、設置対応も高くなる場合があります。注文の売上と、費用を引いた手残りを分け、販売数量だけで予算を増やさないようにします。</p><p>仮に、売上20万円から、原価10万円、配送と梱包1万5,000円、販売手数料・紹介料・自社負担の値引きの合計4万円を引くと、手残りは4万5,000円です。計算の順番を示すための例で、実際の料率や採算相場ではありません。自社の見積もりに置き換え、さらに広告、接客、修理対応、返品の回収費などを確認します。料率は<a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料</a>、返品の期限と流れは<a href="https://leam.co.jp/column/returns-refunds/">返品・返金</a>の記事で確認できます。</p><p>返品が一件起きたときの負担は、通常注文と別の行へ置きます。戻った商品を再販売できるか、点検や再梱包が要るか、販売できない場合の損失がどれだけかを整理します。返品の実績がないうちに返品率を推測して、細かい利益を断定する必要はありません。</p><p>固定費も別に書き出します。実演場所、出演、機材、サンプル機、保険など、自社に必要な費用を列挙します。月の負担を、一件の販売の手残りだけで回収できる前提にせず、注文が少ない場合も続けられる上限を決めます。</p><div class="tw"><table><thead><tr><th>費目</th><th>通常の注文で確認</th><th>問題が起きたときに確認</th></tr></thead><tbody><tr><td>商品原価</td><td>本体と付属品、仕入れ</td><td>再販売できない場合の損失</td></tr><tr><td>配送と設置</td><td>梱包、発送、設置の負担</td><td>回収、再送、梱包やり直し</td></tr><tr><td>販売と紹介</td><td>手数料、紹介料、値引き</td><td>返金時の扱い</td></tr><tr><td>接客と保証</td><td>購入前の質問、窓口</td><td>修理、部品、出張の負担</td></tr><tr><td>制作と配信</td><td>実演場所、撮影、出演</td><td>試験を止めた場合も残る費用</td></tr></tbody></table></div><p class="cap">高単価商品の費用を二つの場面で確認する表（LEAM作成）</p><h2 id="s6"><span class="no en">06</span>実演は、できることとできないことを同じ画面で伝える</h2><p>高い価値を伝えようとして、長所だけを詰め込まないようにします。使える条件が限定される商品なら、対象となる使い方と対象外の使い方を整理します。実物で分かる範囲を示し、検証していない耐久性や効果を言い切りません。</p><p>家庭用の機器なら、使用前の準備、操作、停止、片付けを通して撮ります。広い撮影場所だけで使うと、一般的な部屋に置いたときの動きが分かりにくくなります。必要な空間や安全上の注意は、説明書に合わせて確認します。</p><p>素材や仕上げが価値になる商品なら、接写と全体の見え方を組み合わせます。光や加工で実物以上に見せず、画面と届く商品で違いが出やすい点を把握します。映像に使う個体と販売品の仕様も一致させます。</p><p>比較動画は、比較する相手や条件をそろえられるときに限って検討します。自社の旧型と新型でも、条件が違えば数値の差は意味を持ちません。無理に性能比較を作るより、使う人が確認する動作を順に見せる構成にできます。</p><h2 id="s7"><span class="no en">07</span>クリエイターと社内担当の回答範囲を、実演前に決める</h2><p>高単価商品を紹介するクリエイター（以下、紹介者）には、商品の使い方を理解する時間と確認資料が必要です。フォロワー数だけで決めず、実演環境を用意できるか、説明書に沿って使えるか、質問を持ち帰れるかを見ます。貸し出しの場合は返送や破損の扱いも決めます。</p><p>依頼書は、事実として話す仕様、本人の感想、答えずに窓口へつなぐ内容に分けます。保証や返品の条件を、その場の判断で広げないようにします。専門資格や個別判断が要る話題なら、紹介者の経験談で代替しません。</p><p>社内側も窓口を一つにします。商品の担当、物流、顧客対応が違う回答をすると、動画やLIVEの内容が確定しません。確認した回答を残し、条件が変わったら公開済みの説明も見直す担当を決めます。</p><p>広告や紹介料、提供商品との関係が分かる表示も確認します。表示の点検は<a href="https://leam.co.jp/column/stealth-marketing/">ステマ規制の企業側点検</a>で整理しています。投稿を依頼することと、動画を広告に使うこと、長期間掲載することは別の取り決めです。公開後の修正と利用期限まで分けておくと、説明の管理範囲を追えます。</p><p>実演の前には、社内の人が購入者として情報を読み、疑問を書き出す方法が使えます。たとえば家庭用機器なら、届く箱をどこに置くか、部屋まで誰が運ぶか、使い終わってどこへ戻すかを順に確認します。販売の担当だけでなく、物流と問い合わせの担当にも同じ情報を渡します。</p><p>ここで出た疑問を、動画で答える物、商品ページへ載せる物、個別に確認する物へ分けます。どれもLIVEで答える前提にすると、配信していない時間に検討が止まります。何度も同じ質問を受けるなら、回答の手間を増やす前に、購入前の情報が見つかる位置を確認します。</p><p>高単価商品の紹介用サンプルは、販売在庫と別の管理が必要です。貸す個体、状態、付属品、発送と返送、次に使う予定を記録します。返送された状態の確認までを一回の制作に含め、次の紹介者へそのまま渡してよいか、付属品と説明書がそろっているかを点検します。複数の人へ順に貸すなら、清掃の工程も決めます。撮影用の個体だけの仕様を、通常販売品の特徴として説明しないようにします。</p><h2 id="s8"><span class="no en">08</span>初回試験は条件をそろえ、見られた回数と検討の進み方を分ける</h2><p>試験を始める前に、商品、価格、配送と保証、使える予算、見直し日をそろえます。動画とLIVEで条件が変わるなら、変わった点を残します。閲覧の少ない段階で、価格が高すぎる、売り方が合わないと決めないようにします。</p><p>比較の試験をしたい場合は、商品と価格、特典、配送の条件を固定できるかを確認します。別の日の注文数だけでは、LIVEの影響か、価格や在庫の差かを分けられません。条件がそろわない場合は、原因を断定する比較より、購入者に残った疑問の整理を優先します。</p><p>購入までに説明が要る商品では、再生だけで成功としません。商品ページへ進んだか、どの仕様を質問されたか、どこで検討が止まったかを記録します。質問が多いことも、それだけで購入の見込みが高い証拠にはなりません。</p><p>実演に対する反応が良かった場合も、何に反応したかを分けます。機器の動きが珍しいことと、自宅で使うために購入したいことは同じではありません。コメントに寄せられた感想と、寸法や仕様、購入条件の質問を分けて記録します。</p><p>注文後は、発送、受け取り、問い合わせ、返品や修理まで同じ注文として追います。売上の報告時点では見えない負担が後から出る場合があるため、受注時の手残りと、対応後の手残りを分けて管理します。</p><p>受け取り後の記録には、説明と違ったと受け取られた点も残します。仕様の誤り、使う条件の不足、購入者の環境に合わなかったことを一つにまとめません。動画とページを直すべきか、販売の対象を変えるべきかを分けて判断します。</p><p>次に広告や紹介を増やすかは、質問の記録も使って判断します。問い合わせが増えるほど社内の確認が止まるなら、販売数を増やす前に回答の体制を整えます。接客の時間と注文後の対応を含めても負担できるかを見て、試験の範囲を広げます。</p><p>続ける条件は、説明できる価値、注文後の体制、費用の上限から決めます。仕様や安全性が不明、回収の負担を持てない、質問に誤った回答が続くなら、拡大を止めて準備を整え直します。売上が一件出たことだけで再現性があるとは扱いません。</p><div class="tw"><table><thead><tr><th>段階</th><th>残す記録</th><th>次に確かめること</th></tr></thead><tbody><tr><td>興味</td><td>動画の内容、閲覧、ページ移動</td><td>用途が理解されたか</td></tr><tr><td>検討</td><td>質問、仕様確認、配送の相談</td><td>情報で解ける疑問か</td></tr><tr><td>注文</td><td>価格、値引き、費用、発送</td><td>採算と納期が予定に合うか</td></tr><tr><td>受け取り後</td><td>設置、使用、故障、返品</td><td>購入前の説明と一致したか</td></tr><tr><td>次回判断</td><td>全費用、対応時間、未解決事項</td><td>続ける範囲と止める条件</td></tr></tbody></table></div><p class="cap">高単価商品の試験で残す記録（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="拡大する前の判断" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">拡大する前の判断</text><rect x="28" y="85" width="392" height="116" rx="12" fill="#FFFFFF"/><circle cx="56" cy="118" r="8" fill="#FE2C55"/><text x="82" y="130" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">説明が通る</text><text x="52" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">使う条件が伝わる</text><rect x="28" y="230" width="392" height="116" rx="12" fill="#EFF1F4"/><circle cx="56" cy="263" r="8" fill="#FE2C55"/><text x="82" y="275" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">対応できる</text><text x="52" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">搬入・保証の窓口がある</text><rect x="28" y="375" width="392" height="116" rx="12" fill="#FFFFFF"/><circle cx="56" cy="408" r="8" fill="#FE2C55"/><text x="82" y="420" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">負担できる</text><text x="52" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">返品まで費用を分ける</text><path d="M420 143H444V433H420" fill="none" stroke="#5E6064" stroke-width="4" stroke-linejoin="round"/><path d="M444 288H466" fill="none" stroke="#5E6064" stroke-width="4"/><path d="M464 276L480 288L464 300Z" fill="#5E6064"/><rect x="484" y="243" width="128" height="90" rx="12" fill="#25F4EE"/><text x="549" y="299" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">広げる</text></svg><figcaption>図3：拡大する前の判断。説明・対応・負担の3つがそろってから広げる（LEAM作成）</figcaption></figure><h2 id="s9"><span class="no en">09</span>高単価商品の実演は、受け取りから使い終わる所まで設計する</h2><p>次の表は、家庭用の機器を紹介する場合の架空の設計例です。実際の販売品について、安全性、設置、配送、保証が確認された物ではありません。使う機器と日本向けの販売条件、説明書に合わせて書き換えます。専門的な設置や確認が必要なら、その作業を実演担当者の判断で省略しません。</p><div class="tw"><table><thead><tr><th>項目</th><th>記入する例</th><th>確認すること</th></tr></thead><tbody><tr><td>使用目的</td><td>自宅で運動に使う場面を想定</td><td>効果を約束せず、使い方の説明にとどめる</td></tr><tr><td>販売条件</td><td>機器の区分と必要資料を確認する</td><td>一般雑貨と同じ条件と扱わない</td></tr><tr><td>届く物</td><td>本体と付属品を並べて示す</td><td>撮影用の備品をセットに含めない</td></tr><tr><td>受け取り</td><td>梱包寸法と受け渡しの範囲を記入する</td><td>本体が置けることと搬入できることを分ける</td></tr><tr><td>設置場所</td><td>使うための空間を確認する</td><td>個別の家に入ると断定しない</td></tr><tr><td>使用手順</td><td>準備、操作、停止を順に見せる</td><td>説明書にない使い方を映さない</td></tr><tr><td>片付け</td><td>保管や手入れの場面を作る</td><td>長所だけの紹介で終わらせない</td></tr><tr><td>保証</td><td>対象、条件、連絡先を明確にする</td><td>期間だけで対応範囲を広く見せない</td></tr><tr><td>回収</td><td>返品と再販売の負担を分ける</td><td>通常発送の費用だけで判断しない</td></tr><tr><td>次回判断</td><td>注文後の対応時間を残す</td><td>売上と接客の負担を同じ記録で見る</td></tr></tbody></table></div><p class="cap">実在商品の仕様・実績ではない企画記入例（LEAM作成）</p><p>表の欄が埋まらない場合は、紹介の言い方を工夫する前に、商品と物流の担当へ戻します。配信中にその場で回答すればよいとは考えません。販売前に確定した条件と、購入者の個別の環境を確認する内容を分け、根拠のある回答をできる窓口を用意します。</p><h2 id="faq"><span class="no en">10</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopでは、いくらから高単価商品として考えますか？</summary><div class="a">全カテゴリに共通の境界は置いていません。同じ金額でも食品、家電、ジュエリーでは検討の仕方が変わります。説明、保証、購入後の対応がどれだけ必要かを商品ごとに見ます。</div></details><details><summary>高単価商品は、TikTok ShopのLIVEだけで売るべきですか？</summary><div class="a">LIVEだけには絞りません。動画で用途、商品ページで確定条件を伝えることを基本に、配信でしか答えられない疑問があるかを見てLIVEの比重を決めます。配信の負担も費用へ入れます。</div></details><details><summary>大型機器をTikTok Shopで扱う場合、最初に何を確認しますか？</summary><div class="a">販売可否と必要な資料に加え、本体と梱包の寸法、搬入、設置、回収、保証を確認します。高単価かどうかと大型かどうかは別です。注文を受けてから配送の可否を考える形は避けます。</div></details><details><summary>高単価商品のTikTok Shop動画で、保証を強く訴求してよいですか？</summary><div class="a">実際の保証範囲、条件、窓口に沿って説明します。故障の原因や利用状況で扱いが変わるなら、購入前に確認できる情報にします。配信中の判断で無償対応を広げないようにします。</div></details><details><summary>TikTok Shopで高単価商品を試験販売し、最初の一件が売れたら拡大できますか？</summary><div class="a">一件の売上だけでは再現性を判断できません。どの説明から注文され、費用と購入後の負担がどうだったかを確認します。広告、価格、在庫など条件を残して次の試験を決めます。</div></details><details><summary>高単価商品をTikTok Shopで売るとき、返品費用はどう置きますか？</summary><div class="a">通常発送と別に、回収、点検、再梱包、再販売できない損失を列挙します。返品率が未確認なら仮定を実績と分け、率を決めつけません。適用される返品ルールと自社の負担を確認します。</div></details></div><div class="ctabox"><div class="ct">高単価商品の説明・搬入・保証を合わせて相談できます</div><p>LEAMはTikTok Shopの運用支援を行っています。商品仕様、購入前に多い質問、配送と購入後の対応体制を伺い、試験販売の条件と必要な説明を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=high-ticket-tiktok-shop">高単価商品の販売を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">11</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：制限付き商品（日本向け）</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li></ul><p class="src">本文の動画・費用・実施順序は、出店を検討する企業向けにLEAMが作成した設計例です。市場で効果が実証された型や料金相場ではありません。販売条件は商品ごとに日本向けの最新案内を確認してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/live-or-video-creators/">TikTok Shopはライブと動画どちら？単価で変わる売れ方</a></b><span>動画とLIVEの役割を読む</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/is-tiktok-shop-profitable/">TikTok Shopは儲かる？利益が出る条件と出ない条件</a></b><span>利益の出る条件を確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/returns-refunds/">TikTok Shopの返品・返金｜セラーの対応期限と自動承認</a></b><span>返品の取り扱いを確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/beauty-gadgets/">美容家電のTikTok Shop｜比較・実演・保証の準備</a></b><span>美容家電の比較・実演・保証を読む</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">高単価を一つのジャンルとせず、購入前の疑問で分ける</a></li><li><a href="#s2">向くのは、確かめられる価値と購入後の体制がある商品</a></li><li><a href="#s3">動画と商品ページを軸にし、LIVEは必要に応じて足す</a></li><li><a href="#s4">商品ページは、購入者が自宅で判断できる情報をそろえる</a></li><li><a href="#s5">一注文の手残りは、返品や回収の負担まで分けて見る</a></li><li><a href="#s6">実演は、できることとできないことを同じ画面で伝える</a></li><li><a href="#s7">クリエイターと社内担当の回答範囲を、実演前に決める</a></li><li><a href="#s8">初回試験は条件をそろえ、見られた回数と検討の進み方を分ける</a></li><li><a href="#s9">高単価商品の実演は、受け取りから使い終わる所まで設計する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>高単価商品の販売条件を相談</b><p>購入前後の対応と採算を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=high-ticket-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopでは、いくらから高単価商品として考えますか？", "acceptedAnswer": {"@type": "Answer", "text": "全カテゴリに共通の境界は置いていません。同じ金額でも食品、家電、ジュエリーでは検討の仕方が変わります。説明、保証、購入後の対応がどれだけ必要かを商品ごとに見ます。"}}, {"@type": "Question", "name": "高単価商品は、TikTok ShopのLIVEだけで売るべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "LIVEだけには絞りません。動画で用途、商品ページで確定条件を伝えることを基本に、配信でしか答えられない疑問があるかを見てLIVEの比重を決めます。配信の負担も費用へ入れます。"}}, {"@type": "Question", "name": "大型機器をTikTok Shopで扱う場合、最初に何を確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売可否と必要な資料に加え、本体と梱包の寸法、搬入、設置、回収、保証を確認します。高単価かどうかと大型かどうかは別です。注文を受けてから配送の可否を考える形は避けます。"}}, {"@type": "Question", "name": "高単価商品のTikTok Shop動画で、保証を強く訴求してよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "実際の保証範囲、条件、窓口に沿って説明します。故障の原因や利用状況で扱いが変わるなら、購入前に確認できる情報にします。配信中の判断で無償対応を広げないようにします。"}}, {"@type": "Question", "name": "TikTok Shopで高単価商品を試験販売し、最初の一件が売れたら拡大できますか？", "acceptedAnswer": {"@type": "Answer", "text": "一件の売上だけでは再現性を判断できません。どの説明から注文され、費用と購入後の負担がどうだったかを確認します。広告、価格、在庫など条件を残して次の試験を決めます。"}}, {"@type": "Question", "name": "高単価商品をTikTok Shopで売るとき、返品費用はどう置きますか？", "acceptedAnswer": {"@type": "Answer", "text": "通常発送と別に、回収、点検、再梱包、再販売できない損失を列挙します。返品率が未確認なら仮定を実績と分け、率を決めつけません。適用される返品ルールと自社の負担を確認します。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ヘアケアはTikTok Shopで売れる？実演と採算の条件</title>
+<meta name="description" content="シャンプーやヘアオイルのTikTok Shop販売を、使用場面・実演・価格・商品別採算から整理。髪の条件をそろえた撮影、表現確認、クリエイター依頼と初回販売の準備を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/haircare-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ヘアケアはTikTok Shopで売れる？実演と採算の条件">
+<meta property="og:description" content="シャンプーやヘアオイルのTikTok Shop販売を、使用場面・実演・価格・商品別採算から整理。髪の条件をそろえた撮影、表現確認、クリエイター依頼と初回販売の準備を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/haircare-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/haircare-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ヘアケアはTikTok Shopで売れる？実演と採算の条件">
+<meta name="twitter:description" content="シャンプーやヘアオイルのTikTok Shop販売を、使用場面・実演・価格・商品別採算から整理。髪の条件をそろえた撮影、表現確認、クリエイター依頼と初回販売の準備を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/haircare-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ヘアケアはTikTok Shopで売れる？実演と採算の条件", "description": "シャンプーやヘアオイルのTikTok Shop販売を、使用場面・実演・価格・商品別採算から整理。髪の条件をそろえた撮影、表現確認、クリエイター依頼と初回販売の準備を解説します。", "inLanguage": "ja", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/haircare-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/haircare-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1", "name": "厚生労働省：化粧品の効能の範囲の改正について"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：制限付き商品（日本向け）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2241772836407057&lang=ja-JP", "name": "TikTok Shop：誤解を招く主張（健康および美容製品）"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ヘアケアはTikTok Shopで売れる？実演と採算の条件", "item": "https://leam.co.jp/column/haircare-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=haircare-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ヘアケアはTikTok Shopで売れる？実演と採算の条件</p><span class="cat">美容・ヘアケア</span><h1>ヘアケアはTikTok Shopで売れる？実演と採算の条件</h1><div class="meta"><time class="upd" datetime="2026-12-10">更新日：2026年12月10日</time><time datetime="2026-12-10">公開日：2026年12月10日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="ヘアケアボトル、髪の束、くしのイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="166" y="237" width="177" height="277" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="203" y="174" width="102" height="64" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="195" y="311" width="120" height="100" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><rect x="414" y="307" width="140" height="207" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="453" y="252" width="62" height="55" rx="12" fill="#FE2C55" stroke="#0B0C10" stroke-width="5"/><path d="M682 111C573 173 598 374 749 500L872 482C769 346 778 195 862 111Z" fill="#DFE0E2" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M677 142C614 279 687 402 722 464" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M695 142C632 279 705 402 740 464" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M713 142C650 279 723 402 758 464" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M731 142C668 279 741 402 776 464" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M749 142C686 279 759 402 794 464" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M767 142C704 279 777 402 812 464" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M785 142C722 279 795 402 830 464" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M803 142C740 279 813 402 848 464" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="964" y="237" width="34" height="281" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M998 260H1084" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M998 284H1084" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M998 308H1084" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M998 332H1084" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M998 356H1084" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M998 380H1084" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M998 404H1084" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M998 428H1084" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M998 452H1084" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>ボトルの見た目だけでなく、量・手順・髪の扱いを伝える（LEAM作成）</figcaption></figure><p class="lead">ヘアケアは、使う量や手順を動画で伝えられる商品群です。TikTok Shopで検討するなら、シャンプーとオイルを分け、誰のどの使い方を見せるかを決めます。美容全体の市場が大きくても、自社商品が売れるとは限りません。表現を確認できる体制と、送料・紹介料を引いた採算が出店判断の軸になります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>シャンプー・トリートメント・オイルを分けた商品の選び方</li><li>同じ髪と撮影条件で、使い方を正確に伝える動画の型</li><li>効能表現、クリエイター依頼、初回の採算と出荷準備</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">美容全体の売上を、ヘアケアの需要と取り違えない</a></li><li><a href="#s2">最初は、使用場面がはっきりした商品を選ぶ</a></li><li><a href="#s3">動画は一つの疑問に絞り、LIVEは選び方を補う</a></li><li><a href="#s4">髪と光の条件をそろえ、編集だけで違いを作らない</a></li><li><a href="#s5">効能の説明は、化粧品か医薬部外品かを先に確かめる</a></li><li><a href="#s6">価格は容量とセット内容をそろえ、初回注文の採算を出す</a></li><li><a href="#s7">紹介者には髪の条件を聞き、自由な感想と確認事項を分ける</a></li><li><a href="#s8">液漏れ・欠品・使い方の問い合わせを先に準備する</a></li><li><a href="#s9">初回の結果は、再生数・注文・残りを分けて読む</a></li><li><a href="#s10">ヘアケアの撮影指示は、一回の使用手順で確かめる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>美容全体の売上を、ヘアケアの需要と取り違えない</h2><p>当社が蓄積するTikTok Shop販売データでは、2026年11月30日時点・直近30日の美容・パーソナルケアの売上（当社集計）は約27億円でした。美容の大分類の参考値であり、ヘアケアだけの売上ではありません。シャンプーとヘアオイルを同じ市場として読むことも避けます。</p><p>シャンプーやヘアオイルだけの市場規模は、本記事では扱いません。大分類の数字から自社の売上を予測せず、実物で説明できる使い方と、販売を続けられる費用を先に確認します。</p><p>まず使う人の悩みを整理し、次に商品区分と使い方を確認して、見せる場面を決めます。たとえば「乾かす前に使う量が分からない」という疑問なら、量と手順を映せます。効果の強い約束に頼らず、買った後の使い方を具体化できるかを見ます。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="ヘアケアの説明を分ける" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">ヘアケアの説明を分ける</text><rect x="28" y="85" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="85" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="129" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">洗う商品</text><text x="54" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">量・泡立て・すすぎ</text><rect x="28" y="230" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="230" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="274" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">整える商品</text><text x="54" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">塗る場所・手順・仕上げ</text><rect x="28" y="375" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="375" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="419" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">選ぶ条件</text><text x="54" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">髪の長さ・使用量・容量</text></svg><figcaption>図1：ヘアケアの説明を、洗う商品・整える商品・選ぶ条件に分ける（LEAM作成）</figcaption></figure><h2 id="s2"><span class="no en">02</span>最初は、使用場面がはっきりした商品を選ぶ</h2><p>シャンプーは、泡立てる量、洗う手順、すすぎの説明が中心になります。トリートメントは、どこに塗り、どの工程で洗い流すかを示します。オイルは、乾いた髪か濡れた髪か、手のひらへ出す量など、手順の違いを伝えられます。</p><p>同じヘアケアでも、一つの台本で紹介すると必要な説明が落ちます。最初の商品は、撮影する人が使用方法を理解でき、ラベルと説明書で事実を確かめられる物を選びます。すべての髪質に向くという説明に広げないことも選定の条件です。</p><p>香りは映像だけでは届きません。言葉で表す感想と、商品の表示にある情報を分けます。香りが強いと感じる人もいる前提で、誰にでも好まれると約束しない説明にします。使い切る量や詰め替えの有無も、商品を選ぶ材料になります。</p><div class="tw"><table><thead><tr><th>商品群</th><th>実演する内容</th><th>先に確かめる条件</th></tr></thead><tbody><tr><td>シャンプー</td><td>濡らして泡立て、すすぐ流れ</td><td>使用方法と髪の長さに応じた量</td></tr><tr><td>洗い流すトリートメント</td><td>塗る位置と洗い流し</td><td>放置時間と使用上の注意</td></tr><tr><td>洗い流さないケア</td><td>乾かす前後の使い分け</td><td>髪の状態と併用する道具</td></tr><tr><td>ヘアオイル</td><td>手に出す量となじませ方</td><td>使用箇所と注意事項</td></tr><tr><td>セット商品</td><td>実際に届く物と使う順番</td><td>単品との違い、容量と価格</td></tr></tbody></table></div><p class="cap">最初の販売商品と実演の対応表（LEAM作成）</p><h2 id="s3"><span class="no en">03</span>動画は一つの疑問に絞り、LIVEは選び方を補う</h2><p>ショート動画の入口は、買い手が迷う動作に置きます。ボトルから一回分を出す、髪を分けて塗る、くしを通すといった場面です。完成した髪の映像だけでは、商品以外の工程で何をしたかが見えません。途中の手順も撮り、どこまでが商品の説明かを明確にします。</p><p>LIVEは、髪の長さ別の量、セット商品の順序、詰め替え方などを質問に応じて示す使い方ができます。頭皮や毛髪の疾病について診断する場にはしません。答える範囲を商品表示と確認済みの表現にそろえ、分からない質問を持ち帰る窓口も決めておきます。</p><p>ヘアケアで動画とLIVEのどちらが売れやすいかは、価格や時期をそろえて比べないと分かりません。一般論でLIVE向きと決めず、動画で説明を用意してから、繰り返し届く質問に配信で答えるかを検討します。視聴が少ない段階で、商品の向き不向きまで結論にしないようにします。</p><h2 id="s4"><span class="no en">04</span>髪と光の条件をそろえ、編集だけで違いを作らない</h2><p>使用前後を見せるときは、何を比較しているかを決めます。髪の濡れ具合、照明、カメラの位置、乾かし方が変われば、見え方も変わります。商品を使った場面と、別の道具を使った場面をつなぐと、商品だけによる変化のように見える場合があります。</p><p>撮影の前に、同じ人、同じ場所、同じ工程で記録できる条件を選びます。比較のために髪を不自然な状態にしたり、加工でつやを足したりしない構成にします。条件をそろえた映像でも、それだけで誰にでも同じ結果が出る根拠にはなりません。</p><p>使い方を伝える動画なら、前後の違いを強調しなくても成立します。手のひらで広げる、毛先から塗る、濡れた手で容器を扱うといった動作を見せます。初めて使う人の理解に必要な動作を残し、買った後の失敗を避ける説明へつなげます。</p><p>撮った素材には、使った商品と容量、撮影した手順、編集した箇所を残します。後で広告や別の動画に使う際も、元の条件を確認できます。髪の写真だけを抜き出すと意味が変わる場合は、その二次利用を認める範囲も依頼時に決めます。</p><div class="tw"><table><thead><tr><th>確認項目</th><th>撮影時にそろえること</th><th>避ける編集</th></tr></thead><tbody><tr><td>髪の状態</td><td>同じ濡れ具合と使用の順番</td><td>濡れた髪と乾いた髪を効果比較にする</td></tr><tr><td>照明と画角</td><td>光の向き、カメラ位置、距離</td><td>片側だけ明るくする</td></tr><tr><td>道具</td><td>乾燥や整髪に使う物を記録する</td><td>別の施術の結果を商品の効果に見せる</td></tr><tr><td>使用量</td><td>ラベルに沿った量と単位</td><td>多く出した映像を少量使用と紹介する</td></tr><tr><td>素材の再利用</td><td>元の条件と許可範囲を残す</td><td>説明を外して変化の映像だけを使う</td></tr></tbody></table></div><p class="cap">使用場面の撮影条件をそろえる表（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="撮影から確認まで" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">撮影から確認まで</text><circle cx="68" cy="138" r="30" fill="#25F4EE"/><text x="68" y="149" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">1</text><text x="120" y="128" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">条件をそろえる</text><text x="120" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">髪・光・道具・使用量</text><circle cx="68" cy="283" r="30" fill="#25F4EE"/><text x="68" y="294" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">2</text><text x="120" y="273" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">手順を映す</text><text x="120" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">途中の工程も残す</text><circle cx="68" cy="428" r="30" fill="#25F4EE"/><text x="68" y="439" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">3</text><text x="120" y="418" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">表現を確認する</text><text x="120" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">音声・字幕・画像を一緒に</text></svg><figcaption>図2：撮影から確認まで。条件をそろえ、手順を映し、表現を確かめる（LEAM作成）</figcaption></figure><h2 id="s5"><span class="no en">05</span>効能の説明は、化粧品か医薬部外品かを先に確かめる</h2><p>厚生労働省の化粧品の効能の範囲には、頭皮や毛髪を清浄にすること、毛髪につやを与えることなどが示されています。そこにある言葉なら、どの商品にも無条件で使えるという意味ではありません。自社商品の区分と事実に合う説明かを確認します。</p><p>医薬部外品のシャンプーなどは、商品の承認内容に応じた確認が必要です。通常の化粧品の説明と混ぜず、商品ごとに確認する担当者を決めます。抜け毛や発毛、頭皮の疾病に関する約束を、使い心地の感想から広げることは避けます。</p><p>「つやがあるように見えた」という感想でも、映像や字幕を合わせた全体の意味を確認します。小さく注意書きを置くだけで説明が正確になるとは限りません。どの表現を使えるか迷う場合は、所管窓口や専門家へ確認する段取りを入れます。</p><p>TikTok Shop側の販売条件も、法令の確認とは別です。日本向けの制限付き商品の案内には美容商品のラベルや情報の確認項目があります。商品を登録する前に、自社の許認可や商品に必要な資料を確認し、他社が売っていることだけを根拠にしません。</p><h2 id="s6"><span class="no en">06</span>価格は容量とセット内容をそろえ、初回注文の採算を出す</h2><p>価格を比較するときは、ボトル一本の値札だけでなく、内容量とセット内容をそろえます。シャンプーとトリートメントの組み合わせ、詰め替え付き、道具付きでは、届く物が異なります。動画の見せ方と商品ページの販売単位を一致させます。</p><p>市場で売れやすい価格帯は、本記事では扱いません。通常価格、値引き後の支払額、送料を並べ、自社の一注文の残りを先に計算します。紹介料や販売手数料に加え、液漏れ時の再送、包材、サンプル提供も管理します。</p><p>架空の例として、売上4,000円、原価1,200円、配送と梱包650円、販売・紹介・値引きの負担950円なら、残りは1,200円です。実際の相場や料率を示す例ではありません。広告費、人件費、返品費用は別で、まだ利益が確定した額ではありません。</p><p>セットを大きくすれば注文額は上がる場合がありますが、初めての人が選びにくくなる可能性もあります。試す商品と続ける商品を分け、値引きだけで比較しません。リピートを期待するなら、再購入の期間と人数を実際に確認してから予算に反映します。</p><div class="tw"><table><thead><tr><th>費目</th><th>確認する内容</th><th>見落としやすい点</th></tr></thead><tbody><tr><td>販売単位</td><td>容量、セット、詰め替えの有無</td><td>撮影した物が全部届くとは限らない</td></tr><tr><td>商品原価</td><td>本体、包材、同梱物</td><td>ギフト包装を通常包装と混ぜる</td></tr><tr><td>販売負担</td><td>手数料、紹介料、自社値引き</td><td>値引き前の売上だけを見る</td></tr><tr><td>配送と再送</td><td>液漏れ、破損、返金時の負担</td><td>予備在庫と作業の費用</td></tr><tr><td>制作と試供</td><td>撮影、提供商品、発送</td><td>初回の注文だけで回収できるか</td></tr></tbody></table></div><p class="cap">ヘアケアの採算で分ける項目（LEAM作成）</p><h2 id="s7"><span class="no en">07</span>紹介者には髪の条件を聞き、自由な感想と確認事項を分ける</h2><p>候補を見るときは、髪の長さや普段の使い方が商品説明に合うかを確認します。発信ジャンルが美容でも、使用工程を撮れるか、撮影場所を確保できるかは別です。個人の身体情報を必要以上に集めず、紹介に要る条件だけを相談します。</p><p>依頼書には、使用方法、使う量、セット内容、確認済みの事実をまとめます。感想をあらかじめ指定せず、使って気付いたことを本人の言葉で述べてもらう部分を残します。事実と違う台詞を、編集の都合で言ってもらう形にはしません。</p><p>確認するのは原稿だけではありません。照明や加工、商品名の映り方、音声と字幕の組み合わせを完成した動画で見ます。公開後に問題が分かった場合の連絡、修正、公開停止の相談先も先に決めます。二次利用は投稿の依頼と別に範囲を確認します。</p><p>広告や商品提供との関係が伝わる表示も、制作の指示に入れます。見ている人が第三者の独立した評価と受け取らない形を確認します。公開本数だけで進行を追わず、依頼、受領、確認、公開を別に記録すると未完了の作業が見えます。</p><p>依頼の前に、社内で実際に商品説明を一度通してみます。たとえばオイルなら、容器を開け、一回に出す量を確認し、髪へなじませ、使用後に容器をしまうまでです。途中で「適量」という言葉だけになり、何を見せるか決まらなければ、使用方法と撮影の担当で確認します。</p><p>確認待ちが起きたときも、誰に何を聞いているかを残します。商品の区分やラベルを確認する人と、撮影の進行を決める人が違うなら、窓口を整理します。公開日だけを先に決め、表現が確定しないまま制作本数を増やさないようにします。</p><p>初回の試験で使った台本や撮影条件は、次の制作へ渡します。同じ商品の動画を増やす場合も、どの条件を固定し、何を変えるかが分かります。動画ごとに使う量や説明が変わっていれば、注文の差を紹介者だけの差とすることはできません。記録を残すと、次に確かめることを絞れます。</p><p>商品のリニューアルや容量変更があれば、過去の映像に影響があるか確認します。ボトルだけが変わったのか、使用方法まで変わったのかで対応は異なります。掲載期間と二次利用の条件を決めておけば、古い説明を止める担当と対象を追いやすくなります。</p><h2 id="s8"><span class="no en">08</span>液漏れ・欠品・使い方の問い合わせを先に準備する</h2><p>容器の扱いは商品価値と別に確かめます。ポンプの固定、開封時の出し方、横倒しでの配送、袋への入れ方を実物で確認します。初回分を出荷してから包材を探す運用にせず、再送に必要な在庫と連絡先も用意します。</p><p>容量や香り違いがあるなら、撮影商品と出荷商品の管理名をそろえます。商品名を省略したまま進行すると、動画のリンク先と在庫が入れ替わることがあります。欠品時は別の香りへ無断で替えず、販売を止めるか、案内を変えるかを先に決めます。</p><p>使い方の問い合わせは次の動画の材料になります。ただし、少数の感想を効果の証拠に変えないようにします。容器の開け方、適量の見え方、届く物の違いなど、説明で解消できる疑問を選びます。返金や返品の相談は販促のコメントと分けて管理します。</p><p>初回のテストでは、販売数に加えて、出荷までの作業と問い合わせ対応を記録します。注文が増えても担当が抱えきれないなら、次に増やすのは宣伝より作業を回す仕組みです。販売と配送の担当が同じ記録を見る状態を作ります。</p><h2 id="s9"><span class="no en">09</span>初回の結果は、再生数・注文・残りを分けて読む</h2><p>開始前に費目別の上限と、見直す日を決めます。次に、同じ商品を説明する切り口を選び、公開日、価格、特典、在庫を残します。動画ごとに条件が違えば、再生数や注文数だけで優劣を決めないようにします。</p><p>見られていないときは、購入意欲を判断する前に、入口の説明と届く対象を確認します。商品ページまで来ているなら、容量、使い方、送料、発送日が読み取れるかを見ます。注文後の問い合わせが偏るなら、その疑問を説明に戻します。</p><p>売上が出ても、採算が予定より悪ければ費目ごとに原因を分けます。値引き、紹介料、液漏れの再送、制作費をまとめて「広告費」に入れると改善する場所が見えません。次の販売では、変える条件を絞って確かめます。</p><p>続ける判断は自社の条件で置きます。適切な表現で説明でき、出荷が回り、負担できる範囲で次の検証に進めるかを見ます。短い期間に注文が少ないだけでは、ヘアケア全体や商品の価値まで否定する材料にはなりません。</p><div class="tw"><table><thead><tr><th>見えている状態</th><th>確認すること</th><th>次の改善候補</th></tr></thead><tbody><tr><td>動画が見られない</td><td>入口の問いと視聴の母数</td><td>使用場面を絞り直す</td></tr><tr><td>ページへ移動しない</td><td>何の商品か、何が分かる動画か</td><td>量と工程を見せる</td></tr><tr><td>ページから注文されない</td><td>容量、セット、送料、発送日</td><td>選ぶ条件を整理する</td></tr><tr><td>注文後に疑問が出る</td><td>届く物と使い方の案内</td><td>商品ページと同梱案内を直す</td></tr><tr><td>売上はあるが残らない</td><td>値引き、紹介料、再送、制作費</td><td>拡大前に採算を見直す</td></tr></tbody></table></div><p class="cap">初回販売の振り返り方（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="次の改善を選ぶ" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">次の改善を選ぶ</text><rect x="28" y="85" width="584" height="116" rx="12" fill="#FFFFFF"/><circle cx="56" cy="118" r="8" fill="#FE2C55"/><text x="82" y="130" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">説明が届くか</text><text x="52" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">再生とページ移動を分ける</text><rect x="28" y="230" width="584" height="116" rx="12" fill="#EFF1F4"/><circle cx="56" cy="263" r="8" fill="#FE2C55"/><text x="82" y="275" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">注文後も回るか</text><text x="52" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">出荷と問い合わせを残す</text><rect x="28" y="375" width="584" height="116" rx="12" fill="#FFFFFF"/><circle cx="56" cy="408" r="8" fill="#FE2C55"/><text x="82" y="420" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">費用が合うか</text><text x="52" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">売上と残りを分ける</text></svg><figcaption>図3：次の改善を、説明・出荷・費用の3つから選ぶ（LEAM作成）</figcaption></figure><h2 id="s10"><span class="no en">10</span>ヘアケアの撮影指示は、一回の使用手順で確かめる</h2><p>この節の最後の表は、洗い流さないヘアケアを想定した企画の記入例です。実際の商品について、使う量や工程が確認された表ではありません。自社商品の表示と使用方法に置き換え、撮影前に商品担当が確認します。シャンプーなど工程が違う商品へ、そのまま流用しません。</p><p>撮影が終わったら、この表と映像を対応させます。予定した説明を話しただけでなく、映っている量と使った道具、最後の仕上げまで確認します。編集で工程を短くする場合も、使用の条件が変わったように受け取られないかを見ます。実物と一致しない欄があれば、公開の前に戻します。</p><p>企画の打ち合わせでは、買い手が購入後に困りそうな動作を一つ選びます。オイルを出す量なら、手に取った状態と髪へなじませる工程を示します。泡立て方なら、濡らすところと量をそろえます。商品群が違うのに、見た目の似た仕上がり映像だけで同じ構成にしないようにします。</p><p>確認者は、動画を音なしで見た場合と、字幕を見ず音声だけ聞いた場合の意味も確かめます。どちらかに効果の約束が残っていれば、全体として適切としたことにはなりません。映像に付けた説明が、購入者へ同じ条件を伝えているかを見ます。</p><p>試験が終わったら、髪の長さや使用場面と、届いた質問を対応させます。少数の注文から最適な髪質を決めるのではなく、次の説明に足りなかった物を選びます。同じ条件の記録を増やすのか、別の商品の準備へ移るのかを、その時点の予算と在庫から判断します。</p><p>定番商品を続けて紹介する場合も、毎回違う強い表現を足す必要はありません。初めて使う人へ必要な動作は同じでも、話し手の使う場面は変えられます。新しい台詞を増やすことより、事実をそろえたまま説明の対象を明確にすることを優先します。</p><div class="tw"><table><thead><tr><th>項目</th><th>記入する例</th><th>確認すること</th></tr></thead><tbody><tr><td>商品区分</td><td>化粧品か医薬部外品かを記入する</td><td>商品の資料で区分を確かめる</td></tr><tr><td>使用する髪</td><td>長さと濡れた状態を記録する</td><td>必要な条件だけを依頼時に共有する</td></tr><tr><td>使う量</td><td>手に取る量を映す想定</td><td>ラベルの使用方法と一致させる</td></tr><tr><td>塗る工程</td><td>手で広げ、髪へなじませる想定</td><td>使用箇所と順序を確認する</td></tr><tr><td>使う道具</td><td>乾かす道具を別に記録する</td><td>商品だけの結果に見せない</td></tr><tr><td>光と画角</td><td>同じ場所で同じ向きから撮る</td><td>片方だけ明るくする編集を避ける</td></tr><tr><td>音声と字幕</td><td>使い方の説明と感想を分ける</td><td>効能の確認を感想で代替しない</td></tr><tr><td>届く物</td><td>容器と実際の容量を並べる</td><td>セット外の物を付属品に見せない</td></tr><tr><td>問い合わせ</td><td>容器の開け方の回答を用意する</td><td>販売担当が同じ案内を使えるか見る</td></tr><tr><td>更新</td><td>容量や仕様変更の担当を決める</td><td>過去の動画への影響を確認する</td></tr></tbody></table></div><p class="cap">実在商品の仕様・実績ではない企画記入例（LEAM作成）</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>ヘアケアのTikTok Shop出店は、シャンプーとオイルのどちらから始めますか？</summary><div class="a">どちらが売れやすいかは、価格や容量、販売時期の違いが大きく、一般論では決められません。使用方法を実演でき、表示と在庫を確認でき、一回の注文の残りを計算できる商品を先に選びます。商品群全体の売上だけで決めないようにします。</div></details><details><summary>ヘアケアのTikTok Shop動画で、香りはどう伝えますか？</summary><div class="a">香りの系統など表示された情報と、使った本人の感想を分けます。映像で香りそのものは届かないため、誰でも好むとは約束しません。選ぶときに必要な情報を商品ページにも残します。</div></details><details><summary>ヘアケアのTikTok Shop動画で、髪の使用前後は出せますか？</summary><div class="a">TikTok Shopの案内では、発毛など身体組織への効果を示す使用前・使用後の比較は、案内が認める場合を除いて宣伝に使えません。フィルターや編集で商品の効果を誇張することも認められていません。それ以外の比較でも、商品の区分、表現、映像が伝える意味をまとめて確認し、光や髪の状態の違いで効果を強く見せないようにします。条件をそろえても、すべての人に同じ結果が出る根拠にはなりません。</div></details><details><summary>ヘアケアのTikTok Shopで、詰め替え付きセットは有効ですか？</summary><div class="a">初回に選ぶ量と、送料を含めた採算の両方から検討します。詰め替え付きが売れやすいとは限りません。初めて試す人が内容量と届く物を理解できるかを確かめます。</div></details><details><summary>ヘアケアのTikTok Shopで、クリエイターの髪質は細かく指定しますか？</summary><div class="a">商品の使い方を説明するのに必要な条件を相談します。感想そのものを指定したり、都合のよい効果を演じてもらったりしません。使用工程と確認する表現を依頼書で共有します。</div></details><details><summary>ヘアケアのTikTok Shop販売で、初回に見るべき数字は何ですか？</summary><div class="a">閲覧、商品ページへの移動、注文、返金、費用を分けます。サンプルと制作、液漏れの再送も別に残します。市場全体の伸びより、自社の説明と出荷が通ったかを先に確かめます。</div></details></div><div class="ctabox"><div class="ct">ヘアケアの使い方と、試験販売の準備を整理します</div><p>LEAMはTikTok Shopの運用支援を行っています。商品区分、使用方法、社内の表現確認体制を伺い、動画とクリエイター依頼に必要な準備を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=haircare-tiktok-shop">ヘアケア商品の販売を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&amp;dataType=1" target="_blank" rel="noopener noreferrer">厚生労働省：化粧品の効能の範囲の改正について</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：制限付き商品（日本向け）</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2241772836407057&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：誤解を招く主張（健康および美容製品）</a>（2026年12月10日確認）</li></ul><p class="src">市場の約27億円は2026年11月30日時点・直近30日の当社蓄積データの参考値です。美容の大分類の売上で、ヘアケアだけの規模や、新しく出す商品の売上の見込みを示すものではありません。本文の動画・費用・実施順序は、出店を検討する企業向けにLEAMが作成した設計例です。市場で効果が実証された型や料金相場ではありません。販売条件は商品ごとに日本向けの最新案内を確認してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>美容全体の表現確認を読む</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/beauty-gadgets/">美容家電のTikTok Shop｜比較・実演・保証の準備</a></b><span>ヘアアイロン等の機器は別に確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics-creators/">コスメの紹介を頼む｜TikTok Shopの選び方と依頼</a></b><span>美容商品の紹介依頼を整理する</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">美容全体の売上を、ヘアケアの需要と取り違えない</a></li><li><a href="#s2">最初は、使用場面がはっきりした商品を選ぶ</a></li><li><a href="#s3">動画は一つの疑問に絞り、LIVEは選び方を補う</a></li><li><a href="#s4">髪と光の条件をそろえ、編集だけで違いを作らない</a></li><li><a href="#s5">効能の説明は、化粧品か医薬部外品かを先に確かめる</a></li><li><a href="#s6">価格は容量とセット内容をそろえ、初回注文の採算を出す</a></li><li><a href="#s7">紹介者には髪の条件を聞き、自由な感想と確認事項を分ける</a></li><li><a href="#s8">液漏れ・欠品・使い方の問い合わせを先に準備する</a></li><li><a href="#s9">初回の結果は、再生数・注文・残りを分けて読む</a></li><li><a href="#s10">ヘアケアの撮影指示は、一回の使用手順で確かめる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ヘアケアの実演設計を相談</b><p>髪の条件と、使い方の見せ方から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=haircare-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ヘアケアのTikTok Shop出店は、シャンプーとオイルのどちらから始めますか？", "acceptedAnswer": {"@type": "Answer", "text": "どちらが売れやすいかは、価格や容量、販売時期の違いが大きく、一般論では決められません。使用方法を実演でき、表示と在庫を確認でき、一回の注文の残りを計算できる商品を先に選びます。商品群全体の売上だけで決めないようにします。"}}, {"@type": "Question", "name": "ヘアケアのTikTok Shop動画で、香りはどう伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "香りの系統など表示された情報と、使った本人の感想を分けます。映像で香りそのものは届かないため、誰でも好むとは約束しません。選ぶときに必要な情報を商品ページにも残します。"}}, {"@type": "Question", "name": "ヘアケアのTikTok Shop動画で、髪の使用前後は出せますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopの案内では、発毛など身体組織への効果を示す使用前・使用後の比較は、案内が認める場合を除いて宣伝に使えません。フィルターや編集で商品の効果を誇張することも認められていません。それ以外の比較でも、商品の区分、表現、映像が伝える意味をまとめて確認し、光や髪の状態の違いで効果を強く見せないようにします。条件をそろえても、すべての人に同じ結果が出る根拠にはなりません。"}}, {"@type": "Question", "name": "ヘアケアのTikTok Shopで、詰め替え付きセットは有効ですか？", "acceptedAnswer": {"@type": "Answer", "text": "初回に選ぶ量と、送料を含めた採算の両方から検討します。詰め替え付きが売れやすいとは限りません。初めて試す人が内容量と届く物を理解できるかを確かめます。"}}, {"@type": "Question", "name": "ヘアケアのTikTok Shopで、クリエイターの髪質は細かく指定しますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品の使い方を説明するのに必要な条件を相談します。感想そのものを指定したり、都合のよい効果を演じてもらったりしません。使用工程と確認する表現を依頼書で共有します。"}}, {"@type": "Question", "name": "ヘアケアのTikTok Shop販売で、初回に見るべき数字は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "閲覧、商品ページへの移動、注文、返金、費用を分けます。サンプルと制作、液漏れの再送も別に残します。市場全体の伸びより、自社の説明と出荷が通ったかを先に確かめます。"}}]}</script>
+</body>
+</html>

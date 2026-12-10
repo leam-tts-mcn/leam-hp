@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>年商1〜5億のアパレルがTikTok Shopを足すとき</title>
+<meta name="description" content="年商1〜5億のアパレル企業がTikTok Shopを追加するときの判断を整理。既存ECとの商品・在庫・価格・担当の分担、試着動画、返品を含む採算と試験の進め方を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/apparel-existing-ec-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="年商1〜5億のアパレルがTikTok Shopを足すとき">
+<meta property="og:description" content="年商1〜5億のアパレル企業がTikTok Shopを追加するときの判断を整理。既存ECとの商品・在庫・価格・担当の分担、試着動画、返品を含む採算と試験の進め方を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/apparel-existing-ec-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/apparel-existing-ec-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="年商1〜5億のアパレルがTikTok Shopを足すとき">
+<meta name="twitter:description" content="年商1〜5億のアパレル企業がTikTok Shopを追加するときの判断を整理。既存ECとの商品・在庫・価格・担当の分担、試着動画、返品を含む採算と試験の進め方を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/apparel-existing-ec-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "年商1〜5億のアパレルがTikTok Shopを足すとき", "description": "年商1〜5億のアパレル企業がTikTok Shopを追加するときの判断を整理。既存ECとの商品・在庫・価格・担当の分担、試着動画、返品を含む採算と試験の進め方を解説します。", "inLanguage": "ja", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/apparel-existing-ec-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/apparel-existing-ec-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：制限付き商品（日本向け）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "年商1〜5億のアパレルがTikTok Shopを足すとき", "item": "https://leam.co.jp/column/apparel-existing-ec-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-existing-ec-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 年商1〜5億のアパレルがTikTok Shopを足すとき</p><span class="cat">アパレル・販路追加</span><h1>年商1〜5億のアパレルがTikTok Shopを足すとき</h1><div class="meta"><time class="upd" datetime="2026-12-10">更新日：2026年12月10日</time><time datetime="2026-12-10">公開日：2026年12月10日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="衣服、在庫棚、二つの販売先のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><path d="M152 172L224 131H298L371 172L341 258L314 245V501H205V245L179 258Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M225 134Q262 188 298 134" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M258 116V89Q258 61 282 75Q302 91 280 104" fill="none" stroke="#5E6064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="447" y="141" width="286" height="374" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M449 234H731" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M449 327H731" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M449 420H731" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="465" y="169" width="63" height="50" rx="5" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="465" y="262" width="63" height="50" rx="5" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="465" y="355" width="63" height="50" rx="5" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="550" y="169" width="63" height="50" rx="5" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="550" y="262" width="63" height="50" rx="5" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="550" y="355" width="63" height="50" rx="5" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="635" y="169" width="63" height="50" rx="5" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="635" y="262" width="63" height="50" rx="5" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="635" y="355" width="63" height="50" rx="5" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="838" y="141" width="230" height="144" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><rect x="838" y="362" width="230" height="144" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M881 215H1023M881 434H1023" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>既存の販売先と新しい販売先で、商品・在庫・費用の分担を決める（LEAM作成）</figcaption></figure><p class="lead">既存ECで売上を持つアパレル企業がTikTok Shopを足すときは、商品を一括で移す前に、追加する役割を決めます。年商1〜5億円という規模だけでは適性は分かりません。新しい買い手へ伝える商品、既存ECと共有する在庫、追加の費用と担当を分け、会社全体に残る利益から試験を判断します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>既存ECへTikTok Shopを追加する目的と商品の選び方</li><li>在庫・価格・顧客対応を共有する範囲の決め方</li><li>試着動画と紹介者の依頼、返品まで含む追加投資の判断</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">年商だけで参入を決めず、追加する役割を一つ選ぶ</a></li><li><a href="#s2">市場の大きさより、自社の服を説明できる場面を選ぶ</a></li><li><a href="#s3">価格と販促は、販売先ごとの利益と顧客の受け取り方で決める</a></li><li><a href="#s4">在庫の正しい数を一つにし、撮影分と販売分を分ける</a></li><li><a href="#s5">試着動画は、既存ECの商品情報を初見の人へ翻訳する</a></li><li><a href="#s6">社内の担当と紹介者の役割を、既存ECの業務へ足して考える</a></li><li><a href="#s7">一注文の残りと、新しい販路へ使う固定費を分ける</a></li><li><a href="#s8">試験では、会社全体の売上と在庫への影響を残す</a></li><li><a href="#s9">商品・在庫・費用の決定を一枚にそろえてから追加する</a></li><li><a href="#s10">アパレルの追加販路は、既存業務との差分を書いてから始める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>年商だけで参入を決めず、追加する役割を一つ選ぶ</h2><p>年商1〜5億円は、この記事が想定する企業の状況です。たとえば、自社ECや楽天・Amazonなどのモールですでに販売し、商品・撮影・出荷・問い合わせを少人数で兼ねている会社を想定しています。参入に適した売上規模が統計で確認されたという意味ではありません。同じ年商でも、粗利、在庫、商品数、社内の人員で追加の負担は変わります。</p><p>既存のECで売る仕組みがあるなら、TikTok Shopには何を足したいかを決めます。新しい買い手に出会う、動画で着用感を伝える、特定の商品群の説明を試すといった役割です。初回から、売上、認知、在庫消化のすべてを同じ目標にしないようにします。</p><p>既存ECで買う予定の人が販売先を移しただけなら、TikTok Shopの売上が増えても会社全体の利益が増えたとは限りません。入口が変わったことと、新しい需要が生まれたことを分けて考えます。追えない場合は、純増と断定しない記録にします。</p><p>試着とサイズの基本は、<a href="https://leam.co.jp/column/apparel/">アパレルのTikTok Shop｜試着・サイズ・返品の準備</a>で扱っています。本記事では、その準備がある会社が、新たな販路に商品と人をどう振り分けるかを扱います。既存の売上を守りながら試せる範囲を、最初の決定事項にします。なお、日本向けの制限付き商品の案内では、中古ファッション商品は出品前に事前承認が必要とされています。この区分には、古着のほか、一点物の衣類（在庫数が1点のみの商品など）やデッドストック（一定期間売れ残っていたものの、新品同様の状態にある衣類）も含まれると書かれています。中古品に加えて、売れ残った在庫や一点物を出す場合も、出品の前に案内を確かめます。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="追加する役割を決める" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">追加する役割を決める</text><rect x="28" y="85" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="85" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="129" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">新しい接点</text><text x="54" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">初めて見る人へ伝える</text><rect x="28" y="230" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="230" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="274" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">既存との分担</text><text x="54" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">商品・在庫・担当を分ける</text><rect x="28" y="375" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="375" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="419" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">投資の判断</text><text x="54" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">会社全体の残りで見る</text></svg><figcaption>図1：追加する役割を、新しい接点・既存との分担・投資の判断から決める（LEAM作成）</figcaption></figure><h2 id="s2"><span class="no en">02</span>市場の大きさより、自社の服を説明できる場面を選ぶ</h2><p>当社蓄積データでは、2026年11月30日時点・直近30日のレディースファッション・インナーの売上（当社集計）は約16億円でした。大分類の参考値で、年商1〜5億円の企業や特定ブランドの売上ではありません。カテゴリの金額から、自社が取れる売上を計算しないようにします。</p><p>既存ECの売れ筋から候補を出す場合も、なぜ売れているかを確認します。リピーターが商品名で買う服と、初めての人が動画で選ぶ服では、必要な説明が違います。着丈、透け、厚み、動きなどを映せる物を選びます。</p><p>同じ型に多くの色とサイズがあると、在庫と撮影の負担が増えます。試験では、説明と補充を管理できる範囲に絞ります。既存在庫を減らす目的なら、その条件を明記し、新規顧客を作る目的の試験と混ぜません。</p><p>季節性も残します。冬物が売れる時期の反応を、他の季節の商品へそのまま移しません。価格、特典、公開日、在庫と一緒に記録し、次の商品を増やす根拠が同じ条件かを確かめます。</p><div class="tw"><table><thead><tr><th>商品候補</th><th>追加販路で確かめること</th><th>選ぶ前の確認</th></tr></thead><tbody><tr><td>既存ECの主力</td><td>初めての人にも選ぶ理由が伝わるか</td><td>指名買いと着用説明を分ける</td></tr><tr><td>試着で違いが分かる服</td><td>着丈、動き、生地を示せるか</td><td>撮影する人とサイズの準備</td></tr><tr><td>季節の商品</td><td>販売期間に補充できるか</td><td>公開と入荷の時期</td></tr><tr><td>セット提案</td><td>組み合わせの理由が伝わるか</td><td>色とサイズの在庫</td></tr><tr><td>在庫消化の対象</td><td>目的に合う採算か</td><td>新規需要の検証と分ける</td></tr></tbody></table></div><p class="cap">既存ECから最初の商品を選ぶ表（LEAM作成）</p><h2 id="s3"><span class="no en">03</span>価格と販促は、販売先ごとの利益と顧客の受け取り方で決める</h2><p>同じ商品を別の場所で売るなら、通常価格、値引き、送料、セット内容を並べます。販売先で費用が違う場合も、購入者が何を比較するかを考えます。TikTok Shopだけの値引きを続ける前提で、既存ECとの役割を決めないようにします。</p><p>専用セットを作るなら、内容が違うことを明確にします。型番や管理名だけを変えて、同じ物が特別な商品に見える説明は避けます。動画の価格と、商品ページで実際に買える価格が合うかも確認します。</p><p>クーポンや紹介料の負担は、自社が持つ分を分けます。注文額が増えても、値引きと販売費が増えている可能性があります。会社全体で、既存ECの売上と費用がどう動いたかも見て、販路の売上だけで拡大を決めないようにします。</p><p>年商規模に合う紹介料率や値引きの目安、売れやすい価格帯は、本記事では示しません。自社の原価と返品、費用から出せる範囲を決め、実際の反応で見直します。競合の価格だけを、そのまま自社の採算へ置き換えません。</p><h2 id="s4"><span class="no en">04</span>在庫の正しい数を一つにし、撮影分と販売分を分ける</h2><p>併売するときは、どの仕組みを正しい在庫数とするかを決めます。TikTok Shopへ並べた数と、既存ECで売れる数が重複すると、注文後に欠品が分かります。連携方法だけでなく、更新が止まった場合の担当も必要です。</p><p>商品ごとに、型、色、サイズの管理名を対応させます。撮影や提供に回す物、返品後に確認する物は、通常販売の在庫と混ぜません。再販売できるかの判断が済むまで、戻った商品をそのまま販売数へ戻さないようにします。</p><p>動画が伸びたときに補充できるかも見ます。定番と単発の入荷では、増やせる数量が違います。在庫を厚くする前に、仕入れ、撮影、公開の順序をそろえます。欠品時に似た色や別の型へ無断で替えない運用にします。</p><p>連携の機能や方法は利用する仕組みで変わります。本記事では特定の連携が自動で可能と約束せず、既存在庫の更新頻度と、販売先へ反映する手順を実際に確認することを提案します。日々の作業で破綻しないかまで試します。</p><div class="tw"><table><thead><tr><th>在庫の状態</th><th>管理する内容</th><th>決める担当</th></tr></thead><tbody><tr><td>販売可能</td><td>型、色、サイズと販売先の対応</td><td>商品・在庫管理</td></tr><tr><td>撮影と提供</td><td>使用する商品と戻す予定</td><td>制作・紹介依頼</td></tr><tr><td>発送待ち</td><td>注文と確保した在庫</td><td>物流</td></tr><tr><td>返品後</td><td>点検中と再販売可能を分ける</td><td>返品・品質管理</td></tr><tr><td>連携停止</td><td>更新を確認し販売を止める方法</td><td>運用とシステム担当</td></tr></tbody></table></div><p class="cap">併売で分ける在庫の状態（LEAM作成）</p><h2 id="s5"><span class="no en">05</span>試着動画は、既存ECの商品情報を初見の人へ翻訳する</h2><p>既存ページに情報があるだけでは、動画で初めて見る人に届くとは限りません。身長、着用サイズ、丈、動いたときの見え方を、同じ条件で撮ります。数値を読み上げるだけでなく、どの動作で何が分かるかを決めます。</p><p>一つの動画にすべてのサイズを詰めず、買う人の疑問を一つ選びます。座ったときの丈、腕を動かしたときのゆとり、重ね着の厚みなどです。映像の人と異なる体形でも同じ見え方になるとは約束しません。</p><p>LIVEでは、サイズや色の質問を受け、比較できる範囲で見せます。販売側が回答できることと、個人の着心地の感想を分けます。配信中だけの説明で終わらせず、よく出る質問を商品ページのサイズ案内に戻します。</p><p>アパレルでも商品群ごとの条件は異なるため、動画とLIVEの優劣は一律に決めません。配信に必要な時間と、試着商品の在庫、担当の負担を確認します。既存ECの撮影資産を使う場合も、利用許可と今の仕様への一致を確かめます。</p><div class="tw"><table><thead><tr><th>買い手の疑問</th><th>映す場面</th><th>記録する条件</th></tr></thead><tbody><tr><td>丈はどのくらいか</td><td>正面、横、座った姿</td><td>身長と着用サイズ</td></tr><tr><td>動きやすいか</td><td>腕を上げる、歩く</td><td>組み合わせた服とサイズ</td></tr><tr><td>生地はどう見えるか</td><td>近接と全体の映像</td><td>照明、透けに関わる条件</td></tr><tr><td>色をどう選ぶか</td><td>同じ光で並べる</td><td>画面と実物の差の扱い</td></tr><tr><td>何が届くか</td><td>販売品と別売り品を分ける</td><td>型、色、サイズ、セット内容</td></tr></tbody></table></div><p class="cap">初見の人に伝える試着の表（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="既存の情報を映像へ" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">既存の情報を映像へ</text><circle cx="68" cy="138" r="30" fill="#25F4EE"/><text x="68" y="149" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">1</text><text x="120" y="128" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">疑問を選ぶ</text><text x="120" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">丈・動き・厚み</text><circle cx="68" cy="283" r="30" fill="#25F4EE"/><text x="68" y="294" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">2</text><text x="120" y="273" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">条件をそろえる</text><text x="120" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">身長・サイズ・照明</text><circle cx="68" cy="428" r="30" fill="#25F4EE"/><text x="68" y="439" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">3</text><text x="120" y="418" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">ページに戻す</text><text x="120" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">質問とサイズ案内を更新</text></svg><figcaption>図2：既存の情報を映像へ。疑問を選び、条件をそろえ、ページに戻す（LEAM作成）</figcaption></figure><h2 id="s6"><span class="no en">06</span>社内の担当と紹介者の役割を、既存ECの業務へ足して考える</h2><p>新しい担当を置くだけでは、商品と物流の判断は完結しません。商品担当、撮影、表現の確認、紹介依頼、顧客対応を一覧にし、既存ECのどの仕事へ負担が足されるかを確認します。同じ人が兼務するなら、その時間も計画へ入れます。</p><p>紹介者（商品を動画やLIVEで紹介するクリエイター）には、試着条件、商品仕様、セット内容、使える素材を渡します。感想まで指定せず、事実として確認する部分と本人の言葉を分けます。サイズを交換する場合の送料や、貸与品の返送も依頼の条件に入れます。</p><p>広告や商品提供との関係が分かる表示も確認します。投稿の依頼、公開、広告利用は別の工程で、元の動画を長期に使えると自動で考えないようにします。型や色が終売になった際、使っている説明を見直す担当も決めます。</p><p>日々の窓口と、価格や予算の決裁者は分けて記録します。既存の繁忙期に確認が止まるなら、公開予定の前に代わりの担当を用意します。返事待ちの日数を、制作の品質や市場の反応と混ぜないようにします。</p><h2 id="s7"><span class="no en">07</span>一注文の残りと、新しい販路へ使う固定費を分ける</h2><p>一注文の採算には、原価、送料、包材、販売手数料、紹介料、自社の値引きを入れます。返品や交換があった場合の費用は別に記録します。まだ分からない返品率を、他の会社や別の価格帯から無条件で借りません。</p><p>架空の例で、売上8,000円、原価2,400円、送料と梱包700円、販売・紹介・値引きの負担2,000円なら、残りは2,900円です。実際の料率や市場相場ではありません。返品費用、広告、制作、社内人員の負担を入れる前の額です。</p><p>既存の写真や在庫システムを使えても、追加の確認や運用が無料になるとは限りません。再撮影、試着、サンプル発送、問い合わせ、在庫の確認にかかる時間を残します。既存ECで使っていた時間との重複も確認します。</p><p>販路別の売上だけでなく、会社全体の残りを見ます。既存ECの注文が移ったかを追えないときは、純増利益を断定しません。販路を追加した期間の条件を記録し、予算を広げるかは売上と負担の両方から判断します。</p><div class="tw"><table><thead><tr><th>数字</th><th>分ける内容</th><th>判断に使うときの注意</th></tr></thead><tbody><tr><td>注文</td><td>販売先、商品、色、サイズ</td><td>売上を会社全体で重複計上しない</td></tr><tr><td>変動費</td><td>原価、配送、販売、紹介、値引き</td><td>通常注文と返品後を分ける</td></tr><tr><td>固定費</td><td>制作、外注、システム等の追加</td><td>既存の費用と増えた分を分ける</td></tr><tr><td>社内時間</td><td>確認、試着、在庫、対応</td><td>既存ECの作業へ足した分を見る</td></tr><tr><td>顧客</td><td>初回、再購入、追跡できない物</td><td>識別できない注文を新規と決めない</td></tr></tbody></table></div><p class="cap">追加販路の費用と成果の読み方（LEAM作成）</p><h2 id="s8"><span class="no en">08</span>試験では、会社全体の売上と在庫への影響を残す</h2><p>開始前に、対象商品、価格、使える予算、公開する範囲、見直す日を決めます。既存ECのセールや季節要因も残し、同じ時期の変化をTikTok Shopだけの効果と結び付けません。比較したいときは、条件をそろえた記録が必要です。</p><p>注文数が少ない段階では、商品の向き不向きを断定しません。動画の閲覧、ページへの移動、注文、返品、費用を分けて見ます。どのサイズの問い合わせが多いか、在庫の更新が間に合ったかも、次の作業を決める材料です。</p><p>売上が出ても、在庫が切れて既存ECの販売を止めたなら、その影響を残します。反対に、説明の改善が既存ページにも役立つ場合は、どの情報を戻したかを記録します。数字で追えない効果を、売上の純増に足す必要はありません。</p><p>続ける条件は、追加の仕事が回り、説明と発送が合い、負担できる費用で次を試せることです。全商品へ広げるか、商品群を絞るか、保留するかを別に決めます。年商の規模だけを、拡大できる根拠にはしません。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="追加投資の前に見る" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">追加投資の前に見る</text><rect x="28" y="85" width="584" height="116" rx="12" fill="#FFFFFF"/><circle cx="56" cy="118" r="8" fill="#FE2C55"/><text x="82" y="130" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">既存への影響</text><text x="52" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">在庫と担当の負担</text><rect x="28" y="230" width="584" height="116" rx="12" fill="#EFF1F4"/><circle cx="56" cy="263" r="8" fill="#FE2C55"/><text x="82" y="275" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">新しい反応</text><text x="52" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">説明・質問・注文</text><rect x="28" y="375" width="584" height="116" rx="12" fill="#FFFFFF"/><circle cx="56" cy="408" r="8" fill="#FE2C55"/><text x="82" y="420" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">全体の残り</text><text x="52" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">返品と追加費用を含む</text></svg><figcaption>図3：追加投資の前に、既存への影響・新しい反応・全体の残りを見る（LEAM作成）</figcaption></figure><h2 id="s9"><span class="no en">09</span>商品・在庫・費用の決定を一枚にそろえてから追加する</h2><p>社内の決定表には、最初の商品と対象サイズ、価格と販促、在庫の基準、担当と承認者、費目別予算をまとめます。次に見直す日と、止める条件を付けます。見積もりを依頼する場合も、各社へ同じ前提を渡します。</p><p>決定済みのことと提案を分け、未定には確認先を付けます。価格、返金、返品の条件を変えたら、動画とページ、紹介者への資料も更新します。新しい説明だけを足して古い条件を残さない運用にします。</p><p>追加する役割が決まれば、既存ECを持つ会社の資産を使う範囲も明確になります。商品知識、物流、画像を活用できる所と、初めて見る人に向けて作り直す所を分けます。新しい販路の仕事を、既存業務の余り時間だけで続ける前提にはしません。</p><p>試験の終了時は、会社全体の負担と、次に確かめたいことを一緒に残します。すぐに利益を断定できなければ、判断に足りない記録を明示します。その記録を取る追加予算を払うか、ここで範囲を閉じるかを決裁者が選べる状態にします。</p><p>顧客を識別できる記録があっても、その取り扱いと利用できる範囲を確認します。別の販売先の顧客情報を自由に結合できる前提にはしません。追跡できない物は追跡不能として残し、新規顧客数の中へ推測で入れないようにします。</p><p>外注する範囲を広げる場合も、依頼書を更新します。価格の承認、在庫の確保、返品の判断を誰が持つかを決め直し、引き継ぐ資料をそろえます。既存ECの仕事が忙しいからという理由だけで、商品と顧客への責任の所在を曖昧にしないようにします。</p><h2 id="s10"><span class="no en">10</span>アパレルの追加販路は、既存業務との差分を書いてから始める</h2><p>この節の最後の表は、既存ECを持つアパレル企業の社内検討の記入例です。年商規模に応じた推奨予算や成功条件を定める表ではありません。自社の型、色、サイズ、在庫の管理と人員へ置き換えます。すでに持つ資料をそのまま使う欄と、新しく確認する欄を分けます。</p><p>外注へ相談する場合も、この表を前提にします。商品と在庫、返事をする担当が決まっていれば、頼む作業が具体化します。反対に未定の欄は、委託すれば自動で決まる物として扱いません。商品が変わるときは、既存EC側へ戻す確認も一緒に更新します。</p><p>最初の試着企画を選ぶときは、既存ECで問い合わせの多い点から候補を出せます。丈、透け、厚みなど、写真だけで判断しにくかった内容を選びます。既存の常連が知っている前提を、初めて見る人にも共有できる説明へ変えます。</p><p>撮影する色とサイズは、販売在庫と合わせて決めます。紹介した組み合わせが公開時に欠品している場合、別の商品を同じ物として案内しません。公開時点で買える条件を担当者が確認し、在庫に応じて予定を変える窓口を決めます。</p><p>返品の理由がサイズに集中した場合も、すぐに商品が合わないと結論にしません。寸法表、着用例、動画の案内が同じ条件かを確認します。購入者の選択の問題として片付けず、説明で減らせる疑問がなかったかを見ます。</p><p>新しい商品群を紹介するなら、前の試験で売れた人へ同じ物を頼むだけでよいかも確認します。季節、価格、生地、着用場面が変われば、伝える条件は異なります。紹介者の評価は、公開した内容と販売条件を付けて読みます。</p><p>追加の費用を減らしたい場合も、表現確認や在庫照合を省くことを先に選びません。商品数を減らす、同じ型の説明へ絞るなど、試験する範囲を調整する方法があります。必要な確認を続けられる数量で計画を作り直します。</p><div class="tw"><table><thead><tr><th>項目</th><th>記入する例</th><th>確認すること</th></tr></thead><tbody><tr><td>追加する役割</td><td>初めて見る人へ着用感を伝える想定</td><td>会社全体の目的と一致するか見る</td></tr><tr><td>商品群</td><td>試着で違いを示せる型を選ぶ想定</td><td>既存の指名買いだけを根拠にしない</td></tr><tr><td>サイズと色</td><td>試験する組み合わせを決める</td><td>全種類を同時に出す前提にしない</td></tr><tr><td>価格</td><td>送料と値引きを含む条件を並べる</td><td>既存顧客が受け取る意味も確認する</td></tr><tr><td>在庫</td><td>基準とする数と更新担当を決める</td><td>販売先ごとに同じ在庫を重複させない</td></tr><tr><td>撮影</td><td>身長と着用サイズを残す</td><td>同じ結果になると一般化しない</td></tr><tr><td>紹介依頼</td><td>商品資料と表現確認の担当を渡す</td><td>貸与と提供、広告利用を分ける</td></tr><tr><td>返品</td><td>点検と再販売の判断を決める</td><td>戻った物をすぐ販売数へ戻さない</td></tr><tr><td>追加費用</td><td>社内時間と現金の負担を記録する</td><td>既存業務と増えた仕事を分ける</td></tr><tr><td>次回判断</td><td>既存への影響と新しい反応を見る</td><td>新販路の売上だけで純増としない</td></tr></tbody></table></div><p class="cap">実在商品の仕様・実績ではない企画記入例（LEAM作成）</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>年商1〜5億円なら、アパレルのTikTok Shop参入に向いていますか？</summary><div class="a">年商だけでは決まりません。題の年商1〜5億円は想定読者の範囲で、適性が確認された境界ではありません。粗利、在庫、撮影、確認と物流の担当が追加の仕事を担えるかを見ます。</div></details><details><summary>既存ECの全商品をTikTok Shopへ同時に出すべきですか？</summary><div class="a">最初は説明、在庫、採算を確認できる範囲に絞ります。型、色、サイズを増やすと撮影と出荷の対象も増えます。最初の販売の流れを通してから、広げる商品群を判断します。</div></details><details><summary>アパレルのTikTok Shopだけ価格を下げてもよいですか？</summary><div class="a">費用の負担と、既存顧客が受け取る意味を合わせて検討します。価格、送料、セット内容を並べ、会社全体で残る額を確認します。安くすれば新規需要が作れるとは断定しません。</div></details><details><summary>アパレルのTikTok Shopで売上が出たら、既存ECに上乗せできたと考えられますか？</summary><div class="a">既存ECから購入先が移った可能性があるため、売上だけでは純増と断定できません。顧客や購入経路を追えない場合はその限界を残し、会社全体の売上と費用、在庫への影響を確認します。</div></details><details><summary>アパレルのTikTok Shop動画は、既存の商品写真から作れますか？</summary><div class="a">利用できる素材でも、初めての人に丈や動きが伝わるかを確認します。写真の仕様と販売品をそろえ、必要なら試着動画を足します。過去の素材の利用範囲と、終売した色の扱いも見直します。</div></details><details><summary>アパレルのTikTok Shopを増やす前に、返品の何を見ますか？</summary><div class="a">理由、色とサイズ、返送料、点検と再梱包、再販売できるかを記録します。通常の注文の残りと、返品後の負担を分けます。別の価格帯や商品群の率を、そのまま自社へ当てはめません。</div></details></div><div class="ctabox"><div class="ct">既存ECとTikTok Shopの商品・在庫・予算の分担を整理します</div><p>LEAMはTikTok Shopの運用支援を行っています。既存の販売先、商品群、在庫と社内の体制を伺い、追加する役割と試験に使う範囲を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-existing-ec-tiktok-shop">アパレルの販路追加を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：制限付き商品（日本向け）</a>（2026年12月10日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li></ul><p class="src">年商1〜5億円は対象読者の条件で、参入効果が確認された売上規模ではありません。市場の約16億円は2026年11月30日時点・直近30日の当社集計で、レディースファッション・インナーの大分類の売上です。年商1〜5億円の企業の売上や、自社の売上の見込みを示すものではありません。本文の動画・費用・実施順序は、出店を検討する企業向けにLEAMが作成した設計例です。市場で効果が実証された型や料金相場ではありません。販売条件は商品ごとに日本向けの最新案内を確認してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/apparel/">アパレルのTikTok Shop｜試着・サイズ・返品の準備</a></b><span>試着とサイズの基本を確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/inventory-sync/">TikTok Shopの在庫連携｜Shopify・BASEの繋ぎ方</a></b><span>在庫連携の論点を読む</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/before-agency/">TikTok Shop運用代行に頼む前に社内で決めること｜依頼書の作り方</a></b><span>同じ条件で依頼書を作る</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">年商だけで参入を決めず、追加する役割を一つ選ぶ</a></li><li><a href="#s2">市場の大きさより、自社の服を説明できる場面を選ぶ</a></li><li><a href="#s3">価格と販促は、販売先ごとの利益と顧客の受け取り方で決める</a></li><li><a href="#s4">在庫の正しい数を一つにし、撮影分と販売分を分ける</a></li><li><a href="#s5">試着動画は、既存ECの商品情報を初見の人へ翻訳する</a></li><li><a href="#s6">社内の担当と紹介者の役割を、既存ECの業務へ足して考える</a></li><li><a href="#s7">一注文の残りと、新しい販路へ使う固定費を分ける</a></li><li><a href="#s8">試験では、会社全体の売上と在庫への影響を残す</a></li><li><a href="#s9">商品・在庫・費用の決定を一枚にそろえてから追加する</a></li><li><a href="#s10">アパレルの追加販路は、既存業務との差分を書いてから始める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>アパレルの追加投資を相談</b><p>既存ECへの影響と新しい仕事を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-existing-ec-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年商1〜5億円なら、アパレルのTikTok Shop参入に向いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "年商だけでは決まりません。題の年商1〜5億円は想定読者の範囲で、適性が確認された境界ではありません。粗利、在庫、撮影、確認と物流の担当が追加の仕事を担えるかを見ます。"}}, {"@type": "Question", "name": "既存ECの全商品をTikTok Shopへ同時に出すべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "最初は説明、在庫、採算を確認できる範囲に絞ります。型、色、サイズを増やすと撮影と出荷の対象も増えます。最初の販売の流れを通してから、広げる商品群を判断します。"}}, {"@type": "Question", "name": "アパレルのTikTok Shopだけ価格を下げてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "費用の負担と、既存顧客が受け取る意味を合わせて検討します。価格、送料、セット内容を並べ、会社全体で残る額を確認します。安くすれば新規需要が作れるとは断定しません。"}}, {"@type": "Question", "name": "アパレルのTikTok Shopで売上が出たら、既存ECに上乗せできたと考えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "既存ECから購入先が移った可能性があるため、売上だけでは純増と断定できません。顧客や購入経路を追えない場合はその限界を残し、会社全体の売上と費用、在庫への影響を確認します。"}}, {"@type": "Question", "name": "アパレルのTikTok Shop動画は、既存の商品写真から作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "利用できる素材でも、初めての人に丈や動きが伝わるかを確認します。写真の仕様と販売品をそろえ、必要なら試着動画を足します。過去の素材の利用範囲と、終売した色の扱いも見直します。"}}, {"@type": "Question", "name": "アパレルのTikTok Shopを増やす前に、返品の何を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "理由、色とサイズ、返送料、点検と再梱包、再販売できるかを記録します。通常の注文の残りと、返品後の負担を分けます。別の価格帯や商品群の率を、そのまま自社へ当てはめません。"}}]}</script>
+</body>
+</html>

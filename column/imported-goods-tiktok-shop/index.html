@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>輸入雑貨はTikTok Shopで売れる？用途・品質・送料</title>
+<meta name="description" content="輸入雑貨のTikTok Shop販売を、用途の実演、寸法と品質、送料と再送の採算から検討。販売条件の確認、紹介者への依頼、仕入れロットと初回テストの準備を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/imported-goods-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="輸入雑貨はTikTok Shopで売れる？用途・品質・送料">
+<meta property="og:description" content="輸入雑貨のTikTok Shop販売を、用途の実演、寸法と品質、送料と再送の採算から検討。販売条件の確認、紹介者への依頼、仕入れロットと初回テストの準備を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/imported-goods-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/imported-goods-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="輸入雑貨はTikTok Shopで売れる？用途・品質・送料">
+<meta name="twitter:description" content="輸入雑貨のTikTok Shop販売を、用途の実演、寸法と品質、送料と再送の採算から検討。販売条件の確認、紹介者への依頼、仕入れロットと初回テストの準備を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/imported-goods-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "輸入雑貨はTikTok Shopで売れる？用途・品質・送料", "description": "輸入雑貨のTikTok Shop販売を、用途の実演、寸法と品質、送料と再送の採算から検討。販売条件の確認、紹介者への依頼、仕入れロットと初回テストの準備を整理します。", "inLanguage": "ja", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/imported-goods-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/imported-goods-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：制限付き商品（日本向け）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "輸入雑貨はTikTok Shopで売れる？用途・品質・送料", "item": "https://leam.co.jp/column/imported-goods-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=imported-goods-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 輸入雑貨はTikTok Shopで売れる？用途・品質・送料</p><span class="cat">日用・輸入雑貨</span><h1>輸入雑貨はTikTok Shopで売れる？用途・品質・送料</h1><div class="meta"><time class="upd" datetime="2026-12-10">更新日：2026年12月10日</time><time datetime="2026-12-10">公開日：2026年12月10日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="器と布小物、寸法の確認、梱包箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><path d="M164 466L204 363H329L372 466Q269 526 164 466Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M215 260H318L305 363H226Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 260Q267 226 318 260" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M439 346L608 295L699 462L526 514Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M454 345L535 496" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M474 340L555 490" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M494 335L575 484" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M514 330L595 478" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M534 325L615 472" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M554 320L635 466" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M574 315L655 460" fill="none" stroke="#C9CBD0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M778 294L936 241L1080 302V499L933 543L778 488Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M778 294L933 353L1080 302M933 353V543M864 270L1013 329L1013 369L973 381L973 343L825 283" fill="#DFE0E2" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="818" y="390" width="75" height="58" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M238 284V337" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 284V337" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M258 284V337" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 284V337" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M278 284V337" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M288 284V337" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M298 284V337" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>用途が分かる実演と、寸法・品質・梱包の確認をつなぐ（LEAM作成）</figcaption></figure><p class="lead">輸入雑貨は、産地の説明だけでなく、どこでどう使う物かを実演できると購入の判断材料を作れます。TikTok Shopで検討するなら、寸法、素材、個体差、届く物を先にそろえます。海外で売られていることだけでは、日本向けの販売条件や採算は決まりません。送料と破損・再送も含めて試験を設計します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>輸入という仕入れ方と、商品カテゴリの需要を分ける考え方</li><li>用途・寸法・個体差を動画と商品ページで伝える方法</li><li>仕入れ、表示、梱包、再送まで含めた初回試験の準備</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">輸入雑貨という名前だけで市場規模を決めない</a></li><li><a href="#s2">向くのは、使い方と届く状態を具体的に示せる商品</a></li><li><a href="#s3">動画は、何に使う物かが分かる場面から始める</a></li><li><a href="#s4">品質の説明は、産地の物語と実物の確認を分ける</a></li><li><a href="#s5">日本での販売条件は、商品ごとに確認する</a></li><li><a href="#s6">採算は、海外仕入れの支払いから再送まで一続きで出す</a></li><li><a href="#s7">補充の遅さと個体差を、宣伝前の在庫計画へ入れる</a></li><li><a href="#s8">紹介者には用途を試してもらい、事実と感想を分ける</a></li><li><a href="#s9">初回の販売は、用途の理解と再送の負担まで確かめる</a></li><li><a href="#s10">輸入雑貨の企画書は、入荷した実物から埋める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>輸入雑貨という名前だけで市場規模を決めない</h2><p>輸入雑貨は仕入れ方による呼び方で、単一の市場カテゴリではありません。収納、飾る物、布小物、台所で使う物では、買い手と必要な説明が変わります。産地でまとめる前に、用途で分けて何を検証するかを決めます。</p><p>当社蓄積データによる日用雑貨の売上（当社集計）は、2026年11月30日時点・直近30日で約7億円でした。日用雑貨の大分類の参考値であり、輸入品だけの規模ではありません。輸入雑貨だけの規模や売れ筋の価格帯は、本記事では扱いません。</p><p>出店の判断には、仕入れ元の説明を日本語へ直すだけでは足りません。実際の寸法、使える場所、手入れ、個体差、梱包を自社で確かめます。販売に必要な情報が仕入れ先から出せない場合は、その商品を最初の対象に選ばない判断も必要です。</p><p>本記事は、用途を実演できる一般的な雑貨の準備を中心に扱います。食品、化粧品、電気用品、乳幼児用品などは商品ごとの確認が別に必要です。輸入雑貨という言葉で一括して販売可能と判断せず、対象カテゴリの案内から確認します。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="輸入雑貨を用途で分ける" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">輸入雑貨を用途で分ける</text><rect x="28" y="85" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="85" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="129" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">使う場所</text><text x="54" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">台所・収納・飾る場所</text><rect x="28" y="230" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="230" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="274" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">選ぶ条件</text><text x="54" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">寸法・素材・個体差</text><rect x="28" y="375" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="375" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="419" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">届ける条件</text><text x="54" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">梱包・在庫・再送</text></svg><figcaption>図1：輸入雑貨を、使う場所・選ぶ条件・届ける条件で分ける（LEAM作成）</figcaption></figure><h2 id="s2"><span class="no en">02</span>向くのは、使い方と届く状態を具体的に示せる商品</h2><p>使う前と使った後の動作が分かる、置く場所が想像できる、手入れを見せられる商品は、説明の材料を作れます。反対に、用途が曖昧なまま「海外で人気」とだけ伝えても、買う人が選ぶ基準は増えません。</p><p>商品の形や模様に個体差があるなら、何が変わるかを明確にします。撮影した一個だけを見せて、それと同じ物が届くと受け取られる説明にはしません。一点物なら販売在庫と写真を対応させ、同じページへ別の物を無断で差し替える運用は避けます。</p><p>最初の商品は、実演と出荷の条件が安定する物に絞ります。色違いを増やす前に、寸法、素材、包材、出荷作業を確かめます。小さな物でも破損しやすければ、配送費だけでなく再送と返品の負担が増えます。</p><div class="tw"><table><thead><tr><th>商品群</th><th>伝えられる実演</th><th>先に確かめること</th></tr></thead><tbody><tr><td>収納小物</td><td>何が入るか、置く場所</td><td>内寸と外寸、固定方法</td></tr><tr><td>布小物</td><td>広げる、使う、畳む</td><td>寸法、素材、手入れ</td></tr><tr><td>飾る物</td><td>部屋へ置いた大きさ</td><td>安定性、個体差、割れ物梱包</td></tr><tr><td>使う器や道具</td><td>使用と片付け</td><td>用途に応じた販売条件と注意</td></tr><tr><td>一点物</td><td>実際の販売個体を示す</td><td>写真と在庫の一致</td></tr></tbody></table></div><p class="cap">用途で商品を選ぶ確認表（LEAM作成）</p><h2 id="s3"><span class="no en">03</span>動画は、何に使う物かが分かる場面から始める</h2><p>見慣れない商品ほど、使う場面を先に見せます。箱から出した姿だけでなく、どこへ置き、何を入れ、どう扱うかを映します。輸入元の雰囲気を伝える場面は、その後に商品が選ばれる理由として加えられます。</p><p>寸法は、メジャーや身近な物との関係で示せます。ただし、横に置いた物がセットに含まれると誤解されないようにします。動画とページに同じ寸法を載せ、外寸と内寸を混ぜないことも必要です。</p><p>LIVEでは、置く場所や使い方、個体差について質問を受けられます。現物で確認できない在庫の色や模様を、その場で選べると約束しないようにします。選択できる範囲と、選べない範囲を先に決めます。</p><p>輸入雑貨で動画とLIVEのどちらが売れやすいかは、条件をそろえて比べないと分かりません。配信を増やす前に、一本の動画で用途が伝わるかを見ます。質問が同じ所へ集まるなら、その情報をページと次の動画へ戻し、配信で受ける必要があるかを判断します。</p><h2 id="s4"><span class="no en">04</span>品質の説明は、産地の物語と実物の確認を分ける</h2><p>作り手や産地の背景は、商品の理解を助けることがあります。ただし、その話だけで品質や安全性が確認できたことにはしません。自社で確かめた仕様と、仕入れ先の説明を分け、根拠がある情報だけを販売の説明に使います。</p><p>手作りの個体差と、不良品の扱いも分けます。寸法や色の差が通常の仕様なのか、交換の対象なのかを社内で決めます。「手作りだから」と広く説明するだけでは、購入者がどの状態まで想定すればよいか分かりません。</p><p>複数の個体を並べて撮ると、差の範囲を示す材料になります。とはいえ、見た物だけが全在庫と同じとは限りません。仕入れロットが変わったときは、素材、寸法、仕上げを確認し、過去の動画が新しい在庫にも当てはまるかを見直します。</p><p>仕入れ先の写真や動画を使う場合は、利用できる範囲と、実際の販売品との一致を確認します。画像に別の仕様が映っていたら、自社のページへそのまま載せません。自社で実物を撮る場合も、撮影個体の状態を記録しておきます。</p><div class="tw"><table><thead><tr><th>確認項目</th><th>用意する情報</th><th>公開前に合わせること</th></tr></thead><tbody><tr><td>寸法</td><td>外寸・内寸と測り方</td><td>動画、ページ、現物の一致</td></tr><tr><td>素材</td><td>確認できた素材と手入れ</td><td>仕入れ先の言い方のまま断定しない</td></tr><tr><td>個体差</td><td>変わる箇所と選べる範囲</td><td>写真の一個と全在庫を混同しない</td></tr><tr><td>不良</td><td>傷、破損、使えない状態の扱い</td><td>窓口と交換の判断基準</td></tr><tr><td>ロット変更</td><td>入荷日と仕様の確認</td><td>過去の映像を使い続けてよいか</td></tr></tbody></table></div><p class="cap">仕入れから公開までの品質確認（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="説明の根拠をそろえる" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">説明の根拠をそろえる</text><circle cx="68" cy="138" r="30" fill="#25F4EE"/><text x="68" y="149" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">1</text><text x="120" y="128" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">実物を確かめる</text><text x="120" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">寸法・素材・使い方</text><circle cx="68" cy="283" r="30" fill="#25F4EE"/><text x="68" y="294" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">2</text><text x="120" y="273" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">在庫へ対応させる</text><text x="120" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">個体差とロットを残す</text><circle cx="68" cy="428" r="30" fill="#25F4EE"/><text x="68" y="439" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">3</text><text x="120" y="418" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">表現を合わせる</text><text x="120" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">写真・音声・ページを確認</text></svg><figcaption>図2：説明の根拠をそろえる。実物・在庫・表現の順に確かめる（LEAM作成）</figcaption></figure><h2 id="s5"><span class="no en">05</span>日本での販売条件は、商品ごとに確認する</h2><p>TikTok Shopの日本向け制限付き商品の案内は、カテゴリごとに確認事項を示しています。必要な文書やラベルなどを出せるかを、仕入れと撮影の前に確かめます。海外の販売サイトに掲載されていることは、日本で出品できる証明にはなりません。</p><p>用途が変わると、確認する事項も変わります。飾る物として説明するのか、食品に触れる道具として売るのか、子どもが使う物なのかを曖昧にしません。必要な確認を避けるため、実際とは違う用途を付けることもしません。</p><p>法令と、プラットフォームの販売条件は別です。輸入品でよく確認が要る例として、電気を使う物は電気用品安全法、食器や調理道具など食品に触れる物は食品衛生法、衣類や一部の雑貨は家庭用品品質表示法が関わる場合があります。該当するかは品目ごとに所管の案内で確かめ、仕入れ元からの資料だけで判断できない場合は、所管窓口や専門家へ確認します。商品ごとの確認が済むまで、似た商品が売られていることを理由に販売可と結論にしないようにします。</p><p>また、商品の説明と一緒に、価格、送料、発送、返品など取引の情報を整理します。消費者庁のインターネット上の広告表示に関する案内も参考に、購入前に必要な条件が読める形を作ります。小さな注意書きだけで、大きな説明の誤解を補う形は避けます。</p><h2 id="s6"><span class="no en">06</span>採算は、海外仕入れの支払いから再送まで一続きで出す</h2><p>一個の仕入れ価格だけでは、販売後の残りは分かりません。海外送料、国内への入荷で自社が負担する費用、検品、包材、国内配送を分けます。通貨が違う支払いは、いつの換算を使ったかを記録し、同じ単位へそろえます。</p><p>架空の例として、売上3,500円、入荷までの原価1,200円、検品と梱包350円、国内配送650円、販売・紹介・値引きの負担700円なら、残りは600円です。実際の税率や料率、輸入雑貨の相場を示す例ではありません。広告、作業の固定費、破損や返品の負担は別に確認します。</p><p>割れ物なら、破損一件の再送で何が出ていくかを別に計算します。再送商品、包材、送料、対応の時間が必要です。まだ分からない破損率を細かく仮定して精密な利益を出すより、起きたときに負担できる額を先に把握します。</p><p>まとめ買いやセット販売も、梱包寸法が変わると費用が変わります。同じ箱へ入るという理由だけで組み合わせず、用途が伝わるセットにします。売上を増やすための組み合わせと、出荷しやすい組み合わせの両方を確認します。</p><div class="tw"><table><thead><tr><th>段階</th><th>記録する費用</th><th>確認する単位</th></tr></thead><tbody><tr><td>仕入れ</td><td>商品代、送金等の自社負担</td><td>支払通貨と換算日</td></tr><tr><td>入荷</td><td>海外配送、関税・輸入時の消費税など入荷までの負担</td><td>ロットと一個への配分</td></tr><tr><td>出品準備</td><td>検品、資料、撮影</td><td>初回費用と繰り返す費用</td></tr><tr><td>販売と発送</td><td>手数料、紹介料、包材、国内配送</td><td>一注文と販売単位</td></tr><tr><td>問題対応</td><td>破損、再送、返金、返品</td><td>一件の負担と対象在庫</td></tr></tbody></table></div><p class="cap">輸入雑貨の採算を作る費用の区分（LEAM作成）</p><h2 id="s7"><span class="no en">07</span>補充の遅さと個体差を、宣伝前の在庫計画へ入れる</h2><p>輸入商品は、次のロットが同じ仕様で同じ日に届くとは限りません。入荷予定と販売できる在庫を分け、確認済みの物だけで最初の販売数量を決めます。撮影や提供に回す商品を引いた後の数を、販売側と物流側で共有します。</p><p>紹介動画の公開予定は、在庫と対応させます。サンプルを先に送っても、公開時に売る物がない状態では購入へつながりません。入荷が遅れたとき、公開日を調整するか、販売を止めるかの窓口を決めておきます。</p><p>ロット変更で色や模様が変わる場合は、商品ページの画像と説明も見直します。以前の商品を紹介した動画へ新しい在庫をつなぐなら、説明が実物に合うかを確認します。購入者に伝える必要がある差を、運用上の都合で省略しません。</p><p>一点物や少量の商品は、複数の販売先との在庫の重複にも注意します。注文を受けた後に他店で売れていたと分かる状態を避け、どこを正しい在庫数とするかを決めます。少量であることを、実際と異なる希少性の演出へ使わないようにします。</p><p>初回の入荷では、検品した物と撮影した物を対応させます。見た目のよい一個だけを撮って、残りの在庫の状態を確かめないまま販売しないようにします。模様が変わる商品なら、実物を並べた写真を作り、何を選べるかを確認します。</p><p>割れ物の梱包は、作業をした担当者の感覚だけにしません。どの包材をどの順番で使い、箱の中でどう固定するかを記録します。別の担当へ渡しても同じ手順で包めるかを確認します。破損があった場合は、包材だけでなく、商品や配送の条件も分けて記録します。</p><p>補充の条件が変わったときは、次の仕入れを新しい判断として扱います。初回と同じ値段で入荷する、同じ仕様が続くと自動で考えないようにします。為替、海外送料、最小発注数量、納期が変われば、一回の注文に残る額と資金負担を計算し直します。</p><p>問い合わせの記録では、用途が伝わらなかったことと、実物の不具合を分けます。どちらも購入者の理解不足として片付けず、動画、ページ、品質、出荷のどこを直すかを決めます。商品の背景を伝える文章を増やすだけで、寸法や品質の疑問が解消したことにはしません。</p><h2 id="s8"><span class="no en">08</span>紹介者には用途を試してもらい、事実と感想を分ける</h2><p>候補を選ぶときは、商品を置く場面や使う動作を撮れるかを見ます。雑貨を紹介する発信者でも、収納、インテリア、台所では説明する相手が違います。見栄えだけで選ばず、買い手が判断する寸法や扱いを伝えられるかを確認します。</p><p>依頼書には、使用方法、確認した素材、寸法、個体差、届く物をまとめます。見た目の感想や使い勝手は本人の言葉を残し、安全性や耐久性など未確認の性質を感想で保証しないようにします。撮影中に不具合が出た場合の連絡先も渡します。</p><p>商品提供と投稿、広告利用は別に取り決めます。仕入れ先の画像を渡す場合も、その利用許可まで確認します。完成した動画で、産地や素材、セット内容が誤って伝わらないかを見ます。関係性が分かる表示も確認する範囲に入れます。</p><p>初回の結果を読むときは、紹介者の人数だけでなく、それぞれが何を説明したかも記録します。再生されても購入されない場合、用途が理解されなかったのか、寸法や送料が合わなかったのかを分けます。少ない注文で、人の優劣や商品全体の需要まで断定しません。</p><h2 id="s9"><span class="no en">09</span>初回の販売は、用途の理解と再送の負担まで確かめる</h2><p>始める前に、一つの商品と用途、使える予算、見直す日を決めます。価格、送料、特典、在庫を残し、動画の切り口を変えるときに他の条件まで同時に動かさないようにします。数字が少なければ、結論を急がないための記録になります。</p><p>閲覧が少ないときは市場の不在とせず、用途が伝わる入口を見直します。ページへ来ても注文されないなら、寸法、素材、届く物、送料を確認します。問い合わせで同じ誤解が出るなら、その説明を映像とページの両方へ戻します。</p><p>注文後は、出荷にかかった時間と、破損や再送を記録します。見た目の評価だけで次のロットを大きく仕入れず、実際に残った額と補充の条件を照合します。売上と仕入れの支払い時期がずれる場合は、資金も別に確認します。</p><p>続ける判断は、用途が理解され、販売条件がそろい、品質と配送を維持できるかで置きます。資料が出ない、個体差を管理できない、再送に対応できない場合は、宣伝を増やす前に準備を戻します。数量を増やせば問題が薄まるとは考えません。</p><div class="tw"><table><thead><tr><th>起きている状態</th><th>確かめる内容</th><th>次の候補</th></tr></thead><tbody><tr><td>何の物か伝わらない</td><td>用途の映像と購入者の質問</td><td>使う場面から撮り直す</td></tr><tr><td>寸法の質問が多い</td><td>内外寸と比較物</td><td>ページと動画で測り方を示す</td></tr><tr><td>注文の取り違え</td><td>色、模様、販売個体と在庫</td><td>仕様と管理名を合わせる</td></tr><tr><td>破損や再送が出る</td><td>梱包、配送、対応費</td><td>包材と受注数量を見直す</td></tr><tr><td>再入荷の条件が変わる</td><td>納期、仕様、支払い</td><td>次の仕入れを別に判断する</td></tr></tbody></table></div><p class="cap">輸入雑貨の初回販売の振り返り（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="次の仕入れの前に見る" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">次の仕入れの前に見る</text><rect x="28" y="85" width="584" height="116" rx="12" fill="#FFFFFF"/><circle cx="56" cy="118" r="8" fill="#FE2C55"/><text x="82" y="130" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">用途が伝わる</text><text x="52" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">動画と実物が一致する</text><rect x="28" y="230" width="584" height="116" rx="12" fill="#EFF1F4"/><circle cx="56" cy="263" r="8" fill="#FE2C55"/><text x="82" y="275" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">品質をそろえられる</text><text x="52" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">個体差と不良を分ける</text><rect x="28" y="375" width="584" height="116" rx="12" fill="#FFFFFF"/><circle cx="56" cy="408" r="8" fill="#FE2C55"/><text x="82" y="420" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">再送まで負担できる</text><text x="52" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">費用と在庫を残す</text></svg><figcaption>図3：次の仕入れの前に、用途・品質・再送の負担を見る（LEAM作成）</figcaption></figure><h2 id="s10"><span class="no en">10</span>輸入雑貨の企画書は、入荷した実物から埋める</h2><p>この節の最後の表は、収納小物を実演する場合の架空の記入例です。実在する商品が販売可能と確認された表ではありません。用途と仕様に合わせて、必要資料と表示を商品ごとに確かめます。食品に触れる物や、電気を使う物などへ、一般雑貨の確認だけを流用しないようにします。</p><p>この記入を終えた後、仕入れ担当、撮影担当、出荷担当が同じ実物を見ると、説明と届く状態の差を見つけられます。写真に映っていない傷や仕様の差を、購入後に説明する前提にしません。次のロットで違いが出たら、同じ表を更新してから販売へ戻します。</p><p>初回の企画では、買い手が置く場所を一つ選びます。棚で使うなら棚の中へ入れる様子を、飾る物なら部屋での大きさを示します。商品を手で持つ接写だけより、設置と使用の流れが分かる映像を用意します。実物で確かめていない耐荷重などを、演出のために足しません。</p><p>検品で問題が見つかった場合は、その個体とロットを記録します。商品全体の不具合か、個別の傷か、配送で生じた問題かを分けます。根拠がないまま、産地や作り手全体の品質として結論にしないようにします。</p><p>在庫が少ない場合も、売り切れたことだけで需要の大きさを証明したとは扱いません。販売した数量と期間、閲覧、価格、特典を残します。少量で試せたことと、次の大きな仕入れを回収できることは別の判断です。</p><p>次のロットを増やす前には、入荷から検品、保管、出荷へ渡す手順を見直します。人が増えたときも同じ説明と品質確認ができるかを見ます。撮影、販売、物流で違う商品名を使っているなら、管理名の対応をそろえてから数量を増やします。</p><p>試験の終了時には、残った在庫と、今後の支払いも確認します。売上の報告だけで仕入れが片付いたことにはしません。</p><div class="tw"><table><thead><tr><th>項目</th><th>記入する例</th><th>確認すること</th></tr></thead><tbody><tr><td>用途</td><td>棚で小物を整理する場面を想定</td><td>実際に認められる用途を確認する</td></tr><tr><td>寸法</td><td>外寸と内寸を別に測る</td><td>入る物の例とページの数値をそろえる</td></tr><tr><td>素材</td><td>資料と実物で確認した内容を書く</td><td>見た目だけで材質を断定しない</td></tr><tr><td>個体差</td><td>模様が変わる部分を示す想定</td><td>選べる範囲と不良の扱いを分ける</td></tr><tr><td>映す物</td><td>収納する小物を比較のために置く</td><td>付属品として誤解されないか見る</td></tr><tr><td>在庫</td><td>撮影品と販売品を区別する</td><td>ロットと販売個体を対応させる</td></tr><tr><td>必要資料</td><td>カテゴリごとに確認先を記入する</td><td>不足を公開後へ持ち越さない</td></tr><tr><td>梱包</td><td>包材と固定する手順を残す</td><td>別担当でも同じ順序で包めるか見る</td></tr><tr><td>再送</td><td>破損時に出す物と負担を列挙</td><td>送料だけを費用としない</td></tr><tr><td>次の仕入れ</td><td>納期と仕様を改めて確認する</td><td>初回と同じ条件と決めつけない</td></tr></tbody></table></div><p class="cap">実在商品の仕様・実績ではない企画記入例（LEAM作成）</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>輸入雑貨のTikTok Shop市場規模は、日用雑貨の数字で判断できますか？</summary><div class="a">日用雑貨全体の参考値と、輸入品だけの需要は分けます。輸入という仕入れ方だけでは商品群が定まりません。用途で分けた同期間の集計がない段階では、輸入雑貨の規模や伸びは断定できません。</div></details><details><summary>海外で販売中の雑貨なら、TikTok Shopの日本でも出品できますか？</summary><div class="a">海外で売られていることだけでは判断できません。実際の商品カテゴリと用途に応じ、日本の法令とTikTok Shopの販売条件を確認します。必要資料が出せない場合は、出品可能と結論にしません。</div></details><details><summary>輸入雑貨のTikTok Shop動画では、産地の話だけでも十分ですか？</summary><div class="a">用途、寸法、素材、使い方を先に示します。産地の背景は補足になりますが、品質や安全性の確認に代わるものではありません。自社で確かめた仕様と仕入れ先の説明を分けます。</div></details><details><summary>個体差のある輸入雑貨をTikTok Shopで扱うとき、何を伝えますか？</summary><div class="a">変わる箇所、選べる範囲、不良として扱う状態を具体化します。一点物なら販売個体と写真を対応させます。手作りという言葉だけで、あらゆる差や不具合を含めないようにします。</div></details><details><summary>輸入雑貨のTikTok Shopで、初回から多く仕入れるべきですか？</summary><div class="a">販売の反応だけでなく、検品、梱包、再送、補充まで確認してから決めます。初回の数量と、次のロットの条件は分けます。動画の再生が多いだけでは大きな仕入れの根拠になりません。</div></details><details><summary>割れ物の輸入雑貨をTikTok Shopで売る場合、何の費用を見ますか？</summary><div class="a">通常の発送に加え、破損時の商品、再梱包、再送、問い合わせ対応を分けます。未確認の破損率で精密な利益を作らず、一件起きたときの負担を把握します。</div></details></div><div class="ctabox"><div class="ct">輸入雑貨の用途・品質・梱包から相談できます</div><p>LEAMはTikTok Shopの運用支援を行っています。商品の用途、仕入れと補充、個体差、発送方法を伺い、動画の説明と試験販売の準備を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=imported-goods-tiktok-shop">輸入雑貨の販売を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：制限付き商品（日本向け）</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li></ul><p class="src">市場の約7億円は2026年11月30日時点・直近30日の当社蓄積データの参考値です。日用雑貨の大分類の売上で、輸入品だけの規模や、新しく出す商品の売上の見込みを示すものではありません。本文の動画・費用・実施順序は、出店を検討する企業向けにLEAMが作成した設計例です。市場で効果が実証された型や料金相場ではありません。販売条件は商品ごとに日本向けの最新案内を確認してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/household-goods/">日用雑貨のTikTok Shop｜実演と販売準備</a></b><span>日用雑貨の実演を読む</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/prohibited-items/">TikTok Shopの禁止商品・制限商品ガイド</a></b><span>商品ごとの販売条件を確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/shipping-rules/">TikTok Shopの発送期限と遅延ペナルティ｜集荷待ちの数え方</a></b><span>発送の管理を確認する</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">輸入雑貨という名前だけで市場規模を決めない</a></li><li><a href="#s2">向くのは、使い方と届く状態を具体的に示せる商品</a></li><li><a href="#s3">動画は、何に使う物かが分かる場面から始める</a></li><li><a href="#s4">品質の説明は、産地の物語と実物の確認を分ける</a></li><li><a href="#s5">日本での販売条件は、商品ごとに確認する</a></li><li><a href="#s6">採算は、海外仕入れの支払いから再送まで一続きで出す</a></li><li><a href="#s7">補充の遅さと個体差を、宣伝前の在庫計画へ入れる</a></li><li><a href="#s8">紹介者には用途を試してもらい、事実と感想を分ける</a></li><li><a href="#s9">初回の販売は、用途の理解と再送の負担まで確かめる</a></li><li><a href="#s10">輸入雑貨の企画書は、入荷した実物から埋める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>輸入雑貨の実演と採算を相談</b><p>用途と届く状態を合わせて考えます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=imported-goods-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "輸入雑貨のTikTok Shop市場規模は、日用雑貨の数字で判断できますか？", "acceptedAnswer": {"@type": "Answer", "text": "日用雑貨全体の参考値と、輸入品だけの需要は分けます。輸入という仕入れ方だけでは商品群が定まりません。用途で分けた同期間の集計がない段階では、輸入雑貨の規模や伸びは断定できません。"}}, {"@type": "Question", "name": "海外で販売中の雑貨なら、TikTok Shopの日本でも出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "海外で売られていることだけでは判断できません。実際の商品カテゴリと用途に応じ、日本の法令とTikTok Shopの販売条件を確認します。必要資料が出せない場合は、出品可能と結論にしません。"}}, {"@type": "Question", "name": "輸入雑貨のTikTok Shop動画では、産地の話だけでも十分ですか？", "acceptedAnswer": {"@type": "Answer", "text": "用途、寸法、素材、使い方を先に示します。産地の背景は補足になりますが、品質や安全性の確認に代わるものではありません。自社で確かめた仕様と仕入れ先の説明を分けます。"}}, {"@type": "Question", "name": "個体差のある輸入雑貨をTikTok Shopで扱うとき、何を伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "変わる箇所、選べる範囲、不良として扱う状態を具体化します。一点物なら販売個体と写真を対応させます。手作りという言葉だけで、あらゆる差や不具合を含めないようにします。"}}, {"@type": "Question", "name": "輸入雑貨のTikTok Shopで、初回から多く仕入れるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "販売の反応だけでなく、検品、梱包、再送、補充まで確認してから決めます。初回の数量と、次のロットの条件は分けます。動画の再生が多いだけでは大きな仕入れの根拠になりません。"}}, {"@type": "Question", "name": "割れ物の輸入雑貨をTikTok Shopで売る場合、何の費用を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "通常の発送に加え、破損時の商品、再梱包、再送、問い合わせ対応を分けます。未確認の破損率で精密な利益を作らず、一件起きたときの負担を把握します。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>TikTok Shop未開設の会社が最初の90日で決めること</title>
+<meta name="description" content="TikTok Shop未開設の会社向けに、最初の90日で決める販売可否・商品・予算・担当・止める条件を整理。開設前の判断と、開設後の試験販売へ進む条件を分けて解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/prelaunch-company-90days/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="TikTok Shop未開設の会社が最初の90日で決めること">
+<meta property="og:description" content="TikTok Shop未開設の会社向けに、最初の90日で決める販売可否・商品・予算・担当・止める条件を整理。開設前の判断と、開設後の試験販売へ進む条件を分けて解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/prelaunch-company-90days/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/prelaunch-company-90days.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TikTok Shop未開設の会社が最初の90日で決めること">
+<meta name="twitter:description" content="TikTok Shop未開設の会社向けに、最初の90日で決める販売可否・商品・予算・担当・止める条件を整理。開設前の判断と、開設後の試験販売へ進む条件を分けて解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/prelaunch-company-90days.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "TikTok Shop未開設の会社が最初の90日で決めること", "description": "TikTok Shop未開設の会社向けに、最初の90日で決める販売可否・商品・予算・担当・止める条件を整理。開設前の判断と、開設後の試験販売へ進む条件を分けて解説します。", "inLanguage": "ja", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/prelaunch-company-90days/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/prelaunch-company-90days.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=108878516750081&lang=ja-JP", "name": "新規セラー向け販売手数料割引"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=102735668184848&lang=ja-JP", "name": "ショップパフォーマンススコア"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "ステルスマーケティングに関するQ&amp;A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：制限付き商品（日本向け）"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "TikTok Shop未開設の会社が最初の90日で決めること", "item": "https://leam.co.jp/column/prelaunch-company-90days/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=prelaunch-company-90days">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › TikTok Shop未開設の会社が最初の90日で決めること</p><span class="cat">出店判断・未開設</span><h1>TikTok Shop未開設の会社が最初の90日で決めること</h1><div class="meta"><time class="upd" datetime="2026-12-10">更新日：2026年12月10日</time><time datetime="2026-12-10">公開日：2026年12月10日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>日程を埋める前に、商品・責任者・予算の確認をそろえる（LEAM作成）</figcaption></figure><p class="lead">TikTok Shopをまだ開設していない会社は、最初の90日を売上目標だけで埋めず、参入する条件を決める期間として使えます。販売可否、最初の商品、費目別の予算、社内の責任者、進む・保留する・止める条件をそろえ、確認できた所から試験販売へ進めます。90日は開設の期限でも、売上が出るまでの期間でもありません。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>開設前に決める販売条件・商品・責任者と予算</li><li>90日を判断の区切りとして使う準備の進め方</li><li>試験販売へ進む条件と、保留する・止めると決めたときの記録の残し方</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">90日の予定表より、開設前に決めることを先に置く</a></li><li><a href="#s2">最初の区切りで、販売可否と商品の情報をそろえる</a></li><li><a href="#s3">商品は、説明・在庫・採算を同じ表で選ぶ</a></li><li><a href="#s4">予算は、注文ごとにかかる費用と注文がなくても出る費用を分ける</a></li><li><a href="#s5">開設前は、社内に残す判断と決める人を先に書く</a></li><li><a href="#s6">中盤の区切りで、公開する説明と注文後の流れを確かめる</a></li><li><a href="#s7">後半の区切りでは、小さな試験から次の判断を作る</a></li><li><a href="#s8">進む・保留する・止める条件を、開始前に書く</a></li><li><a href="#s9">開設の判断を一枚の決定表にまとめ、未確認の理由も残す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>90日の予定表より、開設前に決めることを先に置く</h2><p>ショップの開設は、販売を続ける準備の一部です。商品を登録する前でも、何を売るか、誰が承認するか、いくらまで負担できるかは決められます。未定のまま開設だけを先に進めると、動画や在庫の作業が後で止まる場合があります。</p><p>本記事では90日を三つの区切りで考えます。最初の区切りで販売可否と商品の情報を、中盤の区切りで公開する説明と注文後の流れをそろえ、後半の区切りで小さな試験から次の判断を作ります。区切りはLEAMが作成した検討の例で、市場で標準的な立ち上げ日数や、審査にかかる日数ではありません。商品や必要資料、会社の決裁に応じて、前へ進む時点を変えます。準備がそろわなければ、日程に合わせて開設を急ぐ必要はありません。</p><p>開設後には、日本向けの公式案内が日数で区切る条件もあります。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=108878516750081&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">新規セラー向け販売手数料割引</a>の案内では、新規セラーミッション（45日以内に3つの商品を出品）を達成すると、割引販売手数料率が45日間適用されるとされています。「45日以内」を何の日から数えるかは、この案内には書かれていません。本記事は一つの商品から試す例のため、出品数の条件を満たすかどうかは、開設前に商品数と予算を決める場で合わせて判断します。</p><p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=102735668184848&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">ショップパフォーマンススコア</a>の案内では、出店から180日未満などの条件をすべて満たすショップが、注文数の少ないセラーに対する保護措置の対象となる可能性があるとされています。保護措置は、否定的なレビュー比率や発送遅延率など一部の指標のスコアが3.5を下回った場合に、3.5まで引き上げる仕組みです。割引も保護措置も、開設しただけで一律に受けられるものではありません。自社が条件を満たせるかは、日本向けの最新の案内で確かめます。保護措置の条件の一つは出店からの日数のため、準備がそろわないまま開設すると、対象になりうる期間の一部を、販売を始める前に使うことになります。</p><p>すでに出店を決めた会社の工程は、「<a href="https://leam.co.jp/column/tiktok-shop-90day-roadmap/">TikTok Shop立ち上げ90日ロードマップ</a>」で確認できます。ここではその前に、何を確認できたら開設し、どの範囲を試すかを扱います。商品があることと、販売の準備があることを分けて記入します。</p><p>検討の終わりには、進むだけでなく、保留する（資料待ちや商品の変更）、止める（見送り）も答えになります。売上が立たなかった日数で判断するのではなく、未確認の条件と、その確認に必要な費用や時間を残すことが重要です。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="開設前の判断をそろえる" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">開設前の判断をそろえる</text><rect x="28" y="85" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="85" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="129" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">何を扱えるか</text><text x="54" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">商品区分・必要資料</text><rect x="28" y="230" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="230" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="274" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">誰が決めるか</text><text x="54" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">窓口・承認・物流</text><rect x="28" y="375" width="584" height="118" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="375" width="10" height="118" rx="5" fill="#25F4EE"/><text x="54" y="419" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">どこまで試すか</text><text x="54" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">商品・予算・止める条件</text></svg><figcaption>図1：開設前にそろえる三つの判断（LEAM作成）</figcaption></figure><h2 id="s2"><span class="no en">02</span>最初の区切りで、販売可否と商品の情報をそろえる</h2><p>最初に選ぶのは、試験する商品と、確認する販売カテゴリです。日本で売っている商品でも、TikTok Shopで同じ条件で扱えるとは限りません。日本向けの公式案内で、禁止・制限や必要書類を商品ごとに確認します。禁止・制限の考え方は、<a href="https://leam.co.jp/column/prohibited-items/">禁止商品・制限商品の記事</a>で扱っています。</p><p>TikTok Shopの制限付き商品の案内では、制限付き商品はTikTok Shopからの事前承認が必要な商品とされています。カテゴリによって、認証やテストレポート、商品やパッケージの画像などの提出を求められる場合があると示されています。自社の許認可、ラベル、仕様、安全性に関する資料など、該当する物を準備できるか確かめます。似た商品を他店が販売しているという理由だけで、確認を省略しません。</p><p>未確認の項目は、担当と確認先を付けます。「確認中」という状態だけを残すと、次の会議でも同じ話になります。誰が、何の資料を、どこへ確認し、結果をどこへ残すかまで決めます。商品区分が変わるなら、その時点で計画を見直します。</p><p>最初の区切りでは、売上予測の数字を細かく作るより、商品説明を一つ書いてみます。誰が、どんな場面で使い、何が届くかを説明できるかを見ます。効能や効果の強い約束がないと説明できない場合は、表現と商品選びを見直します。</p><div class="tw"><table><thead><tr><th>確認する項目</th><th>集める物</th><th>次へ進む条件</th></tr></thead><tbody><tr><td>商品と区分</td><td>用途、仕様、ラベル、カテゴリ</td><td>販売条件の確認先が決まる</td></tr><tr><td>会社と権限</td><td>開設に使う会社情報と社内担当</td><td>自社で管理する責任者がいる</td></tr><tr><td>必要資料</td><td>商品ごとに求められる書類</td><td>提出できる物と不足が分かる</td></tr><tr><td>説明</td><td>使用方法、注意事項、届く物</td><td>公開する表現を確認できる</td></tr><tr><td>物流</td><td>在庫、発送、顧客対応の担当</td><td>注文後の作業を受けられる</td></tr></tbody></table></div><p class="cap">開設前の確認表（LEAM作成）</p><h2 id="s3"><span class="no en">03</span>商品は、説明・在庫・採算を同じ表で選ぶ</h2><p>主力商品をそのまま最初に選ぶとは限りません。既存ECでの知名度がある商品でも、初めて動画で見る人には説明が必要です。使う場面を映せるか、撮影用の商品を出せるか、注文後に補充できるかを確認します。</p><p>候補商品は、通常価格、内容量、原価、送料、販売手数料、紹介料の想定、在庫を同じ単位で並べます。初回の注文1件で手元に残る額を計算できない商品は、広告やサンプルの予算も決めにくくなります。将来のリピートを根拠なく足して、初回の負担を正当化しません。</p><p>商品数を増やすと、撮影、表現確認、在庫、問い合わせの対象も増えます。最初は説明と物流の流れを通せる範囲に絞り、品ぞろえを広げる判断は別にします。一つの商品の問題が、会社全体の参入可否と混ざらないようにします。</p><p>試験商品にしなかった理由も残します。資料が不足、季節が合わない、補充できない、採算が不明などです。次に同じ候補が出たとき、確認済みのことをやり直さず、不足が解消したかだけを見られる記録になります。</p><div class="tw"><table><thead><tr><th>商品候補の欄</th><th>書く内容</th><th>未定なら取る行動</th></tr></thead><tbody><tr><td>使う場面</td><td>誰がいつ何に使うか</td><td>商品担当へ具体例を確認</td></tr><tr><td>説明の根拠</td><td>仕様、表示、使用方法</td><td>公開できる事実を確認</td></tr><tr><td>一注文の採算</td><td>売上から注文ごとにかかる費用を引いて手元に残る額</td><td>費目と計算単位をそろえる</td></tr><tr><td>在庫と補充</td><td>販売分、撮影分、追加納期</td><td>物流と仕入れへ確認</td></tr><tr><td>試す範囲</td><td>動画、紹介依頼、配信の有無</td><td>予算と社内の時間を照合</td></tr></tbody></table></div><p class="cap">最初の商品を選ぶ比較項目（LEAM作成）</p><h2 id="s4"><span class="no en">04</span>予算は、注文ごとにかかる費用と注文がなくても出る費用を分ける</h2><p>予算の上限は、使い切るための目標ではありません。超える場合に承認を取り直す線です。商品の原価と送料、販売手数料、紹介料など注文ごとにかかる費用と、撮影や外注など注文がなくても出る費用を分けます。</p><p>広告費、提供する商品の原価と送料、制作、外注、人員の時間も一覧にします。運用代行の見積もりだけを総額と考えると、社内で出ていく費用が抜けます。料金の相場ではなく、自社が払える費目別の上限を書きます。</p><p>試験に使える現金の上限を決めたら、下の表の費目ごとに割り振ります。必要な見積もりを集め、上限に収まらなければ、商品数や作業範囲を見直します。</p><p>予算を広げる条件も先に書きます。注文が一件出た、動画が一度伸びたという理由だけで増額しません。手元に残る額、次の在庫、担当者の時間を確認し、誰が増額を承認するかまで決めます。</p><div class="tw"><table><thead><tr><th>費目</th><th>上限の置き方</th><th>増やす前に見ること</th></tr></thead><tbody><tr><td>商品・配送・手数料</td><td>一注文の負担（原価、送料、販売手数料、紹介料）と販売可能な在庫</td><td>一注文で手元に残る額</td></tr><tr><td>制作</td><td>撮影と編集の範囲、修正の扱い</td><td>必要な説明が足りたか</td></tr><tr><td>紹介依頼</td><td>サンプル、発送、制作</td><td>依頼から公開まで進んだか</td></tr><tr><td>広告</td><td>試験の上限と止める条件</td><td>注文と採算を分けて確認</td></tr><tr><td>外注と社内</td><td>契約範囲、社内の稼働</td><td>確認待ちと不足作業の所在</td></tr></tbody></table></div><p class="cap">未開設企業が予算を決める費目（LEAM作成）</p><h2 id="s5"><span class="no en">05</span>開設前は、社内に残す判断と決める人を先に書く</h2><p>日々の窓口と、予算や表現の最終判断をする人は役割を分けます。同じ人が担う場合も、その人が不在のときの対応を決めます。外注しても、商品・価格・在庫・表現の判断は社内に残ります。</p><p>決める人は、少なくとも商品、価格と予算、公開する表現、在庫と出荷、問い合わせの5つに分けて書きます。たとえば「価格と予算は事業の責任者、表現は商品担当、出荷と問い合わせは物流担当」のように、承認する人と、日々返事をする人を並べます。外注先からの確認に何日で返すかも、この時点で決めます。返事の期限や渡す権限の決め方は、<a href="https://leam.co.jp/column/before-agency/">運用代行に頼む前に社内で決めることの記事</a>で扱っています。</p><p>会議では、作業の進捗と承認待ちを別に読みます。「動画を作る予定」ではなく、商品資料が渡った、台本を確認した、公開を承認したという状態に分けると、次に誰が動くかが分かります。判断者がいないまま予定だけを積み上げません。</p><h2 id="s6"><span class="no en">06</span>中盤の区切りで、公開する説明と注文後の流れを確かめる</h2><p>販売条件と商品がそろったら、動画、商品ページ、出荷の流れを確認します。先に大量の動画を作るのではなく、何が届き、どう使うかを説明する一つの構成を作ります。社内の確認担当が、音声、字幕、画像、ページを合わせて見ます。</p><p>注文後の流れは、在庫の確保、梱包、発送、問い合わせ、返品の担当まで通します。商品ページの発送の案内が、実際の倉庫の作業と合うかを確かめます。消費者庁の<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">インターネット上の広告表示</a>の案内では、販売価格、送料、返品の可否・条件などの取引条件は、具体的な内容を正確かつ明りょうに表示する必要があるとされています。社内で流れを確かめた記録は、実際の注文の記録と分けて残します。</p><p>紹介を依頼するなら、商品の提供と投稿の制作、公開、広告利用を別の工程にします。発送した数を投稿数や売上へ換算しないようにします。依頼書に、確認する事実と本人の感想を分けて書き、公開後の修正窓口も決めます。依頼や商品の提供を受けた投稿だと見る人に分かる表示（「広告」「PR」など）の入れ方も、依頼書に書きます。消費者庁の<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">ステルスマーケティングに関するQ&amp;A</a>では、「広告」「PR」などの用語のほか、「A社から商品の提供を受けて投稿している」といった文章で記載する方法も示されています。</p><p>ここで確認できない条件があれば、開設後に持ち越す項目として明示します。日程に合わせて無理に公開するのではなく、影響する範囲と、未確認のまま進めない項目を分けます。どの段階で保留にするかが、計画の一部になります。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="開設から販売への条件" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">開設から販売への条件</text><circle cx="68" cy="138" r="30" fill="#25F4EE"/><text x="68" y="149" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">1</text><text x="120" y="128" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">資料がそろう</text><text x="120" y="173" font-family="sans-serif" font-size="30" fill="#5E6064">商品と販売条件を確認</text><circle cx="68" cy="283" r="30" fill="#25F4EE"/><text x="68" y="294" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">2</text><text x="120" y="273" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">説明がそろう</text><text x="120" y="318" font-family="sans-serif" font-size="30" fill="#5E6064">動画とページを照合</text><circle cx="68" cy="428" r="30" fill="#25F4EE"/><text x="68" y="439" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">3</text><text x="120" y="418" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">受注を受けられる</text><text x="120" y="463" font-family="sans-serif" font-size="30" fill="#5E6064">在庫・出荷・対応を通す</text></svg><figcaption>図2：資料・説明・受注の順に、販売できる状態をそろえる（LEAM作成）</figcaption></figure><h2 id="s7"><span class="no en">07</span>後半の区切りでは、小さな試験から次の判断を作る</h2><p>販売できる状態になってから、決めた範囲で試験します。閲覧、商品ページへの移動、注文、返金、費用を分けます。広告を使ったか、価格を変えたか、在庫が切れたかも残し、単純な前後の売上で原因を決めません。</p><p>閲覧が少ないだけでは、商品に需要がないとは言い切れません。ページまで来て注文がない場合は、届く物、価格、送料、発送日を確認します。注文後に同じ質問が出るなら、説明を修正する材料にします。</p><p>結果の報告は、売上と負担を分けます。現金の支払い、サンプル、制作と対応の時間も、次回に必要な費用として残します。市場全体の売上と、自社が受け取る額を混ぜず、自社の記録から次の予算を決めます。</p><p>90日が来た時点で、必ず拡大へ進む必要はありません。参入判断に必要な情報が増えたか、未解決の販売条件があるか、続ける資金と人があるかを確認します。記録が少ない場合は、追加で試すのにいくら使うかを改めて決めます。</p><h2 id="s8"><span class="no en">08</span>進む・保留する・止める条件を、開始前に書く</h2><p>進む条件は、売上だけで作らないようにします。販売条件、適切な説明、物流と対応、費用の負担という項目で、最低限そろえる状態を決めます。すべてを満たすか、未確認のまま次へ進めるのかを決裁者が判断できる表にします。始める前に撤退の基準を決める方法と、参入を見送ったほうがよい場合は、<a href="https://leam.co.jp/column/late-to-enter/">今から参入して遅くないかの記事</a>で扱っています。判定の条件を稟議に書く方法は<a href="https://leam.co.jp/column/internal-approval/">社内稟議の記事</a>にあります。</p><p>保留は、確認する物と担当がある状態です。資料が届く日、仕様が確定する日など、再開を判断する材料を書きます。何を待っているかがないまま、作業だけが止まっている状態と区別します。</p><p>止める場合も、失敗という一語で終えません。採算が合わない、販売条件を満たせない、社内で確認できないなど、理由を記録します。別の商品や別の時期なら条件が変わるのかも残しますが、再開を自動で約束する必要はありません。</p><p>外注の契約があるなら、更新や解約の連絡期限より前に判断する日を置きます。試験が終わってから契約を確認すると、費用の判断が間に合わない場合があります。運用代行へ頼む作業を書いた依頼書と合わせて、判断を社内に残します。</p><div class="tw"><table><thead><tr><th>判断</th><th>確認する状態</th><th>残すこと</th></tr></thead><tbody><tr><td>進む（試験を始める）</td><td>販売条件、商品と説明、物流と対応の担当、予算がそろう</td><td>対象商品と公開前の確認記録</td></tr><tr><td>進む（条件を変えて試す）</td><td>商品は変えず、説明や費用の一部を変えれば必要な条件がそろう</td><td>何を変え、何を固定するか</td></tr><tr><td>進む（範囲を広げる）</td><td>販売後の負担と次の体制を確認済み</td><td>増やす商品・費用・承認者</td></tr><tr><td>保留する</td><td>不足資料と確認先が明確</td><td>担当、待つ物、再判断の時点</td></tr><tr><td>止める</td><td>販売条件や負担が自社に合わない</td><td>理由、残る費用、契約の扱い</td></tr></tbody></table></div><p class="cap">90日の区切りで使う判断表（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="日付だけで進めない" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="53" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">日付だけで進めない</text><rect x="28" y="80" width="300" height="70" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="48" y="126" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">区切りの日の判断</text><path d="M70 150V474" fill="none" stroke="#5E6064" stroke-width="4"/><path d="M70 226H110" fill="none" stroke="#5E6064" stroke-width="4"/><path d="M108 216L124 226L108 236Z" fill="#5E6064"/><rect x="128" y="176" width="484" height="100" rx="12" fill="#FFFFFF"/><circle cx="154" cy="206" r="8" fill="#FE2C55"/><text x="176" y="217" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">進む</text><text x="152" y="258" font-family="sans-serif" font-size="28" fill="#5E6064">必要な条件がそろった</text><path d="M70 350H110" fill="none" stroke="#5E6064" stroke-width="4"/><path d="M108 340L124 350L108 360Z" fill="#5E6064"/><rect x="128" y="300" width="484" height="100" rx="12" fill="#EFF1F4"/><circle cx="154" cy="330" r="8" fill="#FE2C55"/><text x="176" y="341" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">保留する</text><text x="152" y="382" font-family="sans-serif" font-size="28" fill="#5E6064">不足と確認先が分かる</text><path d="M70 474H110" fill="none" stroke="#5E6064" stroke-width="4"/><path d="M108 464L124 474L108 484Z" fill="#5E6064"/><rect x="128" y="424" width="484" height="100" rx="12" fill="#FFFFFF"/><circle cx="154" cy="454" r="8" fill="#FE2C55"/><text x="176" y="465" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">止める</text><text x="152" y="506" font-family="sans-serif" font-size="28" fill="#5E6064">販売条件や負担が自社に合わない</text></svg><figcaption>図3：日付ではなく、条件で進む・保留する・止めるを決める（LEAM作成）</figcaption></figure><h2 id="s9"><span class="no en">09</span>開設の判断を一枚の決定表にまとめ、未確認の理由も残す</h2><p>会議の議事録だけでは、何が決まり、何が未定かを追いにくい場合があります。商品、販売条件、予算、担当、次の判断日を一枚の決定表にまとめます。「決まった」「担当へ確認中」「今回は扱わない」を分け、未確認の項目には必要な資料と確認先を付けます。空欄をなくすことより、未定の理由が分かることを重視します。</p><p>決まった項目にも、根拠となる資料の場所と確認日を付けます。商品仕様や販売条件が更新されたとき、古い説明を使い続けないためです。予定表を更新するだけでなく、動画、ページ、依頼書のどこへ影響するかを確認します。</p><p>決定表を使う会議では、最初に前回の未確認事項を読みます。たとえば商品のラベル資料が不足していたなら、届いたか、内容を確認したか、販売の説明へ反映したかを別に確かめます。資料を受け取ったことと、公開する表現が決まったことを同じ完了にしません。</p><p>担当の欄は、誰かが兼務するという記入だけで終えないようにします。商品ページの入力、動画の確認、問い合わせの返事など、作業の実物を一度見て必要な時間を考えます。担当者に判断の根拠となる商品資料が渡っているかも確認します。</p><p>次の表は、まだ開設するか決めていない会社が、社内会議で使う決定表の記入例です。すでに確認が済んだ状態を示すものではありません。実際の確認結果と根拠資料に置き換えて使います。</p><div class="tw"><table><thead><tr><th>項目</th><th>書く内容</th><th>状態と根拠の例</th><th>注意すること</th></tr></thead><tbody><tr><td>出店の目的</td><td>新しい買い手へ一つの商品を説明する想定</td><td>決まった（承認記録と確認日）</td><td>認知と売上と在庫消化を同時目標にしない</td></tr><tr><td>商品候補</td><td>まず試したい商品を一つ選ぶ想定</td><td>担当へ確認中（補充の納期が未回答、確認先は仕入れ担当）</td><td>仕様と補充、採算がそろうか確認する</td></tr><tr><td>販売条件</td><td>資料を確認する担当を記入する</td><td>担当へ確認中（必要書類が未確認、販売条件の担当が日本向けの公式案内で確認）</td><td>販売中の他店だけを根拠にしない</td></tr><tr><td>説明の確認</td><td>商品担当が表現を読む予定を書く</td><td>担当へ確認中（表現が未確認、確認先は商品担当）</td><td>確認済みの文と案を分けて残す</td></tr><tr><td>社内窓口</td><td>日々の返事をする担当を書く</td><td>決まった（担当表と確認日）</td><td>不在時の代わりと期限を決める</td></tr><tr><td>決裁</td><td>価格と予算を決める人を書く</td><td>決まった（社内の承認記録と確認日）</td><td>作業担当へ判断を曖昧に渡さない</td></tr><tr><td>物流</td><td>在庫から問い合わせまで担当を書く</td><td>担当へ確認中（返品の担当が未定、確認先は物流担当）</td><td>開設だけ先に終わらせない</td></tr><tr><td>予算</td><td>費目別の上限を記入する</td><td>担当へ確認中（制作の見積もり待ち、予算の担当が外注先へ確認）</td><td>注文がなくても出る費用を分ける</td></tr><tr><td>試す範囲（配信）</td><td>配信を試すかどうかを書く</td><td>今回は扱わない（配信の担当と時間がないため）</td><td>扱わない理由も残す</td></tr><tr><td>保留条件</td><td>不足資料と確認先を書く</td><td>決まった（不足資料の一覧と確認日）</td><td>待つ物がない停止と区別する</td></tr><tr><td>次の会議</td><td>どの判断をするかを先に決める</td><td>決まった（日付と議題）</td><td>進捗の報告だけで終わらせない</td></tr></tbody></table></div><p class="cap">実在の会社・商品の記録ではない決定表の記入例（LEAM作成）</p><p>90日の終わりに必要なのは、予定を埋めた記録だけではありません。会社が何を引き受けられ、何が不足しているかを確かめた記録です。その状態が分かれば、この表を開設後の運用計画へ渡して工程を具体化するか、不足を待って保留するか、検討を閉じるかを選べます。保留していた作業を再開するときは、確認待ちの項目が残っていないかを先に見て、残っている項目に関わる作業は、未確認のまま進めるかを決裁者が判断するまで止めておきます。</p><h2 id="faq"><span class="no en">10</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shop未開設の会社は、90日以内に必ず開設すべきですか？</summary><div class="a">本記事の90日は検討の区切りで、開設期限ではありません。販売可否、必要資料、担当、予算がそろった所で進みます。資料待ちや商品変更が必要なら、保留の理由と確認先を残します。</div></details><details><summary>TikTok Shop未開設の段階で、クリエイターとの話はどこまで進めてよいですか？</summary><div class="a">企画の相談はできます。ただし、実際の依頼、提供、公開は分けて考え、販売条件と商品がそろってから進めます。依頼する範囲、在庫、表示の確認担当を先に決めます。</div></details><details><summary>TikTok Shop未開設の会社は、最初から全商品を並べるべきですか？</summary><div class="a">説明、在庫、採算、発送を確認できる範囲に絞ります。品ぞろえを広げることと、最初の販売の流れを通すことは別です。候補から外した理由も残すと、次回の検討を進めやすくなります。</div></details><details><summary>TikTok Shop未開設の検討で、売上目標はどう置けばよいですか？</summary><div class="a">目標を持つ場合も、予測と約束を分けます。売上だけでなく、販売条件、公開する説明、注文後の対応を確かめる目標を置きます。根拠がない細かな予測から予算を決めないようにします。</div></details><details><summary>TikTok Shop未開設の準備は、代行会社にすべて任せられますか？</summary><div class="a">任せる作業を決めても、商品、予算、表現、物流の社内判断は残ります。日々の窓口と決裁者、返事の期限を決めます。代行会社へ渡す権限の範囲も、社内で決めます。</div></details><details><summary>TikTok Shop未開設の90日検討で見送る場合、何を残しますか？</summary><div class="a">販売条件、採算、体制のどこが合わなかったかを記録します。残る費用や契約の扱いも確認します。再開を約束する必要はなく、別の商品や時期で変わる条件があれば分けて残します。</div></details></div><div class="ctabox"><div class="ct">未開設の段階から、商品・予算・社内の役割を整理します</div><p>LEAMはTikTok Shopの運用支援を行っています。商品の情報、販売条件の確認状況、社内で担える作業を伺い、開設前に決めることと試験販売へ進む条件を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=prelaunch-company-90days">開設前の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">11</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：制限付き商品（日本向け）</a>（2026年12月10日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=108878516750081&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：新規セラー向け販売手数料割引（日本向け）</a>（2026年12月10日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=102735668184848&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：ショップパフォーマンススコア（SPS）とは？（日本向け）</a>（2026年12月10日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年12月10日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年12月10日確認）</li></ul><p class="src">90日と区切りの分け方はLEAMが作成した検討の例で、公式の開設期限、審査日数、売上が生じる期間ではありません。本文の動画・費用・実施順序は、出店を検討する企業向けにLEAMが作成した設計例です。市場で効果が実証された型や料金相場ではありません。販売条件は商品ごとに日本向けの最新案内を確認してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-90day-roadmap/">TikTok Shop立ち上げ90日ロードマップ</a></b><span>開設を決めた後の工程を読む</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/before-agency/">TikTok Shop運用代行に頼む前に社内で決めること｜依頼書の作り方</a></b><span>外注前の依頼書を作る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-shinsa/">TikTok Shopの開設・出店ガイド｜審査に落ちる理由と対処法</a></b><span>開設と審査の準備を確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/late-to-enter/">TikTok Shopに今から参入して遅くない？判断材料と条件</a></b><span>始める前の条件と撤退の基準を読む</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">90日の予定表より、開設前に決めることを先に置く</a></li><li><a href="#s2">最初の区切りで、販売可否と商品の情報をそろえる</a></li><li><a href="#s3">商品は、説明・在庫・採算を同じ表で選ぶ</a></li><li><a href="#s4">予算は、注文ごとにかかる費用と注文がなくても出る費用を分ける</a></li><li><a href="#s5">開設前は、社内に残す判断と決める人を先に書く</a></li><li><a href="#s6">中盤の区切りで、公開する説明と注文後の流れを確かめる</a></li><li><a href="#s7">後半の区切りでは、小さな試験から次の判断を作る</a></li><li><a href="#s8">進む・保留する・止める条件を、開始前に書く</a></li><li><a href="#s9">開設の判断を一枚の決定表にまとめ、未確認の理由も残す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>未開設企業の参入判断を相談</b><p>日程の前に、商品と社内の条件をそろえます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=prelaunch-company-90days">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shop未開設の会社は、90日以内に必ず開設すべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "本記事の90日は検討の区切りで、開設期限ではありません。販売可否、必要資料、担当、予算がそろった所で進みます。資料待ちや商品変更が必要なら、保留の理由と確認先を残します。"}}, {"@type": "Question", "name": "TikTok Shop未開設の段階で、クリエイターとの話はどこまで進めてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "企画の相談はできます。ただし、実際の依頼、提供、公開は分けて考え、販売条件と商品がそろってから進めます。依頼する範囲、在庫、表示の確認担当を先に決めます。"}}, {"@type": "Question", "name": "TikTok Shop未開設の会社は、最初から全商品を並べるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "説明、在庫、採算、発送を確認できる範囲に絞ります。品ぞろえを広げることと、最初の販売の流れを通すことは別です。候補から外した理由も残すと、次回の検討を進めやすくなります。"}}, {"@type": "Question", "name": "TikTok Shop未開設の検討で、売上目標はどう置けばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "目標を持つ場合も、予測と約束を分けます。売上だけでなく、販売条件、公開する説明、注文後の対応を確かめる目標を置きます。根拠がない細かな予測から予算を決めないようにします。"}}, {"@type": "Question", "name": "TikTok Shop未開設の準備は、代行会社にすべて任せられますか？", "acceptedAnswer": {"@type": "Answer", "text": "任せる作業を決めても、商品、予算、表現、物流の社内判断は残ります。日々の窓口と決裁者、返事の期限を決めます。代行会社へ渡す権限の範囲も、社内で決めます。"}}, {"@type": "Question", "name": "TikTok Shop未開設の90日検討で見送る場合、何を残しますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売条件、採算、体制のどこが合わなかったかを記録します。残る費用や契約の扱いも確認します。再開を約束する必要はなく、別の商品や時期で変わる条件があれば分けて残します。"}}]}</script>
+</body>
+</html>
