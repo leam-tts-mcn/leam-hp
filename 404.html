@@ -3999,7 +3999,7 @@
           </div>
           <div class="ctc-field ctc-row">
             <span class="ctc-lab" id="ctTopicLab">ご相談内容</span>
-            <div class="ctc-chips" role="radiogroup" aria-labelledby="ctTopicLab">
+            <div class="ctc-chips" id="ctTopic" role="radiogroup" aria-labelledby="ctTopicLab">
               <button type="button" class="ctc-chip on" role="radio" aria-checked="true" data-v="TikTok Shopコンサルティング">TikTok Shopコンサルティング</button>
               <button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="MCN">MCN</button>
               <button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="その他">その他</button>
@@ -4010,6 +4010,17 @@
             <textarea id="ctMsg" name="message" rows="4"></textarea>
             <div class="ctc-line"></div>
             <p class="ctc-err">※ 内容をご入力ください</p>
+          </div>
+          <div class="ctc-field ctc-row">
+            <span class="ctc-lab" id="ctHeardLab">LEAM を知ったきっかけ<span class="ctc-req">任意</span></span>
+            <div class="ctc-chips" id="ctHeard" role="radiogroup" aria-labelledby="ctHeardLab">
+              <button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="検索（Google・Yahoo!）">検索（Google・Yahoo!）</button>
+              <button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="AI（ChatGPT・Gemini など）">AI（ChatGPT・Gemini など）</button>
+              <button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="TikTok・Instagram などの SNS">TikTok・Instagram などの SNS</button>
+              <button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="ご紹介">ご紹介</button>
+              <button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="広告">広告</button>
+              <button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="その他">その他</button>
+            </div>
           </div>
           <div class="ctc-hp" aria-hidden="true"><label>ウェブサイト<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
  <button type="submit" class="ctc-submit ctc-row">
@@ -4286,7 +4297,7 @@
     if (!form) return;
     var HS = 'https://api.hsforms.com/submissions/v3/integration/submit/245162498/830cbd08-8915-419e-9c55-75c45b15e6a1';
     var topic = 'TikTok Shopコンサルティング';
-    var chips = form.querySelectorAll('.ctc-chip');
+    var chips = form.querySelectorAll('#ctTopic .ctc-chip');
     chips.forEach(function (c) {
       c.addEventListener('click', function () {
         chips.forEach(function (o) { o.classList.remove('on'); o.setAttribute('aria-checked', 'false'); });
@@ -4294,6 +4305,17 @@
         c.classList.add('on');
         c.setAttribute('aria-checked', 'true');
         topic = c.getAttribute('data-v');
+      });
+    });
+    /* 2026-12-13 江﨑さんの選択：LEAM を知ったきっかけ（任意）。選ばなくても送れる。もう一度押すと外せる */
+    var heard = '';
+    var hchips = form.querySelectorAll('#ctHeard .ctc-chip');
+    hchips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var was = c.classList.contains('on');
+        hchips.forEach(function (o) { o.classList.remove('on'); o.setAttribute('aria-checked', 'false'); });
+        heard = '';
+        if (!was) { void c.offsetWidth; c.classList.add('on'); c.setAttribute('aria-checked', 'true'); heard = c.getAttribute('data-v'); }
       });
     });
     var nameF = document.getElementById('fName'), msgF = document.getElementById('fMsg'), mailF = document.getElementById('fMail');
@@ -4361,7 +4383,7 @@ try {
 } catch (e) { ref = ''; }
       var text = '【HP】ご相談内容：' + topic + '\n' +
         (ref ? 'ご覧いただいた記事：' + ref + '\n' : '') + '\n' +
-        msg + '\n\n' + srcLine();
+        msg + '\n\n' + (heard ? '［きっかけ：' + heard + '］\n' : '') + srcLine();
       /* 送れなかったときだけ使う mailto（従来と同じ本文） */
       var subject = '【お問い合わせ】' + topic + (co ? ' ─ ' + co : '');
       var body = '株式会社LEAM ご担当者様\n\n' +
@@ -4370,6 +4392,7 @@ try {
         '■ お名前：' + name + '\n' +
         '■ メールアドレス：' + em + '\n' +
         '■ ご相談内容：' + topic + '\n' +
+        (heard ? '■ 知ったきっかけ：' + heard + '\n' : '') +
         (ref ? '■ ご覧いただいた記事：' + ref + '\n' : '') + '\n' +
         '■ 内容：\n' + msg + '\n';
       var mailto = 'mailto:info@leam.co.jp?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);

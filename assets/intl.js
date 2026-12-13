@@ -66,6 +66,8 @@ document.addEventListener('click', e => {
     if (data.get('website')) { button.disabled = true; return; }
     const get = key => String(data.get(key) || '').trim();
     const interest = get('interest');
+    // 2026-12-13: optional "how did you hear about LEAM". The same Japanese tag in all three languages so inquiries can be counted together.
+    const heardTag=({'Search':'検索','搜索':'検索','AI assistant (ChatGPT, Gemini, etc.)':'AI','AI 助手（ChatGPT、DeepSeek 等）':'AI','Social media':'SNS','社交媒体':'SNS','Referral':'ご紹介','朋友或合作方介绍':'ご紹介','Ad':'広告','广告':'広告','Other':'その他','其他':'その他'})[get('heard')]||'';
     const rawMessage = get('message');
     const topic=({'Short videos':'short_video','短视频':'short_video','LIVE':'live','直播':'live','Both':'both','两个都想了解':'both'})[interest]||'none';
     let article='(none)', src='[Source: direct]';
@@ -80,7 +82,7 @@ document.addEventListener('click', e => {
       src='[Source: '+bits.join(' ')+']';
     } catch (_) {}
     const evp=method=>({lang:config.lang,method,topic,article,intent:'consult'});
-    const message = `【${config.lang.toUpperCase()}】\nInterest / 兴趣: ${interest || '—'}\nBrand URL / 品牌链接: ${get('brand_url') || '—'}\n\n${rawMessage}\n\n${src}`;
+    const message = `【${config.lang.toUpperCase()}】\nInterest / 兴趣: ${interest || '—'}\nBrand URL / 品牌链接: ${get('brand_url') || '—'}\n\n${rawMessage}\n\n${heardTag?'［きっかけ：'+heardTag+'］\n':''}${src}`;
     const payload = {
       fields: [
         {name:'firstname',value:get('name')},
