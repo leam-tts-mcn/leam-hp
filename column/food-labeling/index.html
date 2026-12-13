@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>TikTok Shopの食品表示｜期限・アレルゲン・冷凍の載せ方</title>
+<meta name="description" content="TikTok Shopの食品ページで、期限・アレルゲン・保存温度をどこに載せるか。冷凍品・訳あり品・ギフト・セットなど、商品の形ごとの確認点を当社集計と公式資料で整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/food-labeling/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="TikTok Shopの食品表示｜期限・アレルゲン・冷凍の載せ方">
+<meta property="og:description" content="TikTok Shopの食品ページで、期限・アレルゲン・保存温度をどこに載せるか。冷凍品・訳あり品・ギフト・セットなど、商品の形ごとの確認点を当社集計と公式資料で整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/food-labeling/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/food-labeling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TikTok Shopの食品表示｜期限・アレルゲン・冷凍の載せ方">
+<meta name="twitter:description" content="TikTok Shopの食品ページで、期限・アレルゲン・保存温度をどこに載せるか。冷凍品・訳あり品・ギフト・セットなど、商品の形ごとの確認点を当社集計と公式資料で整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/food-labeling.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "TikTok Shopの食品表示｜期限・アレルゲン・冷凍の載せ方", "description": "TikTok Shopの食品ページで、期限・アレルゲン・保存温度をどこに載せるか。冷凍品・訳あり品・ギフト・セットなど、商品の形ごとの確認点を当社集計と公式資料で整理します。", "inLanguage": "ja", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/food-labeling/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/food-labeling.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/", "name": "消費者庁：食品表示法等"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/", "name": "消費者庁：食物アレルギー表示に関する情報"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/expiration_date/", "name": "消費者庁：食品の期限表示に関する情報"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&amp;A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/other/category/assets/0000126767.pdf", "name": "消費者庁：食品別の規格基準（冷凍食品）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_03.pdf", "name": "消費者庁：アレルゲンを含む食品に関する表示について（令和8年4月1日事務連絡）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/", "name": "消費者庁：表示に関するQ&amp;A（二重価格表示）"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "TikTok Shopの食品表示｜期限・アレルゲン・冷凍の載せ方", "item": "https://leam.co.jp/column/food-labeling/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=food-labeling">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › TikTok Shopの食品表示｜期限・アレルゲン・冷凍の載せ方</p><span class="cat">食品</span><h1>TikTok Shopの食品表示｜期限・アレルゲン・冷凍の載せ方</h1><div class="meta"><time class="upd" datetime="2026-12-13">更新日：2026年12月13日</time><time datetime="2026-12-13">公開日：2026年12月13日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="食品の箱のラベル、雪の結晶、期限のカレンダー、虫眼鏡のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="600" cy="540" rx="520" ry="38" fill="#ECEEF1"/><rect x="130" y="160" width="330" height="340" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="130" y="160" width="330" height="70" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="170" y="262" width="250" height="196" rx="10" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M196 300H394M196 336H394M196 372H330M196 408H360" fill="none" stroke="#C9CBD0" stroke-width="9" stroke-linecap="round"/><path d="M196 336H262" fill="none" stroke="#FE2C55" stroke-width="9" stroke-linecap="round"/><circle cx="410" cy="420" r="62" fill="none" stroke="#0B0C10" stroke-width="9"/><path d="M454 464L500 510" fill="none" stroke="#0B0C10" stroke-width="16" stroke-linecap="round"/><circle cx="640" cy="230" r="78" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M640 172V288M590 201L690 259M590 259L690 201" fill="none" stroke="#25F4EE" stroke-width="10" stroke-linecap="round"/><path d="M626 186L640 200L654 186M626 274L640 260L654 274" fill="none" stroke="#25F4EE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="800" y="170" width="270" height="250" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="800" y="170" width="270" height="62" rx="16" fill="#FE2C55" stroke="#0B0C10" stroke-width="5"/><path d="M850 150V196M1020 150V196" fill="none" stroke="#0B0C10" stroke-width="10" stroke-linecap="round"/><circle cx="850" cy="280" r="9" fill="#C9CBD0"/><circle cx="850" cy="332" r="9" fill="#C9CBD0"/><circle cx="850" cy="384" r="9" fill="#C9CBD0"/><circle cx="906" cy="280" r="9" fill="#C9CBD0"/><circle cx="906" cy="332" r="9" fill="#C9CBD0"/><circle cx="906" cy="384" r="9" fill="#C9CBD0"/><circle cx="962" cy="280" r="9" fill="#C9CBD0"/><circle cx="962" cy="332" r="9" fill="#C9CBD0"/><circle cx="962" cy="384" r="9" fill="#C9CBD0"/><circle cx="1018" cy="280" r="9" fill="#C9CBD0"/><circle cx="1018" cy="332" r="9" fill="#C9CBD0"/><circle cx="1018" cy="384" r="9" fill="#C9CBD0"/><circle cx="962" cy="332" r="26" fill="none" stroke="#FE2C55" stroke-width="7"/><path d="M560 400L650 368L740 402V500L650 534L560 498Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round"/><path d="M560 400L650 434L740 402M650 434V534" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round"/><path d="M582 452L626 468" fill="none" stroke="#25F4EE" stroke-width="10" stroke-linecap="round"/><circle cx="108" cy="588" r="3" fill="#D8DADE"/><circle cx="230" cy="588" r="3" fill="#D8DADE"/><circle cx="352" cy="588" r="3" fill="#D8DADE"/><circle cx="474" cy="588" r="3" fill="#D8DADE"/><circle cx="596" cy="588" r="3" fill="#D8DADE"/><circle cx="718" cy="588" r="3" fill="#D8DADE"/><circle cx="840" cy="588" r="3" fill="#D8DADE"/><circle cx="962" cy="588" r="3" fill="#D8DADE"/><circle cx="1084" cy="588" r="3" fill="#D8DADE"/></svg><figcaption>食品ページは、ラベルの写真・保存温度・期限の基準をそろえてから紹介へ（LEAM作成）</figcaption></figure><p class="lead">TikTok Shopで食品を売るとき、表示の抜けは商品ページだけでなく、動画やライブの話し言葉でも起きます。当社集計では、食品・ドリンクの売上は2026年11月30日時点の直近30日で約17億円でした。売れ筋には冷凍品や訳あり品、ギフト、セットなど、ページで説明を足す必要がある形の商品が多く並びます。保存温度、期限、特定原材料を、ラベル・ページ・画面のどこで示すかを商品の形ごとに決めておくと、紹介者が増えても説明がずれにくくなります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>食品表示の項目を、ラベル写真・ページの文字・ライブに割り振る方法</li><li>冷凍・訳あり・ギフト・セットなど売れ筋の形ごとの確認点</li><li>食品市場の規模（当社集計）と、価格・送料の書き方</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">TikTok Shopの食品ページは、ラベルの写真から組み立てる</a></li><li><a href="#s2">食品市場は約17億円。表示は画面越しにも見せる</a></li><li><a href="#s3">冷凍・訳あり・ギフト・セット。商品の形で増える表示の確認</a></li><li><a href="#s4">賞味期限は「発送時に何日残すか」を先に決める</a></li><li><a href="#s5">アレルゲン表示は2026年4月のカシューナッツ追加を反映する</a></li><li><a href="#s6">ライブで表示を見せる段取り：ラベルを映して読む</a></li><li><a href="#s7">紹介するクリエイターに渡す表示メモ</a></li><li><a href="#s8">値引き・訳あり・産地の言葉は、根拠を残してから使う</a></li><li><a href="#s9">価格と送料：送料込みの価格と内容量あたりの価格</a></li><li><a href="#s10">出品前の点検表と、表示を見直すタイミング</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>TikTok Shopの食品ページは、ラベルの写真から組み立てる</h2><p>TikTok Shopで食品の商品ページを作るとき、最初に用意するのは説明文ではなく、容器包装のラベルを全面写した写真です。日本向けの制限付き商品の案内では、食品・飲料・栄養補助食品の出品要件として、法令で求められる情報を含む商品ラベルの画像が挙げられ、保存期限、製造日、原材料、警告（ある場合）などの項目が並んでいます（2026年11月26日確認）。</p><p>ラベルの写真は、出品の条件の一つにすぎません。同じ案内は、制限付き商品をTikTok Shopの事前承認が必要な商品としており、食品は出品の前に安全性やコンプライアンスに関する文書の提出を求められる場合があります。温度管理が必要な生鮮食品・冷凍食品では、冷蔵・冷凍配送に対応した配送業者を使い、梱包方法の具体例も提出するよう書かれています。必要な営業許可を取得し、求められたら提示できるようにすることも求めています。</p><p>食品表示法にもとづく表示の義務は、まず容器包装のラベルにかかります。そのラベルを写真で見せたうえで、検索されやすさと読みやすさのために、名称・内容量・保存方法・期限・特定原材料をページの文字にも書き写します。写真と文字が食い違うと購入者はどちらを信じればよいか分からないため、書き写しの点検は撮影者とは別の担当が行います。</p><p>自社が製造者なのか、仕入れて売る販売者なのかで、ラベルを直せる範囲が変わります。仕入れ品の表示に不備を見つけたら、ページの文字で補って済ませず、表示の責任者に修正を依頼します。ページだけを直すと、届いた箱のラベルとページが食い違ったまま販売が続くからです。</p><div class="tw"><table><thead><tr><th>表示項目</th><th>ラベル（写真）</th><th>商品ページの文字</th><th>動画・ライブ</th></tr></thead><tbody><tr><td>名称・内容量</td><td>正面と一括表示を撮る</td><td>冒頭に書く。冷凍の魚介はラベルの内容量と総重量を書き分ける</td><td>手に取り、量が分かる角度で映す</td></tr><tr><td>原材料・特定原材料</td><td>一括表示の欄を拡大して撮る</td><td>特定原材料を一行にまとめる</td><td>聞かれたらラベルを映して読む</td></tr><tr><td>期限</td><td>印字の位置を撮る</td><td>発送時に残す日数の基準を書く</td><td>日持ちを言い切らず、印字の見方を示す</td></tr><tr><td>保存方法</td><td>冷凍・冷蔵・常温の記載を撮る</td><td>届いた後の保存温度を書く</td><td>開封や解凍の手順と一緒に話す</td></tr><tr><td>製造者・販売者</td><td>表示の責任者の欄を撮る</td><td>問い合わせ先を書く</td><td>話す人の立場（販売者か紹介者か）を言う</td></tr></tbody></table></div><p class="cap">食品表示の項目を、ラベル・ページ・動画のどこで見せるかの割り振り（LEAM作成）</p><h2 id="s2"><span class="no en">02</span>食品市場は約17億円。表示は画面越しにも見せる</h2><p>当社集計では、TikTok Shopの食品・ドリンクの売上は、2026年11月30日時点の直近30日（11月1日〜11月30日）で約17億円でした。冷凍の魚介や肉を含む生鮮・冷凍食品は、同じ時点で約8億円です。11月は年末に向けたセールが重なりやすい月なので、出荷が重なる時期の数字として読んでください。</p><p>TikTok Shopの商品は、動画、ライブ、商品カード（検索やショップの一覧から開く商品ページ）の3つの入口から買われます。食品の場合、購入の決め手になりやすいのは、出演者が商品を手に持ち、切ったり温めたりして見せる場面です。視聴者はページを開く前に画面の中で量や中身を確かめているため、ラベルの写真をページに置くだけでなく、画面越しに表示を見せる段取りまで用意しておきます。</p><p>販促期間や年末のギフトの時期は、注文が増えるほど出荷前の点検を省きたくなります。温度と期限の確認表は販売の山が来る前に作り、冷凍便の集荷の枠、保冷の資材の在庫、期限の近いロットから出す順番まで決めておきます。ライブで一度に注文が入ると発送が数日に分かれ、後から届く人ほど期限の残りが短くなるためです。</p><h2 id="s3"><span class="no en">03</span>冷凍・訳あり・ギフト・セット。商品の形で増える表示の確認</h2><p>食品・ドリンクの売れ筋を商品名で見ていくと、「冷凍」「ギフト」「大容量・業務用」「訳あり」「期間限定」「セット・まとめ売り」といった商品の形を書いた商品が並びます。1つの商品が「冷凍の訳あり」「ギフト向けのセット」のように複数の形を兼ねることも珍しくありません。形を商品名に入れるなら、その形で増える表示もページに用意します。</p><p>形が違えば、ラベルに加えてページで説明する事柄も変わります。冷凍品なら保存温度と解凍の手順、訳あり品なら何が訳ありなのか、ギフトなら贈り先で読まれる情報、大容量なら開けた後の保存です。自社の商品のうち売上の大きい形から順に、下の表で点検します。</p><p>セット・まとめ売りは、商品名に入れれば売れる形ではありません。中身ごとにラベルを確かめ、期限の短い中身に合わせて出荷の基準を決める手間がかかります。食べ比べができる、贈り物にそのまま使える、1回の送料でまとめて届くなど、組み合わせる理由がページで伝わるかを確かめ、手間に見合うかを商品ごとに計算してから作ります。</p><div class="tw"><table><thead><tr><th>商品の形</th><th>ページに足す説明</th><th>動画・ライブで見せること</th></tr></thead><tbody><tr><td>冷凍</td><td>保存温度、加熱して食べるかどうか、解凍の方法、ラベルにある再冷凍の注意</td><td>届いた状態と、解凍した後の量</td></tr><tr><td>訳あり</td><td>何が訳ありか（形の不揃い・割れ・切れ端など）、期限が理由かどうか</td><td>不揃いの程度を、良い面だけでなく見せる</td></tr><tr><td>ギフト</td><td>贈り先が読む特定原材料・期限・保存方法が箱の外から分かるか</td><td>包装を開けずに表示が見える位置</td></tr><tr><td>大容量・業務用</td><td>開封後の保存方法、小分けして冷凍する場合の扱い</td><td>1回に使う量と、残りのしまい方</td></tr><tr><td>値引き・期間限定</td><td>比べる価格の根拠と、期間の終わり</td><td>値引き前の価格を口頭で強調しない</td></tr><tr><td>セット</td><td>中身ごとの名称・特定原材料・期限</td><td>中身を1つずつラベルと一緒に映す</td></tr></tbody></table></div><p class="cap">商品の形ごとに、ページと動画で足す説明（LEAM作成）</p><h2 id="s4"><span class="no en">04</span>賞味期限は「発送時に何日残すか」を先に決める</h2><p>期限表示には、品質の劣化が早い食品につく消費期限と、おいしく食べられる期限を示す賞味期限があります。期限は、表示に責任を持つ事業者が科学的・合理的な根拠をもって設定するものと消費者庁が示しています。売る側が決めるのは、在庫を出荷するときに期限まで何日残っていれば送るか、という出荷の基準です。</p><p>TikTok Shopの日本向けの案内も、残りの保存期限が妥当であることの確認を販売者に求め、生鮮品は商品説明に賞味期限を明記するよう書いています（2026年11月26日確認）。ページには「発送時点で賞味期限まで◯日以上」のように、在庫が入れ替わっても変わらない基準を書きます。生鮮品は、この基準に加えて賞味期限そのものを商品説明に書きます。具体的な日付を書く場合は、ロットが替わった日にページも書き直します。</p><p>訳あり品の中には、期限が近いことを理由に値下げした商品もあります。その場合は、理由が期限であることと発送時に残る日数をページの上のほうに書きます。動画で「まだまだもつ」と言うと受け取った人の期待と印字がずれるため、言葉ではなく印字の位置を映して確かめてもらいます。</p><h2 id="s5"><span class="no en">05</span>アレルゲン表示は2026年4月のカシューナッツ追加を反映する</h2><p>容器包装された加工食品には、特定原材料を含む旨の表示が義務づけられています。消費者庁の案内によると、2023年3月にくるみ、2026年4月1日にカシューナッツが特定原材料に加わりました（2026年11月26日確認）。カシューナッツの追加には2年間の経過措置期間があり、その間は旧表示と新しい表示の在庫が混ざることがあります。ナッツを使う菓子やミックスナッツは、ラベルの切り替え時期と在庫のロットがずれやすいため、ページの文字と画像が、実際に出荷する在庫のラベルと合っているかを確かめます。</p><p>商品ページでは、特定原材料を本文の中に散らさず、一行にまとめて書きます。「アレルギーの方も安心」のような言い方は表示の範囲を超えた約束になるため使いません。同じ工場で扱う原材料の注意書きがラベルにあれば、その文をそのまま写します。</p><p>セットや詰め合わせは、中身ごとにラベルが違います。チョコレートとナッツを組み合わせた商品なら、どの中身にどの特定原材料が入るかを分けて書きます。期間限定の企画に合わせて組み合わせを入れ替えると、ラベルとページの食い違いが起きやすくなります。中身を変えた日にページも直す担当を決めておきます。</p><h2 id="s6"><span class="no en">06</span>ライブで表示を見せる段取り：ラベルを映して読む</h2><p>冷凍の魚介や肉のように、量や身の状態を見せたい商品はライブで紹介されることもあり、その場合は配信中の言葉がそのまま表示として受け取られます。配信の前に、その日に紹介する商品のラベルを手元に並べ、出荷する在庫と同じロットか、期限の印字が台本の説明と合っているかを確かめておきます。</p><p>配信の台本には、商品を紹介する前にラベルを画面に近づけ、内容量・保存方法・特定原材料を読み上げる時間を入れます。視聴者から「卵は入っていますか」と聞かれたら、記憶で答えず、その場でラベルを映して読みます。答えられない質問は、商品ページの問い合わせ先へ案内します。</p><p>コメント欄の固定表示には、発送時に残す期限の日数と保存温度を書いておきます。配信の途中から見た人も同じ条件を読めるようにするためです。冷凍品は届いた後の置き場所まで話しておくと、冷凍庫の空きを確かめてから注文してもらえます。</p><h2 id="s7"><span class="no en">07</span>紹介するクリエイターに渡す表示メモ</h2><p>TikTok Shopの食品は、自社のアカウントだけでなく、商品を紹介するクリエイターの動画やライブからも売れます。売れる商品ほど紹介する人が増え、自社の担当者が知っている表示の事情を、会ったことのない紹介者まで同じように話せる状態を作らなければなりません。</p><p>紹介者は、届いたサンプルとページを見て話す内容を考えます。サンプルの箱に入れた案内、ページの文字、依頼の文面が少しずつ違うと、紹介者ごとに言うことがずれていきます。紹介する人が増えるほど、表示を言い間違える人が出る場面も増えるため、投稿の後にメモと違う言い方を見つけたら、本人に修正を頼む手順も決めておきます。</p><p>そこで紹介者には、コピーして使える表示メモを渡します。広告であることの表示も依頼に含めます。消費者庁はステルスマーケティングを景品表示法の違反となる表示として説明しており、依頼した投稿には、事業者の依頼による紹介だと分かる表示を入れてもらいます。</p><div class="tw"><table><thead><tr><th>メモの項目</th><th>書く内容の例</th><th>書かないこと</th></tr></thead><tbody><tr><td>内容量</td><td>ラベルどおりの内容量。氷の膜を含む総重量と混ぜない</td><td>「たっぷり」など量をぼかす言葉だけ</td></tr><tr><td>保存と解凍</td><td>冷凍庫での保存と、ラベルにある解凍の方法</td><td>常温に置いてよいかのような言い方</td></tr><tr><td>期限</td><td>発送時に賞味期限まで残す日数</td><td>「何か月ももつ」などの言い切り</td></tr><tr><td>特定原材料</td><td>ラベルにある品目をそのまま</td><td>「アレルギーでも大丈夫」</td></tr><tr><td>産地・原料</td><td>ラベルや仕入れの書類で確かめた産地</td><td>確かめていない「国産」の言い換え</td></tr><tr><td>広告の表示</td><td>依頼による紹介であることの表示</td><td>表示を説明欄の奥に隠す</td></tr></tbody></table></div><p class="cap">紹介者に渡す表示メモの例（LEAM作成）</p><h2 id="s8"><span class="no en">08</span>値引き・訳あり・産地の言葉は、根拠を残してから使う</h2><p>食品の売れ筋には、値引きや期間限定を書いた商品が少なくありません。消費者庁は、インターネット上の広告について、販売価格や送料などの取引条件を正確かつ明りょうに表示する必要があると示しています。「通常価格から半額」と書くなら、比べている通常価格が、同じ商品を最近の相当の期間にわたって実際に販売していた価格かを、記録で確かめてから使います。</p><p>訳ありも同じ考え方です。訳ありは食品の売れ筋によく見られる形ですが、理由のない訳ありは、何が劣るのかを購入者が想像で埋めるしかありません。形の不揃い、割れ、切れ端など理由を具体的に書き、品質や安全性に問題がある品を訳ありとして売らないことを社内の基準にします。</p><p>産地も根拠が要る言葉です。加工食品の原料原産地は表示の制度で決められており、ラベルに書かれた産地とページや動画での言い方を合わせます。産地を前面に出した映像を作る前に、仕入れの書類で産地を確かめ、原料が切り替わる時期を担当者が把握しておきます。</p><h2 id="s9"><span class="no en">09</span>価格と送料：送料込みの価格と内容量あたりの価格</h2><p>重さのある冷凍品や大容量の商品は、1回の注文の金額が高くなりやすい商品です。価格を決めるときは、商品の原価に、冷凍便の送料、保冷の資材、販売手数料、紹介するクリエイターに払う手数料を足し、1注文あたりに残る額を先に計算します。</p><p>送料を別に受け取るなら、その額を商品ページで分かるように示します。送料0円で売るなら、冷凍便の送料と保冷の資材は商品価格の中で回収することになります。内容量を増やして単価を上げるなら、1kgあたりの価格もページに書くと、量の違う商品と比べてもらいやすくなります。</p><p>価格まわりで間違いが起きやすいのは、内容量と総重量の書き分けです。冷凍の魚介は、氷の膜や容器を含む重さと中身の重さが違います。ラベルの内容量を価格の横に書き、総重量は補足に回します。</p><p>送料の負担を薄めたいときは、2袋・3袋のようなまとめ買いの単位を用意する方法があります。その場合も、1袋あたりの内容量と期限の基準は単品と同じ書き方でページに並べ、単品とまとめ買いのどちらを選んでも同じ情報が読めるようにします。</p><h2 id="s10"><span class="no en">10</span>出品前の点検表と、表示を見直すタイミング</h2><p>出品前の点検は、ラベルの写真、ページの文字、紹介者のメモ、ライブの台本の順に一枚にまとめます。写真を基準に文字を合わせ、文字を基準にメモと台本を合わせておけば、どこで食い違いが生まれたかを後から追えます。</p><p>見直しのきっかけは、ラベルの切り替え、ロットの入れ替え、セットの組み合わせ変更、制度の改正の4つです。カシューナッツの追加のように、制度の変更は在庫の切り替えより先に来ることがあります。切り替え前に撮った動画は、新しいラベルの在庫を出荷し始めた時点で差し替えるか、説明欄に注記を足します。</p><p>出品した後は、コメントと問い合わせのうち表示に関わる質問を数えます。「何日もちますか」「何が入っていますか」が繰り返し届くなら、その答えがページの上のほうに無いという合図です。返品や再送の理由に「溶けていた」「期限が短かった」が出たら、配送の手配とページの記載を両方見直します。</p><div class="tw"><table><thead><tr><th>段階</th><th>確かめること</th><th>担当</th></tr></thead><tbody><tr><td>出品の承認</td><td>事前承認の書類、冷凍・冷蔵品の梱包方法の例、営業許可がそろっている</td><td>商品担当</td></tr><tr><td>ラベル</td><td>全面の写真がそろい、印字が読める</td><td>商品担当</td></tr><tr><td>ページ</td><td>名称・内容量・保存方法・期限の基準・特定原材料が写真と一致する</td><td>撮影者とは別の人</td></tr><tr><td>形ごとの説明</td><td>冷凍・訳あり・ギフト・セットの追加説明がある</td><td>商品担当</td></tr><tr><td>価格</td><td>比べる価格の記録と、内容量あたりの価格がある</td><td>販売担当</td></tr><tr><td>紹介者</td><td>表示メモと広告の表示の依頼が届いている</td><td>起用担当</td></tr><tr><td>ライブ</td><td>ラベルを読む時間と固定コメントが台本にある</td><td>配信担当</td></tr></tbody></table></div><p class="cap">食品の出品前の点検表（LEAM作成）</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopで食品を売るとき、ラベルの写真は必要ですか？</summary><div class="a">日本向けの制限付き商品の案内では、食品・飲料・栄養補助食品の出品要件として、法令で求められる情報を含む商品ラベルの画像が挙げられています（2026年11月26日確認）。写真に加えて、名称・内容量・保存方法・期限の基準・特定原材料をページの文字にも書くと、読みやすく検索にもかかりやすくなります。</div></details><details><summary>冷凍食品の配送温度に目安はありますか？</summary><div class="a">同じ案内に、アイスクリームは常に-18°C以下、その他の冷凍品は常に-12°C以下、冷蔵品は0〜5°Cを保つという温度管理の目安があります。これはTikTok Shopの目安で、法令の基準とは別です。冷凍食品の規格基準が適用される商品は-15°C以下で保存すると定められているため、法令の基準、ラベルの保存温度、この目安のすべてを満たす温度で保管・配送します。冷蔵・冷凍配送に対応した配送業者を使い、届いた後の保存方法はラベルの記載に合わせてページに書きます。</div></details><details><summary>賞味期限が近い訳あり品は売れますか？</summary><div class="a">期限内の商品なら、訳ありの理由が期限であることと、発送時に残る日数をページに書いたうえで販売を検討できます。案内は残りの保存期限が妥当であることの確認を販売者に求めているため、何日残っていれば出荷するかの基準を先に決めます。</div></details><details><summary>アレルゲンの情報は商品ページのどこに書きますか？</summary><div class="a">特定原材料をページの上のほうに一行でまとめ、ラベルの一括表示の写真も載せます。2026年4月1日にカシューナッツが特定原材料に加わりました（2年間の経過措置期間があります）。ナッツを使う商品は、出荷する在庫のラベルとページが合っているかを確かめます。</div></details><details><summary>ライブ中に原材料を聞かれたらどう答えますか？</summary><div class="a">記憶で答えず、その場でラベルを画面に映して読み上げます。体質に合うかどうかの判断はせず、ラベルの記載と問い合わせ先を案内します。配信前に台本へラベルを読む時間を入れておくと、慌てずに答えられます。</div></details><details><summary>TikTok Shopの食品市場はどのくらいの規模ですか？</summary><div class="a">当社集計では、2026年11月30日時点の直近30日（11月1日〜11月30日）の食品・ドリンクの売上は約17億円でした。冷凍の魚介や肉を含む生鮮・冷凍食品は、同じ時点で約8億円です。11月の数字には、年末に向けたセールが重なりやすい時期が含まれます。</div></details></div><div class="ctabox"><div class="ct">食品ページの表示と、ライブで表示を見せる段取りを点検します</div><p>冷凍・訳あり・ギフトなど商品の形に合わせて、ラベルの写真、ページの文字、紹介者に渡す表示メモ、配信の台本をそろえます。表示の責任者と確かめる事項の整理から相談できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=food-labeling">食品ページの点検を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/" target="_blank" rel="noopener noreferrer">消費者庁：食品表示法等</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/" target="_blank" rel="noopener noreferrer">消費者庁：食物アレルギー表示に関する情報</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/expiration_date/" target="_blank" rel="noopener noreferrer">消費者庁：食品の期限表示に関する情報</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&amp;A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/other/category/assets/0000126767.pdf" target="_blank" rel="noopener noreferrer">消費者庁：食品別の規格基準（冷凍食品）</a>（2026年12月12日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_03.pdf" target="_blank" rel="noopener noreferrer">消費者庁：アレルゲンを含む食品に関する表示について（令和8年4月1日事務連絡）</a>（2026年12月12日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/" target="_blank" rel="noopener noreferrer">消費者庁：表示に関するQ&amp;A（二重価格表示）</a>（2026年12月12日確認）</li></ul><p class="src">市場の数字は、当社が毎営業日蓄積しているデータを当社で集計した値です。食品・ドリンク全体と、その中の生鮮・冷凍食品は、2026年11月30日時点の直近30日（11月1日〜11月30日）の売上です。金額は2桁に丸めています。当社が支援する店の売上も集計に含みます。制度と販売条件は2026年11月26日と12月12日に公式資料で確認しています。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/food/">食品・飲料のTikTok Shop｜試食・期限・温度帯の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">TikTok Shopの食品ページは、ラベルの写真から組み立てる</a></li><li><a href="#s2">食品市場は約17億円。表示は画面越しにも見せる</a></li><li><a href="#s3">冷凍・訳あり・ギフト・セット。商品の形で増える表示の確認</a></li><li><a href="#s4">賞味期限は「発送時に何日残すか」を先に決める</a></li><li><a href="#s5">アレルゲン表示は2026年4月のカシューナッツ追加を反映する</a></li><li><a href="#s6">ライブで表示を見せる段取り：ラベルを映して読む</a></li><li><a href="#s7">紹介するクリエイターに渡す表示メモ</a></li><li><a href="#s8">値引き・訳あり・産地の言葉は、根拠を残してから使う</a></li><li><a href="#s9">価格と送料：送料込みの価格と内容量あたりの価格</a></li><li><a href="#s10">出品前の点検表と、表示を見直すタイミング</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>食品の表示を相談</b><p>ラベル・ページ・ライブ台本のずれを点検します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=food-labeling">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopで食品を売るとき、ラベルの写真は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "日本向けの制限付き商品の案内では、食品・飲料・栄養補助食品の出品要件として、法令で求められる情報を含む商品ラベルの画像が挙げられています（2026年11月26日確認）。写真に加えて、名称・内容量・保存方法・期限の基準・特定原材料をページの文字にも書くと、読みやすく検索にもかかりやすくなります。"}}, {"@type": "Question", "name": "冷凍食品の配送温度に目安はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ案内に、アイスクリームは常に-18°C以下、その他の冷凍品は常に-12°C以下、冷蔵品は0〜5°Cを保つという温度管理の目安があります。これはTikTok Shopの目安で、法令の基準とは別です。冷凍食品の規格基準が適用される商品は-15°C以下で保存すると定められているため、法令の基準、ラベルの保存温度、この目安のすべてを満たす温度で保管・配送します。冷蔵・冷凍配送に対応した配送業者を使い、届いた後の保存方法はラベルの記載に合わせてページに書きます。"}}, {"@type": "Question", "name": "賞味期限が近い訳あり品は売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "期限内の商品なら、訳ありの理由が期限であることと、発送時に残る日数をページに書いたうえで販売を検討できます。案内は残りの保存期限が妥当であることの確認を販売者に求めているため、何日残っていれば出荷するかの基準を先に決めます。"}}, {"@type": "Question", "name": "アレルゲンの情報は商品ページのどこに書きますか？", "acceptedAnswer": {"@type": "Answer", "text": "特定原材料をページの上のほうに一行でまとめ、ラベルの一括表示の写真も載せます。2026年4月1日にカシューナッツが特定原材料に加わりました（2年間の経過措置期間があります）。ナッツを使う商品は、出荷する在庫のラベルとページが合っているかを確かめます。"}}, {"@type": "Question", "name": "ライブ中に原材料を聞かれたらどう答えますか？", "acceptedAnswer": {"@type": "Answer", "text": "記憶で答えず、その場でラベルを画面に映して読み上げます。体質に合うかどうかの判断はせず、ラベルの記載と問い合わせ先を案内します。配信前に台本へラベルを読む時間を入れておくと、慌てずに答えられます。"}}, {"@type": "Question", "name": "TikTok Shopの食品市場はどのくらいの規模ですか？", "acceptedAnswer": {"@type": "Answer", "text": "当社集計では、2026年11月30日時点の直近30日（11月1日〜11月30日）の食品・ドリンクの売上は約17億円でした。冷凍の魚介や肉を含む生鮮・冷凍食品は、同じ時点で約8億円です。11月の数字には、年末に向けたセールが重なりやすい時期が含まれます。"}}]}</script>
+</body>
+</html>

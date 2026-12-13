@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ヘアアイロンをTikTok Shopで売る｜髪の長さ別の撮り方と起用</title>
+<meta name="description" content="ヘアアイロンのTikTok Shop販売を解説。美容家電は2026年11月30日時点の直近30日で約8億円（当社集計）。売れ筋の3つの形、髪の長さ別の撮り方、起用、PSEと効果の言い方まで。">
+<link rel="canonical" href="https://leam.co.jp/column/hair-iron-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ヘアアイロンをTikTok Shopで売る｜髪の長さ別の撮り方と起用">
+<meta property="og:description" content="ヘアアイロンのTikTok Shop販売を解説。美容家電は2026年11月30日時点の直近30日で約8億円（当社集計）。売れ筋の3つの形、髪の長さ別の撮り方、起用、PSEと効果の言い方まで。">
+<meta property="og:url" content="https://leam.co.jp/column/hair-iron-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/hair-iron-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ヘアアイロンをTikTok Shopで売る｜髪の長さ別の撮り方と起用">
+<meta name="twitter:description" content="ヘアアイロンのTikTok Shop販売を解説。美容家電は2026年11月30日時点の直近30日で約8億円（当社集計）。売れ筋の3つの形、髪の長さ別の撮り方、起用、PSEと効果の言い方まで。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/hair-iron-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ヘアアイロンをTikTok Shopで売る｜髪の長さ別の撮り方と起用", "description": "ヘアアイロンのTikTok Shop販売を解説。美容家電は2026年11月30日時点の直近30日で約8億円（当社集計）。売れ筋の3つの形、髪の長さ別の撮り方、起用、PSEと効果の言い方まで。", "inLanguage": "ja", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/hair-iron-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/hair-iron-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/337CO0000000324", "name": "e-Gov法令検索：電気用品安全法施行令（別表第二）"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省：医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&amp;A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=3774052926097168&lang=ja-JP", "name": "TikTok Shop：製品安全規制の要件について"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop：ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/336AC0000000234", "name": "e-Gov法令検索：電気用品安全法"}, {"@type": "WebPage", "url": "https://www.tmiph.metro.tokyo.lg.jp/k_yakuji/i-sinsa/cosmetics/cos_yaku/", "name": "東京都健康安全研究センター：化粧品と医薬品医療機器等法について"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ヘアアイロンをTikTok Shopで売る｜髪の長さ別の撮り方と起用", "item": "https://leam.co.jp/column/hair-iron-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=hair-iron-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ヘアアイロンをTikTok Shopで売る｜髪の長さ別の撮り方と起用</p><span class="cat">美容</span><h1>ヘアアイロンをTikTok Shopで売る｜髪の長さ別の撮り方と起用</h1><div class="meta"><time class="upd" datetime="2026-12-13">更新日：2026年12月13日</time><time datetime="2026-12-13">公開日：2026年12月13日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="ヘアアイロン、巻いた髪、スマートフォンの動画のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="600" cy="540" rx="520" ry="38" fill="#ECEEF1"/><path d="M470 262c-14-14 14-28 0-42s14-28 0-42M545 262c-14-14 14-28 0-42s14-28 0-42M620 262c-14-14 14-28 0-42s14-28 0-42" fill="none" stroke="#FE2C55" stroke-width="6" stroke-linecap="round"/><path d="M150 340C96 360 96 450 150 470S250 500 300 490" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round"/><rect x="140" y="300" width="260" height="80" rx="40" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="390" y="310" width="300" height="60" rx="30" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><rect x="410" y="282" width="250" height="26" rx="13" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><circle cx="230" cy="340" r="16" fill="#FE2C55" stroke="#0B0C10" stroke-width="4"/><path d="M290 340H360" fill="none" stroke="#C9CBD0" stroke-width="9" stroke-linecap="round"/><path d="M790 150c64 0 64 64 0 64s-64 64 0 64 64 64 0 64-64 64 0 64" fill="none" stroke="#0B0C10" stroke-width="9" stroke-linecap="round"/><path d="M836 158c50 6 50 58 4 62M836 286c50 6 50 58 4 62" fill="none" stroke="#25F4EE" stroke-width="7" stroke-linecap="round"/><rect x="930" y="150" width="180" height="330" rx="26" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="950" y="186" width="140" height="250" rx="10" fill="#EFF1F4" stroke="#0B0C10" stroke-width="4"/><path d="M1000 276L1048 310L1000 344Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="4" stroke-linejoin="round"/><path d="M990 400H1052" fill="none" stroke="#C9CBD0" stroke-width="8" stroke-linecap="round"/><circle cx="108" cy="588" r="3" fill="#D8DADE"/><circle cx="230" cy="588" r="3" fill="#D8DADE"/><circle cx="352" cy="588" r="3" fill="#D8DADE"/><circle cx="474" cy="588" r="3" fill="#D8DADE"/><circle cx="596" cy="588" r="3" fill="#D8DADE"/><circle cx="718" cy="588" r="3" fill="#D8DADE"/><circle cx="840" cy="588" r="3" fill="#D8DADE"/><circle cx="962" cy="588" r="3" fill="#D8DADE"/><circle cx="1084" cy="588" r="3" fill="#D8DADE"/></svg><figcaption>ヘアアイロンは、巻く前の髪から仕上がりまでを切らずに見せる（LEAM作成）</figcaption></figure><p class="lead">ヘアアイロンは、巻く前と巻いた後の違いを短い動画で見せやすく、TikTok Shopの売り方と相性のよい商品です。当社集計では、ヘアアイロンを含む美容家電の売上は、2026年11月30日時点の直近30日で約8億円でした。巻き上がりは映像で伝わりやすい一方、髪の長さや量で仕上がりが変わり、熱と電気を扱う器具としての表示も要ります。撮る髪、起用する人、ページの表示を順に決めていきます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>売れ筋に並ぶヘアアイロンの3つの形と、それぞれの見せ方</li><li>ショート・ボブ・ミディアム・ロング別の撮り方と、起用する人の条件</li><li>PSEマーク・充電池・効果の言い方の確認</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">TikTok Shopで売れているヘアアイロンは3つの形</a></li><li><a href="#s2">美容市場の中のヘアアイロン：美容家電は約8億円</a></li><li><a href="#s3">動画で売る。巻く前と巻いた後を1本でつなぐ</a></li><li><a href="#s4">髪の長さ別の撮り方：ショート・ボブ・ミディアム・ロング</a></li><li><a href="#s5">温度とやけどの注意は、映像の中で言う</a></li><li><a href="#s6">PSEマークと充電池の表示を先に確かめる</a></li><li><a href="#s7">「髪質改善」「傷まない」をどう言うか</a></li><li><a href="#s8">起用する人の選び方：髪の条件と紹介料率</a></li><li><a href="#s9">採算の考え方：見本・保証・初期不良</a></li><li><a href="#s10">初回の進め方と、次に見る数字</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>TikTok Shopで売れているヘアアイロンは3つの形</h2><p>TikTok Shopの美容・パーソナルケアで売れ筋に並ぶヘアアイロンは、大きく3つの形に分かれます。ボタンを押すと髪を自動で巻き込むカールアイロン、トリートメント剤と組み合わせて使う超音波アイロン、ブラシの形をしたストレートアイロンです。</p><p>3つの形に共通するのは、使う前と使った後の違いを短い映像で見せられることです。どの形を選ぶかより先に、自社の商品で「どのくらいの時間で、どこまで変わるか」を1本の映像で示せるかを確かめます。</p><p>価格は形ごとに幅があります。超音波型のようにトリートメント剤と組み合わせる商品は、本体の価格に加えて、剤を買い足す費用まで含めて比べられます。ページには付属品と、使い続けるのに必要な消耗品を書き、本体だけで使えるかどうかを最初に分かるようにします。</p><div class="tw"><table><thead><tr><th>形</th><th>動画で見せる動作</th><th>聞かれやすい質問</th></tr></thead><tbody><tr><td>自動巻きのカールアイロン</td><td>毛束を差し込んでから巻き終わるまでを切らずに映す</td><td>髪が絡まないか、短い髪でも巻けるか</td></tr><tr><td>超音波アイロン</td><td>トリートメント剤の量と、なじませる手順</td><td>単体で使えるか、トリートメント剤の買い足しが要るか</td></tr><tr><td>ブラシ型ストレート</td><td>とかすだけで伸びる範囲と、根元の扱い</td><td>板状のアイロンとの違い、充電1回で使える時間</td></tr></tbody></table></div><p class="cap">ヘアアイロンの形ごとの見せ方と質問（LEAM作成）</p><h2 id="s2"><span class="no en">02</span>美容市場の中のヘアアイロン：美容家電は約8億円</h2><p>当社集計では、TikTok Shopの美容・パーソナルケアの売上は、2026年11月30日時点の直近30日（11月1日〜11月30日）で約27億円でした。ヘアアイロンを含む美容家電は、同じ時点で約8億円です。11月は年末に向けたセールが重なりやすい月です。年間を通じた平均の規模ではなく、セールの時期を含む30日の数字として読みます。</p><p>美容家電は、ヘアアイロンのほかにドライヤーや美顔器なども同じ売り場で比べられる区分です。新しく入る店は、すでに売れている店の商品と並べて比べられる前提で、髪の長さや使う場面の見せ方を決めます。</p><p>市場の数字は売り場の大きさを知るためのもので、自社の商品がどれだけ売れるかを示すものではありません。初回の在庫と見本の台数は、記事の最後で触れる初回の進め方のように小さく始め、届いた注文と問い合わせを見てから増やします。</p><h2 id="s3"><span class="no en">03</span>動画で売る。巻く前と巻いた後を1本でつなぐ</h2><p>ヘアアイロンは、仕上がりの変化が短い映像で伝わる商品です。売り方の中心は動画に置き、ライブは使い方の質問に答える場と位置づけると、2つの役割が重なりません。</p><p>動画の尺は、巻く動作を早送りせずに見せられる長さを優先します。音声では設定温度と巻いた時間を言葉で添え、画面の文字と合わせます。仕上がりは最後だけでなく、巻いた毛束と巻いていない毛束を並べた途中の場面でも見せると、変化の大きさが伝わります。</p><p>動画は、巻く前の髪、毛束を取る手元、巻き終わり、全体の仕上がりの4つを切らずにつなぎます。仕上がりだけを切り取った映像は、髪の長さや量が違う視聴者の参考になりません。冒頭で巻く前の髪を見せておくと、自分の髪に近いかどうかを見た人が判断できます。</p><p>ライブは、使い方の質問をその場で受けられる場です。視聴者に髪の長さを書き込んでもらい、近い長さの毛束で巻いて見せると、動画では答えきれない「自分の場合」に応えられます。加熱にかかる時間も早送りせずに見せられるため、動画で省いた待ち時間をライブで補えます。</p><h2 id="s4"><span class="no en">04</span>髪の長さ別の撮り方：ショート・ボブ・ミディアム・ロング</h2><p>ヘアアイロンの仕上がりは、髪の長さと量で大きく変わります。1人の出演者で全員に向けた映像を作るより、長さ別に分けて撮るほうが、視聴者は自分の髪に置き換えやすくなります。</p><p>ショートやボブは巻ける長さが短く、熱い部分が地肌や耳に近づきます。毛先だけに動きをつける使い方を見せ、手元を大きく映します。ミディアムとロングは取る毛束の太さで仕上がりが変わるため、同じ人が毛束の量を変えて2回巻くと違いが伝わります。</p><p>撮影の記録には、髪の長さ、普段使うスタイリング剤の有無、設定温度、巻いていた時間を残します。同じ条件で撮り直せるようにするためで、後から「こんなに巻けない」という問い合わせが来たときの確認にも使えます。</p><p>長さに加えて、くせ毛か直毛か、カラーやブリーチをしているかでも仕上がりは変わります。出演者の髪の状態を説明欄に一言書いておくと、条件の違う視聴者が期待しすぎるのを防げます。</p><div class="tw"><table><thead><tr><th>髪の長さ</th><th>撮る場面</th><th>映し方の注意</th><th>依頼前に確かめること</th></tr></thead><tbody><tr><td>ショート</td><td>毛先だけに動きをつける、えり足の扱い</td><td>耳や地肌に近い位置の熱の扱いを話す</td><td>巻ける長さが残っているか</td></tr><tr><td>ボブ</td><td>内巻きと外はねの2通り</td><td>片側を巻いた時点で左右を並べて見せる</td><td>毛量と、普段の乾かし方</td></tr><tr><td>ミディアム</td><td>毛束の量を変えて2回巻く</td><td>取る毛束の太さを手元で見せる</td><td>カラーやパーマの有無</td></tr><tr><td>ロング</td><td>巻き終わりと、時間をおいた後の様子</td><td>巻き終わるまでを早送りしない</td><td>撮影に使える時間と照明</td></tr></tbody></table></div><p class="cap">髪の長さ別の撮影設計（LEAM作成）</p><h2 id="s5"><span class="no en">05</span>温度とやけどの注意は、映像の中で言う</h2><p>熱で形を作る器具なので、安全の注意は説明欄に任せず映像の中で話します。設定温度は取扱説明書の範囲を画面に出し、「説明書どおりの温度で使っています」と言葉でも添えます。高い温度ほど早く巻ける、といった使い方は、説明書が認めていない限り勧めません。</p><p>撮影で気をつけるのは、熱い本体を置く場所と使い終わった後です。電源を切ってからスタンドに立てる、子どもの手が届かない場所にしまう、という手順まで映すと、安全に扱う人の映像として受け取られます。自動巻き型は髪を巻き込む構造なので、髪が絡んだときの止め方も一度見せておきます。</p><p>ライブでは、髪の傷みや肌の弱さについて個別の質問が届きます。体質に関わる判断はその場でせず、取扱説明書の注意事項と問い合わせ先を案内します。</p><h2 id="s6"><span class="no en">06</span>PSEマークと充電池の表示を先に確かめる</h2><p>コンセントにつなぐヘアアイロンは、電気用品安全法施行令の別表第二にある「電気髪ごて及びヘアカーラー」にあたり、PSEマークなどの表示が付いたものでなければ販売できません（同法第27条）。製造元や輸入元の届出と、本体のPSEマーク・事業者名の表示を確かめます。海外から仕入れて自社が輸入する場合は、自社が輸入事業者として届出や検査、表示の責任を負うかを、出品の前に整理します。充電式の機種は、内蔵の電池が同法の対象になるかも書類で確かめます。同じ別表第二にはリチウムイオン蓄電池も挙がっており、エネルギー密度などの条件に当たる電池であれば、PSEマークの表示が要ります。売れ筋には、コードレスのブラシ型もあります。</p><p>TikTok Shopの日本向けの製品安全の案内も、電気用品安全法の対象になる製品の例に、コンセントで使う美容ケア機器や美容機器を挙げています。対象の商品は、電気用品の製造・輸入の事業届出書の写しや、PSEマークが写った写真をそろえ、届出・検査・表示を済ませてから出品するよう求めています（2026年12月12日確認）。</p><p>対象であれば、本体や電池のPSEマークをページの写真に入れます。海外から仕入れる商品は、届いた現物のマークと書類の内容が合っているかまで見ます。確認が取れない商品は、撮影や紹介を始める前に販売を止めて判断します。</p><p>海外向けに作られた機種は、電圧の仕様も確かめます。日本の家庭のコンセントは100Vです。対応電圧の範囲を本体の表示と説明書で確かめ、100Vで使える仕様であることをページに書きます。変圧器を使う前提の商品は、紹介する人も使い方を間違えやすいため、初回の販売には選びません。</p><p>TikTok Shopの日本向け制限付き商品の案内では、美容・パーソナルケアはTikTok Shopの事前承認が要る制限付き商品に入っています（2026年12月12日確認）。法令で求められる情報を含むラベルの画像や、該当する場合は化粧品・医薬部外品の製造販売に関する許可の書類を求め、医療をうたう商品は掲載されない場合があるとも書いています。ヘアアイロン本体やセットのトリートメント剤がどの区分で扱われるかは、出品の画面と公式の案内で確かめます。化粧品のトリートメント剤を自社で輸入して国内の市場に出すなら、化粧品製造販売業の許可と品目ごとの届出が前提です。ほかの製造販売業者がすでに市場に出した化粧品を仕入れて売るだけなら、販売の許可は要りません。出品の段階で書類をそろえておけば、紹介が始まってから止まる事態を避けられます。</p><div class="tw"><table><thead><tr><th>確認すること</th><th>確かめる先</th><th>ページ・動画での見せ方</th></tr></thead><tbody><tr><td>電気用品安全法の対象か</td><td>製造元・輸入元の書類</td><td>対象ならPSEマークの写真を載せる</td></tr><tr><td>充電池（コードレス型）</td><td>電池の表示と書類</td><td>充電の方法と、持ち運ぶときの注意</td></tr><tr><td>設定温度</td><td>取扱説明書</td><td>温度を画面に出し、説明書どおりと言う</td></tr><tr><td>保証・初期不良</td><td>保証書と販売条件</td><td>保証の期間と交換の窓口を書く</td></tr><tr><td>付属のトリートメント剤</td><td>化粧品・医薬部外品の表示（成分・内容量・製造販売元）</td><td>認められた効能の範囲で話す</td></tr></tbody></table></div><p class="cap">ヘアアイロンの出品前に確かめる表示と安全の項目（LEAM作成）</p><h2 id="s7"><span class="no en">07</span>「髪質改善」「傷まない」をどう言うか</h2><p>ヘアアイロンの紹介で言葉が強くなりやすいのは、髪への効果です。消費者庁は、十分な根拠なく効果や性能があるかのように誤認させる表示をしてはいけないと示しています。「髪が傷まない」「使うほど髪がきれいになる」と言うなら、根拠となる試験の資料を手元に置き、資料が示す範囲を超えて話しません。</p><p>超音波型のように、トリートメント剤とセットで売る商品には別の注意が要ります。トリートメント剤は化粧品や医薬部外品にあたり、効能の言い方は医薬品医療機器等法の広告規制の対象です。同法は効能や効果についての虚偽・誇大な広告を禁じ、医師などが保証したと誤解されるおそれのある広告もこれに含めています。器具とトリートメント剤の役割を分けて説明し、化粧品や医薬部外品として認められる効能の範囲を製造販売元の資料で確かめてから台本に入れます。</p><p>見た目の変化を見せるときは、同じ人・同じ光・同じ角度で撮り、加工をかけません。照明やフィルターで艶を足すと、器具の性能を超えた印象を与えます。仕上がりの映像には設定温度と巻いた時間を画面に出しておくと、見た人が自分で再現できるかを判断できます。</p><h2 id="s8"><span class="no en">08</span>起用する人の選び方：髪の条件と紹介料率</h2><p>ヘアアイロンは、店の発信に加えて、クリエイターの紹介でも売ることができます。紹介料率は商品ごとに設定され、紹介する人は同じ美容家電の他の商品の率と比べて引き受けるかを決めます。率は、販売手数料や見本の費用を引いた後に残る額から逆算して決めます。</p><p>紹介する人を増やす前に、1人ひとりの映像で仕上がりが正しく伝わっているかを確かめます。人数を増やすほど、設定温度や効果の言い方を間違える人が出る場面も増えます。最初の数人の投稿を見て、依頼文で伝わっていなかった点を直してから広げます。</p><p>起用の基準は、フォロワー数より髪の条件です。依頼の前に、撮影日の髪の長さ、髪質、普段のスタイリングにかける時間を聞き、長さ別の企画に当てはめます。依頼文には、設定温度、巻く時間、言わない効果、広告であることの表示を入れます。依頼した投稿に広告であることを示さないと、消費者庁が説明するステルスマーケティングにあたり、景品表示法の不当表示として行政処分の対象になるおそれがあります。</p><p>美容師が紹介する場合は、施術の知識がある分、効果を言い切る言葉が出やすくなります。依頼文には、根拠のある範囲と言わない言葉を具体的に書き、撮影前に台本を一緒に読み合わせます。</p><div class="tw"><table><thead><tr><th>項目</th><th>確かめること</th><th>理由</th></tr></thead><tbody><tr><td>髪の長さ・髪質</td><td>撮影日の長さと、普段の手入れ</td><td>仕上がりを視聴者が再現できるか</td></tr><tr><td>撮影の明るさ</td><td>自然光か照明か</td><td>艶の見え方が光で変わる</td></tr><tr><td>紹介料率</td><td>同じ美容家電の他の商品の率</td><td>紹介する人が比べて引き受けるかを決める</td></tr><tr><td>実演の経験</td><td>熱い器具を顔の近くで扱った経験</td><td>やけどの注意を自然に話せるか</td></tr><tr><td>広告の表示</td><td>依頼による紹介と分かる表示</td><td>ステルスマーケティングの告示（景品表示法）</td></tr></tbody></table></div><p class="cap">ヘアアイロンの紹介を依頼する人の条件（LEAM作成）</p><h2 id="s9"><span class="no en">09</span>採算の考え方：見本・保証・初期不良</h2><p>ヘアアイロンの採算で食品や化粧品と違うのは、見本の扱いです。紹介する人に本体を1台ずつ送ると、使った電気製品は新品として売り直せません。見本の台数と費用は、売上から引く原価ではなく、企画の費用として別に置きます。</p><p>売れ筋の商品には、保証の期間や初期不良の交換を商品名に書いたものもあります。保証を書くなら、交換品の在庫、返送の送料、不良品の検品にかかる費用も計算に入れます。売れ筋の多くは送料0円と表示されており、購入者は送料込みの価格で比べています。</p><p>価格は、販売手数料と紹介料、見本、保証の費用を引いた残りで判断します。手数料の率は自社に適用される最新の条件で確かめ、記事の数字を固定の率として使いません。同じ形の売れ筋の商品と並べたとき、付属品・保証・使える時間の違いで価格の差を説明できるかも確かめます。</p><p>返品の扱いも先に確かめます。お客様の都合による返品は、TikTok Shopのキャンセルと返品のポリシーで、受け付ける期間と、衛生上の理由で開封後は受け付けない商品が決まっています。その商品の例にヘアアイロンは挙がっていないので、出品前にポリシーで扱いを確かめます。一度通電して髪に使った器具は未使用品として売り直せないため、使って戻ってきた在庫が出ることも費用に入れておきます。初期不良や破損による返品は、お客様の都合による返品と分けて扱われます。交換の窓口と送料の負担をページに書いておくと、受け取った人とのやり取りが短く済みます。</p><h2 id="s10"><span class="no en">10</span>初回の進め方と、次に見る数字</h2><p>初回は、形を1つ、髪の長さを2種類に絞って始めます。たとえば自動巻き型をボブとロングの2人で撮り、設定温度と構成をそろえます。条件をそろえておけば、どちらの長さの映像から注文が多く来たかを比べられます。</p><p>見る数字は、動画から商品ページへの移動、注文、そして使い方の問い合わせです。「短い髪でも巻けますか」が多く届くならショートの映像を足し、「絡まった」という声が出たら止め方の説明を前に出します。返品の理由に動作の不具合が出たら、販売を続ける前に検品の手順を見直します。</p><p>次の判断は、売上より先に、映像と届いた商品の印象が一致したかで行います。仕上がりへの期待が高すぎる映像で取れた注文は、問い合わせと返品になって後から費用に変わります。</p><p>11月は年末に向けたセールが重なりやすい月です。年末に向けて在庫と見本を増やす前に、自社の注文がセールの後も続いているかを確かめてから決めます。</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>ヘアアイロンはTikTok Shopで売れていますか？</summary><div class="a">当社集計では、ヘアアイロンを含む美容家電の売上は、2026年11月30日時点の直近30日（11月1日〜11月30日）で約8億円でした。美容・パーソナルケア全体は同じ時点で約27億円です。売れ筋には、自動巻きのカールアイロン、超音波アイロン、ブラシ型のストレートアイロンが並んでいます。</div></details><details><summary>ヘアアイロンは動画とライブのどちらで売るべきですか？</summary><div class="a">巻く前から仕上がりまでを切らずに見せる動画を先に作り、ライブは髪の長さや使い方の質問に答える場にすると役割を分けやすくなります。ライブでは、視聴者の髪に近い長さの毛束で巻いて見せると、動画では答えきれない「自分の場合」に応えられます。</div></details><details><summary>ヘアアイロンを売るのにPSEマークは必要ですか？</summary><div class="a">電気用品安全法の対象になる製品なら、PSEマークの表示が必要です。対象かどうかは製造元や輸入元の書類で確かめます。コードレス型の電池も、同じ施行令の別表第二にあるリチウムイオン蓄電池の条件に当たれば、PSEマークの表示が必要です。</div></details><details><summary>「髪が傷まない」と動画で言ってもいいですか？</summary><div class="a">根拠となる試験の資料がない効果は言いません。消費者庁は、十分な根拠なく効果や性能があるかのように誤認させる表示をしてはいけないと示しています。トリートメント剤とセットの商品は、化粧品や医薬部外品として言える範囲も確かめます。</div></details><details><summary>紹介を頼むクリエイターは何で選びますか？</summary><div class="a">フォロワー数より、撮影日の髪の長さと髪質、撮影の明るさで選びます。紹介料率は、同じ美容家電の他の商品と比べられる前提で決めます。依頼文には設定温度、巻く時間、言わない効果、広告であることの表示を入れます。</div></details><details><summary>ヘアアイロンの価格はどう決めればよいですか？</summary><div class="a">同じ形の売れ筋の商品と並べて比べられる前提で、付属品・保証・使える時間の違いで説明がつく価格にします。販売手数料、紹介料、見本の台数、保証と初期不良の対応の費用を引いた残りで判断し、購入者が送料込みの価格で比べている点も計算に入れます。</div></details></div><div class="ctabox"><div class="ct">ヘアアイロンの撮影企画と、表示の確認を一緒に組み立てます</div><p>髪の長さ別の撮影設計、起用する人の条件、PSEマークや効果の言い方の確認までを、商品の形に合わせて整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=hair-iron-tiktok-shop">ヘアアイロンの売り方を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://laws.e-gov.go.jp/law/337CO0000000324" target="_blank" rel="noopener noreferrer">e-Gov法令検索：電気用品安全法施行令（別表第二）</a>（2026年12月12日確認）</li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" target="_blank" rel="noopener noreferrer">厚生労働省：医薬品等の広告規制について</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&amp;A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年12月12日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=3774052926097168&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：製品安全規制の要件について</a>（2026年12月12日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：ユーザーのキャンセル及び返品に関するポリシー</a>（2026年12月12日確認）</li><li><a href="https://laws.e-gov.go.jp/law/336AC0000000234" target="_blank" rel="noopener noreferrer">e-Gov法令検索：電気用品安全法</a>（2026年12月12日確認）</li><li><a href="https://www.tmiph.metro.tokyo.lg.jp/k_yakuji/i-sinsa/cosmetics/cos_yaku/" target="_blank" rel="noopener noreferrer">東京都健康安全研究センター：化粧品と医薬品医療機器等法について</a>（2026年12月12日確認）</li></ul><p class="src">市場の数字は、TikTok Shopの販売データを当社が毎営業日蓄積し、当社で集計した値です。美容・パーソナルケア全体と、その中の美容家電は、2026年11月30日時点の直近30日（11月1日〜11月30日）の売上です。金額は2桁に丸めています。当社が支援する店の売上も集計に含みます。売れ筋のヘアアイロンの形と、送料・保証の表示は、同じ時点・同じ30日に美容の売上上位に入った商品を商品名で分類して確かめたもので、個別の商品名・店名は掲載していません。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">TikTok Shopで売れているヘアアイロンは3つの形</a></li><li><a href="#s2">美容市場の中のヘアアイロン：美容家電は約8億円</a></li><li><a href="#s3">動画で売る。巻く前と巻いた後を1本でつなぐ</a></li><li><a href="#s4">髪の長さ別の撮り方：ショート・ボブ・ミディアム・ロング</a></li><li><a href="#s5">温度とやけどの注意は、映像の中で言う</a></li><li><a href="#s6">PSEマークと充電池の表示を先に確かめる</a></li><li><a href="#s7">「髪質改善」「傷まない」をどう言うか</a></li><li><a href="#s8">起用する人の選び方：髪の条件と紹介料率</a></li><li><a href="#s9">採算の考え方：見本・保証・初期不良</a></li><li><a href="#s10">初回の進め方と、次に見る数字</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ヘアアイロンの販売を相談</b><p>長さ別の実演と起用の条件を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=hair-iron-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ヘアアイロンはTikTok Shopで売れていますか？", "acceptedAnswer": {"@type": "Answer", "text": "当社集計では、ヘアアイロンを含む美容家電の売上は、2026年11月30日時点の直近30日（11月1日〜11月30日）で約8億円でした。美容・パーソナルケア全体は同じ時点で約27億円です。売れ筋には、自動巻きのカールアイロン、超音波アイロン、ブラシ型のストレートアイロンが並んでいます。"}}, {"@type": "Question", "name": "ヘアアイロンは動画とライブのどちらで売るべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "巻く前から仕上がりまでを切らずに見せる動画を先に作り、ライブは髪の長さや使い方の質問に答える場にすると役割を分けやすくなります。ライブでは、視聴者の髪に近い長さの毛束で巻いて見せると、動画では答えきれない「自分の場合」に応えられます。"}}, {"@type": "Question", "name": "ヘアアイロンを売るのにPSEマークは必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "電気用品安全法の対象になる製品なら、PSEマークの表示が必要です。対象かどうかは製造元や輸入元の書類で確かめます。コードレス型の電池も、同じ施行令の別表第二にあるリチウムイオン蓄電池の条件に当たれば、PSEマークの表示が必要です。"}}, {"@type": "Question", "name": "「髪が傷まない」と動画で言ってもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "根拠となる試験の資料がない効果は言いません。消費者庁は、十分な根拠なく効果や性能があるかのように誤認させる表示をしてはいけないと示しています。トリートメント剤とセットの商品は、化粧品や医薬部外品として言える範囲も確かめます。"}}, {"@type": "Question", "name": "紹介を頼むクリエイターは何で選びますか？", "acceptedAnswer": {"@type": "Answer", "text": "フォロワー数より、撮影日の髪の長さと髪質、撮影の明るさで選びます。紹介料率は、同じ美容家電の他の商品と比べられる前提で決めます。依頼文には設定温度、巻く時間、言わない効果、広告であることの表示を入れます。"}}, {"@type": "Question", "name": "ヘアアイロンの価格はどう決めればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ形の売れ筋の商品と並べて比べられる前提で、付属品・保証・使える時間の違いで説明がつく価格にします。販売手数料、紹介料、見本の台数、保証と初期不良の対応の費用を引いた残りで判断し、購入者が送料込みの価格で比べている点も計算に入れます。"}}]}</script>
+</body>
+</html>
