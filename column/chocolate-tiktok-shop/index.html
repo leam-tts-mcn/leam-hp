@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>チョコレートはTikTok Shopで売れる？断面と温度管理の準備</title>
+<meta name="description" content="チョコレートをTikTok Shopで売る前に。2026年11月30日時点の食品・ドリンクの規模（当社集計）、断面と内容量の見せ方、溶けと温度帯、表示を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/chocolate-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="チョコレートはTikTok Shopで売れる？断面と温度管理の準備">
+<meta property="og:description" content="チョコレートをTikTok Shopで売る前に。2026年11月30日時点の食品・ドリンクの規模（当社集計）、断面と内容量の見せ方、溶けと温度帯、表示を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/chocolate-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/chocolate-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="チョコレートはTikTok Shopで売れる？断面と温度管理の準備">
+<meta name="twitter:description" content="チョコレートをTikTok Shopで売る前に。2026年11月30日時点の食品・ドリンクの規模（当社集計）、断面と内容量の見せ方、溶けと温度帯、表示を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/chocolate-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "チョコレートはTikTok Shopで売れる？断面と温度管理の準備", "description": "チョコレートをTikTok Shopで売る前に。2026年11月30日時点の食品・ドリンクの規模（当社集計）、断面と内容量の見せ方、溶けと温度帯、表示を整理します。", "inLanguage": "ja", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/chocolate-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/chocolate-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/", "name": "消費者庁：食品表示法等"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/", "name": "消費者庁：アレルギー表示について"}, {"@type": "WebPage", "url": "https://www.chocokoutori.org/cont3/13.html", "name": "全国チョコレート業公正取引協議会：チョコレート類の表示に関する公正競争規約及び施行規則"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/", "name": "消費者庁：景品表示法関係ガイドライン等（価格表示）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop：禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=6702407750371088&lang=ja-JP", "name": "TikTok Shop：TikTok Shipping のご紹介"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520118867728&lang=ja-JP", "name": "TikTok Shop：商品タイトル、説明、画像と動画"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "チョコレートはTikTok Shopで売れる？断面と温度管理の準備", "item": "https://leam.co.jp/column/chocolate-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=chocolate-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › チョコレートはTikTok Shopで売れる？断面と温度管理の準備</p><span class="cat">食品</span><h1>チョコレートはTikTok Shopで売れる？断面と温度管理の準備</h1><div class="meta"><time class="upd" datetime="2026-12-14">更新日：2026年12月14日</time><time datetime="2026-12-14">公開日：2026年12月14日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="割った板チョコと断面、粒のチョコレート、リボンを掛けた箱、温度計のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="140" y="196" width="330" height="220" rx="14" fill="#6B4433" stroke="#0B0C10" stroke-width="5"/><path d="M222 206V406" fill="none" stroke="#4A2E22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M304 206V406" fill="none" stroke="#4A2E22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M386 206V406" fill="none" stroke="#4A2E22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 306H460" fill="none" stroke="#4A2E22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M486 300L582 288L594 352L574 360L590 400L498 412L488 372L502 358Z" fill="#6B4433" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M498 358L574 360" fill="none" stroke="#D9A77B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="540" cy="470" r="30" fill="#6B4433" stroke="#0B0C10" stroke-width="5"/><path d="M526 462Q540 450 554 462" fill="none" stroke="#D9A77B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="610" cy="482" r="30" fill="#6B4433" stroke="#0B0C10" stroke-width="5"/><path d="M596 474Q610 462 624 474" fill="none" stroke="#D9A77B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="676" cy="466" r="30" fill="#6B4433" stroke="#0B0C10" stroke-width="5"/><path d="M662 458Q676 446 690 458" fill="none" stroke="#D9A77B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="740" y="250" width="220" height="250" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="836" y="250" width="28" height="250" fill="#FE2C55"/><rect x="740" y="346" width="220" height="28" fill="#FE2C55"/><path d="M850 250C810 198 776 226 812 252M850 250C890 198 924 226 888 252" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="1022" y="160" width="44" height="300" rx="22" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="1036" y="380" width="16" height="90" rx="8" fill="#25F4EE"/><circle cx="1044" cy="478" r="40" fill="#FE2C55" stroke="#0B0C10" stroke-width="5"/><path d="M1072 190H1092" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1072 230H1084" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1072 270H1092" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1072 310H1084" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1072 350H1092" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1072 390H1084" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>割った板チョコと粒、贈答の箱、温度計を並べ、断面と配送の条件を一緒に伝える（LEAM作成）</figcaption></figure><p class="lead">チョコレートは、断面や量を動画で見せやすい食品です。2026年11月30日時点・当社集計で、チョコレートが入る食品・ドリンクの直近30日の売上は<strong>約17億円</strong>でした。一方で、溶けや割れ、量の見せ方を誤ると、届いた後の不満につながる商品でもあります。本記事では、断面と1箱の中身の見せ方、温度帯と配送、表示、採算の準備を順に整理します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>食品・ドリンクの市場規模と、チョコレートを出す前に決めること</li><li>断面と1箱の中身を同じ動画で見せる撮影の組み立て</li><li>溶け・割れ・温度帯を含めた配送と採算の決め方</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">食品・ドリンクの市場規模</a></li><li><a href="#s2">上位のチョコの商品名</a></li><li><a href="#s3">始めやすい商品の形</a></li><li><a href="#s4">動画とライブの役割</a></li><li><a href="#s5">撮影指示のカット</a></li><li><a href="#s6">アレルゲンと名称の表示</a></li><li><a href="#s7">溶け・割れ・送料の採算</a></li><li><a href="#s8">紹介を頼むときの依頼書</a></li><li><a href="#s9">初回テストの進め方</a></li><li><a href="#s10">次に進むかの判断</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>食品・ドリンクは直近30日で約17億円、チョコはその中の1つの分類</h2><p>2026年11月30日時点・当社集計で、食品・ドリンクの直近30日（2026年11月1日〜11月30日）の売上は約17億円でした。カテゴリ全体の売上の合計です。11月は年末に向けたセールが重なりやすい月なので、セールの影響を含む数字として読みます。</p><p>この金額は、米、菓子、飲料、調味料などを含む食品・ドリンク全体の数字で、チョコレートだけの規模ではありません。自社の売上目標を、この金額に割合を掛けて作ることはしません。チョコレートを出すかどうかは、同じ形・同じ価格帯のチョコレートがどう売られているかで判断します。</p><p>当社が記録した2026年11月の食品・ドリンクの上位商品には、チョコレートも並んでいました（当社集計）。気温が下がり、溶けの心配が減る時期と重なりますが、当社の蓄積には前年の同じ時期の記録がないため、季節による動きかどうかは判断できません。</p><p>出品を考える会社にとって大事なのは、どんな形で売られているかです。次の章で、商品名に表れる特徴を見ます。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="チョコレートを出品する前に決める、形と量、温度帯と配送、表示、送料込みの価格" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="54" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">チョコを出す前に決める4つのこと</text><text x="32" y="90" font-family="sans-serif" font-size="20" fill="#4A4F57">割れと溶けを防ぐ準備が、売り方より先に来る</text><rect x="32" y="122" width="280" height="196" rx="12" fill="#FFFFFF" stroke="#C9CBD0" stroke-width="2"/><rect x="32" y="122" width="8" height="196" rx="4" fill="#C8243F"/><text x="56" y="164" font-family="sans-serif" font-size="22" font-weight="700" fill="#0B0C10">形と量</text><text x="56" y="202" font-family="sans-serif" font-size="18" fill="#4A4F57">板・粒・袋のどれか、</text><text x="56" y="228" font-family="sans-serif" font-size="18" fill="#4A4F57">1箱のg数と粒数を</text><text x="56" y="254" font-family="sans-serif" font-size="18" fill="#4A4F57">価格と並べる</text><rect x="328" y="122" width="280" height="196" rx="12" fill="#FFFFFF" stroke="#C9CBD0" stroke-width="2"/><rect x="328" y="122" width="8" height="196" rx="4" fill="#C8243F"/><text x="352" y="164" font-family="sans-serif" font-size="22" font-weight="700" fill="#0B0C10">温度帯と配送</text><text x="352" y="202" font-family="sans-serif" font-size="18" fill="#4A4F57">常温で送れるか、</text><text x="352" y="228" font-family="sans-serif" font-size="18" fill="#4A4F57">ポスト投函に</text><text x="352" y="254" font-family="sans-serif" font-size="18" fill="#4A4F57">収まるか</text><rect x="32" y="334" width="280" height="196" rx="12" fill="#FFFFFF" stroke="#C9CBD0" stroke-width="2"/><rect x="32" y="334" width="8" height="196" rx="4" fill="#C8243F"/><text x="56" y="376" font-family="sans-serif" font-size="22" font-weight="700" fill="#0B0C10">表示</text><text x="56" y="414" font-family="sans-serif" font-size="18" fill="#4A4F57">アレルゲンと</text><text x="56" y="440" font-family="sans-serif" font-size="18" fill="#4A4F57">名称をラベルと</text><text x="56" y="466" font-family="sans-serif" font-size="18" fill="#4A4F57">そろえる</text><rect x="328" y="334" width="280" height="196" rx="12" fill="#FFFFFF" stroke="#C9CBD0" stroke-width="2"/><rect x="328" y="334" width="8" height="196" rx="4" fill="#C8243F"/><text x="352" y="376" font-family="sans-serif" font-size="22" font-weight="700" fill="#0B0C10">送料込みの価格</text><text x="352" y="414" font-family="sans-serif" font-size="18" fill="#4A4F57">送料と紹介料を</text><text x="352" y="440" font-family="sans-serif" font-size="18" fill="#4A4F57">含めても利益が</text><text x="352" y="466" font-family="sans-serif" font-size="18" fill="#4A4F57">残るか</text></svg><figcaption>図1：チョコレートを出す前に決める4つのこと（LEAM作成）</figcaption></figure><h2 id="s2"><span class="no en">02</span>上位のチョコの名前に多いのは、量と届き方が分かる言葉</h2><p>2026年11月に食品・ドリンクの上位に入ったチョコレートの商品名には、「訳あり」「大容量」「個包装」「食べ比べ」「ポスト投函」といった、1箱・1袋の量と届き方が名前の段階で分かる語が並んでいました（当社集計）。高価な贈答用の箱より、自分用に試しやすい商品が目立ちました。</p><p>商品名に語を入れるなら、動画と商品ページで同じ内容を示せることが前提です。「大容量」なら1袋のg数、「食べ比べ」なら味の種類と1種類あたりの数を、画面とページで具体的に見せます。名前だけで量を大きく見せると、届いた後の不満になります。TikTok Shopの商品タイトルには、商品自体の説明ではない宣伝や販促の情報を入れられないため、「送料込み」「ポスト投函」のような送料や配送の条件は、価格と配送情報の欄や商品説明で伝えます。</p><p>入り数を増やすほど売れるとは限りません。まとめ売りにする前に、1箱で何人に配れるか、何日で食べ切るかが伝わるかを確かめます。</p><p>「訳あり」で売る場合は、何が訳ありなのかを具体的に書きます。割れ、形の不ぞろい、パッケージの傷、期限の近さでは、買い手の受け止め方が違います。自店の過去の価格と比べた値引きを示すなら、同じ商品をその価格で最近相当期間にわたって販売していたかを確かめます（景品表示法の価格表示の考え方）。</p><div class="tw"><table><thead><tr><th>商品名に見られた語</th><th>買い手に伝わること</th><th>動画・ページで見せること</th></tr></thead><tbody><tr><td>訳あり</td><td>割れや形の不ぞろいなど、訳ありの理由</td><td>何が訳ありかを最初の行と画面で示す</td></tr><tr><td>大容量</td><td>1袋のg数や粒数</td><td>スケールにのせたg数</td></tr><tr><td>個包装</td><td>分けて食べる・配る場面</td><td>1つずつの大きさと、配る場面</td></tr><tr><td>食べ比べ</td><td>味の種類と、1種類あたりの数</td><td>種類ごとの断面とアレルゲン</td></tr><tr><td>ポスト投函</td><td>不在でも受け取れる小さな包装</td><td>配送情報の欄で示し、届いた状態の梱包と割れの有無を見せる</td></tr><tr><td>送料込み</td><td>送料込みの支払額</td><td>商品名ではなく、価格と配送情報の欄で送料の扱いを示す</td></tr></tbody></table></div><p class="cap">チョコレートの商品名に使われる語と、動画・ページで見せること（LEAM作成）</p><h2 id="s3"><span class="no en">03</span>始めやすいのは、割っても量が分かる板・粒・個包装の商品</h2><p>板状と粒状では、一度に食べる量も包材も違います。板チョコは割った断面を見せやすい反面、1枚のg数と、何回に分けて食べるかを言わないと量が伝わりません。粒状のボンボンやトリュフは個数で数えられますが、1粒の大きさが映像だけでは分かりにくい商品です。</p><p>最初の1商品は、1箱の重量と粒数を価格と並べて言える物を選びます。「200g・約20枚」「36粒・4種類×9粒」のように、商品名と動画と商品ページで同じ数字を使えると、届いたときの思い違いを減らせます。</p><p>生クリームを使う生チョコや、フルーツやナッツを合わせた商品は、温度帯と賞味期限の条件が厳しくなります。冷蔵が必要な商品は配送の方法と費用が変わります。TikTok Shopは温度管理が必要な食品に、冷蔵・冷凍配送に対応した配送業者と、温度を保てる梱包を求めています。公式の配送サービス「TikTok Shipping」は冷蔵・冷凍品に対応していません。試験販売の最初は常温で送れる商品から始めると、確かめる項目を減らせます。</p><p>贈答向けの箱入りは季節の需要に合いますが、箱を開けた状態を見せないと中身の数が伝わりません。外箱、ふたを開けた状態、1粒を割った断面の3段階で見せられるかを、商品を選ぶ段階で確認します。</p><p>上位のチョコレートには、商品名で「ハイカカオ」をうたう物もありました。カカオ分の高さを売りにするなら、パッケージに書かれたカカオ分の数値をそのまま画面に出し、健康によいという話には結び付けません。苦みの感じ方は人によって違うため、甘い味の商品と並べて食べ比べる場面を作ると、選ぶ材料になります。</p><div class="tw"><table><thead><tr><th>商品の形</th><th>量の伝え方</th><th>先に決めること</th></tr></thead><tbody><tr><td>板チョコ</td><td>1枚のg数と、割った後の枚数</td><td>割れをどこまで訳ありとして扱うか</td></tr><tr><td>粒（ボンボン・トリュフ）</td><td>粒数と1粒の大きさ</td><td>個包装か、箱の仕切りか</td></tr><tr><td>割れチョコ・徳用袋</td><td>1袋のg数</td><td>形の不ぞろいの説明</td></tr><tr><td>生チョコ・ガナッシュ</td><td>個数と冷蔵での期限</td><td>冷蔵配送の費用</td></tr><tr><td>詰め合わせ・食べ比べ</td><td>種類×個数</td><td>種類ごとのアレルゲン</td></tr></tbody></table></div><p class="cap">チョコレートの形ごとの量の伝え方（LEAM作成）</p><h2 id="s4"><span class="no en">04</span>チョコは動画で断面と量を見せ、ライブは贈答の相談に使う</h2><p>割った断面や、袋から出した量は、短い動画で一目で伝わります。断面と量は動画だけで説明が完結しやすいので、まず動画から企画を始められます。</p><p>ライブは必須ではなく、役割を決めて使います。役立つのは贈答の相談です。「何人に配るなら何箱か」「渡す日まで何日もつか」「ナッツが入っていない味はどれか」といった質問に、味ごとの原材料表示と製造元の情報を手元に置いて答えられます。箱を開けて見ても原材料や製造時の混入の有無は分からないため、見た目では答えません。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="チョコレートの動画で見せることとライブで答えることの比較" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="54" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">チョコの動画とライブの役割</text><text x="32" y="90" font-family="sans-serif" font-size="20" fill="#4A4F57">動画で断面と量を見せ、ライブで贈答の相談を受ける</text><rect x="32" y="112" width="272" height="40" rx="8" fill="#C8243F"/><rect x="336" y="112" width="272" height="40" rx="8" fill="#4A4F57"/><text x="48" y="139" font-family="sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">動画で見せること</text><text x="352" y="139" font-family="sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">ライブで答えること</text><rect x="32" y="168" width="576" height="83" rx="10" fill="#FFFFFF" stroke="#C9CBD0" stroke-width="1.5"/><text x="48" y="194" font-family="sans-serif" font-size="17" font-weight="700" fill="#0B0C10">中身</text><text x="48" y="220" font-family="sans-serif" font-size="17" fill="#4A4F57">割った断面と</text><text x="48" y="242" font-family="sans-serif" font-size="17" fill="#4A4F57">1箱の粒数</text><text x="352" y="220" font-family="sans-serif" font-size="17" fill="#4A4F57">味の違いと</text><text x="352" y="242" font-family="sans-serif" font-size="17" fill="#4A4F57">おすすめの順番</text><rect x="32" y="261" width="576" height="83" rx="10" fill="#FFFFFF" stroke="#C9CBD0" stroke-width="1.5"/><text x="48" y="287" font-family="sans-serif" font-size="17" font-weight="700" fill="#0B0C10">量</text><text x="48" y="313" font-family="sans-serif" font-size="17" fill="#4A4F57">スケールのg数や</text><text x="48" y="335" font-family="sans-serif" font-size="17" fill="#4A4F57">並べた粒の数</text><text x="352" y="313" font-family="sans-serif" font-size="17" fill="#4A4F57">何人に配るなら</text><text x="352" y="335" font-family="sans-serif" font-size="17" fill="#4A4F57">何箱か</text><rect x="32" y="354" width="576" height="83" rx="10" fill="#FFFFFF" stroke="#C9CBD0" stroke-width="1.5"/><text x="48" y="380" font-family="sans-serif" font-size="17" font-weight="700" fill="#0B0C10">保存</text><text x="48" y="406" font-family="sans-serif" font-size="17" fill="#4A4F57">ラベルと同じ</text><text x="48" y="428" font-family="sans-serif" font-size="17" fill="#4A4F57">保存方法の言葉</text><text x="352" y="406" font-family="sans-serif" font-size="17" fill="#4A4F57">渡す日まで</text><text x="352" y="428" font-family="sans-serif" font-size="17" fill="#4A4F57">何日もつか</text><rect x="32" y="447" width="576" height="83" rx="10" fill="#FFFFFF" stroke="#C9CBD0" stroke-width="1.5"/><text x="48" y="473" font-family="sans-serif" font-size="17" font-weight="700" fill="#0B0C10">安全</text><text x="48" y="499" font-family="sans-serif" font-size="17" fill="#4A4F57">原材料と</text><text x="48" y="521" font-family="sans-serif" font-size="17" fill="#4A4F57">アレルゲンの表示</text><text x="352" y="499" font-family="sans-serif" font-size="17" fill="#4A4F57">ナッツが入って</text><text x="352" y="521" font-family="sans-serif" font-size="17" fill="#4A4F57">いない味はどれか</text></svg><figcaption>図2：チョコレートの動画とライブの役割（LEAM作成）</figcaption></figure><p>進める順番は、断面と量の動画を先に作り、ライブはその動画に来た質問を集めてから行います。コメント欄に来た質問は、そのままライブの台本の材料になります。ライブで答えた内容は、商品ページのよくある質問に移しておくと、ライブを見ていない人にも届きます。</p><h2 id="s5"><span class="no en">05</span>撮影指示は、断面・1箱の中身・保存の案内を1本に入れる</h2><p>撮影を頼むときは、断面だけを見せて量を隠す構成にならないよう、映す順番を決めて渡します。1本目の動画に入れたいのは、外箱、開けた中身の全体、1粒（1枚）を割った断面、手に持った大きさの4カットです。</p><p>断面は、室温が高いと表面が溶けて光り、本来の質感と違って見えます。撮影の前に冷蔵庫から出して室温に戻す時間をそろえ、照明の熱で溶けないよう短い時間で撮ります。冷やしすぎた状態で出すと表面に水滴がつき、白く変わる原因になります。</p><p>量は、キッチンスケールにのせたg数や、粒を並べた数で見せます。「たっぷり」「大容量」という言葉だけで済ませず、実際の数字を画面に出すと、商品ページとの照合もしやすくなります。</p><p>保存の案内は、届いた後の扱いとして1カット入れます。「直射日光と高温多湿を避けて保存」「夏は冷蔵庫で保存」など、ラベルに書かれた保存方法と同じ言葉を使います。暖房の効いた部屋に置いたままにしない、という冬の注意もここで伝えられます。</p><div class="tw"><table><thead><tr><th>カット</th><th>映すもの</th><th>避ける見せ方</th></tr></thead><tbody><tr><td>外箱</td><td>箱の大きさとラベル</td><td>ふたを開けずに終わり、粒数が伝わらない</td></tr><tr><td>中身の全体</td><td>仕切り・粒数・種類</td><td>一部だけを映して量を多く見せる</td></tr><tr><td>断面</td><td>割った面と中の具材</td><td>溶けて光った表面</td></tr><tr><td>大きさ</td><td>手や皿と並べた1粒</td><td>寄りの映像だけで大きさが分からない</td></tr><tr><td>保存の案内</td><td>ラベルの保存方法と同じ言葉</td><td>「常温で大丈夫」と言い切る</td></tr></tbody></table></div><p class="cap">チョコレートの撮影指示に入れるカット（LEAM作成）</p><h2 id="s6"><span class="no en">06</span>表示はアレルゲンと「チョコレート」の名称を現物で確かめる</h2><p>チョコレートは乳、小麦、大豆、卵、ナッツ類を使う商品が多く、アレルゲンの表示が購入の判断に直結します。食品表示法は、容器包装された加工食品に特定原材料の表示を義務付けています。消費者庁によると、2023年3月にくるみが、2026年4月1日にカシューナッツが特定原材料に追加されました。経過措置として、2028年3月31日までに製造・加工・輸入される一般用の加工食品は、改正前の表示でもよいとされています。ナッツ入りの商品は、ラベルと商品ページのアレルゲン欄が最新の基準に沿っているかを確認します。</p><p>「チョコレート」「準チョコレート」「チョコレート菓子」といった名称は、カカオ分などの基準で使い分けが定められています。業界の自主ルールである「チョコレート類の表示に関する公正競争規約」では、生地の組成と製品の構成から種類別名称を決めます。現物のラベルの名称を確かめ、商品ページや動画のテロップでも同じ名称を使い、言い換えて格上げしないようにします。</p><p>「訳あり」「期間限定価格」で売る場合は、景品表示法の価格表示の考え方を確認します。自店の通常価格と比べた割引を示すなら、同じ商品をその価格で最近相当期間にわたって販売していたかが問われます。訳ありの理由（割れ、形の不ぞろい、期限の近さ）は、商品ページの最初の行で伝えます。</p><p>「食べても太らない」「体にいい」など、根拠のない健康の言い方も避けます。事業者が表示内容の決定に関わった紹介動画は事業者の広告にあたるため、広告であることが視聴者に分かる表示を付けてもらいます（ステルスマーケティングの規制）。TikTok Shopは食品の出品に、法令で求められる表示がそろった商品ラベルの画像を求めており、商品によっては安全性などの書類の提出が必要な場合があります。残りの保存期限が妥当かも確認します。正規の包装を開けて小分けにし、再包装した商品は出品できません。最新の条件は、TikTok Shopの日本向けの案内で出品前に確かめます。</p><h2 id="s7"><span class="no en">07</span>採算は、溶けと割れのロスと温度帯の送料を先に入れる</h2><p>チョコレートの採算で見落としやすいのは、溶けと割れによるロスと、温度帯で変わる送料です。買い手は送料込みの支払額で比べます。送料を別に取るか価格に含めるかを先に決め、含めるなら送料を価格の中に入れて計算します。</p><p>価格を低めにして送料を含めるなら、ポスト投函で送れる大きさと重さに収まるかが、利益を残せるかの分かれ目です。箱の配送に切り替えると、送料だけで1箱の利益が消えることがあります。容量を決める段階で、梱包した後の厚さと重さを確かめておきます。</p><p>紹介料も大きな項目です。クリエイターの紹介を中心に売るなら、多くの注文に紹介料がかかる前提で、紹介料を払っても利益が残る価格にします。紹介料率を上げて紹介者を集める場合も、1箱で残す利益の下限を先に決めておきます。</p><p>冷蔵便を使う時期は、送料が上がるだけでなく、ポスト投函が使えなくなります。冷蔵で送るなら、冷蔵配送に対応した配送業者と、配送中も温度を保てる梱包を先に確保します（公式の配送サービス「TikTok Shipping」は冷蔵・冷凍品に対応していません）。春から秋にかけても販売を続けるなら、時期ごとに配送方法と価格を変えるのか、必要な温度を保てない時期は出荷を見送るのかを、先に決めておきます。</p><p>ポスト投函で送る配送の方法は、サービスごとに厚さと重さの上限が決まっています。割れを防ぐ緩衝材を入れても上限に収まるか、郵便受けの中で押されて割れないかは、梱包を試しに送って確かめます。収まらなければ箱の配送に切り替え、切り替え後の送料を入れて、販売価格と利益を計算し直します。</p><div class="tw"><table><thead><tr><th>費用の項目</th><th>チョコレートで起きること</th><th>先に決めること</th></tr></thead><tbody><tr><td>原価</td><td>カカオ・ナッツの仕入れ価格</td><td>1箱あたりの原価</td></tr><tr><td>包材</td><td>個包装・仕切り・緩衝材</td><td>割れを防ぐ包材の費用</td></tr><tr><td>送料</td><td>常温か冷蔵かで方法が変わる</td><td>ポスト投函で送れる大きさ</td></tr><tr><td>紹介料</td><td>紹介から買われた注文ごとにかかる</td><td>紹介料率と、1箱で残す利益の下限</td></tr><tr><td>ロス</td><td>溶け・割れによる再送と返金</td><td>再送する基準</td></tr><tr><td>季節</td><td>暑い時期は溶けを防ぐ温度管理が要る</td><td>販売を続ける時期</td></tr></tbody></table></div><p class="cap">チョコレートの採算表に入れる項目（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="チョコレートの送料込みの価格を決める4つの手順" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="54" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">送料込みの価格を決める手順</text><text x="32" y="90" font-family="sans-serif" font-size="20" fill="#4A4F57">梱包を試しに送ってから、価格を逆算する</text><circle cx="56" cy="150" r="20" fill="#C8243F"/><text x="56" y="157" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">1</text><text x="96" y="158" font-family="sans-serif" font-size="22" font-weight="700" fill="#0B0C10">梱包を試しに送る</text><text x="96" y="186" font-family="sans-serif" font-size="18" fill="#4A4F57">緩衝材を入れた状態で、</text><text x="96" y="210" font-family="sans-serif" font-size="18" fill="#4A4F57">厚さと重さを量り、割れを確かめる</text><path d="M56 174V230" fill="none" stroke="#C9CBD0" stroke-width="2"/><circle cx="56" cy="254" r="20" fill="#C8243F"/><text x="56" y="261" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">2</text><text x="96" y="262" font-family="sans-serif" font-size="22" font-weight="700" fill="#0B0C10">配送の方法を決める</text><text x="96" y="290" font-family="sans-serif" font-size="18" fill="#4A4F57">ポスト投函か箱か、</text><text x="96" y="314" font-family="sans-serif" font-size="18" fill="#4A4F57">常温か冷蔵かを時期ごとに決める</text><path d="M56 278V334" fill="none" stroke="#C9CBD0" stroke-width="2"/><circle cx="56" cy="358" r="20" fill="#C8243F"/><text x="56" y="365" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">3</text><text x="96" y="366" font-family="sans-serif" font-size="22" font-weight="700" fill="#0B0C10">1箱の費用を足す</text><text x="96" y="394" font-family="sans-serif" font-size="18" fill="#4A4F57">原価・包材・送料・紹介料・</text><text x="96" y="418" font-family="sans-serif" font-size="18" fill="#4A4F57">手数料を注文1件ごとに入れる</text><path d="M56 382V438" fill="none" stroke="#C9CBD0" stroke-width="2"/><circle cx="56" cy="462" r="20" fill="#C8243F"/><text x="56" y="469" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">4</text><text x="96" y="470" font-family="sans-serif" font-size="22" font-weight="700" fill="#0B0C10">価格を決める</text><text x="96" y="498" font-family="sans-serif" font-size="18" fill="#4A4F57">溶けと割れの再送を見込んで、</text><text x="96" y="522" font-family="sans-serif" font-size="18" fill="#4A4F57">利益の下限を下回らないか確かめる</text></svg><figcaption>図3：チョコレートの送料込みの価格を決める手順（LEAM作成）</figcaption></figure><h2 id="s8"><span class="no en">08</span>紹介を頼むときは、届いた状態から撮ってもらう</h2><p>チョコレートの紹介は、届いた箱を開けるところから撮ってもらうと、買い手が受け取る状態をそのまま伝えられます。サンプルは実際の注文と同じ梱包・同じ配送方法で送り、届いたときに割れや溶けがないかも確かめてもらいます。</p><p>依頼書には、1箱の重量と粒数、保存方法、アレルゲン、言わないこと（「太らない」「体にいい」など根拠のない健康の言い方）を書きます。贈答向けの商品なら、何人に配れるかの目安も入れておくと、動画の中で具体的な場面を作りやすくなります。</p><p>紹介を頼む人の数は、初回の結果を見て決めます。売れている商品に紹介する人が集まるという逆向きの関係もありうるので、紹介者を増やせば売上が伸びるとは限りません。まず数人の動画で、量と断面の見せ方が伝わる型を作ります。</p><p>投稿が増えたら、在庫と出荷の担当に投稿の予定を共有します。気温が高い日が続く予報なら、出荷を止めるか配送方法を変えるかを、誰が判断するかも決めておきます。</p><h2 id="s9"><span class="no en">09</span>初回テストは、常温で送れる1商品と2本の動画で始める</h2><p>最初の試験販売では、常温で送れる1商品に絞り、動画は「断面と中身」と「保存と届き方」の2本から始めます。ライブは、動画のコメントに質問がたまってから1回行います。</p><p>試験の期間は、2〜4週間ほどを見込みます。11月から2月は、冬の贈答とバレンタインの準備の時期にあたります。11月は年末に向けたセールが重なりやすいため、試験の結果を判断するときは催事の期間を分けて記録します。</p><p>記録するのは、商品ページを開いた数と注文数のほか、届いた後の問い合わせの中身です。「割れていた」「溶けていた」「思ったより少ない」の3つの声は、梱包、配送、撮影のどこを直すかに直接つながります。</p><p>バレンタイン向けに売るなら、1月中に試験を終え、在庫と配送の上限を決めておきます。注文が集中する時期に初めての配送方法を試すと、遅れや破損に対応しきれません。</p><div class="tw"><table><thead><tr><th>時期</th><th>やること</th><th>記録すること</th></tr></thead><tbody><tr><td>1週目</td><td>梱包の試し送り、表示の確認</td><td>届いた状態の写真</td></tr><tr><td>2週目</td><td>動画2本（断面と中身・保存と届き方）を公開</td><td>商品ページの閲覧数と注文数</td></tr><tr><td>3週目</td><td>コメントの質問を集めてライブ1回</td><td>質問の内容、贈答の相談</td></tr><tr><td>4週目</td><td>問い合わせと返金を整理する</td><td>割れ・溶け・量についての声</td></tr></tbody></table></div><p class="cap">チョコレートの初回テストの進め方（4週間の例）（LEAM作成）</p><h2 id="s10"><span class="no en">10</span>次に進むかは、届いた状態への声で決める</h2><p>試験の後は、注文数と一緒に、届いた状態への声を見ます。声が少ないだけで準備が足りたとは言えないため、注文数と、試し送りの結果や問い合わせの中身を合わせて見ます。割れや溶け、量の思い違いの声が出た場合は、紹介者を増やす前に、梱包と配送を直します。</p><p>次の一手は、味の種類を増やす、贈答用の箱を足す、ライブで贈答の相談を受けるの3つです。入り数を増やしても売れるとは限らないため、入り数を増やす前に、中身が分かる箱の種類を検討する順番が考えられます。</p><p>暑い時期の販売をどうするかも、この段階で決めます。冷蔵配送に切り替えるなら、対応する配送業者と梱包の確保と、費用と価格の見直しが必要で、止めるなら次の秋に向けた在庫の計画が要ります。</p><p>相談の際は、1箱の重量と粒数、原材料とアレルゲン、保存方法と期限、配送方法の候補、贈答の時期の予定をそろえると、撮影から配送までの準備を一度に組めます。</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>チョコレートはTikTok Shopで売れていますか？</summary><div class="a">2026年11月30日時点・当社集計で、チョコレートが入る食品・ドリンクの直近30日の売上は約17億円でした。チョコレートだけの規模ではなく、セールが重なりやすい11月の数字です。販売するなら、溶けと割れへの備えが前提です。</div></details><details><summary>夏でもチョコレートを販売できますか？</summary><div class="a">暑い時期は、商品の保存条件を配送中も保てる方法で送る必要があります。冷蔵で送るなら、冷蔵配送に対応した配送業者と梱包を先に確保します（公式の配送サービス「TikTok Shipping」は冷蔵・冷凍品に対応していません）。送料が上がり、ポスト投函も使えなくなるため、時期ごとに配送方法と価格を見直すか、必要な温度を保てない期間は出荷を見送ります。</div></details><details><summary>チョコレートは動画とライブのどちらで売るのが向いていますか？</summary><div class="a">断面と量は短い動画で伝わりやすく、贈答の相談はライブで受けると答えやすくなります。まず動画を作り、コメントに質問がたまってからライブを1回行う順番が組み立てやすい形です。</div></details><details><summary>チョコレートの価格はどう決めればよいですか？</summary><div class="a">送料込みの支払額で比べられる前提で、原価・包材・送料・紹介料・手数料・溶けや割れのロスを足して決めます。送料を含めて低めの価格にするなら、ポスト投函で送れる大きさと重さに収まるかを先に確かめます。</div></details><details><summary>チョコレートを「訳あり」で売るときの注意点は？</summary><div class="a">割れ、形の不ぞろい、期限の近さなど、何が訳ありかを商品ページの最初に書きます。自店の過去の価格と比べた割引を示す場合は、同じ商品をその価格で最近相当期間にわたって販売していたかを確認します。</div></details><details><summary>チョコレートのアレルゲン表示で気をつけることは？</summary><div class="a">乳・小麦・卵・ナッツ類を使う商品が多く、特定原材料の表示が必要です。2026年4月1日にカシューナッツが特定原材料に追加されました（2028年3月31日までに製造・加工・輸入される一般用の加工食品には経過措置があります）。ナッツ入りの商品はラベルと商品ページを最新の基準で確認し、質問には原材料表示と製造元の情報に沿って答えます。</div></details></div><div class="ctabox"><div class="ct">チョコレートの売り方を、断面の撮り方と配送の条件から相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。1箱の中身と保存方法をもとに、撮影するカット、配送方法、送料込みの価格を一緒に組み立てます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=chocolate-tiktok-shop">チョコレートの販売を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/" target="_blank" rel="noopener noreferrer">消費者庁：食品表示法等</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/" target="_blank" rel="noopener noreferrer">消費者庁：アレルギー表示について</a>（2026年12月14日確認）</li><li><a href="https://www.chocokoutori.org/cont3/13.html" target="_blank" rel="noopener noreferrer">全国チョコレート業公正取引協議会：チョコレート類の表示に関する公正競争規約及び施行規則</a>（2026年12月14日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/" target="_blank" rel="noopener noreferrer">消費者庁：景品表示法関係ガイドライン等（価格表示）</a>（2026年12月12日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年12月14日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：禁止商品と対象外商品</a>（2026年12月14日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=6702407750371088&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：TikTok Shipping のご紹介</a>（2026年12月14日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520118867728&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：商品タイトル、説明、画像と動画</a>（2026年12月14日確認）</li></ul><p class="src">食品・ドリンクの売上（約17億円）は、当社が毎営業日蓄積しているTikTok Shopの販売データを当社で集計したものです（2026年11月30日時点・直近30日〈2026年11月1日〜11月30日〉・当社集計・カテゴリ全体の売上の合計）。金額は丸めた規模で示しています。チョコレートの商品名の語は、2026年11月30日時点・直近30日に食品・ドリンクの売上上位に入った商品を当社が商品名で分け、目視で確かめた物です。個別の商品名・店名は掲載していません。集計には当社の支援先の売上も区別せずに含みます。表示の基準や出品条件は変わるため、最新の公式の案内を確認してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/food/">食品・飲料のTikTok Shop｜試食・期限・温度帯の準備</a></b><span>食品として売るときの期限・温度帯の準備を確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/food-creators/">食品の紹介を頼む｜TikTok Shopの試食動画と送り方</a></b><span>試食動画の頼み方とサンプルの送り方を確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/shipping-rules/">TikTok Shopの発送期限と遅延ペナルティ｜集荷待ちの数え方</a></b><span>発送期限と遅延の扱いを、配送方法を決める前に確認する</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">食品・ドリンクの市場規模</a></li><li><a href="#s2">上位のチョコの商品名</a></li><li><a href="#s3">始めやすい商品の形</a></li><li><a href="#s4">動画とライブの役割</a></li><li><a href="#s5">撮影指示のカット</a></li><li><a href="#s6">アレルゲンと名称の表示</a></li><li><a href="#s7">溶け・割れ・送料の採算</a></li><li><a href="#s8">紹介を頼むときの依頼書</a></li><li><a href="#s9">初回テストの進め方</a></li><li><a href="#s10">次に進むかの判断</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>チョコレートのTikTok Shop準備</b><p>断面と中身の見せ方、温度帯と配送の決め方を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=chocolate-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "チョコレートはTikTok Shopで売れていますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計で、チョコレートが入る食品・ドリンクの直近30日の売上は約17億円でした。チョコレートだけの規模ではなく、セールが重なりやすい11月の数字です。販売するなら、溶けと割れへの備えが前提です。"}}, {"@type": "Question", "name": "夏でもチョコレートを販売できますか？", "acceptedAnswer": {"@type": "Answer", "text": "暑い時期は、商品の保存条件を配送中も保てる方法で送る必要があります。冷蔵で送るなら、冷蔵配送に対応した配送業者と梱包を先に確保します（公式の配送サービス「TikTok Shipping」は冷蔵・冷凍品に対応していません）。送料が上がり、ポスト投函も使えなくなるため、時期ごとに配送方法と価格を見直すか、必要な温度を保てない期間は出荷を見送ります。"}}, {"@type": "Question", "name": "チョコレートは動画とライブのどちらで売るのが向いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "断面と量は短い動画で伝わりやすく、贈答の相談はライブで受けると答えやすくなります。まず動画を作り、コメントに質問がたまってからライブを1回行う順番が組み立てやすい形です。"}}, {"@type": "Question", "name": "チョコレートの価格はどう決めればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "送料込みの支払額で比べられる前提で、原価・包材・送料・紹介料・手数料・溶けや割れのロスを足して決めます。送料を含めて低めの価格にするなら、ポスト投函で送れる大きさと重さに収まるかを先に確かめます。"}}, {"@type": "Question", "name": "チョコレートを「訳あり」で売るときの注意点は？", "acceptedAnswer": {"@type": "Answer", "text": "割れ、形の不ぞろい、期限の近さなど、何が訳ありかを商品ページの最初に書きます。自店の過去の価格と比べた割引を示す場合は、同じ商品をその価格で最近相当期間にわたって販売していたかを確認します。"}}, {"@type": "Question", "name": "チョコレートのアレルゲン表示で気をつけることは？", "acceptedAnswer": {"@type": "Answer", "text": "乳・小麦・卵・ナッツ類を使う商品が多く、特定原材料の表示が必要です。2026年4月1日にカシューナッツが特定原材料に追加されました（2028年3月31日までに製造・加工・輸入される一般用の加工食品には経過措置があります）。ナッツ入りの商品はラベルと商品ページを最新の基準で確認し、質問には原材料表示と製造元の情報に沿って答えます。"}}]}</script>
+</body>
+</html>

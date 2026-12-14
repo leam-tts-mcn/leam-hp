@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ピックルボール用品はTikTok Shopで売れる？当社データで確認</title>
+<meta name="description" content="2026年11月30日時点の当社集計で、ピックルボールの用具はスポーツの売上上位に入っていません。競技の規格と初めての人への見せ方から、ペアセットで小さく試す準備を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/pickleball-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ピックルボール用品はTikTok Shopで売れる？当社データで確認">
+<meta property="og:description" content="2026年11月30日時点の当社集計で、ピックルボールの用具はスポーツの売上上位に入っていません。競技の規格と初めての人への見せ方から、ペアセットで小さく試す準備を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/pickleball-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/pickleball-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ピックルボール用品はTikTok Shopで売れる？当社データで確認">
+<meta name="twitter:description" content="2026年11月30日時点の当社集計で、ピックルボールの用具はスポーツの売上上位に入っていません。競技の規格と初めての人への見せ方から、ペアセットで小さく試す準備を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/pickleball-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ピックルボール用品はTikTok Shopで売れる？当社データで確認", "description": "2026年11月30日時点の当社集計で、ピックルボールの用具はスポーツの売上上位に入っていません。競技の規格と初めての人への見せ方から、ペアセットで小さく試す準備を整理します。", "inLanguage": "ja", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/pickleball-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/pickleball-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://japanpickleball.org/pickleball/", "name": "ピックルボールジャパン：ピックルボールとは"}, {"@type": "WebPage", "url": "https://japanpickleball.org/pickleball/court/", "name": "ピックルボールジャパン：コート（ボールとパドルの規格）"}, {"@type": "WebPage", "url": "https://japanpickleball.org/sponsor/manufacturer/", "name": "ピックルボールジャパン：公認メーカー"}, {"@type": "WebPage", "url": "https://equipment.usapickleball.org/", "name": "USA Pickleball：Approved Pickleball Equipment Database"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁：優良誤認とは"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/outline/outline_04.html", "name": "消費者庁：家庭用品品質表示法の対象範囲"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shop：販売手数料（日本）"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ピックルボール用品はTikTok Shopで売れる？当社データで確認", "item": "https://leam.co.jp/column/pickleball-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=pickleball-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ピックルボール用品はTikTok Shopで売れる？当社データで確認</p><span class="cat">スポーツ</span><h1>ピックルボール用品はTikTok Shopで売れる？当社データで確認</h1><div class="meta"><time class="upd" datetime="2026-12-14">更新日：2026年12月14日</time><time datetime="2026-12-14">公開日：2026年12月14日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="ピックルボールのネット、パドル2本、穴のあいたボールのイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="545" rx="520" ry="38" fill="#ECEEF1"/><path d="M120 520L300 380H900L1080 520" fill="none" stroke="#D8DADE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 380V520" fill="none" stroke="#D8DADE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="300" y="214" width="16" height="232" rx="6" fill="#0B0C10" stroke="#0B0C10" stroke-width="5"/><rect x="884" y="214" width="16" height="232" rx="6" fill="#0B0C10" stroke="#0B0C10" stroke-width="5"/><rect x="316" y="236" width="568" height="92" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M356 236V328M396 236V328M436 236V328M476 236V328M516 236V328M556 236V328M596 236V328M636 236V328M676 236V328M716 236V328M756 236V328M796 236V328M836 236V328" fill="none" stroke="#D8DADE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 266H884M316 297H884" fill="none" stroke="#D8DADE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="316" y="228" width="568" height="16" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><rect x="196" y="300" width="176" height="210" rx="74" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="260" y="500" width="48" height="92" rx="12" fill="#0B0C10" stroke="#0B0C10" stroke-width="5"/><rect x="828" y="300" width="176" height="210" rx="74" fill="#FE2C55" stroke="#0B0C10" stroke-width="5"/><rect x="892" y="500" width="48" height="92" rx="12" fill="#0B0C10" stroke="#0B0C10" stroke-width="5"/><circle cx="604" cy="430" r="50" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><circle cx="588" cy="410" r="7" fill="#0B0C10"/><circle cx="620" cy="410" r="7" fill="#0B0C10"/><circle cx="604" cy="432" r="7" fill="#0B0C10"/><circle cx="584" cy="452" r="7" fill="#0B0C10"/><circle cx="624" cy="452" r="7" fill="#0B0C10"/><circle cx="568" cy="432" r="7" fill="#0B0C10"/><circle cx="640" cy="432" r="7" fill="#0B0C10"/><path d="M690 400C720 370 750 360 780 368" fill="none" stroke="#D8DADE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>ピックルボール用品の販売準備を、用具の規格・セット構成・試験販売の順に整える（LEAM作成）</figcaption></figure><p class="lead">ピックルボールのパドルやボールをTikTok Shopで売れるか、という相談に、当社が毎営業日蓄積している販売データから答えます。2026年11月30日時点の直近30日の当社集計では、スポーツ・アウトドアの売上上位の商品に、ピックルボールの用具は入っていません。スポーツ・アウトドア全体の数字を借りて需要を語ることはできないため、競技を知らない人へのルールと用具の説明、少ない在庫での試験販売から始める進め方を整理します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>当社の集計で見えたピックルボール用品の現状と、スポーツ・アウトドアの売り場の規模</li><li>屋内用・屋外用のボールとパドルのペアセットを、初めての人に説明する手順</li><li>「公認」「プロ仕様」の表示の注意と、手数料10%で組む少量在庫の採算</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">ピックルボール用品を買う人が最初に迷うこと</a></li><li><a href="#s2">ピックルボール用品の市場規模｜売上上位にはまだ入っていない</a></li><li><a href="#s3">最初に扱うピックルボール用品｜ペアセットと屋内外のボール</a></li><li><a href="#s4">ピックルボールは動画とライブのどちらで見せるか</a></li><li><a href="#s5">ピックルボール用品の撮影指示｜屋内外とラリーの続き方</a></li><li><a href="#s6">ピックルボール用品の表示｜公認・プロ仕様と素材の書き方</a></li><li><a href="#s7">ピックルボール用品の採算｜手数料10%と少量の在庫</a></li><li><a href="#s8">ピックルボール用品の紹介依頼｜経験者と初心者を組み合わせる</a></li><li><a href="#s9">ピックルボール用品の初回テスト｜上位に商品がない段階の手順</a></li><li><a href="#s10">ピックルボール用品を続けるか決める基準</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>ピックルボール用品を買う人が最初に迷うこと</h2><p>この記事では、これから競技を始める人や、体験会に出たばかりの人を主な買い手として想定します。その人たちが迷うのは「パドルは何を選べばいいか」「屋内と屋外でボールは違うのか」「何人分そろえれば遊べるか」の三つです。競技の名前を聞いたことがあっても、道具の違いまではまだ知られていません。</p><p>国内の競技団体の説明では、ピックルボールはパドル（専用のラケット）で穴のあいたプラスチックのボールを打ち合う競技で、ダブルスが主流です。コートはバドミントンのダブルスと同じ6.1m×13.41mで、テニスコートの約3分の1の広さです。コートとネットが用意されていれば、2人分のパドルとボールで打ち合いを始められるため、ペアのセットは買い手の状況に合わせやすい形です。</p><p>ボールは屋内用と屋外用で専用の物が使われ、規格では直径7.29〜7.54cm、26〜40個の円形の穴と定められています。どちらのボールかを商品名と画像の両方で示さないと、体育館で使いたい人が屋外用を買う、といった選び間違いが起きます。</p><p>販売前の判断表には、想定する使う場所（体育館・屋外のコート・公園）、人数、経験の段階を書きます。商品の魅力を並べる前に、この三つに答える説明が商品ページにあるかを確かめます。</p><p>ダブルスが主流なので、4人で遊ぶ場面を想定するとパドルは4本要ります。2本のセットを2つ買うのか、4本のセットを用意するのかで、1注文の金額と箱の大きさが変わります。家族や職場の仲間で始める人に向けた4本のセットは、2本のセットと価格の帯を分けて設計できます。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="ピックルボールの用具と規格" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="56" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">ピックルボールの用具と規格</text><text x="32" y="96" font-family="sans-serif" font-size="24" fill="#5E6064">出典：ピックルボールジャパン</text><rect x="28" y="118" width="584" height="92" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="118" width="10" height="92" rx="5" fill="#25F4EE"/><text x="54" y="156" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">ボール</text><text x="54" y="192" font-family="sans-serif" font-size="24" fill="#5E6064">直径7.29〜7.54cm・穴26〜40個</text><rect x="28" y="224" width="584" height="92" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="224" width="10" height="92" rx="5" fill="#25F4EE"/><text x="54" y="262" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">屋内用・屋外用</text><text x="54" y="298" font-family="sans-serif" font-size="24" fill="#5E6064">穴の数と大きさで飛び方が変わる</text><rect x="28" y="330" width="584" height="92" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="330" width="10" height="92" rx="5" fill="#25F4EE"/><text x="54" y="368" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">コート</text><text x="54" y="404" font-family="sans-serif" font-size="24" fill="#5E6064">6.1m×13.41m（バドミントンと同じ）</text><rect x="28" y="436" width="584" height="92" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="28" y="436" width="10" height="92" rx="5" fill="#25F4EE"/><text x="54" y="474" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">ネットの高さ</text><text x="54" y="510" font-family="sans-serif" font-size="24" fill="#5E6064">サイド91cm・中央約86cm</text></svg><figcaption>図1：商品ページと動画で先に示す、ボール・コート・ネットの規格（競技団体の公開情報をもとにLEAM作成）</figcaption></figure><h2 id="s2"><span class="no en">02</span>ピックルボール用品の市場規模｜売上上位にはまだ入っていない</h2><p>まず親の区分の大きさから見ます。スポーツ・アウトドアで売上の大きい100店だけを足しても、2026年11月1日〜11月30日の30日間で約2.1億円ありました（2026年11月30日時点・当社集計）。101位以下の店を含めた区分の総額は、この値を上回ります。</p><p>その中に、ピックルボールの用具は見当たりません。2026年11月30日時点の直近30日の当社集計で、スポーツ・アウトドアの売上上位の商品を商品名で調べても、パドルやボールなど、ピックルボールの用具はありませんでした。</p><p>このため、スポーツ全体の売上を、ピックルボール用品の需要として読むことはできません。上位に入る商品がまだない段階では、売上の額より「競技を始める人が必要な物を一度で選べる形にできたか」を試験の目的に置きます。</p><p>TikTokでピックルボールの投稿を見る人が多くても、それがそのまま購入につながるとは限りません。上位の集計に映らない段階の需要は、自社の動画の視聴数と商品ページへの移動数、体験会での問い合わせなど、手元で取れる数字で確かめます。</p><div class="tw"><table><thead><tr><th>手元で取れる数字</th><th>取れる場所</th><th>読み方</th></tr></thead><tbody><tr><td>動画の視聴数と、最後まで見られた割合</td><td>自社の投稿の分析画面</td><td>競技そのものへの関心</td></tr><tr><td>商品ページへの移動数</td><td>自社の投稿とショップの分析画面</td><td>道具を買うことへの関心</td></tr><tr><td>体験会での問い合わせ</td><td>体験会・地域のクラブ</td><td>始める人が迷っている点</td></tr><tr><td>セットと単品の注文の比率</td><td>試験販売の注文</td><td>セットと単品のどちらが選ばれたか</td></tr></tbody></table></div><p class="cap">上位の集計に映らない段階で、需要を確かめる手元の数字（LEAM作成）</p><h2 id="s3"><span class="no en">03</span>最初に扱うピックルボール用品｜ペアセットと屋内外のボール</h2><p>最初の商品は、パドル2本とボールを組み合わせた初心者向けのセットが説明しやすい形です。値付けは、競技を始める人が気軽に試せる価格か、箱の大きさで変わる送料を引いても利益が残るか、の両方から考えます。</p><p>パドルは、表面と芯の素材、重さ、グリップの太さで選ばれます。競技団体の説明では、パドルは木製や複合素材製などがあり、卓球のラケットより一回り大きく、テニスのラケットより小ぶりな板状の道具です。単体で高価なパドルは経験者が素材と重さを比べて買う商品で、初めての人に向けた動画の入口にはなりにくい面があります。</p><p>ボールは屋内用・屋外用を分けて販売し、商品名の先頭にどちらかを書きます。ネットやコートのラインテープは、テニスコートや体育館のバドミントンコートを使って遊ぶ人向けの組み合わせとして検討できます。ネットの高さはサイドで91cm、中央で約86cmと定められているので、組み立て式のネットならこの高さに合わせられるかを仕様に書きます。</p><p>ピックルボールでセットを組む理由は値引きではなく、「これだけあれば2人で始められる」という、選ぶ手間を減らすことに置きます。</p><div class="tw"><table><thead><tr><th>商品</th><th>先に書く仕様</th><th>買い手の迷い</th></tr></thead><tbody><tr><td>パドル2本とボールのセット</td><td>素材・重さ・ボールの屋内外</td><td>何をそろえれば始められるか</td></tr><tr><td>ボール単品</td><td>屋内用か屋外用か・個数</td><td>体育館で使えるか</td></tr><tr><td>パドル単品</td><td>素材・重さ・グリップの太さ</td><td>自分の打ち方に合うか</td></tr><tr><td>ネット・ラインテープ</td><td>高さ・幅・組み立ての手順</td><td>どこなら遊べるか</td></tr></tbody></table></div><p class="cap">ピックルボール用品の商品ごとの説明項目（設計例）（LEAM作成）</p><h2 id="s4"><span class="no en">04</span>ピックルボールは動画とライブのどちらで見せるか</h2><p>スポーツ用品は、使う場面を短い動画で見せやすい商品です。ピックルボールのように競技そのものがまだ知られていない場合は、道具の説明の前に、遊んでいる様子を見せることが動画の役目になります。</p><p>ピックルボールの動画は、競技を知らない人が「自分にもできそう」と思える場面から始めます。腰より低い位置から下から上へ打つサーブ、穴あきのボールで球速が抑えられてラリーが続く様子、既存のテニスコートやバドミントンコートに専用のラインを引き直して転用できる手軽さは、どれも映像で伝えやすい要素です。</p><p>冒頭で競技名だけを出しても、知らない人には伝わりません。競技団体も、テニス・卓球・バドミントンの要素を組み合わせて生まれた競技と説明しています。「バドミントンのコートで遊べる、テニスに似た競技」のように、知っている競技に例えた一言を最初に置きます。</p><p>ライブは、体験会の様子を流しながら道具の質問に答える形が考えられます。視聴者の多くがルールを知らない前提で、「ボールの穴の数で何が変わるか」「体育館で屋外用を使ってよいか」といった質問に、仕様の範囲で答えます。</p><p>ライブは配信1回ごとに出演と準備の費用がかかります。ピックルボールのように視聴者がまだ少ない競技では、配信を始める前に動画でルールと道具の説明をそろえ、質問が繰り返し届くようになってから配信を検討する順番にします。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="初めての人に見せる動画の順番。知っている競技に例え、下から打つサーブ、ラリーが続く様子、2人で始められる道具、屋内用か屋外用かの順に見せる" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="32" y="116" width="576" height="73" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><circle cx="66" cy="152" r="18" fill="#FE2C55"/><rect x="32" y="201" width="576" height="73" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><circle cx="66" cy="237" r="18" fill="#25F4EE"/><rect x="32" y="286" width="576" height="73" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><circle cx="66" cy="322" r="18" fill="#25F4EE"/><rect x="32" y="370" width="576" height="73" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><circle cx="66" cy="407" r="18" fill="#25F4EE"/><rect x="32" y="455" width="576" height="73" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><circle cx="66" cy="492" r="18" fill="#25F4EE"/><text x="32" y="53" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">初めての人に見せる動画の順番</text><text x="32" y="88" font-family="sans-serif" font-size="19" fill="#5E6064">競技を知らない人が、自分にもできそうと思える順に</text><text x="66" y="159" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text><text x="100" y="147" font-family="sans-serif" font-size="21" font-weight="700" fill="#0B0C10">知っている競技に例える</text><text x="100" y="172" font-family="sans-serif" font-size="17" fill="#5E6064">「バドミントンのコートで遊べる」の一言</text><text x="66" y="244" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0B0C10">2</text><text x="100" y="232" font-family="sans-serif" font-size="21" font-weight="700" fill="#0B0C10">下から打つサーブ</text><text x="100" y="257" font-family="sans-serif" font-size="17" fill="#5E6064">腰より低い位置から振り上げる打ち方</text><text x="66" y="329" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0B0C10">3</text><text x="100" y="317" font-family="sans-serif" font-size="21" font-weight="700" fill="#0B0C10">ラリーが続く様子</text><text x="100" y="342" font-family="sans-serif" font-size="17" fill="#5E6064">初心者どうしで、何回続いたかを数える</text><text x="66" y="414" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0B0C10">4</text><text x="100" y="402" font-family="sans-serif" font-size="21" font-weight="700" fill="#0B0C10">2人で始められる道具</text><text x="100" y="427" font-family="sans-serif" font-size="17" fill="#5E6064">パドル2本とボールのセットの中身</text><text x="66" y="499" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0B0C10">5</text><text x="100" y="487" font-family="sans-serif" font-size="21" font-weight="700" fill="#0B0C10">屋内用か屋外用か</text><text x="100" y="512" font-family="sans-serif" font-size="17" fill="#5E6064">使う場所と、ボールの種類を最後に示す</text></svg><figcaption>図2：競技を知らない人に向けた、ピックルボールの動画の順番（LEAM作成）</figcaption></figure><h2 id="s5"><span class="no en">05</span>ピックルボール用品の撮影指示｜屋内外とラリーの続き方</h2><p>撮影指示の1行目には、撮る場所（体育館か屋外か）と、使うボールの種類を書きます。屋内で屋外用のボールを使った映像は、そのまま買い手の選び間違いにつながります。</p><p>実演の軸は、初めての2人がペアセットだけでラリーを続ける場面です。経験者どうしの速い打ち合いより、初心者どうしで何回続いたかを数える方が、買い手が自分の姿を重ねやすくなります。</p><p>パドルを比べる場面は、同じ人・同じボール・同じ場所で撮り、重さははかりで量った値を画面に出します。「公認」と書くのは、公認した団体と対象の型番を確かめられる場合に限ります。「プロ仕様」も、何がどう違うのかを具体的な仕様で示せる場合に限って使います。</p><p>撮り終えたら、商品ページで屋内用・屋外用の選択肢がすぐ分かるかを確かめます。動画で見せたセットと、ページで買えるセットの中身が同じかも点検します。</p><p>打球音も素材になります。屋外で撮るなら風の音が入りにくい時間帯を選び、体育館なら反響の少ない位置にマイクを置きます。音が聞き取れると、穴あきのボールとパドルで打ち合う競技の雰囲気が、ルールを知らない人にも伝わります。</p><div class="tw"><table><thead><tr><th>場面</th><th>撮るもの</th><th>書き添える条件</th></tr></thead><tbody><tr><td>準備</td><td>コートの広さとネットの高さ</td><td>体育館か屋外か</td></tr><tr><td>サーブ</td><td>腰より下から振り上げる打ち方</td><td>初めての人のフォーム</td></tr><tr><td>ラリー</td><td>初心者どうしの打ち合い</td><td>使ったボールの種類</td></tr><tr><td>比較</td><td>パドル2種の重さと打球音</td><td>同じ人・同じ場所で撮影</td></tr></tbody></table></div><p class="cap">ピックルボール用品の撮影指示の記入例（LEAM作成）</p><h2 id="s6"><span class="no en">06</span>ピックルボール用品の表示｜公認・プロ仕様と素材の書き方</h2><p>用具の性能をうたう表現は、景品表示法の優良誤認に注意します。「公認球」「公式」と書く場合は、公認・承認した団体と対象の型番を確かめます。規格への適合を伝えるなら、規格名と確かめた仕様を書き、規格に合うことと個別の製品が公認されていることを混同しません。「プロ仕様」も、何がどう違うのかを具体的な仕様で示せる場合に限って使います。米国の競技団体は承認済みの用具を検索できる一覧を公開しています。国内の競技団体は公認メーカーを募集している段階で、出品前に最新の案内を確かめます。</p><p>パドルの素材は表面と芯で違うことがあり、表面だけの素材を全体の素材のように書くと誤解を招きます。重さは個体差の幅を書き、何で量ったかの条件をそろえます。</p><p>ウェアなどの繊維製品を一緒に売る場合は、その品目が家庭用品品質表示法の対象品目に当たるかを確かめ、当たれば組成など、その品目に必要な表示をそろえます。用具と衣料では確かめる表示が違うため、セットにするときは別々に点検します。</p><p>体験会の講師やクリエイターに紹介をお願いするときは、依頼した投稿だと分かる「PR」などの表示を、動画を途中から見た人にも分かるように入れてもらいます。競技を広める活動と商品の紹介が混ざりやすいので、依頼した投稿かどうかを見る人が区別できるようにします。</p><h2 id="s7"><span class="no en">07</span>ピックルボール用品の採算｜手数料10%と少量の在庫</h2><p>スポーツ・アウトドアの販売手数料は、公式の手数料ページの表で10%です。最新の料率と計算方法はセラーセンターで確かめます。クリエイター経由の注文では、ここに紹介料が加わります。紹介料率は依頼ごとに決めるもので、仮に8%とすると、手数料と紹介料で売価の約2割を見込むことになります。</p><p>送料は、箱の大きさで変わります。パドルは長さがあり、ネットはかさばるため、セットの箱の大きさで送料の区分が変わります。梱包の寸法を決めてから値付けします。</p><p>架空の例で、パドル2本とボール4個のセットを4,980円・送料無料（割引・返金なし）でクリエイター経由で売り、紹介料率を仮に8%とすると、販売手数料10%で498円、紹介料で398円です。原価1,600円、送料と梱包800円を引くと、残りは1,684円になります。</p><p>上位に入った商品がない段階では、需要を確かめる前に大量の在庫を持たないことが採算の前提です。初回は数十セット単位で始め、パドルの種類や色を増やすのは売れ行きを見てからにします。</p><p>パドルの打球面の傷やボールのひび割れは、届いた時点の破損か、使った後の傷かで対応が分かれます。発送前に打球面とボールの写真を残し、届いた時に破損していた場合の、TikTok Shopの返品・返金のポリシー（受け取りから30日以内の申請など）に沿った申請の方法を商品ページで案内しておくと、交換の費用を見込みやすくなります。</p><div class="tw"><table><thead><tr><th>費目</th><th>架空の例（4,980円・送料無料）</th><th>自社で入れる値</th></tr></thead><tbody><tr><td>販売手数料</td><td>498円（10%）</td><td>公式表の料率</td></tr><tr><td>紹介料</td><td>398円（仮に8%）</td><td>依頼ごとの率</td></tr><tr><td>原価</td><td>1,600円</td><td>仕入れ値と検品</td></tr><tr><td>送料・梱包</td><td>800円</td><td>箱の寸法と契約している運賃</td></tr><tr><td>残り</td><td>1,684円</td><td>広告費・人件費を引く前の額</td></tr></tbody></table></div><p class="cap">ピックルボール用品1セットあたりの差し引き。手数料は公式表、紹介料率は仮の値、そのほかの金額は架空の値（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="破損の連絡に備える4つの手順。発送前に写真を残し、受付の期間と方法を書き、届いた時の破損か使った後の傷かを写真で見分け、交換か返金かを決めて費用を採算表に入れる" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="32" y="116" width="576" height="94" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><circle cx="66" cy="163" r="18" fill="#FE2C55"/><rect x="32" y="222" width="576" height="94" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><circle cx="66" cy="269" r="18" fill="#25F4EE"/><rect x="32" y="328" width="576" height="94" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><circle cx="66" cy="375" r="18" fill="#25F4EE"/><rect x="32" y="434" width="576" height="94" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><circle cx="66" cy="481" r="18" fill="#25F4EE"/><text x="32" y="53" font-family="sans-serif" font-size="30" font-weight="700" fill="#0B0C10">破損の連絡に備える4つの手順</text><text x="32" y="88" font-family="sans-serif" font-size="19" fill="#5E6064">パドルの打球面とボールのひび割れへの備え</text><text x="66" y="170" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text><text x="100" y="158" font-family="sans-serif" font-size="21" font-weight="700" fill="#0B0C10">発送前に写真を残す</text><text x="100" y="183" font-family="sans-serif" font-size="17" fill="#5E6064">打球面とボールを、箱に詰める前に撮る</text><text x="66" y="276" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0B0C10">2</text><text x="100" y="264" font-family="sans-serif" font-size="21" font-weight="700" fill="#0B0C10">受付の期間と方法を書く</text><text x="100" y="289" font-family="sans-serif" font-size="17" fill="#5E6064">届いた時の破損の連絡を、商品ページに</text><text x="66" y="382" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0B0C10">3</text><text x="100" y="370" font-family="sans-serif" font-size="21" font-weight="700" fill="#0B0C10">写真で見分ける</text><text x="100" y="395" font-family="sans-serif" font-size="17" fill="#5E6064">届いた時の破損か、使った後の傷か</text><text x="66" y="488" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0B0C10">4</text><text x="100" y="476" font-family="sans-serif" font-size="21" font-weight="700" fill="#0B0C10">交換か返金かを決める</text><text x="100" y="501" font-family="sans-serif" font-size="17" fill="#5E6064">その費用を、採算表に1件ごとに入れる</text></svg><figcaption>図3：パドルとボールの破損の連絡に備える手順（LEAM作成）</figcaption></figure><h2 id="s8"><span class="no en">08</span>ピックルボール用品の紹介依頼｜経験者と初心者を組み合わせる</h2><p>ピックルボールのように上位の商品がない競技では、売れ筋の紹介実績から依頼先を選ぶ方法が使えません。フォロワーの多さより、競技を実際に楽しんでいる人や、これから始めたいと発信している人を探します。</p><p>依頼先は、競技経験のある人と、体を動かす発信をしている初心者の組み合わせが考えられます。経験者はルールと道具の違いを正確に話せ、初心者は始める前の不安を視聴者と同じ目線で話せます。</p><p>依頼書には、使ったボールの種類、撮影場所、パドルの重さ、言ってよい性能の範囲を書きます。「公認」「プロ仕様」の言葉を使ってよいかは、根拠の資料と一緒に渡します。</p><p>体験会や地域のクラブと組む場合も、在庫と発送の担当を先に決めます。紹介された直後にセットが売り切れると、競技を始めるきっかけを逃した人の問い合わせだけが残ります。</p><h2 id="s9"><span class="no en">09</span>ピックルボール用品の初回テスト｜上位に商品がない段階の手順</h2><p>上位に商品がない段階のテストは、売れるかどうかより「誰が、どこで使うために買ったか」を集める場にします。購入者に使う場所（体育館・屋外）と経験の段階を聞ければ、次のセット構成が決まります。</p><p>1回目はペアセット1種と屋内外のボール単品で始め、セットとボール単品の注文の比率を記録します。ボール単品の注文が多ければ、すでに道具を持っている人が買い足している可能性があります。2回目に変える候補は、ボールの個数、パドルの重さ、価格の三つで、一度に一つだけを変えて1回目と比べます。</p><p>季節の動きも記録します。屋外で遊ぶ季節と体育館の季節で、売れるボールの種類が変わるかを、自社の注文で見ます。どちらのボールの問い合わせが多いかも、次に仕入れる量を決める材料になります。</p><p>見直しの判断は、在庫の残りと問い合わせの中身で行います。ルールの質問ばかりで注文に進まない場合は、商品を増やすより先に説明の動画を増やします。</p><div class="tw"><table><thead><tr><th>段階</th><th>やること</th><th>記録すること</th></tr></thead><tbody><tr><td>販売前</td><td>屋内外のボールの表記・セットの中身</td><td>仕様と画像の版</td></tr><tr><td>1回目</td><td>ペアセット1種とボール単品</td><td>セットと単品の注文の比率</td></tr><tr><td>2回目</td><td>変える項目を一つに絞る</td><td>使う場所・経験の段階</td></tr><tr><td>判断</td><td>続ける・直す・止める</td><td>1セット当たりの残りと残った在庫</td></tr></tbody></table></div><p class="cap">ピックルボール用品の試験販売の段取り（設計例）（LEAM作成）</p><h2 id="s10"><span class="no en">10</span>ピックルボール用品を続けるか決める基準</h2><p>続けるかは、1セットあたりの残り、購入者が使う場所、問い合わせの内容の三つで決めます。注文が少なくても、体育館で始めたい人からの問い合わせが続くなら、屋内用のセットに絞って続ける判断ができます。</p><p>当社の蓄積で上位に入っていないことは、需要がないことと同じではありません。上位の集計は売上の大きい商品だけを拾うため、小さな需要は映りません。今後、ピックルボールの用具が上位に入ったときは、その価格帯と売り方を確かめて自社の計画を見直します。</p><p>近いラケット競技の用具が売れ始めるか、冬の間に体育館向けの商品が動くかも、ピックルボール用品の値付けやセット構成を見直すときの比べる材料になります。</p><p>本記事の市場の数字は、TikTok Shopの販売データを当社が毎営業日蓄積して集計したもので、集計には当社の支援先の売上も区別せずに含みます。競技の規格は競技団体の公開情報によるため、大会や公式戦で使う用具は、最新のルールを各団体の案内で確かめてください。</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopにピックルボール用品の売れ筋はありますか？</summary><div class="a">2026年11月30日時点の直近30日の当社集計では、スポーツ・アウトドアの売上上位の商品に、ピックルボールの用具は入っていません。需要がないという意味ではなく、上位に入るほどの販売がまだ確認できない段階です。</div></details><details><summary>最初にどの商品から始めればよいですか？</summary><div class="a">パドル2本とボールのペアセットと、屋内用・屋外用のボール単品から始める構成が説明しやすい形です。在庫は数十セット単位で始め、パドルの種類や色は売れ行きを見てから増やします。</div></details><details><summary>屋内用と屋外用のボールは何が違いますか？</summary><div class="a">規格では直径7.29〜7.54cm、26〜40個の円形の穴と定められ、穴の数や大きさで飛び方が変わるため、屋内用と屋外用で専用のボールが使われます（競技団体の説明）。商品名の先頭にどちらかを書きます。</div></details><details><summary>ピックルボール用品は動画とライブのどちらが向きますか？</summary><div class="a">スポーツ用品は、使う場面を短い動画で見せやすい商品です。まず初心者どうしのラリーやコートの準備を動画で見せ、質問が多く集まってから体験会のライブを検討します。</div></details><details><summary>「公認」や「プロ仕様」と書いてよいですか？</summary><div class="a">「公認」は、公認・承認した団体と対象の型番を確かめられる場合に限ります。規格への適合を伝えるなら規格名と確かめた仕様を書き、「プロ仕様」も何がどう違うのかを具体的な仕様で示します。根拠を示せないまま性能を強く言うと、景品表示法が禁じる優良誤認の表示になり得ます。</div></details><details><summary>ピックルボール用品を売るときの手数料と紹介料は？</summary><div class="a">スポーツ・アウトドアの販売手数料は、公式の手数料ページの表で10%です（最新の料率はセラーセンターで確認）。紹介料率は依頼ごとに決まるため、率を変えて利益が残る範囲を先に計算します。箱の大きさで変わる送料も、値付けの前に確かめます。</div></details></div><div class="ctabox"><div class="ct">ピックルボール用品の販売準備を、セット構成と説明動画から整えます</div><p>LEAMはTikTok Shopの運用支援を行っています。競技を知らない人に向けた動画の撮影指示、屋内外のボールの表記、少ない在庫で組む採算表まで一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pickleball-tiktok-shop">ピックルボール用品を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://japanpickleball.org/pickleball/" target="_blank" rel="noopener noreferrer">ピックルボールジャパン：ピックルボールとは</a>（2026年11月26日確認）</li><li><a href="https://japanpickleball.org/pickleball/court/" target="_blank" rel="noopener noreferrer">ピックルボールジャパン：コート（ボールとパドルの規格）</a>（2026年11月26日確認）</li><li><a href="https://japanpickleball.org/sponsor/manufacturer/" target="_blank" rel="noopener noreferrer">ピックルボールジャパン：公認メーカー</a>（2026年11月26日確認）</li><li><a href="https://equipment.usapickleball.org/" target="_blank" rel="noopener noreferrer">USA Pickleball：Approved Pickleball Equipment Database</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" target="_blank" rel="noopener noreferrer">消費者庁：優良誤認とは</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/outline/outline_04.html" target="_blank" rel="noopener noreferrer">消費者庁：家庭用品品質表示法の対象範囲</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：販売手数料（日本）</a>（2026年11月26日確認）</li></ul><p class="src">市場の数字は、TikTok Shopの販売データを当社が毎営業日蓄積し、当社で集計したものです。スポーツ・アウトドアの約2.1億円は、区分全体の新しい集計がないため、2026年11月30日時点の直近30日（2026年11月1日〜11月30日）の売上上位100店の合計で、区分全体の売上はこれより大きくなります。ピックルボールの有無は、同じ時点のスポーツ・アウトドアの売上上位の商品を、商品名で調べた結果です。集計には当社の支援先の売上も区別せずに含みます。採算の金額は架空の例で、相場や実績ではありません。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/short-video-playbook/">TikTok Shopで売れるショート動画の作り方｜構成の型と改善の回し方</a></b><span>初めての人向けの動画の組み立てを確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/pricing-strategy/">TikTok Shopの価格設定戦略｜衝動買いされる値付けとセット設計</a></b><span>セットの値付けの考え方を確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>料率の一覧と計算の基準を確認する</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">ピックルボール用品を買う人が最初に迷うこと</a></li><li><a href="#s2">ピックルボール用品の市場規模｜売上上位にはまだ入っていない</a></li><li><a href="#s3">最初に扱うピックルボール用品｜ペアセットと屋内外のボール</a></li><li><a href="#s4">ピックルボールは動画とライブのどちらで見せるか</a></li><li><a href="#s5">ピックルボール用品の撮影指示｜屋内外とラリーの続き方</a></li><li><a href="#s6">ピックルボール用品の表示｜公認・プロ仕様と素材の書き方</a></li><li><a href="#s7">ピックルボール用品の採算｜手数料10%と少量の在庫</a></li><li><a href="#s8">ピックルボール用品の紹介依頼｜経験者と初心者を組み合わせる</a></li><li><a href="#s9">ピックルボール用品の初回テスト｜上位に商品がない段階の手順</a></li><li><a href="#s10">ピックルボール用品を続けるか決める基準</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ピックルボール用品の販売を相談</b><p>セット構成と表示から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pickleball-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopにピックルボール用品の売れ筋はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点の直近30日の当社集計では、スポーツ・アウトドアの売上上位の商品に、ピックルボールの用具は入っていません。需要がないという意味ではなく、上位に入るほどの販売がまだ確認できない段階です。"}}, {"@type": "Question", "name": "最初にどの商品から始めればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "パドル2本とボールのペアセットと、屋内用・屋外用のボール単品から始める構成が説明しやすい形です。在庫は数十セット単位で始め、パドルの種類や色は売れ行きを見てから増やします。"}}, {"@type": "Question", "name": "屋内用と屋外用のボールは何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "規格では直径7.29〜7.54cm、26〜40個の円形の穴と定められ、穴の数や大きさで飛び方が変わるため、屋内用と屋外用で専用のボールが使われます（競技団体の説明）。商品名の先頭にどちらかを書きます。"}}, {"@type": "Question", "name": "ピックルボール用品は動画とライブのどちらが向きますか？", "acceptedAnswer": {"@type": "Answer", "text": "スポーツ用品は、使う場面を短い動画で見せやすい商品です。まず初心者どうしのラリーやコートの準備を動画で見せ、質問が多く集まってから体験会のライブを検討します。"}}, {"@type": "Question", "name": "「公認」や「プロ仕様」と書いてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「公認」は、公認・承認した団体と対象の型番を確かめられる場合に限ります。規格への適合を伝えるなら規格名と確かめた仕様を書き、「プロ仕様」も何がどう違うのかを具体的な仕様で示します。根拠を示せないまま性能を強く言うと、景品表示法が禁じる優良誤認の表示になり得ます。"}}, {"@type": "Question", "name": "ピックルボール用品を売るときの手数料と紹介料は？", "acceptedAnswer": {"@type": "Answer", "text": "スポーツ・アウトドアの販売手数料は、公式の手数料ページの表で10%です（最新の料率はセラーセンターで確認）。紹介料率は依頼ごとに決まるため、率を変えて利益が残る範囲を先に計算します。箱の大きさで変わる送料も、値付けの前に確かめます。"}}]}</script>
+</body>
+</html>
