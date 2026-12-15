@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>【2026年12月版】TikTok Shopのカー用品・バイク用品市場</title>
+<meta name="description" content="TikTok Shopの車・バイク区分は2026年11月30日時点・当社集計で直近30日約10億円。上位には衣料も多く、カー用品の市場とは別です。売れ筋の形・売り方・出品条件を整理。">
+<link rel="canonical" href="https://leam.co.jp/column/tiktok-shop-automotive-market/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="【2026年12月版】TikTok Shopのカー用品・バイク用品市場">
+<meta property="og:description" content="TikTok Shopの車・バイク区分は2026年11月30日時点・当社集計で直近30日約10億円。上位には衣料も多く、カー用品の市場とは別です。売れ筋の形・売り方・出品条件を整理。">
+<meta property="og:url" content="https://leam.co.jp/column/tiktok-shop-automotive-market/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/tiktok-shop-automotive-market.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="【2026年12月版】TikTok Shopのカー用品・バイク用品市場">
+<meta name="twitter:description" content="TikTok Shopの車・バイク区分は2026年11月30日時点・当社集計で直近30日約10億円。上位には衣料も多く、カー用品の市場とは別です。売れ筋の形・売り方・出品条件を整理。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/tiktok-shop-automotive-market.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【2026年12月版】TikTok Shopのカー用品・バイク用品市場", "description": "TikTok Shopの車・バイク区分は2026年11月30日時点・当社集計で直近30日約10億円。上位には衣料も多く、カー用品の市場とは別です。売れ筋の形・売り方・出品条件を整理。", "inLanguage": "ja", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/tiktok-shop-automotive-market/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/tiktok-shop-automotive-market.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "制限付き商品の案内"}, {"@type": "WebPage", "url": "https://www.npa.go.jp/bureau/traffic/keitai/info.html"}, {"@type": "WebPage", "url": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000007.html", "name": "道路運送車両の保安基準"}, {"@type": "WebPage", "url": "https://www.mlit.go.jp/jidosha/jidosha/tenkenseibi/huseikaizou/h1/h1-2/", "name": "不正改造の具体例"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁のステルスマーケティングのQ&amp;A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop：禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://www.soumu.go.jp/main_content/000869184.pdf", "name": "総務省：無線設備の製造業者・輸入業者・販売業者の皆様へ（PDF）"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "【2026年12月版】TikTok Shopのカー用品・バイク用品市場", "item": "https://leam.co.jp/column/tiktok-shop-automotive-market/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-automotive-market">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 【2026年12月版】TikTok Shopのカー用品・バイク用品市場</p><span class="cat">車・バイク</span><h1>【2026年12月版】TikTok Shopのカー用品・バイク用品市場</h1><div class="meta"><time class="upd" datetime="2026-12-15">更新日：2026年12月15日</time><time datetime="2026-12-15">公開日：2026年12月15日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="車のダッシュボード、ハンドル、車載ディスプレイ、スマホホルダー、ガラス用スプレーのイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="545" rx="520" ry="38" fill="#ECEEF1"/><path d="M70 455C330 360 870 360 1130 455V520H70Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="300" cy="400" r="128" fill="none" stroke="#0B0C10" stroke-width="14"/><circle cx="300" cy="400" r="40" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><path d="M262 410L190 470M338 410L410 470M300 360V290" fill="none" stroke="#0B0C10" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="520" y="210" width="280" height="170" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="545" y="235" width="150" height="120" rx="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><path d="M560 330L600 290L630 315L680 255" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="712" y="240" width="64" height="28" rx="6" fill="#FE2C55" stroke="#0B0C10" stroke-width="4"/><rect x="712" y="280" width="64" height="28" rx="6" fill="#DFE0E2" stroke="#0B0C10" stroke-width="4"/><rect x="712" y="320" width="64" height="28" rx="6" fill="#DFE0E2" stroke="#0B0C10" stroke-width="4"/><path d="M660 380V420" fill="none" stroke="#0B0C10" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M930 420V360L960 330" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="930" cy="430" rx="44" ry="14" fill="#DFE0E2" stroke="#0B0C10" stroke-width="5"/><rect x="905" y="150" width="120" height="200" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="920" y="172" width="90" height="150" rx="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><path d="M890 210H905M890 300H905M1025 210H1040M1025 300H1040" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M1080 300H1130L1140 340V470H1070V340Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="1086" y="262" width="40" height="40" rx="6" fill="#FE2C55" stroke="#0B0C10" stroke-width="5"/><path d="M1126 280H1160" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1176" cy="262" r="4" fill="#5E6064"/><circle cx="1176" cy="280" r="4" fill="#5E6064"/><circle cx="1176" cy="298" r="4" fill="#5E6064"/></svg><figcaption>停車中の車内で、画面・スマホホルダー・ケア用品を見せる紹介の場面（LEAM作成）</figcaption></figure><p class="lead">TikTok Shopの「車・バイク」区分の売上は、2026年11月30日時点・当社集計で<strong>直近30日（2026年11月1日〜11月30日）約10億円</strong>でした。ただし、この区分の上位には防寒パンツやニットなど掲載名から衣料と見られる商品が多く、商品名からカー用品・バイク用品と分かる物は一部です。12月版では、区分の数字をカー用品の市場と読み違えないための見方と、カー用品で実際に売れている商品の形と売り方を、法人に限られる出品条件や撮影の注意とあわせて整理します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>車・バイク区分の約10億円を、カー用品の市場と読み違えないための見方</li><li>車載ディスプレイ機器からガラスのケア用品まで、売れている商品の形と見せ方</li><li>法人限定の出品条件、技適・保安基準・運転中の画面操作など、撮影の前に確かめること</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">車・バイク区分の売上の規模</a></li><li><a href="#s2">区分の金額の見方</a></li><li><a href="#s3">売れているカー用品の形</a></li><li><a href="#s4">動画とライブの使い分け</a></li><li><a href="#s5">紹介を頼む相手の選び方</a></li><li><a href="#s6">出品の条件</a></li><li><a href="#s7">停車中の撮影</a></li><li><a href="#s8">適合の行き違いと採算</a></li><li><a href="#s9">12月の準備</a></li><li><a href="#s10">次の版で確かめること</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>車・バイク区分の売上は直近30日で約10億円</h2><p>2026年11月30日時点・当社集計で、TikTok Shopの「車・バイク」区分の<strong>直近30日（2026年11月1日〜11月30日）の売上は約10億円</strong>でした。区分全体の集計を2桁に丸めた値です。</p><p>11月の30日には、11月11日前後や月末の大型の販促期間が入っています。当社には前の年の同じ時期の蓄積がまだ無いため、この金額を季節の山を除いたふだんの規模としては読めません。月ごとの計画に使うときは、販促期間を含む数字であることを前提にします。</p><p>この記事では、この区分の金額をカー用品の市場と読み違えないための見方と、カー用品で実際に売れている商品の形・売り方を、法人に限られる出品条件や撮影の注意とあわせて整理します。</p><div class="summary-grid"><div class="summary-item"><b>見方</b>：区分の金額には衣料と見られる商品の売上も入る</div><div class="summary-item"><b>売り方</b>：ケア用品は短い動画、高い車載機器は配信で質問に答える</div><div class="summary-item"><b>条件</b>：出品は法人のみで事前承認が要る。撮影は停車中に</div></div><h2 id="s2"><span class="no en">02</span>区分の金額は、そのままカー用品の市場ではない</h2><p>区分の数字をそのまま「カー用品の市場」と読むと、判断を誤ります。当社の蓄積で車・バイク区分の売上上位の商品を商品名で見ると、防寒パンツやニット、裏起毛のトップスなど、掲載名から衣料と見られる商品が多く並んでいました（当社集計）。商品名から車まわりの用品と分かる物は、上位の一部にとどまります。</p><p>こうした商品がなぜこの区分に入っているのか、出品者の登録の意図までは当社の集計では分かりません。11月の上位には冬物の衣料や値引きの表記がある商品が多く並び、区分の金額にはこうした商品の売上も含まれます。</p><p>カー用品だけを扱う会社が物差しにすべきなのは、区分全体の金額ではなく、自社と同じ形の商品の売れ方です。分類は商品名の語による当社の判定で、商品の実物を一つずつ確かめた結果ではありません。以降の節では、カー用品と分かる商品を中心に、売れている物の形と売り方を見ていきます。</p><h2 id="s3"><span class="no en">03</span>売れているカー用品は、車載ディスプレイ機器からガラスのケア用品まで</h2><p>上位に入ったカー用品を商品の形で見ると、大きく五つに分かれました。スマホと車の画面をつなぐ機器や車載ディスプレイ、スマホホルダー、ガラスの油膜取り・曇り止め・ヘッドライトの黄ばみ取りなどのケア用品、車内の香り（ディフューザー）、車内を掃除するハンディ掃除機や送風機です。ほかに、バイク用の防寒グローブや移動用のネックピローも見られます（当社集計）。</p><p>価格の幅は大きく、1万円を超える車載ディスプレイ機器から、千円台のガラスやライトのケア用品まで並びます。区分全体には衣料が多く入るため、区分全体の価格の分布を、自社のカー用品の値付けの物差しにしないほうが安全です。</p><p>適合や保証を気にする買い手には、正規の販売元であること、対応する車の条件、保証の窓口を、商品名とページの最初の数行で示す出し方が向いています。</p><h2 id="s4"><span class="no en">04</span>ケア用品は短い動画、高い車載機器は配信で質問に答える</h2><p>車・バイク区分は、ほかの人の動画や配信から買われる売上が多い区分です。その中でもカー用品は、商品の形によって売り方を分けて考えます。</p><p>低い単価のケア用品は、短い動画で使う前と後を見せるほうが伝わります。油膜を取ったガラスに水をかけたときの弾き方や、片側だけ磨いたヘッドライトの色の差は、数秒で違いが見えます。一方、スマホと車の画面をつなぐ機器は「自分の車で使えるか」が購入前の大きな疑問になりやすく、対応する車の条件・接続の手順・できないことを、配信で質問に答えながら説明する価値があります。ライブを始めれば売れる、という意味ではありません。</p><div class="tw"><table><thead><tr><th>商品の形</th><th>動画で見せること</th><th>配信で答えること</th></tr></thead><tbody><tr><td>車載ディスプレイ・スマホ連携機器</td><td>接続から画面が映るまで（停車中）</td><td>対応する車の条件、有線か無線か、できないこと</td></tr><tr><td>スマホホルダー</td><td>取り付け位置と、手で揺らしたときの固定</td><td>スマホの大きさ、取り付け面の素材</td></tr><tr><td>ガラス・ライトのケア用品</td><td>施工の前後の水弾き・黄ばみの差</td><td>使う頻度、塗ってはいけない面</td></tr><tr><td>車内の香り・掃除機</td><td>置き場所、吸い込みの様子</td><td>香りの強さ、充電の時間</td></tr></tbody></table></div><p class="cap">商品の形ごとの見せ方（LEAM作成の企画例）</p><h2 id="s5"><span class="no en">05</span>紹介を頼む相手は「自分の車で撮れるか」で選ぶ</h2><p>カー用品で紹介を頼む相手は、人数より「自分の車で撮れるか」で選びます。車種が映り、年式を動画の中で示せること、駐車場など安全に撮れる場所があること、取り付け面（ダッシュボードの素材、エアコン吹き出し口の形）を見せられることが条件です。</p><p>軽自動車・ミニバン・輸入車など、車の種類ごとに一人ずつ頼むと、買い手は自分の車に近い映像を探せます。紹介する人を増やせば売れる、とは言えないため、最初は車の種類ごとに少人数で始め、注文につながった組み合わせに絞って広げます。</p><div class="tw"><table><thead><tr><th>依頼書に書くこと</th><th>カー用品での例</th></tr></thead><tbody><tr><td>対応する車の条件</td><td>接続の方式、端子の形、取り付け面</td></tr><tr><td>撮影の場所</td><td>停車中・エンジン停止、駐車場や私有地</td></tr><tr><td>映さない場面</td><td>走行中に画面を見る・操作する運転者の手元</td></tr><tr><td>言わないこと</td><td>「どの車にも付く」「車検に通る」など確かめていない言い切り</td></tr><tr><td>広告の表示</td><td>販売者が依頼した紹介（広告）であることを、動画全体を通して分かる形で示す</td></tr></tbody></table></div><p class="cap">カー用品の紹介を頼むときの依頼書の項目（LEAM作成）</p><h2 id="s6"><span class="no en">06</span>出品は法人のみ、タイヤ関連は中古品・再生品を売れない</h2><p>TikTok Shop日本の<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">制限付き商品の案内</a>では、自動車・オートバイの商品は法人の出品者（コーポレートセラー）に限られています。制限付き商品はTikTok Shopの事前承認が必要な商品とされ、ボディやバンパーなどの部品では商品写真などの書類の提出も求められます。商品詳細では、仕様、対応する車種、製造者と原産地、使い方、安全上の注意、アフターサービスの方針などを正確に開示することが求められています（2026年12月13日確認）。個人事業として始めるなら、まず出品できる区分かを確かめます。</p><p>タイヤと関連用品（エアバルブ、空気圧センサー、ホイールカバーなど）には別の条件があります。自動車部品を扱ってきた実績とアフターサービスの体制が求められ、事業目的に自動車用品とタイヤの販売を含む履歴事項全部証明書と、ブランドの使用許諾書（LOA）の提出が必須です。中古品と再生品は売れず、出品できるのは指定ブランドの正規品に限られます。ホイールまわりの用品を扱う会社は、この区分に当たるかを商品ごとに確認します。条件は改定されることがあるため、出品の直前にも案内を読み直します。</p><p>無線でスマホとつなぐ機器は、技適マークの確認が欠かせません。総務省は、技適マークがない無線機は電波法の技術基準を満たさないことがあるとして、無線設備の製造業者・輸入業者・販売業者に、基準に合わない機器を扱わないよう求めています。Bluetoothや無線LANで接続する車載ディスプレイ機器やワイヤレス充電のホルダーを海外から仕入れる場合は、マークの有無と表示の位置を写真で残しておきます。ワイヤレス充電の機能は、仕様によって確かめる基準が変わるため、仕入れ先に適用される基準と書類を確かめます。</p><div class="tw"><table><thead><tr><th>確認すること</th><th>対象になりやすい商品</th><th>確認先</th></tr></thead><tbody><tr><td>出品者の条件</td><td>自動車・オートバイの商品全般</td><td>TikTok Shop日本の制限付き商品の案内</td></tr><tr><td>PSEマーク</td><td>家庭のコンセントにつなぐ充電器など（該当する場合）</td><td>電気用品安全法</td></tr><tr><td>技適マーク</td><td>無線で通信する車載機器（充電の機能は仕様ごとに基準を確認）</td><td>総務省の案内</td></tr><tr><td>保安基準</td><td>灯火の色や明るさを変える物、前面ガラス付近の取り付け物</td><td>国土交通省の保安基準</td></tr><tr><td>タイヤ関連</td><td>エアバルブ、空気圧センサー、ホイールカバー</td><td>部品の販売実績・履歴事項全部証明書・使用許諾書、中古品と再生品は不可</td></tr></tbody></table></div><p class="cap">カー用品の出品前に確かめる項目（2026年12月13日確認の公式案内をもとにLEAM作成）</p><h2 id="s7"><span class="no en">07</span>撮影は停車中に、運転中の画面操作は映さない</h2><p>カー用品の動画で一番避けたいのは、運転中にスマホや車の画面を見たり操作したりする場面です。<a href="https://www.npa.go.jp/bureau/traffic/keitai/info.html" target="_blank" rel="noopener noreferrer">警察庁</a>は、運転しながらのスマートフォンの注視・通話やカーナビの注視は重大な交通事故につながり得る極めて危険な行為だと案内しており、運転中の携帯電話使用等には罰則があります。スマホホルダーや車載ディスプレイの紹介で走りながら操作する手元を映すと、商品が違反を勧めているように受け取られます。</p><p>撮影は停車中、エンジンを止めた状態が基本です。画面が映る場面は「停車してから使う」流れで見せ、走行中の映像を使う場合も、運転者が画面を見たり操作したりする場面は入れません。動画アプリを車の画面で見られる機器は、走行中の視聴を勧める言い方になっていないかを台本の段階で確かめます。</p><p>保安基準にも注意が要ります。前面ガラスへの貼り付けや、灯火の色・明るさを変える用品は、取り付け方によって<a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000007.html" target="_blank" rel="noopener noreferrer">道路運送車両の保安基準</a>に合わなくなる場合があります。国土交通省の<a href="https://www.mlit.go.jp/jidosha/jidosha/tenkenseibi/huseikaizou/h1/h1-2/" target="_blank" rel="noopener noreferrer">不正改造の具体例</a>も参考にし、「車検対応」と書くなら、どの条件で確かめたかを商品ページに残します。販売者が紹介の内容に関わった動画は、広告であることを途中から見ても分かる形で示します（<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁のステルスマーケティングのQ&amp;A</a>）。</p><div class="box box-warn"><div class="bt">撮影の前に確かめる3点</div><p>停車中・エンジン停止で撮る／運転者が画面を見る・触る場面を入れない／「どの車にも合う」「車検に通る」と確かめずに言い切らない</p></div><h2 id="s8"><span class="no en">08</span>高額の機器ほど、適合の行き違いが採算を崩す</h2><p>カー用品の採算で重いのは、販売手数料や送料よりも、適合の行き違いによる返品と問い合わせです。1万円を超える車載ディスプレイ機器では、返品が出ると往復の送料と再検品の費用が利益を大きく削ります。対応する車の条件（端子の形、有線接続に対応した車か、ナビの種類）を表にして商品ページの上のほうに置き、動画でも同じ表を見せます。</p><p>千円台のケア用品は反対に、送料と梱包の比率が高くなります。液体はボトルの漏れ対策を、スプレー缶は、成分によって禁止商品（可燃性物質など）に当たらないかを先に確かめ、出品できる場合も航空便に載せられないなどの配送の条件を確かめます。ガラス用とライト用を組み合わせて一回の送料で送る組み方も考えられますが、組み合わせで売れやすくなるかは自社の販売で確かめます。</p><p>販売手数料の率は区分や時期で変わるため、記事の数字を固定値にせず、最新の料率で一件ごとの残りを計算します（<a href="https://leam.co.jp/column/tiktok-shop-fees/">手数料の記事</a>）。</p><div class="tw"><table><thead><tr><th>項目</th><th>車載ディスプレイ機器</th><th>ケア用品</th></tr></thead><tbody><tr><td>返品の理由になりやすいこと</td><td>車に合わない、接続できない</td><td>期待した仕上がりとの差</td></tr><tr><td>重くなる費用</td><td>返品の往復送料、再検品</td><td>1件あたりの送料・梱包</td></tr><tr><td>先に用意する物</td><td>対応する車の条件の表</td><td>使える面・使えない面の一覧</td></tr><tr><td>よく来る問い合わせ</td><td>接続の手順、ソフトの更新</td><td>使う量、乾くまでの時間</td></tr></tbody></table></div><p class="cap">価格帯で変わる採算の注意点（LEAM作成・想定される例）</p><h2 id="s9"><span class="no en">09</span>12月は冬の車まわりと、年末の長距離移動の用品</h2><p>車・バイク区分の11月の上位には冬物の商品が多く並びましたが、その多くは衣料です。カー用品の会社にとっての冬は、ガラスの曇り止めや凍結の対策、バイクの防寒グローブ、冬の車内の香りなど、用品そのものの季節です。</p><p>年末年始は帰省などで長い距離を運転する人が増える時期で、スマホホルダーや車内の収納、ネックピローのような移動の用品も話題にしやすくなります。ただし、12月に売上が増えるかは、前の年の同じ時期の蓄積がないため当社の集計では確かめられていません。11月の販促期間の売れ方をそのまま延ばして在庫を積まないようにします。</p><p>配送の締め切りも準備に入れます。年末は運送の混雑や休業で届くまでの日数が延びるため、商品ページの発送日の表示と、在庫の置き場所を早めに見直します。</p><div class="tw"><table><thead><tr><th>時期</th><th>カー用品で準備すること</th></tr></thead><tbody><tr><td>12月上旬</td><td>冬の用品（曇り止め・凍結対策・防寒グローブ）の動画をそろえる</td></tr><tr><td>12月中旬</td><td>年末の移動向けの用品の在庫と、発送日の表示を確かめる</td></tr><tr><td>12月下旬</td><td>年末年始の発送休止日を商品ページに出す</td></tr><tr><td>1月</td><td>12月の自社の販売を振り返り、次の仕入れを決める</td></tr></tbody></table></div><p class="cap">カー用品の12月から1月の準備の例（LEAM作成）</p><h2 id="s10"><span class="no en">10</span>次の版で確かめることと、この見方が崩れる条件</h2><p>次の版（2027年1月版）では、同じ方法で区分の直近30日の売上を出し、上位の商品に衣料とカー用品がどう並んでいるかを見ます。11月の売れ方が販促期間だけの山だったのかは、12月の数字と比べて確かめます。</p><p>この記事の見方が崩れるとしたら、商品名による分類の誤りです。商品名に車の語が無いカー用品や、車の語を含む衣料が多ければ、「区分の上位には衣料が多い」という読み方は変わります。このページは毎月同じURLで更新し、数字は時点と集計の範囲を添えて載せます。</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopでカー用品は売れていますか？</summary><div class="a">2026年11月30日時点・当社集計で、車・バイク区分の直近30日（2026年11月1日〜11月30日）の売上は約10億円でした。ただし区分の上位には掲載名から衣料と見られる商品が多く、商品名からカー用品と分かる物は一部です。区分の金額をそのままカー用品の市場とは読まないでください。</div></details><details><summary>車・バイク区分の金額は、カー用品の市場と考えてよいですか？</summary><div class="a">そうとは言えません。区分の金額には、防寒の衣料など車まわり以外の商品の売上も入っています。11月は大型の販促期間も含みます。カー用品を扱う会社は、自社と同じ形の商品の売れ方を物差しにします。</div></details><details><summary>売れているカー用品にはどんな物がありますか？</summary><div class="a">当社の蓄積では、スマホと車の画面をつなぐ機器や車載ディスプレイ、スマホホルダー、ガラスやライトのケア用品、車内の香り、車内用の掃除機などが上位に見られます。1万円を超える機器から千円台のケア用品まで、価格の幅が大きい区分です。</div></details><details><summary>個人でもカー用品をTikTok Shopに出品できますか？</summary><div class="a">TikTok Shop日本の制限付き商品の案内では、自動車・オートバイの商品は法人の出品者に限られ、事前承認が必要です（2026年12月13日確認）。タイヤ関連の用品はさらに、履歴事項全部証明書とブランドの使用許諾書の提出が必須で、中古品や再生品は売れません。条件は改定されるため、出品の前に最新の案内を確かめてください。</div></details><details><summary>カー用品はライブで売ったほうがいいですか？</summary><div class="a">対応する車の条件の質問が多い高額の車載機器は、配信で質問に答える価値があります。低い単価のケア用品は、使う前後を見せる短い動画のほうが伝わります。ライブを始めれば売れる、という意味ではありません。</div></details><details><summary>カー用品の紹介動画で気をつけることは何ですか？</summary><div class="a">停車中・エンジン停止で撮り、運転者が画面を見たり操作したりする場面を入れないことです。無線でつなぐ機器は技適マーク、灯火類や前面ガラス付近の用品は保安基準を確かめ、「車検に通る」「どの車にも付く」とは確かめずに言い切らないようにします。</div></details></div><div class="ctabox"><div class="ct">カー用品の出品と売り方を、対応する車の条件から一緒に整理します</div><p>LEAMはTikTok Shopの運用支援を行っています。法人での出品の準備、対応車種の表と商品ページ、停車中に撮る紹介動画の依頼まで、カー用品の売り方を具体的に相談できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-automotive-market">カー用品の出品を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年12月15日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：禁止商品と対象外商品</a>（2026年12月15日確認）</li><li><a href="https://www.mlit.go.jp/jidosha/jidosha_fr7_000007.html" target="_blank" rel="noopener noreferrer">国土交通省：道路運送車両の保安基準</a>（2026年12月13日確認）</li><li><a href="https://www.mlit.go.jp/jidosha/jidosha/tenkenseibi/huseikaizou/h1/h1-2/" target="_blank" rel="noopener noreferrer">国土交通省：不正改造の具体例</a>（2026年12月13日確認）</li><li><a href="https://www.soumu.go.jp/main_content/000869184.pdf" target="_blank" rel="noopener noreferrer">総務省：無線設備の製造業者・輸入業者・販売業者の皆様へ（PDF）</a>（2026年12月13日確認）</li><li><a href="https://www.npa.go.jp/bureau/traffic/keitai/info.html" target="_blank" rel="noopener noreferrer">警察庁：運転中のスマートフォン・携帯電話等使用</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&amp;A</a>（2026年12月13日確認）</li></ul><p class="src">市場の数字は、当社がTikTok Shopの販売データを毎営業日蓄積した中から出した当社集計です（2026年11月30日時点・直近30日＝2026年11月1日〜11月30日）。金額は区分全体の集計を2桁に丸めた値で、当社が支援する店の売上も集計に含みます。カー用品・衣料の見分けは上位の商品の商品名の語による当社の判定です。表の企画例・採算の注意点はLEAM作成です。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/car-bike-goods/">車・バイク用品のTikTok Shop｜取り付け動画と保安基準の確認</a></b><span>取り付け動画の撮り方を詳しく確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/live-or-video-creators/">TikTok Shopはライブと動画どちら？単価で変わる売れ方</a></b><span>単価と売り方の関係を他の区分で見る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>最新の料率で一件ごとの残りを計算する</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">車・バイク区分の売上の規模</a></li><li><a href="#s2">区分の金額の見方</a></li><li><a href="#s3">売れているカー用品の形</a></li><li><a href="#s4">動画とライブの使い分け</a></li><li><a href="#s5">紹介を頼む相手の選び方</a></li><li><a href="#s6">出品の条件</a></li><li><a href="#s7">停車中の撮影</a></li><li><a href="#s8">適合の行き違いと採算</a></li><li><a href="#s9">12月の準備</a></li><li><a href="#s10">次の版で確かめること</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>カー用品の出品準備を相談</b><p>対応車種の表と、停車中の撮り方から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-automotive-market">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopでカー用品は売れていますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計で、車・バイク区分の直近30日（2026年11月1日〜11月30日）の売上は約10億円でした。ただし区分の上位には掲載名から衣料と見られる商品が多く、商品名からカー用品と分かる物は一部です。区分の金額をそのままカー用品の市場とは読まないでください。"}}, {"@type": "Question", "name": "車・バイク区分の金額は、カー用品の市場と考えてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "そうとは言えません。区分の金額には、防寒の衣料など車まわり以外の商品の売上も入っています。11月は大型の販促期間も含みます。カー用品を扱う会社は、自社と同じ形の商品の売れ方を物差しにします。"}}, {"@type": "Question", "name": "売れているカー用品にはどんな物がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "当社の蓄積では、スマホと車の画面をつなぐ機器や車載ディスプレイ、スマホホルダー、ガラスやライトのケア用品、車内の香り、車内用の掃除機などが上位に見られます。1万円を超える機器から千円台のケア用品まで、価格の幅が大きい区分です。"}}, {"@type": "Question", "name": "個人でもカー用品をTikTok Shopに出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shop日本の制限付き商品の案内では、自動車・オートバイの商品は法人の出品者に限られ、事前承認が必要です（2026年12月13日確認）。タイヤ関連の用品はさらに、履歴事項全部証明書とブランドの使用許諾書の提出が必須で、中古品や再生品は売れません。条件は改定されるため、出品の前に最新の案内を確かめてください。"}}, {"@type": "Question", "name": "カー用品はライブで売ったほうがいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "対応する車の条件の質問が多い高額の車載機器は、配信で質問に答える価値があります。低い単価のケア用品は、使う前後を見せる短い動画のほうが伝わります。ライブを始めれば売れる、という意味ではありません。"}}, {"@type": "Question", "name": "カー用品の紹介動画で気をつけることは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "停車中・エンジン停止で撮り、運転者が画面を見たり操作したりする場面を入れないことです。無線でつなぐ機器は技適マーク、灯火類や前面ガラス付近の用品は保安基準を確かめ、「車検に通る」「どの車にも付く」とは確かめずに言い切らないようにします。"}}]}</script>
+</body>
+</html>

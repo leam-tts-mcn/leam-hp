@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>【2026年12月版】スマホ周辺機器のTikTok Shop市場</title>
+<meta name="description" content="TikTok Shopのスマホ・デジタル機器は、2026年11月30日時点・当社集計で直近30日約7億円。上位に見られるイヤホン・モバイルバッテリーの売り方と、PSE・技適・容量表示の確認をまとめます。">
+<link rel="canonical" href="https://leam.co.jp/column/tiktok-shop-digital-market/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="【2026年12月版】スマホ周辺機器のTikTok Shop市場">
+<meta property="og:description" content="TikTok Shopのスマホ・デジタル機器は、2026年11月30日時点・当社集計で直近30日約7億円。上位に見られるイヤホン・モバイルバッテリーの売り方と、PSE・技適・容量表示の確認をまとめます。">
+<meta property="og:url" content="https://leam.co.jp/column/tiktok-shop-digital-market/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/tiktok-shop-digital-market.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="【2026年12月版】スマホ周辺機器のTikTok Shop市場">
+<meta name="twitter:description" content="TikTok Shopのスマホ・デジタル機器は、2026年11月30日時点・当社集計で直近30日約7億円。上位に見られるイヤホン・モバイルバッテリーの売り方と、PSE・技適・容量表示の確認をまとめます。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/tiktok-shop-digital-market.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【2026年12月版】スマホ周辺機器のTikTok Shop市場", "description": "TikTok Shopのスマホ・デジタル機器は、2026年11月30日時点・当社集計で直近30日約7億円。上位に見られるイヤホン・モバイルバッテリーの売り方と、PSE・技適・容量表示の確認をまとめます。", "inLanguage": "ja", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/tiktok-shop-digital-market/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/tiktok-shop-digital-market.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/336AC0000000234", "name": "e-Gov法令検索：電気用品安全法"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/337CO0000000324", "name": "e-Gov法令検索：電気用品安全法施行令"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/325AC0000000131", "name": "e-Gov法令検索：電波法"}, {"@type": "WebPage", "url": "https://www.soumu.go.jp/main_content/000869184.pdf", "name": "総務省：無線設備の製造業者・輸入業者・販売業者の皆様へ（PDF）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁：優良誤認とは"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/", "name": "消費者庁：ステルスマーケティングの規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop：注文のキャンセル・返品・返金のポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "【2026年12月版】スマホ周辺機器のTikTok Shop市場", "item": "https://leam.co.jp/column/tiktok-shop-digital-market/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-digital-market">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 【2026年12月版】スマホ周辺機器のTikTok Shop市場</p><span class="cat">スマホ</span><h1>【2026年12月版】スマホ周辺機器のTikTok Shop市場</h1><div class="meta"><time class="upd" datetime="2026-12-15">更新日：2026年12月15日</time><time datetime="2026-12-15">公開日：2026年12月15日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="スマホ、モバイルバッテリー、イヤホンのケース、ケーブルのイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="540" rx="520" ry="38" fill="#ECEEF1"/><path d="M330 500C330 580 640 580 640 504" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="230" y="118" width="200" height="384" rx="30" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="252" y="162" width="156" height="294" rx="10" fill="#EFF1F4" stroke="#0B0C10" stroke-width="4"/><path d="M304 140H356" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 360L300 340L334 348L368 342L394 346" fill="none" stroke="#FE2C55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 300H394M268 400H394" fill="none" stroke="#D8DADE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="560" y="250" width="160" height="254" rx="24" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="590" y="290" width="100" height="26" rx="5" fill="#D8DADE" stroke="#0B0C10" stroke-width="3"/><rect x="590" y="330" width="100" height="26" rx="5" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><rect x="590" y="370" width="100" height="26" rx="5" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><rect x="590" y="410" width="100" height="26" rx="5" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><path d="M646 444L620 474H644L632 500L668 464H644Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M762 320V226M736 252L762 224L788 252" fill="none" stroke="#FE2C55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="840" y="352" width="210" height="150" rx="62" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M846 410H1044" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="900" cy="300" r="30" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="891" y="318" width="18" height="44" rx="9" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><circle cx="900" cy="300" r="10" fill="#25F4EE"/><circle cx="990" cy="300" r="30" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="981" y="318" width="18" height="44" rx="9" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><circle cx="990" cy="300" r="10" fill="#25F4EE"/><circle cx="108" cy="600" r="3" fill="#D8DADE"/><circle cx="230" cy="600" r="3" fill="#D8DADE"/><circle cx="352" cy="600" r="3" fill="#D8DADE"/><circle cx="474" cy="600" r="3" fill="#D8DADE"/><circle cx="596" cy="600" r="3" fill="#D8DADE"/><circle cx="718" cy="600" r="3" fill="#D8DADE"/><circle cx="840" cy="600" r="3" fill="#D8DADE"/><circle cx="962" cy="600" r="3" fill="#D8DADE"/><circle cx="1084" cy="600" r="3" fill="#D8DADE"/></svg><figcaption>スマホ・モバイルバッテリー・イヤホン。最初の2秒で「自分のスマホで使えるか」を見せる（LEAM作成）</figcaption></figure><p class="lead">TikTok Shopのスマホ・デジタル機器は、2026年11月30日時点・当社集計で<strong>直近30日（2026年11月1日〜11月30日）の売上が約7億円</strong>でした。売上上位の商品名には、ワイヤレスイヤホン、モバイルバッテリー、充電器とケーブルが見られます。スマホ周辺機器を売る会社の担当者向けに、12月の商品選びと動画、出品前の表示の確認をまとめます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>スマホ・デジタル機器の直近30日の市場規模と、上位に見られる商品の形</li><li>イヤホンやモバイルバッテリーの動画の見せ方と、クリエイターへの依頼</li><li>PSE・技適・容量表示など、出品前に確かめる表示</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">売上の規模</a></li><li><a href="#s2">上位に見られる商品</a></li><li><a href="#s3">イヤホンの見せ方</a></li><li><a href="#s4">クリエイターの起用</a></li><li><a href="#s5">価格と商品名</a></li><li><a href="#s6">PSE・技適・容量表示</a></li><li><a href="#s7">動画と12月の準備</a></li><li><a href="#s8">数字の取り方</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>スマホ・デジタル機器の売上は直近30日で約7億円</h2><p>当社が毎営業日蓄積しているTikTok Shopの販売データで、<strong>スマホ・デジタル機器の直近30日（2026年11月1日〜11月30日）の売上は約7億円</strong>でした（2026年11月30日時点・当社集計）。区分全体の集計を2桁に丸めた値です。スマホのケースや充電器などのアクセサリー、イヤホンなどの音響機器、スマートウォッチなどの身に着ける機器が入る大分類です。</p><p>11月の30日には、11月11日前後や月末の大型の販促期間が入っています。ふだんの月の規模として使うときは、販促期間を含む値である点に注意し、仕入れの量は自社の販売実績も見て決めます。当社には前の年の同じ時期の蓄積がまだ無いため、季節による動きかどうかは分けられません。</p><p>この記事では、スマホ周辺機器を売る会社の担当者向けに、上位に見られる商品の形、動画とクリエイターの使い方、価格と商品名、出品前の表示の確認、12月の準備をまとめます。</p><div class="summary-grid"><div class="summary-item"><b>商品</b>：イヤホン・モバイルバッテリー・充電器が上位に見られる</div><div class="summary-item"><b>見せ方</b>：最初の2秒で「自分のスマホで使えるか」に答える</div><div class="summary-item"><b>表示</b>：PSE・技適・容量の表示を出品前に確かめる</div></div><h2 id="s2"><span class="no en">02</span>上位に見られるイヤホン、モバイルバッテリー、充電器とケーブル</h2><p>当社の蓄積で売上上位の商品名を見ると、ワイヤレスイヤホン、モバイルバッテリー、充電器とケーブル、スマホケースや保護フィルム、スマートウォッチなどが見られました（当社集計）。確かめた上位の商品の区分が市場規模の区分と同じ範囲かは確かめられていないため、品目の並びは傾向として読みます。</p><p>モバイルバッテリーや充電器は、似た仕様の商品が多い分、後から同じ商品を並べると比べられる場面が多くなります。対応する機種、出力、容量、付属品のどこで違いを出すかを先に決め、商品名とサムネイルの最初の文字でその違いが伝わるようにします。</p><p>ケースとフィルムは単価が低く、上位に残るには多くの販売数が要る商品です。対応する機種の数だけ在庫が分かれるため、売れている機種から順に絞って始めます。</p><h2 id="s3"><span class="no en">03</span>イヤホンは、目で確かめられる情報を並べる</h2><p>イヤホンを動画で売るときは、音そのものは画面越しに正確には伝わらない前提で構成します。耳に入れたときの大きさ、ケースの開け閉め、つないだときの画面表示、連続で使える時間の表示など、目で確かめられる情報を並べ、音の感想は撮影者の感想として分けて伝えます。</p><p>耳の形や使う場面（通勤、運動、在宅の会議）によって選ぶ基準が変わるため、場面ごとに別の動画を用意すると、見る人が自分に近い使い方を探せます。</p><h2 id="s4"><span class="no en">04</span>クリエイターの起用：依頼書と段階的な依頼</h2><p>クリエイターに動画を依頼する場合は、見本の発送から動画の公開までの期間を見込んでおきます。見本を送る数と時期、動画に入れてほしい情報（対応機種、出力、容量、付属品）をまとめた依頼書を先に作っておくと、12月の短い期間でも動画をそろえやすくなります。</p><p>紹介者が多いから売れたのか、売れているから紹介者が集まったのかは区別できません。見本を数人に送って終わりにせず、最初の動画の反応を見て、追加で依頼する人を段階的に増やす計画を立てます。紹介者ごとの動画の再生と注文を記録しておくと、次に誰へ見本を送るかを数字で決められます。</p><p>配信で売る形も使われていますが、配信が有利とも不利とも決めつけず、まず動画で対応機種と性能を見せることを先にします。</p><h2 id="s5"><span class="no en">05</span>価格は同じ小区分の中で置き場所を決める</h2><p>同じスマホ周辺機器でも、ケースやケーブルと、イヤホンやスマートウォッチでは、価格の付け方の前提が違います。</p><p>自社の価格は、同じ小区分の上位の商品と比べてどこに置くかを決め、上回るなら対応機種や容量などの違いを動画の冒頭で見せます。商品名に「大容量」や「ギフト」の語を入れる商品も見られますが、語を入れれば売れるとは言えません。容量は数字で、贈り物向けなら箱のまま渡せるかなど、具体的な情報で伝えます。</p><h2 id="s6"><span class="no en">06</span>PSE・技適・容量表示：出品と動画の前に確認すること</h2><p>モバイルバッテリーに使われるリチウムイオン蓄電池は、電気用品安全法の対象になりえます（同法施行令の別表で、単電池1個あたりの体積エネルギー密度が一定以上のリチウムイオン蓄電池が電気用品に定められています）。同法第27条は、定められた表示（PSEマークなど）が付いていない電気用品を、販売し、または販売の目的で陳列してはならないと定めています。コンセントに挿して使う充電器（直流電源装置）も同じ法律の対象になる商品です。販売する商品が対象に当たる場合は、出品の前に、PSEマークや届出事業者の名称などの表示を確かめます。自社で製造・輸入する場合は表示の確認だけでは足りず、同法の事業の届出、技術基準への適合、検査と検査記録の保存などの義務があります（特定電気用品は登録検査機関の適合性検査も必要です）。TikTok Shopの制限付き商品の一覧もあわせて確認します。</p><p>Bluetoothのイヤホンやスマートウォッチのように電波を出す機器は、電波法の技術基準に合っていることを示す技適マークの有無を確認します。総務省は、無線設備の製造業者・輸入業者・販売業者に、技術基準に適合しない無線設備を製造・輸入・販売しないよう努力義務が課されていると案内しています。</p><p>「20000mAh」「急速充電」「業界最大級」のような容量や性能の表示は、実際の数値や根拠と合っていないと景品表示法の優良誤認に当たるおそれがあります。モバイルバッテリーは、電池そのものの容量と、実際に取り出せる容量の違いを商品ページに書き、動画では充電できた回数を条件とあわせて示します。</p><p>紹介者の動画に誤った使い方（高温の場所での充電など）が映らないよう依頼書で伝え、広告であることの表示も確かめます。</p><div class="tw"><table><thead><tr><th>商品</th><th>確認する表示</th><th>主な根拠</th></tr></thead><tbody><tr><td>モバイルバッテリー</td><td>PSEマーク、届出事業者名、容量の表示</td><td>電気用品安全法・景品表示法</td></tr><tr><td>コンセントに挿す充電器</td><td>PSEマークと定格の表示</td><td>電気用品安全法</td></tr><tr><td>ワイヤレスイヤホン・スマートウォッチ</td><td>技適マーク</td><td>電波法</td></tr><tr><td>ケーブル・ケース・フィルム</td><td>対応機種と規格の表示</td><td>景品表示法（誤認を招く表示）</td></tr><tr><td>紹介者の動画</td><td>広告であることの表示、使い方の注意</td><td>景品表示法（ステマ規制）</td></tr></tbody></table></div><p class="cap">スマホ周辺機器の出品前に確認する表示（LEAM作成）</p><h2 id="s7"><span class="no en">07</span>動画の見せ方と12月の準備：対応機種・充電・ギフト</h2><p>スマホ周辺機器の動画で最初に答えるのは「自分のスマホで使えるか」です。対応する端子と機種を画面の文字で出し、実際につないで充電が始まる場面や、ケースが端末にはまる場面を見せます。モバイルバッテリーは、同じスマホを一定の残量から満充電まで何回充電できたかを、使った端末と条件とあわせて示します。</p><div class="tw"><table><thead><tr><th>撮る場面</th><th>映す内容</th><th>画面の文字</th></tr></thead><tbody><tr><td>冒頭の2秒</td><td>つないだ瞬間、はめた瞬間の動き</td><td>対応する端子と機種</td></tr><tr><td>大きさ</td><td>手に持つ、ポケットに入れる</td><td>重さと寸法</td></tr><tr><td>性能</td><td>充電の表示、接続の画面</td><td>出力・容量と試した条件</td></tr><tr><td>付属品</td><td>箱の中身を並べる</td><td>付属品の一覧</td></tr><tr><td>注意</td><td>高温の場所に置かない、などの案内</td><td>使い方の注意</td></tr></tbody></table></div><p class="cap">スマホ周辺機器の動画の撮影指示の例（LEAM作成）</p><p>12月は贈り物として買う人向けの情報を足します。箱のまま渡せるか、対応機種が分からない相手に贈る場合の交換の条件、年末年始の発送の締め日を、商品ページの最初の数行に書きます。</p><p>初期不良や商品説明との不一致は、TikTok Shopのキャンセル・返品・返金のポリシーに従って対応します。購入者の都合による返品の条件は商品の区分ごとに確かめ、店で返品の条件を設ける場合は、商品ページと注文の最終確認の画面で分かるように示します。対応機種についてのよくある質問も商品ページに載せておきます。</p><h2 id="s8"><span class="no en">08</span>数字の取り方と、次の版で確かめること</h2><p>本記事の市場規模は、TikTok Shopの販売データを当社が毎営業日蓄積し、そこから算出した当社集計です。区分全体の直近30日の売上を2桁に丸めて示しています。上位に見られる商品の形は、上位の商品の名前から読んだ傾向で、数字としては載せていません。</p><p>2027年1月版では、同じ方法で12月の30日の規模を出し、年末の販促期間の後にイヤホンやモバイルバッテリーが上位に残るか、贈り物向けの商品がどう動くかを確かめます。</p><h2 id="faq"><span class="no en">09</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopのスマホ周辺機器の市場規模はどれくらいですか？</summary><div class="a">2026年11月30日時点・当社集計で、スマホ・デジタル機器の直近30日（2026年11月1日〜11月30日）の売上は約7億円でした。11月は大型の販促期間を含む月です。</div></details><details><summary>いま上位に見られるスマホ周辺機器は何ですか？</summary><div class="a">当社の蓄積では、売上上位の商品名にワイヤレスイヤホン、モバイルバッテリー、充電器とケーブル、スマホケースや保護フィルム、スマートウォッチなどが見られました。似た仕様の商品が多いため、対応機種や容量などの違いを先に決めます。</div></details><details><summary>スマホ周辺機器はライブ配信で売れますか？</summary><div class="a">配信で売る形も使われていますが、有利とも不利とも決めつけられません。まずは動画で対応機種と性能を見せることが先です。質問の多い商品は、配信で答える場を足します。</div></details><details><summary>紹介するクリエイターは多い方がよいですか？</summary><div class="a">紹介者が多いから売れたのか、売れているから集まったのかは区別できず、人数を増やせば売れるとは言えません。依頼書をそろえて少人数に見本を送り、反応を見て段階的に依頼を増やします。</div></details><details><summary>モバイルバッテリーやイヤホンを出品するときの注意点は？</summary><div class="a">電気用品安全法の対象に当たるモバイルバッテリーやコンセントに挿す充電器はPSEマークなどの表示を、ワイヤレスイヤホンなど電波を出す機器は電波法の技適マークを確認します。自社で製造・輸入する場合は、事業の届出なども必要です。容量や性能の表示は、実際の数値と根拠に合わせます。</div></details><details><summary>記事の数字はどう算出していますか？</summary><div class="a">TikTok Shopの販売データを当社が毎営業日蓄積して算出した当社集計です。市場規模は区分全体の直近30日の売上を2桁に丸めた値で、支援先の店舗も含みます。</div></details></div><div class="ctabox"><div class="ct">スマホ周辺機器の12月の商品選びと、紹介者への依頼を整理する</div><p>LEAMは、TikTok Shopの運用支援とクリエイター事務所の運営を行う会社です。上位の商品との違いの出し方、PSEや技適の確認、紹介者への見本の送り方と依頼書づくりまで、自社の商品に合わせて支援します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-digital-market">スマホ周辺機器の売り方を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">10</span>参考情報</h2><ul class="source-list"><li><a href="https://laws.e-gov.go.jp/law/336AC0000000234" target="_blank" rel="noopener noreferrer">e-Gov法令検索：電気用品安全法</a>（第27条・2026年12月13日確認）</li><li><a href="https://laws.e-gov.go.jp/law/337CO0000000324" target="_blank" rel="noopener noreferrer">e-Gov法令検索：電気用品安全法施行令</a>（リチウムイオン蓄電池・2026年12月13日確認）</li><li><a href="https://laws.e-gov.go.jp/law/325AC0000000131" target="_blank" rel="noopener noreferrer">e-Gov法令検索：電波法</a>（2026年12月13日確認）</li><li><a href="https://www.soumu.go.jp/main_content/000869184.pdf" target="_blank" rel="noopener noreferrer">総務省：無線設備の製造業者・輸入業者・販売業者の皆様へ（PDF）</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" target="_blank" rel="noopener noreferrer">消費者庁：優良誤認とは</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングの規制</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：制限付き商品</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：注文のキャンセル・返品・返金のポリシー</a>（2026年12月13日確認）</li></ul><p class="src">集計：TikTok Shopの販売データを当社が毎営業日蓄積して算出（2026年11月30日時点・直近30日＝2026年11月1日〜11月30日・当社集計）。市場規模は区分全体の集計を2桁に丸めた値で、当社の支援先の店の売上も含みます。上位に見られる商品の形は上位の商品の名前から読んだ傾向です。撮影指示と表示の確認表はLEAM作成の例です。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/digital-gadgets/">スマホ・デジタル機器のTikTok Shop｜動画で売る準備とPSE・技適</a></b><span>PSEと技適の確認を詳しく見る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>単価の低い周辺機器の採算を確かめる</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介者への依頼書を作る</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">売上の規模</a></li><li><a href="#s2">上位に見られる商品</a></li><li><a href="#s3">イヤホンの見せ方</a></li><li><a href="#s4">クリエイターの起用</a></li><li><a href="#s5">価格と商品名</a></li><li><a href="#s6">PSE・技適・容量表示</a></li><li><a href="#s7">動画と12月の準備</a></li><li><a href="#s8">数字の取り方</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>スマホ周辺機器の12月の打ち手</b><p>上位の商品との違いの出し方と、動画の作り方を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-digital-market">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopのスマホ周辺機器の市場規模はどれくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計で、スマホ・デジタル機器の直近30日（2026年11月1日〜11月30日）の売上は約7億円でした。11月は大型の販促期間を含む月です。"}}, {"@type": "Question", "name": "いま上位に見られるスマホ周辺機器は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "当社の蓄積では、売上上位の商品名にワイヤレスイヤホン、モバイルバッテリー、充電器とケーブル、スマホケースや保護フィルム、スマートウォッチなどが見られました。似た仕様の商品が多いため、対応機種や容量などの違いを先に決めます。"}}, {"@type": "Question", "name": "スマホ周辺機器はライブ配信で売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "配信で売る形も使われていますが、有利とも不利とも決めつけられません。まずは動画で対応機種と性能を見せることが先です。質問の多い商品は、配信で答える場を足します。"}}, {"@type": "Question", "name": "紹介するクリエイターは多い方がよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "紹介者が多いから売れたのか、売れているから集まったのかは区別できず、人数を増やせば売れるとは言えません。依頼書をそろえて少人数に見本を送り、反応を見て段階的に依頼を増やします。"}}, {"@type": "Question", "name": "モバイルバッテリーやイヤホンを出品するときの注意点は？", "acceptedAnswer": {"@type": "Answer", "text": "電気用品安全法の対象に当たるモバイルバッテリーやコンセントに挿す充電器はPSEマークなどの表示を、ワイヤレスイヤホンなど電波を出す機器は電波法の技適マークを確認します。自社で製造・輸入する場合は、事業の届出なども必要です。容量や性能の表示は、実際の数値と根拠に合わせます。"}}, {"@type": "Question", "name": "記事の数字はどう算出していますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopの販売データを当社が毎営業日蓄積して算出した当社集計です。市場規模は区分全体の直近30日の売上を2桁に丸めた値で、支援先の店舗も含みます。"}}]}</script>
+</body>
+</html>

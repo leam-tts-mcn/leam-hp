@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>【2026年12月版】TikTok Shopの美容・パーソナルケア市場は約27億円</title>
+<meta name="description" content="TikTok Shopの美容・パーソナルケアは、2026年11月30日時点・当社集計で直近30日約27億円。美容家電・スキンケア・メイクの規模と、出品前の確認・表現の決まり・採算の組み方を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/tiktok-shop-beauty-market/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="【2026年12月版】TikTok Shopの美容・パーソナルケア市場は約27億円">
+<meta property="og:description" content="TikTok Shopの美容・パーソナルケアは、2026年11月30日時点・当社集計で直近30日約27億円。美容家電・スキンケア・メイクの規模と、出品前の確認・表現の決まり・採算の組み方を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/tiktok-shop-beauty-market/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/tiktok-shop-beauty-market.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="【2026年12月版】TikTok Shopの美容・パーソナルケア市場は約27億円">
+<meta name="twitter:description" content="TikTok Shopの美容・パーソナルケアは、2026年11月30日時点・当社集計で直近30日約27億円。美容家電・スキンケア・メイクの規模と、出品前の確認・表現の決まり・採算の組み方を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/tiktok-shop-beauty-market.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【2026年12月版】TikTok Shopの美容・パーソナルケア市場は約27億円", "description": "TikTok Shopの美容・パーソナルケアは、2026年11月30日時点・当社集計で直近30日約27億円。美容家電・スキンケア・メイクの規模と、出品前の確認・表現の決まり・採算の組み方を整理します。", "inLanguage": "ja", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/tiktok-shop-beauty-market/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/tiktok-shop-beauty-market.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省：医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1", "name": "厚生労働省：化粧品の効能の範囲の改正について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁：優良誤認とは"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&amp;A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7519&dataType=1&pageNo=1", "name": "厚生労働省：化粧品の効能の範囲の改正に係る取扱いについて"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop：ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/what/mailorder/", "name": "消費者庁：通信販売"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price/", "name": "消費者庁：二重価格表示"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "【2026年12月版】TikTok Shopの美容・パーソナルケア市場は約27億円", "item": "https://leam.co.jp/column/tiktok-shop-beauty-market/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-beauty-market">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 【2026年12月版】TikTok Shopの美容・パーソナルケア市場は約27億円</p><span class="cat">美容</span><h1>【2026年12月版】TikTok Shopの美容・パーソナルケア市場は約27億円</h1><div class="meta"><time class="upd" datetime="2026-12-15">更新日：2026年12月15日</time><time datetime="2026-12-15">公開日：2026年12月15日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div>
+<figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="スキンケアのボトル、口紅、コンパクト、ヘアアイロンを並べた美容の売り場のイメージ"><rect x="0" y="0" width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V250C1010 300 820 220 600 260S200 320 0 240Z" fill="#F6F7F9"/><rect x="0" y="500" width="1200" height="130" fill="#EFF1F4"/><circle cx="980" cy="150" r="70" fill="#25F4EE" opacity="0.35"/><circle cx="190" cy="130" r="46" fill="#FE2C55" opacity="0.18"/><rect x="170" y="300" width="150" height="200" rx="26" fill="#25F4EE"/><rect x="200" y="330" width="90" height="120" rx="14" fill="#FFFFFF" opacity="0.55"/><rect x="215" y="250" width="60" height="56" rx="10" fill="#0B0C10"/><rect x="232" y="196" width="26" height="60" rx="13" fill="#5E6064"/><rect x="400" y="360" width="80" height="140" rx="10" fill="#0B0C10"/><rect x="412" y="300" width="56" height="64" rx="6" fill="#C9CBD0"/><path d="M418 300V250L462 226V300Z" fill="#CE1730"/><rect x="545" y="410" width="190" height="90" rx="20" fill="#FE2C55"/><rect x="535" y="380" width="210" height="44" rx="16" fill="#0B0C10"/><rect x="575" y="440" width="130" height="10" rx="5" fill="#FFFFFF" opacity="0.6"/><ellipse cx="880" cy="470" rx="110" ry="30" fill="#D8DADE"/><ellipse cx="880" cy="455" rx="110" ry="30" fill="#0B0C10"/><path d="M770 455C770 360 990 360 990 455" fill="#25F4EE"/><ellipse cx="880" cy="420" rx="70" ry="30" fill="#FFFFFF" opacity="0.5"/><rect x="1030" y="250" width="34" height="250" rx="17" fill="#5E6064"/><rect x="1070" y="250" width="34" height="250" rx="17" fill="#0B0C10"/><rect x="1040" y="420" width="54" height="80" rx="12" fill="#CE1730"/><circle cx="1067" cy="252" r="10" fill="#25F4EE"/> <ellipse cx="245" cy="505" rx="90" ry="10" fill="#C9CBD0" opacity="0.6"/><ellipse cx="440" cy="505" rx="52" ry="8" fill="#C9CBD0" opacity="0.6"/><ellipse cx="640" cy="505" rx="110" ry="10" fill="#C9CBD0" opacity="0.6"/><ellipse cx="1067" cy="505" rx="52" ry="8" fill="#C9CBD0" opacity="0.6"/><path d="M640 150L650 180L680 190L650 200L640 230L630 200L600 190L630 180Z" fill="#25F4EE"/><path d="M770 230L776 248L794 254L776 260L770 278L764 260L746 254L764 248Z" fill="#FE2C55" opacity="0.7"/><path d="M360 170L366 188L384 194L366 200L360 218L354 200L336 194L354 188Z" fill="#0B0C10" opacity="0.5"/><rect x="80" y="560" width="260" height="14" rx="7" fill="#DFE0E2"/><rect x="860" y="560" width="260" height="14" rx="7" fill="#DFE0E2"/></svg><figcaption>スキンケア・メイク・美容家電。商品の区分ごとに、言える効能と見せ方が変わる（LEAM作成）</figcaption></figure>
+<p class="lead">TikTok Shopの美容・パーソナルケアは、2026年11月30日時点・当社集計で、<strong>直近30日（2026年11月1日〜11月30日）の売上が約27億円</strong>でした。区分の中では、美容家電が約8億円、スキンケアが約6億円、メイクアップが約5億円です。化粧品・スキンケア・美容家電を扱う担当者向けに、上位に多い商品の形、動画とライブの使い分け、クリエイターの起用を、表現の確認と採算の組み方とあわせて整理します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>美容・パーソナルケアと、美容家電・スキンケア・メイクの規模</li><li>上位に多い商品の形と、動画・ライブ・クリエイターの使い分け</li><li>化粧品の効能の範囲など、撮影の前に確かめる表現の決まり</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">美容の売上の規模</a></li><li><a href="#s2">区分ごとの規模</a></li><li><a href="#s3">上位に多い商品の形</a></li><li><a href="#s4">動画とライブの使い分け</a></li><li><a href="#s5">クリエイターの起用</a></li><li><a href="#s6">表現の確認</a></li><li><a href="#s7">採算の組み方</a></li><li><a href="#s8">12月〜1月の準備</a></li><li><a href="#s9">数字の出し方</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>美容・パーソナルケアの売上は直近30日で約27億円</h2><p>当社がTikTok Shopの販売データを毎日集計している中で、<strong>美容・パーソナルケアの直近30日（2026年11月1日〜11月30日）の売上は約27億円</strong>でした（2026年11月30日時点・当社集計）。区分全体の集計を2桁に丸めた値です。当社が規模を集計しているカテゴリの中で、最も大きい区分です。</p><p>この集計期間（11月1日〜11月30日）には、11月11日前後や月末の大型の販促期間が含まれます。ほかの月の数字と比べるときは、この点に注意してください。当社には前の年の同じ時期の蓄積がまだ無いため、季節による増え方かどうかは分けられません。</p><p>この記事では、化粧品・スキンケア・美容家電を扱う担当者向けに、区分ごとの規模、上位に多い商品の形、動画とライブの使い分け、クリエイターの起用、表現の決まりと採算の組み方を整理します。</p><h2 id="s2"><span class="no en">02</span>美容家電は約8億円、スキンケア約6億円、メイク約5億円</h2><p>美容・パーソナルケアを細かい区分で見ると、直近30日の売上は美容家電が約8億円、スキンケアが約6億円、メイクアップが約5億円でした（2026年11月30日時点・当社集計）。</p><div class="tw"><table><thead><tr><th>区分</th><th>直近30日の売上</th><th>読み方</th></tr></thead><tbody><tr><td>美容家電</td><td>約8億円</td><td>価格と保証で比べられやすい</td></tr><tr><td>スキンケア</td><td>約6億円</td><td>肌へのなじみ方を言葉で補う商品が多い</td></tr><tr><td>メイクアップ</td><td>約5億円</td><td>色で選ばれ、1本の動画で色を見比べる</td></tr><tr><td>美容・パーソナルケア全体</td><td>約27億円</td><td>上の3区分のほか、ヘアケアや香りなどを含む</td></tr></tbody></table></div><p class="cap">美容の主な区分の規模（2026年11月30日時点・当社集計・直近30日＝2026年11月1日〜11月30日）</p><p>美容家電は、1台の価格が高く、価格・保証・在庫の量で比べられる前提で計画を立てます。スキンケアは、乾燥が気になり始める冬に向けて話題にしやすい一方、言える効能の範囲が決まっています。メイクは、色やタイプが多いほど在庫と見本の負担が増えます。</p><h2 id="s3"><span class="no en">03</span>上位の商品名には、美顔器やヘアアイロン、美容液の語が見られる</h2><p>当社の蓄積で美容の売上上位の商品名を見ると、美顔器やヘアアイロンなどの美容家電と、美容液や化粧水などのスキンケアに関する語が見られました（当社集計）。1つの商品名が複数の種類に当たることもあるため、どの種類が売上を押し上げたかまでは言えません。</p><p>単価の低いコスメは、単価の高い商品と同じ売上に並ぶには、より多くの注文が要ります。リップやアイシャドウのように色で選ばれる商品は、1本の動画で複数の色を見比べてもらい、2色目、3色目を一緒に買う理由を作れるかが採算を分けます。</p><p>美容家電を扱うなら、温度の設定、使う時間、お手入れの方法など、比べるための数字を商品ページの最初に置きます。</p><h2 id="s4"><span class="no en">04</span>仕上がりは動画で見せ、なじみ方は配信やページで補う</h2><p>美容は、動画・ライブ・商品ページのそれぞれから買われている区分です。ライブ配信が美容に向かない、という意味ではありません。商品の形によって、売上が生まれる場所が違うと考えます。</p><p>ヘアアイロンのように仕上がりの変化を数十秒で見せられる道具は、短い動画で伝わります。美容液のように肌へのなじみ方を言葉で補う商品は、配信で質問に答えたり、商品ページで使い方を詳しく書いたりする場も役に立ちます。</p><p>使用前と使用後を並べる動画は、照明、角度、加工の有無で印象が大きく変わります。照明と角度をそろえ、加工で差を強調しないことを撮影指示に書いておきます。画像や動画でも、その商品で言える効能の範囲を超える変化や、効果を保証するような見せ方はしません（06章）。</p><h2 id="s5"><span class="no en">05</span>クリエイターの起用は、人数より区分ごとの見本の負担で決める</h2><p>美容では、クリエイターの動画や配信から買われる売り方も広く使われています。ただし、紹介する人が多いから売れたのか、売れているから紹介する人が集まったのかは区別できません。人数を増やす前に、自社の商品がどの経路で売れているかを確かめます。</p><p>見本の負担も区分で変わります。単価の高い美容家電を多くの人に送るのは重いため、貸し出しと返却の条件を決める方法があります。コスメは色やタイプが多いほど1人あたりの送付点数が増えるので、紹介してほしい色を2〜3色に絞ってから依頼します。</p><p>依頼書には、言ってよい効能の範囲と、使用前後の撮り方の条件を必ず入れます。投稿には、広告であることが分かる表示が必要です。</p><h2 id="s6"><span class="no en">06</span>化粧品・医薬部外品・美容家電で、言える範囲が違う</h2><p>化粧品で表現できる効能は、厚生労働省の通知で示された範囲のうち、その商品に当てはまる効能に限られます。2011年の改正で「乾燥による小ジワを目立たなくする」が加わり、一覧は56項目になりました。ただしこの効能をうたえるのは、製造販売業者が所定の試験またはそれと同等以上の試験で効果を確かめた商品です。メイクで一時的に隠す効果や使用感は、事実に沿って説明します。この範囲を超えて、シミが消える、たるみが治るといった医薬品のような効果を言うことはできません。医薬品医療機器等法第66条は、化粧品や医療機器などの効能・効果について、虚偽または誇大な広告を禁じています。</p><p>医薬部外品は、承認を受けた効能の範囲で説明します。同じブランドの中で化粧品と医薬部外品が混ざっていることもあるため、商品ごとに区分と言える内容を一覧にしてから撮影に入ります。医療機器ではない美顔器で、たるみの治療や肌の構造が変わるといった効果をうたうと、医療機器と誤認させる表現として問題になるおそれがあります。</p><p>実際より著しく優れていると消費者に思わせる表示は、景品表示法の優良誤認にあたるおそれがあります。クリエイターに依頼した投稿には、広告であることが分かる表示も必要です。TikTok Shopの日本向けの制限付き商品の案内では、美容・パーソナルケアは販売前にカテゴリの出品許可が要る区分で、法定の表示が読める商品ラベルの画像や、該当する場合は化粧品・医薬部外品の製造販売業などの許可書類の提出が求められます。医療機器に当たる美容機器は、出品できる品目が限られているため、最新のセラーセンターの案内で確かめます。</p><div class="tw"><table><thead><tr><th>商品の区分</th><th>説明できる範囲</th><th>撮影で避けること</th></tr></thead><tbody><tr><td>化粧品</td><td>通知の56項目のうち、その商品に当てはまる効能</td><td>シミが消えるなど医薬品のような効果</td></tr><tr><td>医薬部外品</td><td>承認を受けた効能・効果</td><td>承認の範囲を超える言い方</td></tr><tr><td>美顔器などの美容家電</td><td>機能・使い方・使用感</td><td>治療や改善を約束する言い方</td></tr><tr><td>ヘアアイロン</td><td>温度設定・使い方・仕上がり（コンセント式は製品のPSE表示を確認）</td><td>やけどの注意を省いた実演</td></tr></tbody></table></div><p class="cap">美容の商品区分ごとの確認表。法令の一般的な整理で、個別の判断は専門家・所管窓口に確認（LEAM作成）</p><h2 id="s7"><span class="no en">07</span>高い美容家電と1,000円台のコスメで、採算の組み方を分ける</h2><p>美容は単価の幅が広く、価格帯によって採算の作り方がまったく違います。単価の高い美容家電は、見本1台の原価、貸し出したときの返送費、初期不良の交換、保証の問い合わせが重くなります。単価の低いコスメは、売価に対する送料と梱包の比率が高くなりやすいため、同梱できる点数や送料無料の条件で注文単価を上げる設計が要ります。</p><p>どちらの場合も、販売手数料、クリエイターへのコミッション、店が負担する値引き、送料、返品・交換の負担を商品ごとに分けて計算します。クリエイターに紹介を頼む場合、コミッション率は採算を大きく左右する項目の一つです。料率は変わることがあるため、自社に適用される最新の条件を確かめてから表に入れます。</p><p>TikTok Shopの返品のポリシーでは、化粧品のようにパッケージが開封されたり衛生のための封が破られたりしたものは、出荷後の購入者の都合による返品の対象外です。一方、破損・欠陥・誤配送・説明と違う商品は、別の返品・返金のルールに従います。店で独自の返品の条件（返品特約）を設けるなら、特定商取引法に沿って広告と注文の最終確認画面に表示します。問い合わせで個別に答える範囲と分けておくと、注文が集中した週にも対応が止まりません。</p><h2 id="s8"><span class="no en">08</span>12月〜1月に美容の販売で準備すること</h2><p>12月はギフトや年末の販促が重なる時期ですが、当社には前の年の同じ時期の蓄積が無く、12月に売上が増えると数字で言うことはできません。準備は需要の予測ではなく、売れたときに止まらない体制づくりとして進めます。</p><ul><li>ギフト向けのセットは中身を明記し、単品で買った場合との価格差を示すなら、同じ内容・容量の商品を実際に単品で買える価格と比べる</li><li>乾燥対策など季節の訴求は、化粧品の効能の範囲に収まる言い方で台本にする</li><li>年末年始の発送休止日と、問い合わせの受付期間を先に告知する</li><li>美容家電は、初期不良の交換用の在庫と保証の窓口を確保し、コンセントにつなぐヘアアイロンなどは製品にPSEの表示があるかを販売前に確かめる</li><li>紹介を頼むクリエイターに、投稿してほしい期間と色・タイプを伝える</li></ul><p>新しく参入する店は、まず商品の区分と出品の可否、出品許可に必要な書類を確かめ、そのうえで、その区分で何を比べられるかを整理します。美容家電なら価格・保証・在庫の量、スキンケアなら言える効能の範囲と使い方、メイクなら色の見せ方です。</p><h2 id="s9"><span class="no en">09</span>この記事の数字の出し方と、次の版で確かめること</h2><p>本記事の数字は、当社がTikTok Shopの販売データを毎日集計している蓄積から算出しました。市場規模は、区分全体の直近30日の集計値を2桁に丸めた値です。上位に多い商品の形は、上位の商品の名前から読んだ傾向で、数字としては載せていません。</p><p>次の2027年1月版では、同じ方法で12月の直近30日の規模を出し、年末の販促期間の後に美容家電・スキンケア・メイクの並びが変わるかを確かめます。このページのURLは毎月変えず、集計日に合わせて数字を入れ替えます。数字は市場の傾向を示すもので、個別の商品の売上を約束するものではありません。</p><h2 id="faq"><span class="no en">10</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopで美容・コスメはどれくらい売れていますか？</summary><div class="a">2026年11月30日時点・当社集計で、美容・パーソナルケアの直近30日（2026年11月1日〜11月30日）の売上は約27億円でした。美容家電が約8億円、スキンケアが約6億円、メイクアップが約5億円です。11月は大型の販促期間を含む月です。</div></details><details><summary>コスメはライブと動画のどちらで売れていますか？</summary><div class="a">美容は動画・ライブ・商品ページのそれぞれから買われています。ヘアアイロンのように仕上がりを数十秒で見せられる道具は動画、肌へのなじみ方を言葉で補う美容液は配信やページの説明も役に立ちます。ライブが不要という意味ではありません。</div></details><details><summary>美容で上位に多いのはどんな商品ですか？</summary><div class="a">当社集計の売上上位の商品名には、美顔器やヘアアイロンなどの美容家電と、美容液や化粧水などのスキンケアに関する語が見られました。1つの商品名が複数の種類に当たることもあるため、種類ごとの順位までは言えません。色で選ばれるコスメは、色を見比べてもらい複数を一緒に買う理由を作れるかが採算を分けます。</div></details><details><summary>美容の商品は何人くらいのクリエイターに紹介を頼めばよいですか？</summary><div class="a">決まった人数はありません。紹介する人が多いから売れたのか、売れているから集まったのかは区別できないためです。美容家電は貸し出しの条件を決め、コスメは紹介してほしい色を2〜3色に絞ってから、少人数で始めて反応を見ます。</div></details><details><summary>化粧品の動画で言える効果はどこまでですか？</summary><div class="a">化粧品は、厚生労働省の通知で示された56項目のうち、その商品に当てはまる効能の範囲で説明します。「乾燥による小ジワを目立たなくする」は、所定の試験で効果を確かめた商品に限られます。医薬部外品は承認を受けた効能の範囲です。シミが消える、たるみが治るといった医薬品のような効果は言えません。個別の表現は専門家や所管窓口に確認してください。</div></details><details><summary>これから美容で始めるなら、何から準備すればよいですか？</summary><div class="a">自社の商品が化粧品・医薬部外品・美容家電のどれに当たるかを確かめ、TikTok Shopで出品できるか、出品許可に必要な商品ラベルの画像や許可書類がそろうかを確認します。あわせて、言える範囲を一覧にします。そのうえで、美容家電は価格・保証・在庫、スキンケアは使い方、メイクは色の見せ方を準備します。売上を約束する区分はありません。</div></details></div><div class="ctabox"><div class="ct">美容の商品の売り方を、区分と売れ方から相談する</div><p>LEAMは、TikTok Shopの運用支援とクリエイターの起用を一緒に請け負っています。扱う商品が化粧品・医薬部外品・美容家電のどれにあたるかを確かめ、言える範囲と売れ方から、動画・ライブ・紹介の組み立てを整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-beauty-market">美容の販売準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">11</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" target="_blank" rel="noopener noreferrer">厚生労働省：医薬品等の広告規制について</a>（2026年12月13日確認）</li><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&amp;dataType=1" target="_blank" rel="noopener noreferrer">厚生労働省：化粧品の効能の範囲の改正について</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" target="_blank" rel="noopener noreferrer">消費者庁：優良誤認とは</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&amp;A</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年12月15日確認）</li><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb7519&amp;dataType=1&amp;pageNo=1" target="_blank" rel="noopener noreferrer">厚生労働省：化粧品の効能の範囲の改正に係る取扱いについて</a>（小ジワの効能の試験・2026年12月15日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：ユーザーのキャンセル及び返品に関するポリシー</a>（2026年12月15日確認）</li><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/" target="_blank" rel="noopener noreferrer">消費者庁：通信販売</a>（返品特約の表示・2026年12月15日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price/" target="_blank" rel="noopener noreferrer">消費者庁：二重価格表示</a>（2026年12月15日確認）</li></ul><p class="src">数字の出典：当社がTikTok Shopの販売データを毎日集計している蓄積（2026年11月30日時点・直近30日＝2026年11月1日〜11月30日・当社集計）。市場規模は区分全体の集計を2桁に丸めた値で、当社が支援する店の売上も集計に含みます。上位に多い商品の形は上位の商品の名前から読んだ傾向です。法令の記載は一般的な整理で、個別の判断は専門家・所管窓口に確認してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">表現の確認</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>撮影の前に言える範囲を確かめる</span></div><div class="relcard"><span class="rc">美容家電</span><b><a href="https://leam.co.jp/column/beauty-gadgets/">美容家電のTikTok Shop｜比較・実演・保証の準備</a></b><span>美顔器・ヘアアイロンの実演と保証</span></div><div class="relcard"><span class="rc">起用人数</span><b><a href="https://leam.co.jp/column/how-many-creators/">TikTok Shopで最初に頼む人数｜クリエイターの決め方</a></b><span>最初の依頼人数を決める</span></div></div></div></article>
+<aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">美容の売上の規模</a></li><li><a href="#s2">区分ごとの規模</a></li><li><a href="#s3">上位に多い商品の形</a></li><li><a href="#s4">動画とライブの使い分け</a></li><li><a href="#s5">クリエイターの起用</a></li><li><a href="#s6">表現の確認</a></li><li><a href="#s7">採算の組み方</a></li><li><a href="#s8">12月〜1月の準備</a></li><li><a href="#s9">数字の出し方</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>美容の売れ方から販売準備</b><p>区分ごとの言える範囲と、クリエイターの起用を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-beauty-market">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopで美容・コスメはどれくらい売れていますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計で、美容・パーソナルケアの直近30日（2026年11月1日〜11月30日）の売上は約27億円でした。美容家電が約8億円、スキンケアが約6億円、メイクアップが約5億円です。11月は大型の販促期間を含む月です。"}}, {"@type": "Question", "name": "コスメはライブと動画のどちらで売れていますか？", "acceptedAnswer": {"@type": "Answer", "text": "美容は動画・ライブ・商品ページのそれぞれから買われています。ヘアアイロンのように仕上がりを数十秒で見せられる道具は動画、肌へのなじみ方を言葉で補う美容液は配信やページの説明も役に立ちます。ライブが不要という意味ではありません。"}}, {"@type": "Question", "name": "美容で上位に多いのはどんな商品ですか？", "acceptedAnswer": {"@type": "Answer", "text": "当社集計の売上上位の商品名には、美顔器やヘアアイロンなどの美容家電と、美容液や化粧水などのスキンケアに関する語が見られました。1つの商品名が複数の種類に当たることもあるため、種類ごとの順位までは言えません。色で選ばれるコスメは、色を見比べてもらい複数を一緒に買う理由を作れるかが採算を分けます。"}}, {"@type": "Question", "name": "美容の商品は何人くらいのクリエイターに紹介を頼めばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "決まった人数はありません。紹介する人が多いから売れたのか、売れているから集まったのかは区別できないためです。美容家電は貸し出しの条件を決め、コスメは紹介してほしい色を2〜3色に絞ってから、少人数で始めて反応を見ます。"}}, {"@type": "Question", "name": "化粧品の動画で言える効果はどこまでですか？", "acceptedAnswer": {"@type": "Answer", "text": "化粧品は、厚生労働省の通知で示された56項目のうち、その商品に当てはまる効能の範囲で説明します。「乾燥による小ジワを目立たなくする」は、所定の試験で効果を確かめた商品に限られます。医薬部外品は承認を受けた効能の範囲です。シミが消える、たるみが治るといった医薬品のような効果は言えません。個別の表現は専門家や所管窓口に確認してください。"}}, {"@type": "Question", "name": "これから美容で始めるなら、何から準備すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "自社の商品が化粧品・医薬部外品・美容家電のどれに当たるかを確かめ、TikTok Shopで出品できるか、出品許可に必要な商品ラベルの画像や許可書類がそろうかを確認します。あわせて、言える範囲を一覧にします。そのうえで、美容家電は価格・保証・在庫、スキンケアは使い方、メイクは色の見せ方を準備します。売上を約束する区分はありません。"}}]}</script>
+</body>
+</html>

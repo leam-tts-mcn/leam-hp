@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>【2026年12月版】TikTok Shopのファッション小物市場と売り方</title>
+<meta name="description" content="TikTok Shopのファッション小物の売上は、2026年11月30日時点・当社集計で直近30日約6億円。冬小物とアクセサリーの見せ方、価格帯ごとのページ、表示の注意を解説。">
+<link rel="canonical" href="https://leam.co.jp/column/tiktok-shop-fashion-accessories-market/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="【2026年12月版】TikTok Shopのファッション小物市場と売り方">
+<meta property="og:description" content="TikTok Shopのファッション小物の売上は、2026年11月30日時点・当社集計で直近30日約6億円。冬小物とアクセサリーの見せ方、価格帯ごとのページ、表示の注意を解説。">
+<meta property="og:url" content="https://leam.co.jp/column/tiktok-shop-fashion-accessories-market/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/tiktok-shop-fashion-accessories-market.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="【2026年12月版】TikTok Shopのファッション小物市場と売り方">
+<meta name="twitter:description" content="TikTok Shopのファッション小物の売上は、2026年11月30日時点・当社集計で直近30日約6億円。冬小物とアクセサリーの見せ方、価格帯ごとのページ、表示の注意を解説。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/tiktok-shop-fashion-accessories-market.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【2026年12月版】TikTok Shopのファッション小物市場と売り方", "description": "TikTok Shopのファッション小物の売上は、2026年11月30日時点・当社集計で直近30日約6億円。冬小物とアクセサリーの見せ方、価格帯ごとのページ、表示の注意を解説。", "inLanguage": "ja", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/tiktok-shop-fashion-accessories-market/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/tiktok-shop-fashion-accessories-market.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/", "name": "繊維製品一覧表"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/", "name": "雑貨工業品一覧表"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "日本向け制限付き商品の案内"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/", "name": "不実証広告規制"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price/", "name": "二重価格表示の考え方"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "ステルスマーケティングに関するQ&amp;A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop：「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop：注文のキャンセル・返品・返金のポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "【2026年12月版】TikTok Shopのファッション小物市場と売り方", "item": "https://leam.co.jp/column/tiktok-shop-fashion-accessories-market/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-fashion-accessories-market">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 【2026年12月版】TikTok Shopのファッション小物市場と売り方</p><span class="cat">ファッション小物</span><h1>【2026年12月版】TikTok Shopのファッション小物市場と売り方</h1><div class="meta"><time class="upd" datetime="2026-12-15">更新日：2026年12月15日</time><time datetime="2026-12-15">公開日：2026年12月15日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="ニット帽、手袋、ストール、ピアス、腕時計のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><path d="M150 420C150 330 210 280 270 280S390 330 390 420Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="138" y="410" width="264" height="46" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="270" cy="266" r="26" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 330V405M240 300V405M300 300V405M340 330V405" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round"/><path d="M470 470V350C470 330 500 330 500 350V320C500 300 530 300 530 320V315C530 295 560 295 560 315V330C560 310 590 310 590 330V470Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 400C450 380 430 390 440 410L470 450" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="462" y="462" width="136" height="36" rx="10" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M660 300C720 280 800 320 860 300V420C800 440 720 400 660 420Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M660 330C720 310 800 350 860 330M660 360C720 340 800 380 860 360M660 390C720 370 800 410 860 390" fill="none" stroke="#25F4EE" stroke-width="8" stroke-linecap="round"/><path d="M680 425V470M710 418V463M740 412V457M770 414V459M800 420V465M830 423V468" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round"/><path d="M930 300C930 280 960 280 960 300V330" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="960" cy="356" r="24" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1010 300C1010 280 1040 280 1040 300V330" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1040" cy="356" r="24" fill="#25F4EE" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="958" y="400" width="44" height="120" rx="12" fill="#DFE0E2" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="980" cy="460" r="44" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M980 460V432M980 460L998 470" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/></svg><figcaption>冬の小物とアクセサリー。着けた姿の見せ方が売り方を分ける（LEAM作成）</figcaption></figure><p class="lead">帽子・手袋・ストール・アクセサリーなどの小物をTikTok Shopで売る担当者に向けた12月版です。2026年11月30日時点・当社集計で、ファッション小物の直近30日（2026年11月1日〜11月30日）の売上は<strong>約6億円</strong>でした。この記事では、この規模を前提に、冬の小物とアクセサリーで見せ方をどう分けるか、価格帯ごとに商品ページの1枚目をどう作るか、素材表示と割引表示で何を確かめるかを、出典とあわせて整理します。</p><div class="summary-grid"><div class="summary-item"><b>ファッション小物の売上（直近30日）</b><br>約6億円（2026年11月30日時点・当社集計）</div><div class="summary-item"><b>集計した期間</b><br>2026年11月1日〜11月30日</div></div><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>ファッション小物の売上の規模と、数字の読み方</li><li>冬の小物・アクセサリー・腕時計で変わる見せ方と、価格帯ごとの商品ページの作り方</li><li>帽子・手袋・ストールの素材表示と、「金属アレルギー対応」や割引の表示の注意</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">ファッション小物の売上の規模</a></li><li><a href="#s2">品目で変わる見せ方</a></li><li><a href="#s3">価格帯ごとの商品ページ</a></li><li><a href="#s4">動画とライブの分担</a></li><li><a href="#s5">帽子・手袋・ストールの表示</a></li><li><a href="#s6">性能と割引の表示</a></li><li><a href="#s7">12月の初回テスト</a></li><li><a href="#s8">数字の読み方と更新</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>ファッション小物は直近30日で約6億円</h2><p>2026年11月30日時点・当社集計で、ファッション小物の直近30日（2026年11月1日〜11月30日）の売上は約6億円でした。区分全体の売上を2桁に丸めた値で、当社が支援する店の売上も分けずに含みます。11月は11月11日前後やブラックフライデーの販促が重なる月なので、普段の月の規模として使うときは、販促期間を含む値である点に注意して読みます。</p><p>同じ時点で売上の上位に入った商品を見ると、ニット帽・キャップ・手袋・マフラー・ストールのような冬の小物と、ピアス・イヤーカフ・リング・ネックレスのような小さなアクセサリーが並び、メンズの腕時計も多く入っていました。価格も千円台の手頃な物から1万円前後の物まで幅があります。同じ「ファッション小物」でも、買う人が確かめたいことは品目ごとに違います。</p><p>この記事で載せる市場の数字はこの規模だけです。以降は、品目ごとの見せ方（§02）、価格帯ごとの商品ページ（§03）、動画とライブの分担（§04）、表示の確認（§05・§06）、初回の試し方（§07）の順に進めます。</p><div class="tw"><table><thead><tr><th>見るところ</th><th>2026年11月30日時点（当社集計）</th><th>読み方</th></tr></thead><tbody><tr><td>ファッション小物の売上</td><td>約6億円</td><td>直近30日（11月1日〜11月30日）の区分全体の値を2桁に丸めた値</td></tr><tr><td>上位に並ぶ品目</td><td>冬の小物・アクセサリー・腕時計</td><td>品目ごとに見せる場面とページの書き方を分ける</td></tr></tbody></table></div><p class="cap">ファッション小物の数字と読み方（2026年11月30日時点・当社集計／LEAM作成）</p><h2 id="s2"><span class="no en">02</span>冬の小物・アクセサリー・腕時計で、見せる場面を分ける</h2><p>冬の小物は、着けたときの暖かさと見た目を同時に確かめたい商品です。帽子なら被ったときの深さ、手袋なら指先の動き、ストールなら巻いたときの厚みと丈を、映像で見せます。写真だけでは伝わりにくい生地の厚みは、手で握ってから離す、光に透かすといった動きで補います。</p><p>アクセサリーは小さく、画面の中で大きさが分かりにくい商品です。耳や指に着けた状態と、手のひらに載せた状態を並べ、直径や長さをmmで画面に出します。肌に触れる物は、地金やめっきの種類を聞かれやすいので、ページの冒頭に書いておきます。</p><p>腕時計は、文字盤の大きさと厚み、ベルトの長さの調整、夜光や防水などの機能が質問になりやすい商品です。手首に着けた引きの画と、文字盤の寄りの画をセットで撮り、機能をうたうなら仕様書と同じ言い方にそろえます。</p><div class="tw"><table><thead><tr><th>品目</th><th>買う前に確かめたいこと</th><th>動画で見せる場面</th><th>ページに書くこと</th></tr></thead><tbody><tr><td>帽子</td><td>深さ、頭まわりのサイズ</td><td>被ったときの深さと、横からの形</td><td>頭の周囲と深さ（cm）、素材</td></tr><tr><td>手袋</td><td>指の長さ、スマホに触れるか</td><td>指先の操作、着けたまま物をつかむ動き</td><td>手のひらの周囲と指の長さ、素材</td></tr><tr><td>マフラー・ストール</td><td>厚み、丈、巻き方</td><td>巻き方を2通り、羽織ったときの丈</td><td>幅と長さ、素材、洗い方</td></tr><tr><td>ピアス・リング</td><td>大きさ、素材、肌への当たり</td><td>着けた状態と手のひらに載せた状態</td><td>直径・長さ（mm）、地金とめっき</td></tr><tr><td>腕時計</td><td>文字盤の大きさ、ベルトの調整</td><td>手首の引きの画と文字盤の寄り</td><td>文字盤の径、厚み、機能の仕様</td></tr></tbody></table></div><p class="cap">ファッション小物の品目ごとの見せ方（LEAM作成）</p><h2 id="s3"><span class="no en">03</span>千円台と1万円前後では、ページの1枚目を変える</h2><p>上位に千円台の物と1万円前後の物が並ぶように、ファッション小物は価格の幅が広い区分です。価格が違えば、買う人が先に知りたいことも変わります。同じ店で両方の価格帯を扱うなら、商品ページの1枚目の画像と説明の順番を、価格帯ごとに分けて作ります。</p><p>千円台の小物では、色の数、サイズの合わせ方、届く個数が、選ぶ前の質問になりやすい項目です。色違いを1枚に並べた画像と、何個届くかが分かる画像を最初に置きます。5,000円を超える物では、素材、寸法、手入れの方法、届いたときの箱や包装が判断の材料になります。素材の寄りの画と、寸法の入った画像を先に見せます。</p><p>値付けは、販売手数料・クリエイターへの成果報酬・送料を引いた残りで判断し、料率は自社に適用される最新の条件で確かめます（<a href="https://leam.co.jp/column/pricing-strategy/">値付けとセットの考え方</a>）。千円台の小物は送料の比率が大きくなるため、2点目の割引などで1回の注文額を上げる組み方も検討します。</p><div class="tw"><table><thead><tr><th>価格の目安</th><th>1枚目に置く画像</th><th>説明の冒頭に書くこと</th></tr></thead><tbody><tr><td>千円台</td><td>色違いを並べた画像、届く個数が分かる画像</td><td>色の数、サイズの合わせ方、セットの中身</td></tr><tr><td>数千円</td><td>着けた姿の全身と寄りの2枚</td><td>素材、サイズ、合わせやすい服</td></tr><tr><td>1万円前後</td><td>素材の寄り、寸法の入った画像、箱</td><td>素材と作り、手入れ、贈り物の包装</td></tr></tbody></table></div><p class="cap">価格帯ごとの商品ページの作り方（LEAM作成の設計例）</p><h2 id="s4"><span class="no en">04</span>動画は着けた姿を数秒で、ライブは色とサイズの質問に答える</h2><p>ファッション小物の動画は、最初の数秒で着けた姿を見せます。帽子を被った顔まわり、手袋をはめた手元、ストールの巻き方のように、商品の形が一目で伝わる場面から始めると、自分に合うかを考えながら見てもらえます。</p><p>ライブは、色違いやサイズの質問にその場で答える場として使います。同じ商品の色を順に着け替える、頭まわりや手のひらの寸法を測って見せる、といった動きは配信と相性が良い場面です。ライブで繰り返し出た質問は、商品ページのよくある質問と動画の字幕に移し、配信を見ていない人にも届くようにします。</p><p>動画もライブも見ずに、検索や店のページから買う人もいます。商品名に素材・サイズ・色の数を入れておくことは、動画を出す前からできる準備です。売り方ごとの数字の見方は、<a href="https://leam.co.jp/column/live-or-video-creators/">ライブと動画の使い分け</a>で整理しています。</p><h2 id="s5"><span class="no en">05</span>帽子・手袋・ストールは、繊維製品として組成を表示する</h2><p>消費者庁の<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" target="_blank" rel="noopener noreferrer">繊維製品一覧表</a>では、帽子、手袋、マフラー・スカーフ・ショール、ネクタイ、ハンカチが家庭用品品質表示法の対象品目に並んでいます。どれも繊維の組成の表示が要り、帽子とマフラー・スカーフ・ショールは家庭洗濯等取扱方法（洗濯表示）も対象です。冬に扱う手袋とストールは、どちらもこの一覧に入ります。</p><p>革や合成皮革を使った手袋は、<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/" target="_blank" rel="noopener noreferrer">雑貨工業品一覧表</a>の品目として、材料の種類・寸法・取扱い上の注意を表示します。サングラスも雑貨工業品で、品名、レンズと枠の材質、可視光線透過率、紫外線透過率、使用上の注意などを表示します。冬物のストールで、商品名に高級な素材を連想させる言葉を入れる場合は、組成の表示と食い違って見えないかを確かめます。</p><div class="tw"><table><thead><tr><th>品目</th><th>区分</th><th>表示する主な事項</th></tr></thead><tbody><tr><td>帽子</td><td>繊維製品</td><td>繊維の組成、洗濯表示</td></tr><tr><td>手袋（布・ニット）</td><td>繊維製品</td><td>繊維の組成</td></tr><tr><td>手袋（革・合成皮革）</td><td>雑貨工業品</td><td>材料の種類、寸法、取扱い上の注意</td></tr><tr><td>マフラー・スカーフ・ショール</td><td>繊維製品</td><td>繊維の組成、洗濯表示</td></tr><tr><td>ネクタイ・ハンカチ</td><td>繊維製品</td><td>繊維の組成</td></tr><tr><td>サングラス</td><td>雑貨工業品</td><td>品名、レンズと枠の材質、可視光線透過率、紫外線透過率、使用上の注意</td></tr></tbody></table></div><p class="cap">ファッション小物の主な品目と表示事項（消費者庁の一覧表をもとにLEAM作成。表示者名と連絡先の付記も必要）</p><p>TikTok Shopの<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">日本向け制限付き商品の案内</a>では、貴重な原材料を使ったジュエリーについて、販売証明書や試験報告書など、信頼性を示す書類の提出が求められています。同じ案内では、制限付き商品は出品前にTikTok Shopの承認が必要な商品とされています。素材の価値を売りにするアクセサリーは、商品に合ったカテゴリーを選び、該当する場合に必要な書類と承認を、出品の前にセラーセンターの最新の案内で確かめます。</p><h2 id="s6"><span class="no en">06</span>「金属アレルギー対応」や割引率は、根拠を先にそろえる</h2><p>売上の上位の商品名にも、「金属アレルギー対応」のように性能をうたう言葉や、「◯%OFF」「1円〜」「期間限定」のような値引きの言葉が見られます。目を引く言葉ほど、書く前に裏付けをそろえておく必要があります。</p><p>性能をうたう表示は、景品表示法の<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/" target="_blank" rel="noopener noreferrer">不実証広告規制</a>の対象になりえます。消費者庁は期間を定めて表示の裏付けとなる合理的な根拠を示す資料の提出を求めることができ、提出しない場合や合理的な根拠と認められない場合は、措置命令との関係で不当表示とみなされます。使っている金属の種類や試験の結果など、手元の資料で示せる範囲の言い方にします。</p><p>値引き前の価格を並べる表示は、消費者庁の<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price/" target="_blank" rel="noopener noreferrer">二重価格表示の考え方</a>では、過去の販売価格と比べる場合、同じ商品について最近相当期間にわたって販売されていた価格を比べる元にすること、そうといえない価格を使うなら、いつ・どの程度の期間販売した価格かを正確に表示することが示されています。売ったことのない価格を元にした大きな割引率は、有利誤認にあたるおそれがあります。クーポンで割引率を見せる場合も、元の価格で販売した期間を記録しておきます（<a href="https://leam.co.jp/column/coupon-sale-tactics/">クーポン・セールの組み方</a>）。</p><div class="box box-warn"><div class="bt">紹介動画の言い方も、店の表示として確かめる</div><p>店が依頼して内容に関わった投稿は、店（事業者）の表示として扱われます（<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">ステルスマーケティングに関するQ&amp;A</a>）。「金属アレルギーでも大丈夫」「必ず小顔に見える」のような言い切りは依頼文で使わない表現として書き、広告であることが分かる表示も入れてもらいます。</p></div><h2 id="s7"><span class="no en">07</span>12月の初回テストは、冬小物1点を3つの距離で撮る</h2><p>初回は動画を軸に、1点の冬小物で見せ方を比べます。ライブは動画で集まった質問に答える場にします。</p><ol class="steps"><li><b>品目と表示を決める</b><p>手袋・ストール・帽子のどれを出すかを決め、繊維の組成（帽子とストールは洗濯表示も）を現物と商品ページでそろえます。</p></li><li><b>価格帯に合わせてページを作る</b><p>千円台なら色とサイズ、5,000円を超えるなら素材と寸法を、1枚目の画像と説明の冒頭に置きます。</p></li><li><b>着けた姿を3つの距離で撮る</b><p>手元・顔まわり・全身の3本に分け、同じ照明で色の見え方をそろえます。</p></li><li><b>値引きの記録を残す</b><p>値引きを出すなら、元の価格で販売した期間と価格を先に記録しておきます。</p></li><li><b>売り方別に数える</b><p>動画・ライブ・商品カードの売上と、包装の指定など贈り物の注文の数を分けて残します。</p></li></ol><p>購入者の都合による返品の条件は、商品の区分ごとにTikTok Shopの案内で確かめます（公式の案内では、イヤリングは「不要になった」ことを理由とする返品の対象外に挙がっています）。不良品や商品説明との不一致は、返品・返金のポリシーに従って対応します。手袋は手のひらの周囲と指の長さ、帽子は頭の周囲と深さを、cmで書いておくと、サイズの問い合わせや返品を減らすための材料になります。</p><div class="tw"><table><thead><tr><th>撮る距離</th><th>帽子</th><th>手袋</th><th>ストール・マフラー</th></tr></thead><tbody><tr><td>手元</td><td>つばの長さと裏地</td><td>指先の操作、スマホに触れるか</td><td>生地の厚みとフリンジ</td></tr><tr><td>顔まわり</td><td>被ったときの深さ</td><td>着けたまま手を顔に近づける動き</td><td>巻き方を2通り</td></tr><tr><td>全身</td><td>服との合わせ方</td><td>コートの袖口との重なり</td><td>羽織ったときの丈</td></tr></tbody></table></div><p class="cap">ファッション小物の着用動画で撮る場面（LEAM作成の撮影表）</p><h2 id="s8"><span class="no en">08</span>数字を読むときの前提と、次の版で見ること</h2><p>この記事は月ごとに中身を差し替え、URLはそのまま使います。載せる数字は、区分全体の売上の規模と、その時点だけにしています。規模は直近30日の値で、販促の多い月とそうでない月で上下するため、1か月の値だけで仕入れの量を決めず、自社の販売の記録と合わせて読みます。</p><p>次の版では、12月の30日で冬の小物とアクセサリーの並びがどう変わるか、贈り物の時期に包装の指定がある注文が増えるかを、同じ集計方法で確かめます。</p><div class="tw"><table><thead><tr><th>版</th><th>データの時点</th><th>更新内容</th></tr></thead><tbody><tr><td>2026年12月版</td><td>2026年11月30日時点（直近30日＝11月1日〜11月30日）</td><td>売上の規模・品目ごとの見せ方・価格帯ごとのページ・素材と割引の表示を掲載</td></tr></tbody></table></div><p class="cap">ファッション小物市況ページの改訂の記録</p><h2 id="faq"><span class="no en">09</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopのファッション小物の市場規模はどのくらいですか？</summary><div class="a">2026年11月30日時点・当社集計で、直近30日（2026年11月1日〜11月30日）の売上は約6億円でした。区分全体の値を2桁に丸めたものです。</div></details><details><summary>ファッション小物はライブで売るべきですか？</summary><div class="a">動画で着けた姿を数秒で見せ、ライブは色違いやサイズの質問に答える場として使う分け方をおすすめします。ライブで出た質問は商品ページと動画の字幕に移し、配信を見ていない人にも届くようにします。</div></details><details><summary>ファッション小物の商品ページは何から作りますか？</summary><div class="a">価格帯で分けます。千円台の小物は色の数・サイズの合わせ方・届く個数を、5,000円を超える物は素材・寸法・手入れの方法を、1枚目の画像と説明の冒頭に置きます。</div></details><details><summary>冬に売上の上位に入っているファッション小物は何ですか？</summary><div class="a">2026年11月30日時点・当社集計では、ニット帽・キャップ・手袋・マフラー・ストールのような冬の小物と、ピアスやリングなどのアクセサリー、メンズの腕時計が上位に並んでいました。</div></details><details><summary>帽子や手袋、ストールに必要な表示は何ですか？</summary><div class="a">家庭用品品質表示法の繊維製品として、繊維の組成の表示が必要です。帽子とマフラー・スカーフ・ショールは洗濯表示も対象です。革や合成皮革の手袋は雑貨工業品として材料の種類などを表示します。</div></details><details><summary>「金属アレルギー対応」と書いてもよいですか？</summary><div class="a">書く場合は、使っている素材や試験の結果など、表示の裏付けとなる資料を用意します。景品表示法の不実証広告規制では、求められた資料を提出しない場合や合理的な根拠と認められない場合、措置命令との関係で不当表示とみなされます。</div></details></div><div class="ctabox"><div class="ct">冬の小物の売り方を、価格帯と表示から相談する</div><p>TikTok Shopの運用を支援し、クリエイター事務所も運営するLEAMが、帽子・手袋・ストール・アクセサリーの価格帯ごとのページの作り方、着用動画の撮り方、素材と割引の表示を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-fashion-accessories-market">ファッション小物の販売を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">10</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" target="_blank" rel="noopener noreferrer">消費者庁：繊維製品一覧表（家庭用品品質表示法）</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/" target="_blank" rel="noopener noreferrer">消費者庁：雑貨工業品一覧表（家庭用品品質表示法）</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/" target="_blank" rel="noopener noreferrer">消費者庁：表示規制の概要（不実証広告規制）</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price/" target="_blank" rel="noopener noreferrer">消費者庁：二重価格表示</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&amp;A</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：「不要になった」商品の返品</a>（2026年12月15日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：注文のキャンセル・返品・返金のポリシー</a>（2026年12月15日確認）</li></ul><p class="src">ファッション小物の売上（約6億円）は、当社が毎営業日蓄積しているTikTok Shopの販売データを自社で集計した値で、2026年11月30日時点の直近30日（2026年11月1日〜11月30日）の区分全体の売上を2桁に丸めたものです。当社が支援する店の売上も集計に含みます。上位に並ぶ品目は、同じ時点の売上上位の商品を商品名で分類し、目視で確かめたものです。集計した商品の商品名・店名・会社名は掲載していません。本文の手順と表はLEAMの設計例で、売上を約束するものではありません。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">このジャンルの基本</span><b><a href="https://leam.co.jp/column/fashion-accessories/">アクセサリー・ファッション小物のTikTok Shop｜小さく始める売り方</a></b><span>小物の見せ方と始め方を確認する</span></div><div class="relcard"><span class="rc">値引きの設計</span><b><a href="https://leam.co.jp/column/coupon-sale-tactics/">TikTok Shopのクーポン・セール活用術</a></b><span>割引率の見せ方と利益の残し方を見る</span></div><div class="relcard"><span class="rc">動画の構成</span><b><a href="https://leam.co.jp/column/live-or-video-creators/">TikTok Shopはライブと動画どちら？単価で変わる売れ方</a></b><span>単価で変わる売り方の選び方</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">ファッション小物の売上の規模</a></li><li><a href="#s2">品目で変わる見せ方</a></li><li><a href="#s3">価格帯ごとの商品ページ</a></li><li><a href="#s4">動画とライブの分担</a></li><li><a href="#s5">帽子・手袋・ストールの表示</a></li><li><a href="#s6">性能と割引の表示</a></li><li><a href="#s7">12月の初回テスト</a></li><li><a href="#s8">数字の読み方と更新</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ファッション小物の売り方を整理する</b><p>価格帯ごとのページ・着用動画・表示の確認を相談できます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-fashion-accessories-market">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopのファッション小物の市場規模はどのくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計で、直近30日（2026年11月1日〜11月30日）の売上は約6億円でした。区分全体の値を2桁に丸めたものです。"}}, {"@type": "Question", "name": "ファッション小物はライブで売るべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "動画で着けた姿を数秒で見せ、ライブは色違いやサイズの質問に答える場として使う分け方をおすすめします。ライブで出た質問は商品ページと動画の字幕に移し、配信を見ていない人にも届くようにします。"}}, {"@type": "Question", "name": "ファッション小物の商品ページは何から作りますか？", "acceptedAnswer": {"@type": "Answer", "text": "価格帯で分けます。千円台の小物は色の数・サイズの合わせ方・届く個数を、5,000円を超える物は素材・寸法・手入れの方法を、1枚目の画像と説明の冒頭に置きます。"}}, {"@type": "Question", "name": "冬に売上の上位に入っているファッション小物は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計では、ニット帽・キャップ・手袋・マフラー・ストールのような冬の小物と、ピアスやリングなどのアクセサリー、メンズの腕時計が上位に並んでいました。"}}, {"@type": "Question", "name": "帽子や手袋、ストールに必要な表示は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "家庭用品品質表示法の繊維製品として、繊維の組成の表示が必要です。帽子とマフラー・スカーフ・ショールは洗濯表示も対象です。革や合成皮革の手袋は雑貨工業品として材料の種類などを表示します。"}}, {"@type": "Question", "name": "「金属アレルギー対応」と書いてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "書く場合は、使っている素材や試験の結果など、表示の裏付けとなる資料を用意します。景品表示法の不実証広告規制では、求められた資料を提出しない場合や合理的な根拠と認められない場合、措置命令との関係で不当表示とみなされます。"}}]}</script>
+</body>
+</html>
