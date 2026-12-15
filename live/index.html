@@ -30,7 +30,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://leam.co.jp/#org","name":"株式会社LEAM","alternateName":["LEAM","LEAM Inc.","リーム"],"url":"https://leam.co.jp/","logo":"https://leam.co.jp/icon-512.png","description":"TikTok ShopコンサルティングとTikTok Shop特化MCN（クリエイター事務所）を軸とするコマースグロースカンパニー","foundingDate":"2022-12","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"京都府","addressLocality":"京都市下京区","streetAddress":"玉津島町294 5F"},"location":[{"@type":"Place","name":"京都本社","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"京都府","addressLocality":"京都市下京区","streetAddress":"玉津島町294 5F"}},{"@type":"Place","name":"東京支社","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"東京都","addressLocality":"港区","streetAddress":"北青山1丁目3番1号 アールキューブ青山3階"}}],"areaServed":"JP","knowsAbout":["TikTok Shop","TikTok Shopコンサルティング","TikTok Shop運用代行","ライブコマース","MCN（クリエイター事務所）","クリエイター起用","インフルエンサーマーケティング","SNS運用代行"]},{"@type":"WebSite","@id":"https://leam.co.jp/#site","name":"株式会社LEAM","url":"https://leam.co.jp/","publisher":{"@id":"https://leam.co.jp/#org"},"inLanguage":"ja"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://leam.co.jp/#org","name":"株式会社LEAM","alternateName":["LEAM","LEAM Inc.","リーム"],"url":"https://leam.co.jp/","logo":"https://leam.co.jp/icon-512.png","description":"TikTok ShopコンサルティングとTikTok Shop特化MCN（クリエイター事務所）を軸とするコマースグロースカンパニー。LEAM単体のEC支援実績は500件。自社のInstagramメディア5つを、それぞれゼロから10万〜40万フォロワーに育成。自社MCNは250名以上、提携ネットワークを含め1,000名以上です。","foundingDate":"2022-12","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"京都府","addressLocality":"京都市下京区","streetAddress":"玉津島町294 5F"},"location":[{"@type":"Place","name":"京都本社","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"京都府","addressLocality":"京都市下京区","streetAddress":"玉津島町294 5F"}},{"@type":"Place","name":"東京支社","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"東京都","addressLocality":"港区","streetAddress":"北青山1丁目3番1号 アールキューブ青山3階"}}],"areaServed":"JP","knowsAbout":["TikTok Shop","TikTok Shopコンサルティング","TikTok Shop運用代行","ライブコマース","MCN（クリエイター事務所）","クリエイター起用","インフルエンサーマーケティング","SNS運用代行"]},{"@type":"WebSite","@id":"https://leam.co.jp/#site","name":"株式会社LEAM","url":"https://leam.co.jp/","publisher":{"@id":"https://leam.co.jp/#org"},"inLanguage":"ja"}]}</script>
 <style>
   @font-face {
     font-family: 'Archivo';
@@ -2160,6 +2160,48 @@
     .m-clip, .m-more .mm-ar { transition: none !important; }
   }
 
+
+  /* Services: plan comparison and company results */
+  .pricing-link { margin-top: 20px; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
+  .pricing, .plan { scroll-margin-top: 72px; }
+  @media (max-width: 1199px) { .pricing, .plan { scroll-margin-top: 116px; } }
+  .pricing { background: #f2f3f5; border-block: 1px solid var(--line); }
+  .pricing .sec-head { margin-bottom: 28px; }
+  .nowrap-phrase { display: inline-block; }
+  .plan-grid, .results-grid { display: grid; gap: 16px; }
+  .plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plan { background: #fff; border: 1px solid var(--gray-4); border-top: 3px solid var(--gray-4); padding: clamp(16px, 2.4vw, 27px); }
+  .plan--standard { border-color: var(--ink); }
+  .plan-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 12px; }
+  .plan-head h3 { font: 700 clamp(18px, 2vw, 24px)/1.2 var(--en); }
+  .plan-label { padding: 2px 8px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; }
+  .plan-price { white-space: nowrap; font-weight: 700; }
+  .plan-price strong, .result-number strong { font-family: var(--en); font-variant-numeric: tabular-nums; }
+  .plan-price strong { font-size: clamp(36px, 5vw, 56px); line-height: 1; }
+  .plan-details { margin-top: 14px; }
+  .plan-details > div { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .plan-details dt, .pricing-footnote { color: var(--gray-1); }
+  .plan-details dd { text-align: right; font-weight: 700; }
+  .pricing-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 20px; border: 1px solid var(--gray-4); background: var(--gray-4); }
+  .pricing-terms > div { background: #fff; padding: 16px 20px; }
+  .pricing-terms dt { font-weight: 700; }
+  .pricing-terms dd, .pricing-footnote { font-size: 14px; }
+  .pricing-footnote { margin: 14px 0 18px; }
+  .results-section { border-bottom: 1px solid var(--line); }
+  .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result-tile { min-width: 0; padding: clamp(16px, 3vw, 30px); border: 1px solid var(--line); border-top: 2px solid var(--ink); background: #fff; }
+  .result-tile dt { font-size: 15px; font-weight: 700; }
+  .result-number { margin: 7px 0; font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .result-number strong { font-size: clamp(36px, 5vw, 56px); }
+  .result-caption { font-size: 14px; color: var(--gray-1); }
+  @media (max-width: 767px) {
+    .plan-grid, .pricing-terms, .results-grid { grid-template-columns: 1fr; }
+    .plan-grid, .results-grid { gap: 12px; }
+    .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; }
+    .plan-head { margin-bottom: 0; }
+    .plan-details { grid-column: 1 / -1; margin-top: 12px; }
+  }
+
   /* Brand services: reuse Japanese service/profile components. */
   .aio-links { display:flex; flex-wrap:wrap; gap:12px; }
   .aio-links .btn { max-width:100%; }
@@ -2190,7 +2232,7 @@
   }
 </style>
 
-<script type="application/json" id="brand-schema-data">{"/creator-casting":{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://leam.co.jp/creator-casting/#service","url":"https://leam.co.jp/creator-casting/","name":"TikTok Shopクリエイター起用","description":"ブランド向けのクリエイター候補提案・条件交渉・動画投稿確認・レポート。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP"},{"@type":"FAQPage","@id":"https://leam.co.jp/creator-casting/#faq","url":"https://leam.co.jp/creator-casting/","mainEntity":[{"@type":"Question","name":"クリエイターは自社で選べますか？","acceptedAnswer":{"@type":"Answer","text":"はい。候補リストと見積もりを確認し、クリエイター・条件・費用を承認いただいてから、サンプル発送と制作に進みます。"}},{"@type":"Question","name":"動画はどのアカウントに投稿されますか？","acceptedAnswer":{"@type":"Answer","text":"クリエイター自身のTikTokアカウントに、貴社のTikTok Shopの商品リンクを付けて投稿します。投稿前に日本のTikTok Shopが必要です。"}},{"@type":"Question","name":"料金に販売コミッションは含まれますか？","acceptedAnswer":{"@type":"Answer","text":"動画は1本10,000円〜、最低50本です。クリエイターの固定報酬とLEAMの管理費を含み、販売に応じたコミッションは別途発生します。"}},{"@type":"Question","name":"50本より少ない本数でも依頼できますか？","acceptedAnswer":{"@type":"Answer","text":"ご相談いただけます。ただ、本数が少ないと成果が数本の当たり外れで決まりやすく、次の施策に活かせる傾向もつかみにくくなるため、50本からをおすすめしています。"}},{"@type":"Question","name":"動画データの納品や広告利用も依頼できますか？","acceptedAnswer":{"@type":"Answer","text":"動画ファイルの納品や広告利用は、クリエイターごとの許諾条件によります。必要な場合は施策開始前にご相談ください。"}},{"@type":"Question","name":"ライブ配信のライバーも起用できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ライブ配信は、直近のTikTok Shopでのライブ販売実績がある配信者を候補にします。すべてのクリエイターがライブ配信に対応しているわけではありません。"}}]},{"@type":"BreadcrumbList","@id":"https://leam.co.jp/creator-casting/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"TOP","item":"https://leam.co.jp/"},{"@type":"ListItem","position":2,"name":"SERVICE","item":"https://leam.co.jp/service/"},{"@type":"ListItem","position":3,"name":"TikTok Shopクリエイター起用","item":"https://leam.co.jp/creator-casting/"}]}]},"/live":{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://leam.co.jp/live/#service","url":"https://leam.co.jp/live/","name":"TikTok Shopライブ配信・ライバー起用","description":"自社・クリエイターアカウントでのライブ配信、配信者選定・台本と表示の確認・配信後レビュー。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP"},{"@type":"FAQPage","@id":"https://leam.co.jp/live/#faq","url":"https://leam.co.jp/live/","mainEntity":[{"@type":"Question","name":"自社アカウントでも配信できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ブランド・ショップのアカウントにライバーが出演する形に対応します。LIVEが使えるTikTokアカウントと、商品・価格・特典を配信中に操作する担当者が必要です。運営は貴社、または店舗支援の一部としてLEAMが担います。"}},{"@type":"Question","name":"どのようなライバーを提案しますか？","acceptedAnswer":{"@type":"Answer","text":"商品カテゴリーと価格帯を踏まえ、直近のTikTok Shopでのライブ販売実績がある配信者を探します。条件と日程が確認できた方から候補リストへ追加します。"}},{"@type":"Question","name":"ライブ配信の費用はどのように決まりますか？","acceptedAnswer":{"@type":"Answer","text":"予算の目安は400,000円〜です。配信者自身のアカウントでは1回の固定報酬・販売コミッション・その組み合わせ、自社アカウントでは1回の固定報酬に、合意した場合はコミッションが加わります。回数と配信時間も含めて条件を調整します。"}},{"@type":"Question","name":"配信までに何を準備しますか？","acceptedAnswer":{"@type":"Answer","text":"商品サンプルを配信者へ届け、商品を試してもらいます。出演者・条件・日程を決め、台本と訴求表現、進行表、ショップの商品表示・価格・特典を配信前に確認します。"}},{"@type":"Question","name":"売上やROIの保証はありますか？","acceptedAnswer":{"@type":"Answer","text":"売上やROIは保証していません。依頼前に配信者自身の直近の販売実績と条件を確認いただき、配信後はTikTok Shopのライブデータを使って振り返ります。"}}]},{"@type":"BreadcrumbList","@id":"https://leam.co.jp/live/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"TOP","item":"https://leam.co.jp/"},{"@type":"ListItem","position":2,"name":"SERVICE","item":"https://leam.co.jp/service/"},{"@type":"ListItem","position":3,"name":"TikTok Shopライブ配信・ライバー起用","item":"https://leam.co.jp/live/"}]}]}}</script>
+<script type="application/json" id="brand-schema-data">{"/creator-casting":{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://leam.co.jp/creator-casting/#service","url":"https://leam.co.jp/creator-casting/","name":"TikTok Shopクリエイター起用","description":"ブランド向けのクリエイター候補提案・条件交渉・動画投稿確認・レポート。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP"},{"@type":"FAQPage","@id":"https://leam.co.jp/creator-casting/#faq","url":"https://leam.co.jp/creator-casting/","mainEntity":[{"@type":"Question","name":"クリエイターは自社で選べますか？","acceptedAnswer":{"@type":"Answer","text":"はい。候補リストと見積もりを確認し、クリエイター・条件・費用を承認いただいてから、サンプル発送と制作に進みます。"}},{"@type":"Question","name":"動画はどのアカウントに投稿されますか？","acceptedAnswer":{"@type":"Answer","text":"クリエイター自身のTikTokアカウントに、貴社のTikTok Shopの商品リンクを付けて投稿します。投稿前に日本のTikTok Shopが必要です。"}},{"@type":"Question","name":"料金に販売コミッションは含まれますか？","acceptedAnswer":{"@type":"Answer","text":"動画は1本10,000円〜、最低50本です。クリエイターの固定報酬とLEAMの管理費を含み、販売に応じたコミッションは別途発生します。"}},{"@type":"Question","name":"50本より少ない本数でも依頼できますか？","acceptedAnswer":{"@type":"Answer","text":"ご相談いただけます。ただ、本数が少ないと成果が数本の当たり外れで決まりやすく、次の施策に活かせる傾向もつかみにくくなるため、50本からをおすすめしています。"}},{"@type":"Question","name":"動画データの納品や広告利用も依頼できますか？","acceptedAnswer":{"@type":"Answer","text":"動画ファイルの納品や広告利用は、クリエイターごとの許諾条件によります。必要な場合は施策開始前にご相談ください。"}},{"@type":"Question","name":"ライブ配信のライバーも起用できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ライブ配信は、直近のTikTok Shopでのライブ販売実績がある配信者を候補にします。すべてのクリエイターがライブ配信に対応しているわけではありません。"}}]},{"@type":"BreadcrumbList","@id":"https://leam.co.jp/creator-casting/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"TOP","item":"https://leam.co.jp/"},{"@type":"ListItem","position":2,"name":"SERVICE","item":"https://leam.co.jp/service/"},{"@type":"ListItem","position":3,"name":"TikTok Shopクリエイター起用","item":"https://leam.co.jp/creator-casting/"}]}]},"/live":{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://leam.co.jp/live/#service","url":"https://leam.co.jp/live/","name":"TikTok Shopライブ配信・ライバー起用","description":"自社・クリエイターアカウントでのライブ配信、配信者選定・台本と表示の確認・配信後レビュー。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP"},{"@type":"FAQPage","@id":"https://leam.co.jp/live/#faq","url":"https://leam.co.jp/live/","mainEntity":[{"@type":"Question","name":"自社アカウントでも配信できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ブランド・ショップのアカウントにライバーが出演する形に対応します。LIVEが使えるTikTokアカウントと、商品・価格・特典を配信中に操作する担当者が必要です。運営は貴社、または店舗支援の一部としてLEAMが担います。"}},{"@type":"Question","name":"どのようなライバーを提案しますか？","acceptedAnswer":{"@type":"Answer","text":"商品カテゴリーと価格帯を踏まえ、直近のTikTok Shopでのライブ販売実績がある配信者を探します。条件と日程が確認できた方から候補リストへ追加します。"}},{"@type":"Question","name":"ライブ配信の費用はどのように決まりますか？","acceptedAnswer":{"@type":"Answer","text":"予算の目安は400,000円〜です。配信者自身のアカウントでは1回の固定報酬・販売コミッション・その組み合わせ、自社アカウントでは1回の固定報酬に、合意した場合はコミッションが加わります。回数と配信時間も含めて条件を調整します。"}},{"@type":"Question","name":"配信までに何を準備しますか？","acceptedAnswer":{"@type":"Answer","text":"商品サンプルを配信者へ届け、商品を試してもらいます。出演者・条件・日程を決め、台本と訴求表現、進行表、ショップの商品表示・価格・特典を配信前に確認します。"}},{"@type":"Question","name":"売上やROIの保証はありますか？","acceptedAnswer":{"@type":"Answer","text":"売上やROIは保証していません。依頼前に配信者自身の直近の販売実績と条件を確認いただき、配信後はTikTok Shopのライブデータを使って振り返ります。"}}]},{"@type":"BreadcrumbList","@id":"https://leam.co.jp/live/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"TOP","item":"https://leam.co.jp/"},{"@type":"ListItem","position":2,"name":"SERVICE","item":"https://leam.co.jp/service/"},{"@type":"ListItem","position":3,"name":"TikTok Shopライブ配信・ライバー起用","item":"https://leam.co.jp/live/"}]}]},"/service":{"@context":"https://schema.org","@type":"Service","@id":"https://leam.co.jp/service/#agency","url":"https://leam.co.jp/service/#price","name":"TikTok Shop運用代行","description":"初期費用は20万円、TikTok Shop開設済みの場合は10万円。KOLによるライブコマースは個別見積もり。料金は税別です。広告配信にかかる広告費は別途です。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP","offers":[{"@type":"Offer","name":"Starter","url":"https://leam.co.jp/service/#plan-starter","description":"ショート動画30本、GMV MAXの運用なし、最低契約期間8か月。","priceSpecification":{"@type":"UnitPriceSpecification","price":200000,"priceCurrency":"JPY","unitCode":"MON","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Growth","url":"https://leam.co.jp/service/#plan-growth","description":"標準プラン。ショート動画50本、GMV MAXの運用あり、最低契約期間6か月。","priceSpecification":{"@type":"UnitPriceSpecification","price":300000,"priceCurrency":"JPY","unitCode":"MON","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Performance","url":"https://leam.co.jp/service/#plan-performance","description":"ショート動画100本、GMV MAXの運用あり、最低契約期間6か月。","priceSpecification":{"@type":"UnitPriceSpecification","price":500000,"priceCurrency":"JPY","unitCode":"MON","valueAddedTaxIncluded":false}}]}}</script>
 <script type="application/ld+json" data-brand-schema>{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://leam.co.jp/live/#service", "url": "https://leam.co.jp/live/", "name": "TikTok Shopライブ配信・ライバー起用", "description": "自社・クリエイターアカウントでのライブ配信、配信者選定・台本と表示の確認・配信後レビュー。", "provider": {"@id": "https://leam.co.jp/#org"}, "areaServed": "JP"}, {"@type": "FAQPage", "@id": "https://leam.co.jp/live/#faq", "url": "https://leam.co.jp/live/", "mainEntity": [{"@type": "Question", "name": "自社アカウントでも配信できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ブランド・ショップのアカウントにライバーが出演する形に対応します。LIVEが使えるTikTokアカウントと、商品・価格・特典を配信中に操作する担当者が必要です。運営は貴社、または店舗支援の一部としてLEAMが担います。"}}, {"@type": "Question", "name": "どのようなライバーを提案しますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品カテゴリーと価格帯を踏まえ、直近のTikTok Shopでのライブ販売実績がある配信者を探します。条件と日程が確認できた方から候補リストへ追加します。"}}, {"@type": "Question", "name": "ライブ配信の費用はどのように決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "予算の目安は400,000円〜です。配信者自身のアカウントでは1回の固定報酬・販売コミッション・その組み合わせ、自社アカウントでは1回の固定報酬に、合意した場合はコミッションが加わります。回数と配信時間も含めて条件を調整します。"}}, {"@type": "Question", "name": "配信までに何を準備しますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品サンプルを配信者へ届け、商品を試してもらいます。出演者・条件・日程を決め、台本と訴求表現、進行表、ショップの商品表示・価格・特典を配信前に確認します。"}}, {"@type": "Question", "name": "売上やROIの保証はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "売上やROIは保証していません。依頼前に配信者自身の直近の販売実績と条件を確認いただき、配信後はTikTok Shopのライブデータを使って振り返ります。"}}]}, {"@type": "BreadcrumbList", "@id": "https://leam.co.jp/live/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "SERVICE", "item": "https://leam.co.jp/service/"}, {"@type": "ListItem", "position": 3, "name": "TikTok Shopライブ配信・ライバー起用", "item": "https://leam.co.jp/live/"}]}]}</script>
 <!-- shared SVG defs -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2586,6 +2628,28 @@
     </div>
   </div>
 
+
+  <section class="results-section" aria-labelledby="home-results-heading">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">RESULTS</p>
+        <h2 id="home-results-heading">LEAMのEC支援と自社メディアの実績</h2>
+      </div>
+      <dl class="results-grid">
+        <div class="result-tile">
+          <dt>EC支援</dt>
+          <dd class="result-number"><strong>500</strong>件</dd>
+          <dd class="result-caption">LEAM単体での支援実績</dd>
+        </div>
+        <div class="result-tile">
+          <dt>自社のInstagramメディア</dt>
+          <dd class="result-number"><strong>5</strong>つ</dd>
+          <dd class="result-caption">それぞれゼロから<wbr><span class="nowrap-phrase">10万〜40万フォロワーに育成</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
   <!-- EDGE (strengths) -->
   <section id="edge">
     <div class="wrap">
@@ -2897,6 +2961,7 @@
           </div>
         </a>
       </div>
+      <p><a class="btn btn-ghost pricing-link" href="/service/#price">運用代行の料金を見る <span class="ar" aria-hidden="true">→</span></a></p>
       <p class="sub-cap rv">GROUP SERVICES ─ with TONE PALETTE</p>
       <div class="sub-grid" data-stagger>
         <a class="sub" href="/service">
@@ -3253,6 +3318,7 @@
       <p class="crumb"><a href="/">TOP</a> / SERVICE</p>
       <h2 class="ph-en">SERVICE</h2>
       <p class="desc"><span class="m-full">TikTok Shopのコンサルティング・運用代行と、TikTok Shop特化のMCNを中核に、グループ企業TONE PALETTEのSNSサービスを加えた4つの領域で、EC事業の成長を支援します。</span><span class="m-short">TikTok Shopのコンサル・運用代行とMCNを中核に、4つの領域でEC事業の成長を支援します。</span></p>
+      <p><a class="btn btn-ghost pricing-link" href="#price">運用代行の料金を見る <span class="ar" aria-hidden="true">↓</span></a></p>
     </div>
   </div>
 
@@ -3417,6 +3483,58 @@
           <div class="s5"><span class="fs-no">05</span><div class="fs-bar"></div><svg class="s5-ic" viewBox="0 0 44 44" aria-hidden="true"><path class="dr" pathLength="1" d="M6 34 L14 26 L20 29.5 L33.5 14.5"/><path class="dr" pathLength="1" d="M26.5 14.5 L33.5 14.5 L33.5 21.5"/><g class="s5-yen"><circle class="dr" pathLength="1" cx="33.5" cy="32" r="6.8"/><path class="dr" pathLength="1" d="M30.8 28.8 L33.5 32 L36.2 28.8"/><path class="dr" pathLength="1" d="M33.5 32 L33.5 35.6"/><path class="dr" pathLength="1" d="M31.2 33 L35.8 33"/><path class="dr" pathLength="1" d="M31.2 35 L35.8 35"/></g></svg><div class="fs-body"><h4>売上拡大</h4><p>成果の出た施策に広告・ライブを重ねて拡大</p></div></div>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <section class="pricing" id="price" aria-labelledby="price-heading">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">PRICING</p>
+        <h2 id="price-heading">TikTok Shop運用代行の料金</h2>
+        <p class="sec-lead">表示価格はすべて税別です。</p>
+      </div>
+      <div class="plan-grid">
+        <article class="plan" id="plan-starter">
+          <header class="plan-head"><h3>Starter</h3></header>
+          <p class="plan-price"><strong>20</strong>万円／月</p>
+          <dl class="plan-details">
+            <div><dt>ショート動画</dt><dd>30本</dd></div>
+            <div><dt>広告運用（GMV MAX）</dt><dd>なし</dd></div>
+            <div><dt>最低契約期間</dt><dd>8か月</dd></div>
+          </dl>
+        </article>
+        <article class="plan plan--standard" id="plan-growth">
+          <header class="plan-head"><h3>Growth</h3><span class="plan-label">標準プラン</span></header>
+          <p class="plan-price"><strong>30</strong>万円／月</p>
+          <dl class="plan-details">
+            <div><dt>ショート動画</dt><dd>50本</dd></div>
+            <div><dt>広告運用（GMV MAX）</dt><dd>あり</dd></div>
+            <div><dt>最低契約期間</dt><dd>6か月</dd></div>
+          </dl>
+        </article>
+        <article class="plan" id="plan-performance">
+          <header class="plan-head"><h3>Performance</h3></header>
+          <p class="plan-price"><strong>50</strong>万円／月</p>
+          <dl class="plan-details">
+            <div><dt>ショート動画</dt><dd>100本</dd></div>
+            <div><dt>広告運用（GMV MAX）</dt><dd>あり</dd></div>
+            <div><dt>最低契約期間</dt><dd>6か月</dd></div>
+          </dl>
+        </article>
+      </div>
+      <dl class="pricing-terms">
+        <div>
+          <dt>TikTok Shop運用代行の初期費用</dt>
+          <dd><strong>20万円</strong> <span class="nowrap-phrase">（開設済みの場合は<strong>10万円</strong>）</span></dd>
+        </div>
+        <div>
+          <dt>KOLによるライブコマース</dt>
+          <dd><strong>個別見積もり</strong> <span class="nowrap-phrase">（KOLは影響力のあるクリエイター）</span></dd>
+        </div>
+      </dl>
+      <p class="pricing-footnote">広告配信にかかる広告費は別途です。</p>
+      <a class="btn btn-fill" href="/contact">運用代行について相談する <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -3886,6 +4004,28 @@
       </div>
     </div>
   </section>
+
+  <section class="results-section" aria-labelledby="company-results-heading">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">RESULTS</p>
+        <h2 id="company-results-heading">LEAMのEC支援と自社メディアの実績</h2>
+      </div>
+      <dl class="results-grid">
+        <div class="result-tile">
+          <dt>EC支援</dt>
+          <dd class="result-number"><strong>500</strong>件</dd>
+          <dd class="result-caption">LEAM単体での支援実績</dd>
+        </div>
+        <div class="result-tile">
+          <dt>自社のInstagramメディア</dt>
+          <dd class="result-number"><strong>5</strong>つ</dd>
+          <dd class="result-caption">それぞれゼロから<wbr><span class="nowrap-phrase">10万〜40万フォロワーに育成</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <div class="sec-head rv"><p class="ghost" aria-hidden="true">OFFICE</p><p class="eyebrow">OFFICE</p><h2>拠点</h2></div>
@@ -4650,7 +4790,9 @@ try {
         set('link[rel="canonical"]', 'href', url);
       }
       rendered = h;
-      window.scrollTo(0, 0);
+      var anchor = document.getElementById(location.hash.slice(1));
+      if (anchor && anchor.closest('.page.act')) anchor.scrollIntoView();
+      else window.scrollTo(0, 0);
       paint();
     }
 
@@ -4706,7 +4848,7 @@ try {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!a || a.target === '_blank' || a.host !== location.host) return;
       var p = a.pathname.replace(/\/+$/, ''); if (p === '') p = '/';
-      if (!(p in routes)) return; /* /mcn/ や実ファイルは通常遷移 */
+      if (!(p in routes) || a.hash) return; /* 独立ページやページ内リンクは標準の遷移を使う */
       e.preventDefault();
       if (p === rendered) { window.scrollTo(0, 0); return; }
       try { history.pushState(null, '', p); } catch (_) { location.hash = '#' + p; return; }
