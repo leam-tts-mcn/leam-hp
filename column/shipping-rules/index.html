@@ -241,6 +241,7 @@
 svg.fig-sp{display:none}
 @media (max-width:719px){svg.fig-pc{display:none}svg.fig-sp{display:block;max-width:440px;margin:0 auto}}
 </style>
+<link rel="stylesheet" href="/column/figure-headings.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
@@ -275,22 +276,8 @@ svg.fig-sp{display:none}
   <rect width="1200" height="630" fill="#FFFFFF"/>
 
   <!-- 背景の面（全幅・縦の切れ目を作らない） -->
-  <path d="M0 0h1200v336c-108 28-206 34-300 20-106-16-192-46-298-42-112 4-196 42-302 52-114 11-208-8-300-44z" fill="#F6F7F9"/>
-  <ellipse cx="700" cy="250" rx="350" ry="210" fill="#EFF1F4"/>
-
   <!-- 点のグリッド -->
-  <g fill="#D8DADE">
-    <g id="dots">
-      <circle cx="76" cy="36" r="5"/><circle cx="112" cy="36" r="5"/><circle cx="148" cy="36" r="5"/><circle cx="184" cy="36" r="5"/>
-      <circle cx="76" cy="70" r="5"/><circle cx="112" cy="70" r="5"/><circle cx="148" cy="70" r="5"/><circle cx="184" cy="70" r="5"/>
-      <circle cx="76" cy="104" r="5"/><circle cx="112" cy="104" r="5"/><circle cx="148" cy="104" r="5"/><circle cx="184" cy="104" r="5"/>
-    </g>
-  </g>
-
   <!-- 地面（左右に抜ける帯） -->
-  <path d="M0 512c170-32 300-14 430 10 130 24 244 30 360 12 118-18 220-42 410-26v122H0z" fill="#ECEEF1"/>
-  <use href="#dots" transform="translate(0 496)" fill="#D8DADE"/>
-
   <!-- ================= 下：ローラーのベルトコンベア ================= -->
   <g>
     <!-- 脚 -->
@@ -393,9 +380,7 @@ svg.fig-sp{display:none}
   </g>
 
   <!-- 小さな装飾 -->
-  <circle cx="1128" cy="92" r="22" fill="#25F4EE"/>
-  <circle cx="596" cy="112" r="15" fill="#DFE0E2"/>
-</svg></figure>
+  </svg></figure>
 
   <p class="lead"><strong>TikTok Shopの発送ルールは、「プラットフォームが定めた期限を、2段階で守る」仕組みです。</strong><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop公式：注文品配送ポリシー</a>では、<strong>注文日の翌営業日から起算して2営業日目の23:59</strong>までに「集荷待ち」ステータスへ更新することが定められており（2026年10月27日確認）、守れないと「発送遅延」として計測され、<strong>販売者パフォーマンスの評価が下がり、1日あたりの販売上限が引き下げられます</strong>。この記事では、2段階の期限とペナルティの関係、落とし穴になりやすい「営業日」の定義、配送業者・同梱物のルール、そして自社出荷・委託・ハイブリッドの出荷体制の使い分けまでを、運用設計の順番に沿って解説します。※期限の日数や基準値は変更されることがあります。数値はすべて執筆時点のもので、実際の運用前にセラーセンターの公式ヘルプで最新情報をご確認ください。</p>
 
@@ -472,36 +457,34 @@ svg.fig-sp{display:none}
       <tr><td><b>第2段階</b></td><td><b>注文日の翌営業日から起算して3営業日目の23:59</b>まで ※全ての注文が対象です（TikTok発送（Haya-Ship）では、この時点が発送遅延率（LDR）の計測点になります）</td><td>配送業者への引き渡し完了（「発送済み」への更新）</td><td>納期遵守率（OTDR）に影響</td></tr>
     </tbody>
   </table></div>
-  <figure>
-    <svg class="fig-pc" viewBox="0 0 720 350" role="img" aria-label="発送期限とペナルティの関係図：注文日の翌営業日から起算して2営業日目の23:59までに集荷待ちへ更新する。全ての注文で3営業日目の23:59までに発送済みへ更新する。超過すると発送遅延として計測され、基準を外れた状態が続くと1日あたりの販売上限が引き下げられる">
-      <line x1="70" y1="120" x2="670" y2="120" stroke="#E6E7EB" stroke-width="3"/>
-      <circle cx="100" cy="120" r="8" fill="#17181C"/>
-      <text x="100" y="150" text-anchor="middle" font-size="12.5" font-weight="800" fill="#17181C">注文確定</text>
-      <text x="100" y="168" text-anchor="middle" font-size="10.5" fill="#787D8A">受注日</text>
-      <circle cx="380" cy="120" r="8" fill="#E8324A"/>
-      <rect x="270" y="24" width="220" height="72" rx="10" fill="#FDEEF1" stroke="#E8324A"/>
-      <text x="380" y="49" text-anchor="middle" font-size="12.5" font-weight="800" fill="#C2203A">第1段階：2営業日目 23:59</text>
-      <text x="380" y="69" text-anchor="middle" font-size="11.5" fill="#454956">「集荷待ち」に更新</text>
-      <text x="380" y="87" text-anchor="middle" font-size="10" fill="#787D8A">発送遅延率（LDR）はここで計測</text>
-      <path d="M380 96 V108" stroke="#E8324A" stroke-width="2"/>
-      <circle cx="620" cy="120" r="8" fill="#17181C"/>
-      <rect x="520" y="150" width="190" height="60" rx="10" fill="#F6F6F8" stroke="#17181C"/>
-      <text x="615" y="175" text-anchor="middle" font-size="12.5" font-weight="800" fill="#17181C">第2段階：3営業日目 23:59</text>
-      <text x="615" y="196" text-anchor="middle" font-size="11" fill="#454956">配送業者への引き渡し完了</text>
-      <path d="M620 132 V146" stroke="#17181C" stroke-width="2"/>
-      <path d="M380 132 V226 " stroke="#C2203A" stroke-width="2" stroke-dasharray="5 4"/>
-      <text x="394" y="200" font-size="11" font-weight="800" fill="#C2203A">超過すると…</text>
-      <rect x="60" y="230" width="290" height="52" rx="10" fill="#fff" stroke="#E8324A" stroke-width="1.5"/>
-      <text x="205" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="#C2203A">「発送遅延」として計測</text>
-      <text x="205" y="271" text-anchor="middle" font-size="10.5" fill="#787D8A">発送遅延率（LDR）に加算される</text>
-      <path d="M350 256 H400" stroke="#787D8A" stroke-width="2"/>
-      <path d="M394 250 L404 256 L394 262 Z" fill="#787D8A"/>
-      <rect x="408" y="230" width="290" height="52" rx="10" fill="#17181C"/>
-      <text x="553" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">基準を外れた状態が続くと</text>
-      <text x="553" y="271" text-anchor="middle" font-size="10.5" fill="#FF8DA0">1日あたりの販売上限が引き下げられる</text>
-      <text x="360" y="322" text-anchor="middle" font-size="11" fill="#787D8A">※期限の日数・時刻は変更されることがあります。最新はセラーセンターの公式ヘルプで確認</text>
-    </svg>
-    <svg class="fig-sp" data-pc-sha="7b96acf8788fd977" viewBox="0 0 340 541" role="img" aria-label="発送期限とペナルティの関係図：注文日の翌営業日から起算して2営業日目の23:59までに集荷待ちへ更新する。全ての注文で3営業日目の23:59までに発送済みへ更新する。超過すると発送遅延として計測され、基準を外れた状態が続くと1日あたりの販売上限が引き下げられる">
+  <figure data-column-chart="1"><div class="column-chart-frame column-chart-adapt"><div class="column-chart-title">発送までの期限</div><div class="column-chart-body"><svg class="column-chart-desktop" viewBox="0 0 720 350" role="img" aria-label="発送期限とペナルティの関係図：注文日の翌営業日から起算して2営業日目の23:59までに集荷待ちへ更新する。全ての注文で3営業日目の23:59までに発送済みへ更新する。超過すると発送遅延として計測され、基準を外れた状態が続くと1日あたりの販売上限が引き下げられる">
+      <line x1="70" y1="120" x2="670" y2="120" stroke="#E6E7EB" stroke-width="3"></line>
+      <circle cx="100" cy="120" r="8" fill="#17181C"></circle>
+      <text x="100" y="150" text-anchor="middle" font-size="12.5" font-weight="800" fill="#17181C" data-chart-font="" style="--chart-font: 14.280px;">注文確定</text>
+      <text x="100" y="168" text-anchor="middle" font-size="10.5" fill="#787D8A" data-chart-font="" style="--chart-font: 14.280px;">受注日</text>
+      <circle cx="380" cy="120" r="8" fill="#E8324A"></circle>
+      <rect x="270" y="24" width="220" height="72" rx="10" fill="#FDEEF1" stroke="#E8324A"></rect>
+      <text x="380" y="49" text-anchor="middle" font-size="12.5" font-weight="800" fill="#C2203A" data-chart-font="" style="--chart-font: 14.280px;">第1段階：2営業日目 23:59</text>
+      <text x="380" y="69" text-anchor="middle" font-size="11.5" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">「集荷待ち」に更新</text>
+      <text x="380" y="87" text-anchor="middle" font-size="10" fill="#787D8A" data-chart-font="" style="--chart-font: 14.280px;">発送遅延率（LDR）はここで計測</text>
+      <path d="M380 96 V108" stroke="#E8324A" stroke-width="2"></path>
+      <circle cx="620" cy="120" r="8" fill="#17181C"></circle>
+      <rect x="520" y="150" width="190" height="60" rx="10" fill="#F6F6F8" stroke="#17181C"></rect>
+      <text x="615" y="175" text-anchor="middle" font-size="12.5" font-weight="800" fill="#17181C" data-chart-font="" style="--chart-font: 14.280px;"><tspan class="chart-mobile-line">第2段階：3営業日目 23:59</tspan><tspan class="chart-desktop-line" x="615" dy="-6.837263999999999">第2段階：</tspan><tspan class="chart-desktop-line" x="615" dy="16.2792">3営業日目 23:59</tspan></text>
+      <text x="615" y="196" text-anchor="middle" font-size="11" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">配送業者への引き渡し完了</text>
+      <path d="M620 132 V146" stroke="#17181C" stroke-width="2"></path>
+      <path d="M380 132 V226 " stroke="#C2203A" stroke-width="2" stroke-dasharray="5 4"></path>
+      <text x="394" y="200" font-size="11" font-weight="800" fill="#C2203A" data-chart-font="" style="--chart-font: 14.280px;">超過すると…</text>
+      <rect x="60" y="230" width="290" height="52" rx="10" fill="#fff" stroke="#E8324A" stroke-width="1.5"></rect>
+      <text x="205" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="#C2203A" data-chart-font="" style="--chart-font: 14.280px;">「発送遅延」として計測</text>
+      <text x="205" y="271" text-anchor="middle" font-size="10.5" fill="#787D8A" data-chart-font="" style="--chart-font: 14.280px;">発送遅延率（LDR）に加算される</text>
+      <path d="M350 256 H400" stroke="#787D8A" stroke-width="2"></path>
+      <path d="M394 250 L404 256 L394 262 Z" fill="#787D8A"></path>
+      <rect x="408" y="230" width="290" height="52" rx="10" fill="#17181C"></rect>
+      <text x="553" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" data-chart-font="" style="--chart-font: 14.280px;">基準を外れた状態が続くと</text>
+      <text x="553" y="271" text-anchor="middle" font-size="10.5" fill="#FF8DA0" data-chart-font="" style="--chart-font: 14.280px;">1日あたりの販売上限が引き下げられる</text>
+      <text x="360" y="322" text-anchor="middle" font-size="11" fill="#787D8A" data-chart-font="" style="--chart-font: 14.280px;">※期限の日数・時刻は変更されることがあります。最新はセラーセンターの公式ヘルプで確認</text>
+    </svg><svg class="column-chart-mobile" viewBox="0 0 340 541" role="img" aria-label="発送期限とペナルティの関係図：注文日の翌営業日から起算して2営業日目の23:59までに集荷待ちへ更新する。全ての注文で3営業日目の23:59までに発送済みへ更新する。超過すると発送遅延として計測され、基準を外れた状態が続くと1日あたりの販売上限が引き下げられる">
 <line x1="36" y1="35" x2="36" y2="213" stroke="#E6E7EB" stroke-width="3"/>
 <text x="58" y="30.05" text-anchor="start" font-size="15.5" font-weight="800" fill="#17181C">注文確定</text>
 <text x="58" y="52.075" text-anchor="start" font-size="13.25" font-weight="400" fill="#787D8A">受注日</text>
@@ -530,9 +513,7 @@ svg.fig-sp{display:none}
 <text x="181" y="454.025" text-anchor="middle" font-size="13.25" font-weight="400" fill="#FF8DA0">引き下げられる</text>
 <text x="170" y="501.85" text-anchor="middle" font-size="13.5" font-weight="400" fill="#787D8A">※期限の日数・時刻は変更されることがあります。</text>
 <text x="170" y="523.55" text-anchor="middle" font-size="13.5" font-weight="400" fill="#787D8A">最新はセラーセンターの公式ヘルプで確認</text>
-</svg>
-    <figcaption>図1：発送期限とペナルティの関係。遅延判定は第1段階のステータス更新で始まる（LEAM作成）</figcaption>
-  </figure>
+</svg></div></div><figcaption>図1：発送期限とペナルティの関係。遅延判定は第1段階のステータス更新で始まる（LEAM作成）</figcaption></figure>
 
   <h3>第1段階：発送遅延率は「ステータス更新」の時点で計測される</h3>
   <p>見落とされがちなのは、遅延の計測点が「荷物を渡したか」ではなく<strong>「『集荷待ち』ステータスに更新したか」</strong>にあることです。倉庫では梱包が終わっているのに、管理画面の更新が翌日に回っていたためにシステム上は「遅延」になる——という事故は、物理的な出荷能力とは無関係に起こります。</p>
@@ -563,29 +544,27 @@ svg.fig-sp{display:none}
 
   <h2 id="s3"><span class="no en">03</span>「営業日」は月〜金、土日祝は非営業日：起算日を間違えると期限が3日ずれる</h2>
   <p>公式の配送ポリシーでは、<strong>「営業日」とは月曜日から金曜日までを指し、土曜日・日曜日・日本の祝祭日は非営業日</strong>と定義されています。落とし穴は定義そのものではなく<strong>営業日の数え方</strong>にあります。期限は<strong>「注文日の翌営業日から起算して2営業日目」</strong>で、営業日は月〜金（土日祝は非営業日）。<strong>注文日そのものは数えません</strong>。ここを取り違えると、同じ木曜受注でも期限日がずれます。</p>
-  <figure>
-    <svg class="fig-pc" viewBox="0 0 720 330" role="img" aria-label="営業日の数え方による期限のズレの図：木曜受注の場合、土日を営業日に数える誤りと、土日を除いて数える公式の数え方では期限日がずれる">
-      <text x="60" y="40" font-size="13.5" font-weight="800" fill="#17181C">例：木曜に受注した場合の「2営業日目」はいつか</text>
+  <figure data-column-chart="2"><div class="column-chart-frame column-chart-adapt"><div class="column-chart-title">起算日による発送期限の差</div><div class="column-chart-body"><svg class="column-chart-desktop" viewBox="0 0 720 347" role="img" aria-label="営業日の数え方による期限のズレの図：木曜受注の場合、土日を営業日に数える誤りと、土日を除いて数える公式の数え方では期限日がずれる">
+      <text x="60" y="40" font-size="13.5" font-weight="800" fill="#17181C" data-chart-font="" style="--chart-font: 14.280px;">例：木曜に受注した場合の「2営業日目」はいつか</text>
       <g font-size="12" font-weight="700">
-        <rect x="60" y="60" width="90" height="40" rx="6" fill="#17181C"/><text x="105" y="86" text-anchor="middle" fill="#fff">木・受注</text>
-        <rect x="156" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="201" y="86" text-anchor="middle" fill="#454956">金</text>
-        <rect x="252" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="297" y="86" text-anchor="middle" fill="#454956">土</text>
-        <rect x="348" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="393" y="86" text-anchor="middle" fill="#454956">日</text>
-        <rect x="444" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="489" y="86" text-anchor="middle" fill="#454956">月</text>
-        <rect x="540" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="585" y="86" text-anchor="middle" fill="#454956">火</text>
+        <rect x="60" y="60" width="90" height="40" rx="6" fill="#17181C"/><text x="105" y="86" text-anchor="middle" fill="#fff" data-chart-font="" style="--chart-font: 14.280px;">木・受注</text>
+        <rect x="156" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="201" y="86" text-anchor="middle" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">金</text>
+        <rect x="252" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="297" y="86" text-anchor="middle" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">土</text>
+        <rect x="348" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="393" y="86" text-anchor="middle" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">日</text>
+        <rect x="444" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="489" y="86" text-anchor="middle" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">月</text>
+        <rect x="540" y="60" width="90" height="40" rx="6" fill="#F6F6F8" stroke="#E6E7EB"/><text x="585" y="86" text-anchor="middle" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">火</text>
       </g>
       <rect x="60" y="130" width="620" height="62" rx="10" fill="#FDEEF1" stroke="#E8324A"/>
-      <text x="80" y="156" font-size="12.5" font-weight="800" fill="#C2203A">誤り：受注日を1営業日目として数える場合</text>
-      <text x="80" y="178" font-size="11.5" fill="#454956">木→金で2営業日 ＝ 第1段階の期限を<tspan font-weight="800">金曜 23:59</tspan>と誤解</text>
+      <text x="80" y="156" font-size="12.5" font-weight="800" fill="#C2203A" data-chart-font="" style="--chart-font: 14.280px;">誤り：受注日を1営業日目として数える場合</text>
+      <text x="80" y="178" font-size="11.5" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">木→金で2営業日 ＝ 第1段階の期限を<tspan font-weight="800">金曜 23:59</tspan>と誤解</text>
       <path d="M201 104 V130" stroke="#E8324A" stroke-width="2" stroke-dasharray="4 3"/>
       <rect x="60" y="204" width="620" height="62" rx="10" fill="#F6F6F8" stroke="#787D8A"/>
-      <text x="80" y="230" font-size="12.5" font-weight="800" fill="#454956">公式：翌営業日から起算して2営業日目</text>
-      <text x="80" y="252" font-size="11.5" fill="#454956">金（1営業日目）→月（2営業日目）＝ 期限は<tspan font-weight="800">月曜 23:59</tspan></text>
+      <text x="80" y="230" font-size="12.5" font-weight="800" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">公式：翌営業日から起算して2営業日目</text>
+      <text x="80" y="252" font-size="11.5" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">金（1営業日目）→月（2営業日目）＝ 期限は<tspan font-weight="800">月曜 23:59</tspan></text>
       <path d="M489 104 V204" stroke="#787D8A" stroke-width="2" stroke-dasharray="4 3"/>
-      <rect x="60" y="282" width="620" height="34" rx="8" fill="#17181C"/>
-      <text x="370" y="304" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">起算日を1日ずらすと、土日をまたいで期限が3日ずれる → 管理画面の実際の期限表示を「正」にする</text>
-    </svg>
-    <svg class="fig-sp" data-pc-sha="1ae5c16cfda4f1a3" viewBox="0 0 340 525" role="img" aria-label="営業日の数え方による期限のズレの図：木曜受注の場合、土日を営業日に数える誤りと、土日を除いて数える公式の数え方では期限日がずれる">
+      <rect x="60" y="280" width="620" height="51" rx="8" fill="#17181C"/>
+      <text x="370" y="297" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" data-chart-font="" style="--chart-font: 14.280px;"><tspan x="370">起算日を1日ずらすと土日をまたいで期限が3日ずれる</tspan><tspan x="370" dy="20">管理画面の期限を確認する</tspan></text>
+    </svg><svg class="column-chart-mobile" viewBox="0 0 340 525" role="img" aria-label="営業日の数え方による期限のズレの図：木曜受注の場合、土日を営業日に数える誤りと、土日を除いて数える公式の数え方では期限日がずれる">
 <text x="16" y="27.05" text-anchor="start" font-size="15.5" font-weight="800" fill="#17181C">例：木曜に受注した場合の</text>
 <text x="16" y="51.55" text-anchor="start" font-size="15.5" font-weight="800" fill="#17181C">「2営業日目」はいつか</text>
 <rect x="12" y="73" width="76" height="40" rx="6" fill="#17181C"/>
@@ -619,9 +598,7 @@ svg.fig-sp{display:none}
 <text x="170" y="451.2" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">起算日を1日ずらすと、土日をまたいで</text>
 <text x="170" y="472.9" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">期限が3日ずれる ↓</text>
 <text x="170" y="494.6" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff"> 管理画面の実際の期限表示を「正」にする</text>
-</svg>
-    <figcaption>図2：起算日の取り違えによる期限のズレ。週後半の受注ほど影響が大きい（LEAM作成）</figcaption>
-  </figure>
+</svg></div></div><figcaption>図2：起算日の取り違えによる期限のズレ。週後半の受注ほど影響が大きい（LEAM作成）</figcaption></figure>
   <h3>対策：管理画面の期限表示を正として「曜日別の出荷期限表」を作る</h3>
   <p>実務での安全策はシンプルで、<strong>自分で数え直さず、注文ごとに管理画面へ表示される実際の期限を「正」とすること</strong>です。そのうえで、自社の受注実績から「何曜日の何時までの注文は、いつまでに出荷するか」を一覧化した<strong>曜日・時間帯別の出荷期限表</strong>を作り、出荷現場に貼っておくと、担当者ごとの解釈ブレがなくなります。週末や連休を挟む受注は、期限表の上で最初から「危険日」として色を付けておくのが当社の運用実感でも効果的です。</p>
 
@@ -667,53 +644,51 @@ svg.fig-sp{display:none}
 
   <h2 id="s7"><span class="no en">07</span>出荷体制は自社・委託・ハイブリッドの3択：規模と商材で使い分ける</h2>
   <p>ここまでのルールを毎日守り続けるための「体制」の話です。出荷体制は大きく3パターンあり、<strong>1日の出荷件数と商材の特性（ギフト対応・検品の重さ・セット組みの有無）</strong>で使い分けます。出荷だけでなく問い合わせや返品まで少人数で回す分担の例は<a href="https://leam.co.jp/column/small-team/">少人数で回すときの分担</a>、運用ごと外に任せる場合の費用の幅は<a href="https://leam.co.jp/column/unyodaiko-cost/">運用代行の費用相場</a>で整理しています。</p>
-  <figure>
-    <svg class="fig-pc" viewBox="0 0 720 340" role="img" aria-label="出荷体制の3パターンの構造図：自社出荷は受注から出荷まで自社で完結、外部委託は受注データを自動連携して3PL倉庫が出荷、ハイブリッドは通常品を3PL、ギフトや要検品品を自社で出荷する">
+  <figure data-column-chart="3"><div class="column-chart-frame column-chart-adapt"><div class="column-chart-title">3つの出荷体制</div><div class="column-chart-body"><svg class="column-chart-desktop" viewBox="0 0 720 340" role="img" aria-label="出荷体制の3パターンの構造図：自社出荷は受注から出荷まで自社で完結、外部委託は受注データを自動連携して3PL倉庫が出荷、ハイブリッドは通常品を3PL、ギフトや要検品品を自社で出荷する">
       <rect x="20" y="20" width="215" height="290" rx="14" fill="#F6F6F8" stroke="#E6E7EB"/>
-      <text x="127" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#17181C">① 自社出荷</text>
+      <text x="127" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#17181C" data-chart-font="" style="--chart-font: 14.279px;">① 自社出荷</text>
       <rect x="45" y="72" width="165" height="40" rx="8" fill="#fff" stroke="#787D8A"/>
-      <text x="127" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#454956">受注</text>
+      <text x="127" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#454956" data-chart-font="" style="--chart-font: 14.279px;">受注</text>
       <path d="M127 112 V132" stroke="#787D8A" stroke-width="2"/>
       <rect x="45" y="134" width="165" height="52" rx="8" fill="#17181C"/>
-      <text x="127" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">自社（事務所・倉庫）</text>
-      <text x="127" y="175" text-anchor="middle" font-size="10.5" fill="#C9CBD4">梱包・検品・同梱まで直接管理</text>
+      <text x="127" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" data-chart-font="" style="--chart-font: 14.279px;">自社（事務所・倉庫）</text>
+      <text x="127" y="175" text-anchor="middle" font-size="10.5" fill="#C9CBD4" data-chart-font="" style="--chart-font: 14.279px;">梱包・検品・同梱を管理</text>
       <path d="M127 186 V206" stroke="#787D8A" stroke-width="2"/>
       <rect x="45" y="208" width="165" height="40" rx="8" fill="#fff" stroke="#787D8A"/>
-      <text x="127" y="233" text-anchor="middle" font-size="12" font-weight="700" fill="#454956">出荷・ステータス更新</text>
-      <text x="127" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#787D8A">目安：〜1日10件程度</text>
+      <text x="127" y="233" text-anchor="middle" font-size="12" font-weight="700" fill="#454956" data-chart-font="" style="--chart-font: 14.279px;">出荷・ステータス更新</text>
+      <text x="127" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#787D8A" data-chart-font="" style="--chart-font: 14.279px;">目安：〜1日10件程度</text>
       <rect x="252" y="20" width="215" height="290" rx="14" fill="#fff" stroke="#E8324A" stroke-width="1.5"/>
-      <text x="359" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#C2203A">② 外部委託（3PL）</text>
+      <text x="359" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#C2203A" data-chart-font="" style="--chart-font: 14.279px;">② 外部委託（3PL）</text>
       <rect x="277" y="72" width="165" height="40" rx="8" fill="#fff" stroke="#787D8A"/>
-      <text x="359" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#454956">受注</text>
+      <text x="359" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#454956" data-chart-font="" style="--chart-font: 14.279px;">受注</text>
       <rect x="277" y="126" width="165" height="34" rx="8" fill="#FDEEF1"/>
-      <text x="359" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#C2203A">受注データを自動連携</text>
+      <text x="359" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#C2203A" data-chart-font="" style="--chart-font: 14.279px;">受注データを自動連携</text>
       <path d="M359 112 V126 M359 160 V176" stroke="#E8324A" stroke-width="2"/>
       <rect x="277" y="178" width="165" height="52" rx="8" fill="#17181C"/>
-      <text x="359" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3PL倉庫</text>
-      <text x="359" y="219" text-anchor="middle" font-size="10.5" fill="#C9CBD4">土日祝も出荷・キャパ弾力</text>
+      <text x="359" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" data-chart-font="" style="--chart-font: 14.279px;">3PL倉庫</text>
+      <text x="359" y="219" text-anchor="middle" font-size="10.5" fill="#C9CBD4" data-chart-font="" style="--chart-font: 14.279px;">土日祝出荷・物量調整</text>
       <path d="M359 230 V248" stroke="#787D8A" stroke-width="2"/>
       <rect x="277" y="250" width="165" height="34" rx="8" fill="#fff" stroke="#787D8A"/>
-      <text x="359" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#454956">出荷・追跡番号 自動登録</text>
-      <text x="359" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#787D8A">目安：1日100件超</text>
+      <text x="359" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#454956" data-chart-font="" style="--chart-font: 14.279px;">出荷・追跡番号 自動登録</text>
+      <text x="359" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#787D8A" data-chart-font="" style="--chart-font: 14.279px;">目安：1日100件超</text>
       <rect x="484" y="20" width="215" height="290" rx="14" fill="#F6F6F8" stroke="#E6E7EB"/>
-      <text x="591" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#17181C">③ ハイブリッド</text>
+      <text x="591" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#17181C" data-chart-font="" style="--chart-font: 14.279px;">③ ハイブリッド</text>
       <rect x="509" y="72" width="165" height="40" rx="8" fill="#fff" stroke="#787D8A"/>
-      <text x="591" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#454956">受注 → 振り分け</text>
+      <text x="591" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#454956" data-chart-font="" style="--chart-font: 14.279px;">受注 → 振り分け</text>
       <path d="M560 112 V138 M622 112 V138" stroke="#787D8A" stroke-width="2"/>
       <rect x="509" y="140" width="78" height="72" rx="8" fill="#17181C"/>
-      <text x="548" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3PL</text>
-      <text x="548" y="185" text-anchor="middle" font-size="9.5" fill="#C9CBD4">通常品・</text>
-      <text x="548" y="200" text-anchor="middle" font-size="9.5" fill="#C9CBD4">量産出荷</text>
+      <text x="548" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" data-chart-font="" style="--chart-font: 14.279px;">3PL</text>
+      <text x="548" y="185" text-anchor="middle" font-size="9.5" fill="#C9CBD4" data-chart-font="" style="--chart-font: 14.279px;">通常品・</text>
+      <text x="548" y="200" text-anchor="middle" font-size="9.5" fill="#C9CBD4" data-chart-font="" style="--chart-font: 14.279px;">量産出荷</text>
       <rect x="596" y="140" width="78" height="72" rx="8" fill="#fff" stroke="#E8324A"/>
-      <text x="635" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#C2203A">自社</text>
-      <text x="635" y="185" text-anchor="middle" font-size="9.5" fill="#454956">ギフト・</text>
-      <text x="635" y="200" text-anchor="middle" font-size="9.5" fill="#454956">要検品・限定品</text>
+      <text x="635" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#C2203A" data-chart-font="" style="--chart-font: 14.279px;">自社</text>
+      <text x="635" y="185" text-anchor="middle" font-size="9.5" fill="#454956" data-chart-font="" style="--chart-font: 14.279px;">ギフト・</text>
+      <text x="635" y="200" text-anchor="middle" font-size="9.5" fill="#454956" data-chart-font="" style="--chart-font: 14.279px;">要検品品・限定品</text>
       <path d="M548 212 V232 M635 212 V232" stroke="#787D8A" stroke-width="2"/>
       <rect x="509" y="234" width="165" height="40" rx="8" fill="#fff" stroke="#787D8A"/>
-      <text x="591" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#454956">出荷</text>
-      <text x="591" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#787D8A">目安：成長期〜（数十件/日）</text>
-    </svg>
-    <svg class="fig-sp" data-pc-sha="697d9d267700cce6" viewBox="0 0 340 700" role="img" aria-label="出荷体制の3パターンの構造図：自社出荷は受注から出荷まで自社で完結、外部委託は受注データを自動連携して3PL倉庫が出荷、ハイブリッドは通常品を3PL、ギフトや要検品品を自社で出荷する">
+      <text x="591" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#454956" data-chart-font="" style="--chart-font: 14.279px;">出荷</text>
+      <text x="591" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#787D8A" data-chart-font="" style="--chart-font: 14.279px;">目安：成長期〜（数十件/日）</text>
+    </svg><svg class="column-chart-mobile" viewBox="0 0 340 700" role="img" aria-label="出荷体制の3パターンの構造図：自社出荷は受注から出荷まで自社で完結、外部委託は受注データを自動連携して3PL倉庫が出荷、ハイブリッドは通常品を3PL、ギフトや要検品品を自社で出荷する">
 <rect x="12" y="10" width="316" height="202" rx="14" fill="#F6F6F8" stroke="#E6E7EB"/>
 <text x="26" y="37.05" text-anchor="start" font-size="15.5" font-weight="800" fill="#17181C">① 自社出荷</text>
 <text x="314" y="36.575" text-anchor="end" font-size="13.25" font-weight="700" fill="#787D8A">目安：〜1日10件程度</text>
@@ -769,9 +744,7 @@ svg.fig-sp{display:none}
 <path d="M242.75 636 L246 641 L249.25 636 Z" fill="#787D8A"/>
 <rect x="24" y="641" width="292" height="40" rx="8" fill="#fff" stroke="#787D8A"/>
 <text x="170" y="666.6" text-anchor="middle" font-size="14" font-weight="700" fill="#454956">出荷</text>
-</svg>
-    <figcaption>図3：出荷体制の3パターン。委託は「受注データの自動連携」までがセット（LEAM作成）</figcaption>
-  </figure>
+</svg></div></div><figcaption>図3：出荷体制の3パターン。委託は「受注データの自動連携」までがセット（LEAM作成）</figcaption></figure>
   <div class="tw"><table>
     <thead><tr><th>比較軸</th><th>① 自社出荷</th><th>② 外部委託（3PL）</th><th>③ ハイブリッド</th></tr></thead>
     <tbody>
@@ -796,8 +769,7 @@ svg.fig-sp{display:none}
 
   <h2 id="s8"><span class="no en">08</span>繁忙期とクリエイター施策は「出荷キャパの事前設計」とセットで計画する</h2>
   <p>TikTok Shopの注文は、アフィリエイト動画がヒットしたときやライブ配信の当日に、<strong>予告なく・階段状に跳ねる</strong>のが特徴です。マーケティング側が意図的に注文を増やす施策（クリエイター起用・ライブ・セール参加）を打つなら、<strong>攻めの計画と出荷体制の準備を同じカレンダーで管理する</strong>のが原則です。売る力より出荷する力が先に天井を打つと、伸びた瞬間に遅延率とキャンセル率が悪化し、せっかくの成長がペナルティに変わります。</p>
-  <figure>
-    <svg class="fig-pc" viewBox="0 0 720 330" role="img" aria-label="繁忙期の事前設計の図：施策期間中の注文数が出荷キャパの線を超えた部分が遅延リスクになる。施策の2〜3週間前からキャパ確認、在庫・資材・人員の手配、プレパッキングを行い、キャパの線自体を引き上げる">
+  <figure data-column-chart="4"><div class="column-chart-frame column-chart-adapt"><div class="column-chart-title">施策と発送体制の切り替え</div><div class="column-chart-body"><svg class="column-chart-desktop" viewBox="0 0 720 330" role="img" aria-label="繁忙期の事前設計の図：施策期間中の注文数が出荷キャパの線を超えた部分が遅延リスクになる。施策の2〜3週間前からキャパ確認、在庫・資材・人員の手配、プレパッキングを行い、キャパの線自体を引き上げる">
       <line x1="60" y1="200" x2="680" y2="200" stroke="#E6E7EB" stroke-width="2"/>
       <g fill="#C9CBD4">
         <rect x="80" y="170" width="34" height="30"/>
@@ -816,20 +788,19 @@ svg.fig-sp{display:none}
         <rect x="476" y="166" width="34" height="34"/>
       </g>
       <line x1="60" y1="130" x2="540" y2="130" stroke="#17181C" stroke-width="2.5" stroke-dasharray="7 5"/>
-      <text x="548" y="126" font-size="11.5" font-weight="800" fill="#17181C">現状の出荷キャパ</text>
-      <text x="548" y="143" font-size="10" fill="#787D8A">（1日に出せる件数）</text>
-      <rect x="256" y="34" width="166" height="20" rx="10" fill="#FDEEF1"/>
-      <text x="339" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C2203A">施策期間（ライブ・アフィリエイト）</text>
+      <text x="548" y="126" font-size="11.5" font-weight="800" fill="#17181C" data-chart-font="" style="--chart-font: 14.280px;">現状の出荷キャパ</text>
+      <text x="548" y="143" font-size="10" fill="#787D8A" data-chart-font="" style="--chart-font: 14.280px;">（1日に出せる件数）</text>
+      <rect x="213" y="13" width="252" height="20" rx="10" fill="#FDEEF1"/>
+      <text x="339" y="31" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C2203A" data-chart-font="" style="--chart-font: 14.280px;">施策期間（ライブ・アフィリエイト）</text>
       <path d="M300 60 V130" stroke="#fff" stroke-width="0"/>
-      <text x="339" y="115" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">キャパ超過分＝遅延リスク</text>
-      <text x="80" y="222" font-size="10.5" fill="#787D8A">通常期</text>
-      <text x="256" y="222" font-size="10.5" fill="#787D8A">施策で注文が跳ねる</text>
-      <text x="432" y="222" font-size="10.5" fill="#787D8A">収束</text>
+      <text x="464" y="52" text-anchor="start" font-size="10.5" font-weight="800" fill="#0b0c10" data-chart-font="" style="--chart-font: 14.280px;">キャパ超過分＝遅延リスク</text>
+      <text x="80" y="222" font-size="10.5" fill="#787D8A" data-chart-font="" style="--chart-font: 14.280px;">通常期</text>
+      <text x="256" y="222" font-size="10.5" fill="#787D8A" data-chart-font="" style="--chart-font: 14.280px;">施策で注文が跳ねる</text>
+      <text x="432" y="222" font-size="10.5" fill="#787D8A" data-chart-font="" style="--chart-font: 14.280px;">収束</text>
       <rect x="60" y="244" width="620" height="66" rx="10" fill="#F6F6F8" stroke="#E6E7EB"/>
-      <text x="80" y="268" font-size="11.5" font-weight="800" fill="#17181C">施策の2〜3週間前にやること（キャパの線を引き上げる）</text>
-      <text x="80" y="292" font-size="11" fill="#454956">☑ 想定注文数と出荷キャパの突合　☑ 在庫・梱包資材・人員の手配　☑ プレパッキング　☑ 配送業者・倉庫への事前連絡</text>
-    </svg>
-    <svg class="fig-sp" data-pc-sha="21c854677c28d199" viewBox="0 0 340 473" role="img" aria-label="繁忙期の事前設計の図：施策期間中の注文数が出荷キャパの線を超えた部分が遅延リスクになる。施策の2〜3週間前からキャパ確認、在庫・資材・人員の手配、プレパッキングを行い、キャパの線自体を引き上げる">
+      <text x="80" y="268" font-size="11.5" font-weight="800" fill="#17181C" data-chart-font="" style="--chart-font: 14.280px;">施策の2〜3週間前にやること（キャパの線を引き上げる）</text>
+      <text x="80" y="285" font-size="11" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;"><tspan x="80">☑ 想定注文数と出荷キャパの突合　　☑ 在庫・梱包資材・人員の手配</tspan><tspan x="80" dy="18">☑ プレパッキング　　☑ 配送業者・倉庫への事前連絡</tspan></text>
+    </svg><svg class="column-chart-mobile" viewBox="0 0 340 473" role="img" aria-label="繁忙期の事前設計の図：施策期間中の注文数が出荷キャパの線を超えた部分が遅延リスクになる。施策の2〜3週間前からキャパ確認、在庫・資材・人員の手配、プレパッキングを行い、キャパの線自体を引き上げる">
 <rect x="72.111" y="12" width="251.5" height="41" rx="10" fill="#FDEEF1"/>
 <text x="197.861" y="37.9" text-anchor="middle" font-size="13.5" font-weight="800" fill="#C2203A">施策期間（ライブ・アフィリエイト）</text>
 <path d="M141.504 64 V59 H254.218 V64" fill="none" stroke="#E8324A" stroke-width="1.5"/>
@@ -859,9 +830,7 @@ svg.fig-sp{display:none}
 <text x="26" y="403.7" text-anchor="start" font-size="14" font-weight="400" fill="#454956">☑ 在庫・梱包資材・人員の手配</text>
 <text x="26" y="426.1" text-anchor="start" font-size="14" font-weight="400" fill="#454956">☑ プレパッキング</text>
 <text x="26" y="448.5" text-anchor="start" font-size="14" font-weight="400" fill="#454956">☑ 配送業者・倉庫への事前連絡</text>
-</svg>
-    <figcaption>図4：繁忙期の事前設計。施策で作る注文の山を、先にキャパ側で受け止める（LEAM作成）</figcaption>
-  </figure>
+</svg></div></div><figcaption>図4：繁忙期の事前設計。施策で作る注文の山を、先にキャパ側で受け止める（LEAM作成）</figcaption></figure>
   <h3>施策前チェック：想定注文数と出荷キャパを数字で突き合わせる</h3>
   <p>「ライブで何件売るか」の目標があるなら、「その件数を期限内に出荷できるか」を同じ精度で確認します。具体的には、①施策の想定注文数、②1日に出荷できる上限件数、③超過した場合に誰が・どこで吸収するか——の3点です。売れ筋が読める施策なら、<strong>売れ筋SKUを事前に梱包まで済ませておくプレパッキング</strong>が最も効きます。当社の運用実感でも、ライブ当日の出荷が崩れるショップと崩れないショップの差は、当日の頑張りではなくこの事前準備で大きく変わります。</p>
   <h3>年末・大型セール期は「配送業者側の混雑」も織り込む</h3>

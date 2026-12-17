@@ -228,6 +228,28 @@
 svg.fig-sp{display:none}
 @media (max-width:719px){svg.fig-pc{display:none}svg.fig-sp{display:block;max-width:440px;margin:0 auto}}
 </style>
+
+<style id="column-visual-1216">
+.cv-diagram{position:relative;min-width:0}
+.cv-diagram svg{display:block;width:100%;height:auto}
+.cv-diagram .cv-mobile{display:none}
+@media(max-width:719px){
+  .cv-adapt>svg:first-child{display:none!important}
+  .cv-adapt .cv-mobile{display:block;max-width:560px;margin-inline:auto}
+  .cv-existing .cv-mobile{width:var(--cv-sp-width);min-width:var(--cv-sp-width)}
+  .cv-existing{overflow-x:auto;scrollbar-color:#70757e #eef0f3}
+  .cv-pan{max-width:100%;overflow-x:auto;border:1px solid #e2e5e9;border-radius:12px;scrollbar-color:#70757e #eef0f3}
+  .cv-pan::before{content:"図を横に送れます →";display:block;position:sticky;left:0;width:max-content;padding:5px 10px;background:#f3f5f6;color:#20232a;font-size:12px;font-weight:700}
+  .cv-pan>svg{min-width:var(--cv-width);width:var(--cv-width);max-width:none!important}
+  article > table{display:block;min-width:0;max-width:100%;overflow-x:auto}
+}
+</style>
+<style id="column-table-1216">@media(max-width:599px){
+article>.cv-table{max-width:100%;overflow-x:auto}
+article>.cv-table>table{display:table;min-width:520px;width:100%}
+.cv-table::before{content:"表を横に送れます →";display:block;position:sticky;left:0;width:max-content;padding:4px 9px;background:#f1f3f5;font-size:12px;color:#16191f;font-weight:700}
+}</style>
+<link rel="stylesheet" href="/column/figure-headings.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
@@ -293,19 +315,19 @@ svg.fig-sp{display:none}
 <p>この記事で使うのは、総務省情報通信政策研究所の「令和7年度 情報通信メディアの利用時間と情報行動に関する調査報告書」です。2026年11月5日に掲載一覧と報告書を確認し、この時点で一覧に掲載されている最新年度を参照しています。公表日は2026年6月26日です。調査した年と、結果を公表した年を分けて読んでください。</p>
 <p>対象は、日本の13歳から79歳までの男女1,800人です。調査対象期間は2025年12月1日から12月7日で、訪問留置調査という、調査票を訪問先に置いて回答してもらう方法で行われました。性別と年齢の構成は、2025年1月の住民基本台帳の実勢比例です。TikTokのアカウントを持つ人だけを集めた調査ではありません。</p>
 <p>利用率の表は、アンケートで「自分が利用している」と答えた人の割合を示します。報告書の定義では、普段の生活で利用することがある、という意味です。毎日使う人だけの割合でも、調査の対象期間に実際に見た人だけの割合でもありません。この定義を付けると、社内資料で数字が何を示すかを説明できます。</p>
-<table><thead><tr><th>先に記録する項目</th><th>参照する調査の内容</th><th>売り手が読み違えないための確認</th></tr></thead><tbody>
+<div class="tw cv-table" tabindex="0" role="group" aria-label="表の横スクロール"><table><thead><tr><th>先に記録する項目</th><th>参照する調査の内容</th><th>売り手が読み違えないための確認</th></tr></thead><tbody>
 <tr><td>調査名・年度</td><td>令和7年度 情報通信メディアの利用時間と情報行動に関する調査報告書</td><td>年度の違う利用率を同じ表に混ぜない</td></tr>
 <tr><td>調査対象</td><td>13歳から79歳までの男女1,800人</td><td>全年代という表記にも年齢の範囲がある</td></tr>
 <tr><td>調査対象期間</td><td>2025年12月1日〜12月7日</td><td>2026年の公表日と分けて記録する</td></tr>
 <tr><td>調査方法</td><td>訪問留置調査</td><td>自社の購入者一覧やアプリの全利用者データではない</td></tr>
 <tr><td>今回読む指標</td><td>普段の生活で利用することがある人の割合</td><td>利用の頻度や買い物の経験を表す数字へ置き換えない</td></tr>
-</tbody></table><p class="src">調査の前提（総務省の報告書「本調査の目的と概要」1〜2ページに基づき編集部作成）。</p>
+</tbody></table></div><p class="src">調査の前提（総務省の報告書「本調査の目的と概要」1〜2ページに基づき編集部作成）。</p>
 <p>社内で「TikTokの年齢層」を調べる目的も先に決めましょう。自社が想定する年代に利用者がいるかを知りたいなら、年代別利用率が入口になります。一方で、どの商品が売れるか、どの発信者に頼むかは、さらに別の記録で確かめる内容です。表を読む段階と、個別の商品や候補を選ぶ段階を分けます。</p>
 <p>元の報告書には、日記式調査による利用時間や行為者率も載っています。行為者率とは、調査対象の日にその行動をした人の割合です。この記事の利用率とは定義が違います。別の資料から数字を足すときは、同じ「利用」という言葉でも、質問と分母が一致するかを先に見てください。</p>
 <h2 id="s2"><span class="no en">02</span>年代ごとの利用率は、原表の小数と母数をそろえて確認します</h2>
 <p>次の表は、報告書の表5-1-1「【令和7年度】主なソーシャルメディア系サービス／アプリ等の利用率」から、TikTokの行を抜き出したものです。年代と調査人数を添え、小数1桁の値をそのまま載せています。「約何割」という表現に丸め直していません。全年代と各年代の数値は、分母の範囲が異なります。</p>
 <p>調査の10代は、対象の年齢範囲に合わせて13〜19歳です。20代以降も、それぞれの年代の調査対象者に対する割合として読みます。年代のラベルだけを抜き出して、自社の商品の購入対象や販売の条件と同じものにしないようにしましょう。公的調査の区分は、利用状況を説明するための区分です。</p>
-<table><thead><tr><th>原表の年代</th><th>調査人数（N）</th><th>TikTokの利用率</th></tr></thead><tbody>
+<div class="tw cv-table" tabindex="0" role="group" aria-label="表の横スクロール"><table><thead><tr><th>原表の年代</th><th>調査人数（N）</th><th>TikTokの利用率</th></tr></thead><tbody>
 <tr><td>全年代（13〜79歳）</td><td>1,800人</td><td>36.7%</td></tr>
 <tr><td>10代（13〜19歳）</td><td>140人</td><td>67.9%</td></tr>
 <tr><td>20代</td><td>218人</td><td>61.5%</td></tr>
@@ -314,14 +336,13 @@ svg.fig-sp{display:none}
 <tr><td>50代</td><td>338人</td><td>32.2%</td></tr>
 <tr><td>60代</td><td>274人</td><td>21.2%</td></tr>
 <tr><td>70代</td><td>297人</td><td>11.1%</td></tr>
-</tbody></table><p class="src">総務省情報通信政策研究所「令和7年度 情報通信メディアの利用時間と情報行動に関する調査報告書」81ページ、表5-1-1のTikTokの行と各年代のNを転記。2026年11月5日取得。値は原表のまま。</p>
+</tbody></table></div><p class="src">総務省情報通信政策研究所「令和7年度 情報通信メディアの利用時間と情報行動に関する調査報告書」81ページ、表5-1-1のTikTokの行と各年代のNを転記。2026年11月5日取得。値は原表のまま。</p>
 <p>この表から読み取れるのは、調査で若い年代の利用率が高い一方、30代以降にも利用する人がいることです。「若者しか使っていない」という理解を、そのまま商品の検討の前提にする必要はありません。まず自社の想定する買い手の年代を表へ当てはめ、利用の状況を確認します。</p>
 <p>ただし、利用率の高い年代を、自社商品が売れる年代の順位に置き換えることはできません。表は商品を紹介した際の購入を測っていないからです。利用率は商品を知ってもらう場を考えるための情報として使い、商品の選び方や候補選びには別の材料を足します。</p>
 <p>また、年代ごとの調査人数は同じではありません。原表の割合は、それぞれの年代の対象者に対して計算されています。割合の列だけを足したり、各年代を同じ人数として計算し直したりすると、別の数字になります。引用する資料には、調査名、対象、年度と一緒にNを残してください。</p>
 <p>社内の資料へ写す場合は、表の下の出典も一緒に残します。調査年度、報告書の表番号とページが分かれば、ほかの担当者が数字へ戻れます。見やすく並べ替える場合も、年齢の範囲と掲載値を保ち、元の値に独自の丸めを重ねないことが大切です。</p>
 <p>たとえば、表の一部を切り取って特定の年代だけを説明するときも、その年代のNと、何の割合かを一緒に載せます。画像にした数字だけが社内で回ると、利用者の構成比として読まれることがあります。見出しを「年代別のTikTok利用率」とし、対象を添えた形で渡すと、説明の前提を残せます。</p>
-<figure><svg class="fig-pc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-label="各年代の対象者を分母にする利用率と、利用する人全体を分母にする年齢構成で、囲む対象が異なることを示す図"><rect width="900" height="330" fill="#FFFFFF"/><rect x="28" y="42" width="388" height="220" rx="24" fill="#EFF1F4"/><ellipse cx="660" cy="155" rx="195" ry="110" fill="#D8FAF7"/><g font-family="sans-serif" text-anchor="middle" fill="#0B0C10"><text x="222" y="85" font-size="26" font-weight="bold">各年代の対象者</text><text x="222" y="144" font-size="24">その中で利用する人</text><path d="M91 166h261v60H91z" fill="#FE2C55"/><text x="222" y="204" font-size="24" fill="#FFFFFF">年代別の利用率</text><text x="660" y="118" font-size="26" font-weight="bold">TikTokを利用する人全体</text><text x="660" y="173" font-size="24">その中の各年代の構成</text><text x="660" y="216" font-size="23">別の分母・別の問い</text><text x="450" y="307" font-size="23">利用率の表を、利用者の年齢構成として読み替えない</text></g></svg>
-<svg class="fig-sp" data-pc-sha="62fdf3d72ffb8247" viewBox="0 0 340 414" role="img" aria-label="各年代の対象者を分母にする利用率と、利用する人全体を分母にする年齢構成で、囲む対象が異なることを示す図">
+<figure data-column-chart="1"><div class="column-chart-frame column-chart-adapt"><div class="column-chart-title">年代別利用率と分母</div><div class="column-chart-body"><svg xmlns="http://www.w3.org/2000/svg" class="column-chart-desktop" viewBox="0 0 900 330" role="img" aria-label="各年代の対象者を分母にする利用率と、利用する人全体を分母にする年齢構成で、囲む対象が異なることを示す図"><rect width="900" height="330" fill="#FFFFFF"></rect><rect x="28" y="42" width="388" height="220" rx="24" fill="#EFF1F4"></rect><ellipse cx="660" cy="155" rx="195" ry="110" fill="#D8FAF7"></ellipse><g font-family="sans-serif" text-anchor="middle" fill="#0B0C10"><text x="222" y="85" font-size="26" font-weight="bold">各年代の対象者</text><text x="222" y="144" font-size="24">その中で利用する人</text><path d="M91 166h261v60H91z" fill="#FE2C55"></path><text x="222" y="204" font-size="24" fill="#FFFFFF">年代別の利用率</text><text x="660" y="118" font-size="26" font-weight="bold">TikTokを利用する人全体</text><text x="660" y="173" font-size="24">その中の各年代の構成</text><text x="660" y="216" font-size="23">別の分母・別の問い</text><text x="450" y="307" font-size="23">利用率の表を、利用者の年齢構成として読み替えない</text></g></svg><svg class="column-chart-mobile" viewBox="0 0 340 414" role="img" aria-label="各年代の対象者を分母にする利用率と、利用する人全体を分母にする年齢構成で、囲む対象が異なることを示す図">
 <rect x="0" y="0" width="340" height="414" fill="#FFFFFF"/>
 <rect x="14" y="12" width="312" height="146" rx="24" fill="#EFF1F4"/>
 <text x="170" y="43.6" text-anchor="middle" font-size="16" font-weight="bold" fill="#0B0C10">各年代の対象者</text>
@@ -334,24 +355,23 @@ svg.fig-sp{display:none}
 <text x="170" y="291.25" text-anchor="middle" font-size="13.5" font-weight="400" fill="#0B0C10">別の分母・別の問い</text>
 <text x="170" y="373.85" text-anchor="middle" font-size="13.5" font-weight="400" fill="#0B0C10">利用率の表を、利用者の</text>
 <text x="170" y="395.55" text-anchor="middle" font-size="13.5" font-weight="400" fill="#0B0C10">年齢構成として読み替えない</text>
-</svg><figcaption>分母を確認して年代別利用率を読む（編集部作成）</figcaption></figure>
+</svg></div></div><figcaption>分母を確認して年代別利用率を読む（編集部作成）</figcaption></figure>
 <h2 id="s3"><span class="no en">03</span>利用率は各年代で使う人の割合で、購入率や利用者の年齢構成とは異なります</h2>
 <p>「10代の利用率が67.9%」という数字の分母は、この調査の10代の対象者です。TikTok利用者全体を分母にして、そこに10代がどれだけいるかを示したものではありません。前者は年代ごとの利用率、後者は利用者の年齢構成です。同じ年齢の話でも、答えている問いが違います。</p>
 <p>同じ理由で、全年代の36.7%を「日本の人のその割合がTikTok Shopで購入している」とは説明できません。今回の質問はサービスの利用を尋ねたものです。商品のリンクを開いたか、購入したか、どのような商品を買ったかは、この表に載っていません。</p>
-<table><thead><tr><th>区別する数字</th><th>分母・対象として読むもの</th><th>答える問い</th></tr></thead><tbody>
+<div class="tw cv-table" tabindex="0" role="group" aria-label="表の横スクロール"><table><thead><tr><th>区別する数字</th><th>分母・対象として読むもの</th><th>答える問い</th></tr></thead><tbody>
 <tr><td>年代別のTikTok利用率</td><td>それぞれの年代の調査対象者</td><td>その年代に、普段TikTokを利用する人がどれだけいるか</td></tr>
 <tr><td>TikTok利用者の年齢構成</td><td>TikTokを利用する人</td><td>利用する人の中に、各年代がどれだけいるか</td></tr>
 <tr><td>候補のフォロワーの年代</td><td>その候補をフォローする人</td><td>その候補に関心を持っている人の年代はどうか</td></tr>
 <tr><td>紹介を見る人の年代</td><td>対象の投稿やLIVEを見た人</td><td>実際の紹介が、どの年代に見られたか</td></tr>
 <tr><td>商品の購入者の年代</td><td>対象の商品を購入した人</td><td>その商品を、どの年代が買ったか</td></tr>
-</tbody></table><p class="src">同じ年代の数字を読み分ける表（編集部作成）。公式画面にこの一覧のすべてが表示されるという意味ではありません。</p>
+</tbody></table></div><p class="src">同じ年代の数字を読み分ける表（編集部作成）。公式画面にこの一覧のすべてが表示されるという意味ではありません。</p>
 <p>たとえば、商品の企画書へ公的調査の利用率を載せるなら、「この年代にもTikTokを利用する人がいる」と説明できます。その後の企画では、商品の買い手に合う紹介ができるか、どんな内容で伝えるかを考えます。調査から確認できたことと、企画として確かめたいことを別々に書くと、根拠を追いやすくなります。</p>
 <p>利用者の年代から、買い物の行動についてさらに知りたい場合は、<a href="https://leam.co.jp/column/tiktok-purchase-behavior/">TikTokで商品を買う行動の整理</a>へ進んでください。この記事の表は、利用する人の割合の確認に使います。利用から購入へ進む途中の条件を、割合の大小だけで埋めないようにします。</p>
 <p>社内で「この年代の利用率が低いから出せない」と判断する前にも、何を根拠に出店を検討しているかを確認しましょう。利用の状況は判断材料ですが、商品の説明を作れるか、販売後の対応を用意できるかも検討が必要です。売り手としての準備は、<a href="https://leam.co.jp/column/good-fit/">TikTok Shopに向く会社の条件</a>で扱っています。</p>
 <p>一方で、利用する人がいることを理由に、販売の目標が達成できると説明することも避けます。利用の調査、候補の情報、実際の紹介と販売にはそれぞれ確認する記録があります。別の記録を一つの数字にまとめず、どこまでが分かった内容かを示すことが、年代の情報を使うときの基本です。</p>
 <p>数字を受け取った担当者が確認したいのは、単に割合が大きいか小さいかだけではありません。対象に自社の買い手が含まれるか、商品の情報を伝える場を考えられるかが検討の目的です。表を引用した後に、次に調べる候補の情報を明記すると、公的調査を販売結果の代わりにせずに使えます。</p>
-<figure><svg class="fig-pc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="公的調査の利用、候補をフォローする人、紹介を見る人、購入した人を独立した四つの対象として並べ、割合を移さないことを示す図"><rect width="900" height="400" fill="#FFFFFF"/><path d="M450 26v320M25 194h850" stroke="#D8DADE" stroke-width="3"/><g font-family="sans-serif" text-anchor="middle" fill="#0B0C10"><g font-size="25" font-weight="bold"><text x="227" y="63">利用している人</text><text x="672" y="63">フォローしている人</text><text x="227" y="232">紹介を見た人</text><text x="672" y="232">商品を購入した人</text></g><g font-size="23"><text x="227" y="111">公的調査の対象</text><text x="672" y="111">候補ごとの対象</text><text x="227" y="280">投稿・LIVEごとの対象</text><text x="672" y="280">商品と期間を付けた対象</text></g><g fill="#25F4EE"><circle cx="179" cy="145" r="11"/><circle cx="210" cy="145" r="11"/><circle cx="241" cy="145" r="11"/><circle cx="272" cy="145" r="11"/></g><g fill="#FE2C55"><circle cx="642" cy="145" r="11"/><circle cx="673" cy="145" r="11"/><circle cx="704" cy="145" r="11"/></g><circle cx="227" cy="316" r="12" fill="#25F4EE"/><circle cx="672" cy="316" r="12" fill="#FE2C55"/><text x="450" y="383" font-size="23">誰の割合かを付けて、異なる対象の数字を区別する</text></g></svg>
-<svg class="fig-sp" data-pc-sha="69e1f1eded4cb767" viewBox="0 0 340 376" role="img" aria-label="公的調査の利用、候補をフォローする人、紹介を見る人、購入した人を独立した四つの対象として並べ、割合を移さないことを示す図">
+<figure data-column-chart="2"><div class="column-chart-frame column-chart-adapt"><div class="column-chart-title">利用・フォロー・視聴・購入</div><div class="column-chart-body"><svg xmlns="http://www.w3.org/2000/svg" class="column-chart-desktop" viewBox="0 0 900 400" role="img" aria-label="公的調査の利用、候補をフォローする人、紹介を見る人、購入した人を独立した四つの対象として並べ、割合を移さないことを示す図"><rect width="900" height="400" fill="#FFFFFF"></rect><path d="M450 26v320M25 194h850" stroke="#D8DADE" stroke-width="3"></path><g font-family="sans-serif" text-anchor="middle" fill="#0B0C10"><g font-size="25" font-weight="bold"><text x="227" y="63">利用している人</text><text x="672" y="63">フォローしている人</text><text x="227" y="232">紹介を見た人</text><text x="672" y="232">商品を購入した人</text></g><g font-size="23"><text x="227" y="111">公的調査の対象</text><text x="672" y="111">候補ごとの対象</text><text x="227" y="280">投稿・LIVEごとの対象</text><text x="672" y="280">商品と期間を付けた対象</text></g><g fill="#25F4EE"><circle cx="179" cy="145" r="11"></circle><circle cx="210" cy="145" r="11"></circle><circle cx="241" cy="145" r="11"></circle><circle cx="272" cy="145" r="11"></circle></g><g fill="#FE2C55"><circle cx="642" cy="145" r="11"></circle><circle cx="673" cy="145" r="11"></circle><circle cx="704" cy="145" r="11"></circle></g><circle cx="227" cy="316" r="12" fill="#25F4EE"></circle><circle cx="672" cy="316" r="12" fill="#FE2C55"></circle><text x="450" y="383" font-size="23">誰の割合かを付けて、異なる対象の数字を区別する</text></g></svg><svg class="column-chart-mobile" viewBox="0 0 340 376" role="img" aria-label="公的調査の利用、候補をフォローする人、紹介を見る人、購入した人を独立した四つの対象として並べ、割合を移さないことを示す図">
 <rect x="0" y="0" width="340" height="376" fill="#FFFFFF"/>
 <text x="20" y="29.6" text-anchor="start" font-size="16" font-weight="bold" fill="#0B0C10">利用している人</text>
 <text x="20" y="54.8" text-anchor="start" font-size="14" font-weight="400" fill="#0B0C10">公的調査の対象</text>
@@ -376,17 +396,17 @@ svg.fig-sp{display:none}
 <line x1="14" y1="304" x2="326" y2="304" stroke="#D8DADE" stroke-width="3"/>
 <text x="170" y="333.4" text-anchor="middle" font-size="14" font-weight="400" fill="#0B0C10">誰の割合かを付けて、</text>
 <text x="170" y="355.8" text-anchor="middle" font-size="14" font-weight="400" fill="#0B0C10">異なる対象の数字を区別する</text>
-</svg><figcaption>利用・フォロー・視聴・購入を別の対象として読む（編集部作成）</figcaption></figure>
+</svg></div></div><figcaption>利用・フォロー・視聴・購入を別の対象として読む（編集部作成）</figcaption></figure>
 <h2 id="s4"><span class="no en">04</span>商品の買い手と紹介を見る人の年代を、同じ意味の情報で照合します</h2>
 <p>公的調査を読んだ後は、自社が売りたい商品へ戻ります。まず、想定する買い手の年代を、誰が何のために購入する商品なのかと一緒に書きます。すでに販売している商品なら、手元で確認できる購入者の情報と、企画段階の想定を分けて残してください。想定を実績と同じ扱いにしないためです。</p>
 <p>使う人と買う人が異なる商品では、その違いも先に書きます。紹介を通じて誰に判断してほしいかを決めれば、候補の発信内容を読む視点が定まります。商品の利用者の年代だけを見て候補を絞るより、購入を検討する人に何を伝えるかまで整理できます。</p>
-<table><thead><tr><th>照合する項目</th><th>自社商品について残すこと</th><th>候補について確かめること</th></tr></thead><tbody>
+<div class="tw cv-table" tabindex="0" role="group" aria-label="表の横スクロール"><table><thead><tr><th>照合する項目</th><th>自社商品について残すこと</th><th>候補について確かめること</th></tr></thead><tbody>
 <tr><td>買う人</td><td>想定する購入者の年代と、想定・実績の区別</td><td>その人に向けた紹介として内容が合うか</td></tr>
 <tr><td>使う人</td><td>購入者自身が使うか、別の人に渡すか</td><td>使う場面をどのように説明しているか</td></tr>
 <tr><td>関心を持つ人</td><td>買う前に知りたいこと、気になる使い方</td><td>フォロワーの年代と発信内容を対応させられるか</td></tr>
 <tr><td>実際に見る人</td><td>今回紹介する商品と、想定する紹介内容</td><td>対象となる投稿やLIVEの視聴者について、何が確認できるか</td></tr>
 <tr><td>販売の記録</td><td>確かめたい商品と、結果を見る期間</td><td>近い商品の紹介と販売の記録を確認できるか</td></tr>
-</tbody></table><p class="src">買い手と紹介する相手を照合する項目（編集部作成）。</p>
+</tbody></table></div><p class="src">買い手と紹介する相手を照合する項目（編集部作成）。</p>
 <p>候補を読むときは、発信者本人の年齢だけで相手を決めないようにします。本人の年代と、その人を見ている人の年代は別の情報です。同じ年代の発信者だから買い手も同じ、という前提を置かず、対象となる人について確認できる資料へ戻ります。</p>
 <p>また、KOLやKOCなどの呼び名も、見ている人の年代を示すものではありません。発信者の立場を整理する言葉と、フォロワーや視聴者の情報を分けて使いましょう。呼び名が混在している場合は、<a href="https://leam.co.jp/column/kol-koc/">KOL・KOCと発信者の種類の整理</a>を参照してください。</p>
 <p>候補の紹介内容を確認する際は、同じカテゴリーの商品をどのような場面で伝えているかを読みます。年代が合っているという理由だけで、商品の説明が任せられると決めないことが大切です。商品の特徴を伝える内容と、紹介に対応する販売の記録を合わせて、依頼を検討する材料にします。</p>
@@ -396,22 +416,21 @@ svg.fig-sp{display:none}
 <h2 id="s5"><span class="no en">05</span>候補ごとの年代は、公式で確認できる対象と範囲を分けて記録します</h2>
 <p>2026年11月5日に取得した日本語のTikTok Shop公式コラボ資料には、「Follower Age（フォロワーの年齢）」という絞り込み項目があります。無料サンプルのリクエストを絞り込む説明の中で、年齢範囲を使ってクリエイターを絞り込む機能として記載されています。ここで扱っているのは、フォロワーの年齢です。</p>
 <p>この説明を、紹介を見た人や商品を買った人の年代まで確認できる機能へ広げないようにします。フォローしている人についての情報と、個別の投稿を見た人についての情報は別です。候補が持つ資料を確認する際にも、画面の項目名と対象を見てから、比較する表へ移しましょう。</p>
-<table><thead><tr><th>候補ごとに残す欄</th><th>記録する内容</th><th>不足がある場合の扱い</th></tr></thead><tbody>
+<div class="tw cv-table" tabindex="0" role="group" aria-label="表の横スクロール"><table><thead><tr><th>候補ごとに残す欄</th><th>記録する内容</th><th>不足がある場合の扱い</th></tr></thead><tbody>
 <tr><td>参照元</td><td>公式画面・本人が共有した資料など、確認した場所</td><td>出どころが分からなければ追加確認する</td></tr>
 <tr><td>年代の対象</td><td>フォロワー、投稿を見た人など、その数字の対象</td><td>対象が不明な割合は、ほかの候補と同列にしない</td></tr>
 <tr><td>確認した日・対象期間</td><td>いつ見た情報か、どの期間の情報か</td><td>一時点の記録と期間をまとめた記録を分ける</td></tr>
 <tr><td>対象の投稿やLIVE</td><td>個別の紹介に関する資料なら、その参照先</td><td>候補全体の情報と混ぜずに残す</td></tr>
 <tr><td>年齢区分</td><td>画面や資料にある区分をそのまま記録</td><td>公的調査の区分へ無理に割り振らない</td></tr>
 <tr><td>次に確かめること</td><td>商品の買い手との対応を判断するために不足する情報</td><td>未確認をゼロや不一致に置き換えない</td></tr>
-</tbody></table><p class="src">候補の年代を確認する記録の型（公式資料に基づき編集部作成）。利用できる機能・表示項目は、日本向けの公式情報と実際の画面で確認してください。</p>
+</tbody></table></div><p class="src">候補の年代を確認する記録の型（公式資料に基づき編集部作成）。利用できる機能・表示項目は、日本向けの公式情報と実際の画面で確認してください。</p>
 <p>資料を依頼するときは、「視聴者の年代を教えてください」だけで済ませず、何の商品紹介を検討しているかを伝えます。そのうえで、共有された数字がフォロワーなのか、対象の投稿を見た人なのかを確認します。分母がそろわなければ、割合の高い順に候補を並べる根拠にはしません。</p>
 <p>対象期間も合わせて読みます。候補が直近にどのような商品を紹介しているかを確認し、その紹介に対応する資料かを確かめます。情報を取得した日だけが新しくても、記録の対象となる紹介が異なる場合があります。確認日と対象期間を分けて書くと、何が新しい情報かを読み分けられます。</p>
 <p>年齢の区分が公的調査と違う場合は、元の区分を保って記録します。調査の年代へ数字を配り直すと、手元にない内訳を作ることになります。候補の資料は候補の対象として、公的調査は調査の対象として読み、自社の買い手について何が判断できるかを文章で補ってください。</p>
 <p>確認できない項目があることと、対象の人がいないことも別です。資料がない段階では、何が足りず、どこから確認できるかを残します。数字を埋めるために別のサービス全体の割合を代入せず、その候補について確かめられた範囲で判断します。</p>
 <p>確認の結果は、元の資料へ戻れる形で保管します。候補の名前と割合だけの一覧より、参照元と対象が分かる一覧の方が、担当者が替わった際も判断の理由を読み返せます。あとから別の期間の情報を受け取った場合も、前の記録を新しい情報として扱わず、何を確認し直したかが分かるように残しましょう。</p>
 <p>市場全体の動向から出店を検討する場合は、<a href="https://leam.co.jp/column/market-outlook/">TikTok Shop市場の動向の整理</a>も参照してください。年代別利用率は、サービスを利用する人についての情報です。市場の動きや自社の準備、候補ごとの資料を、それぞれの役割に合わせて使うことが重要です。</p>
-<figure><svg class="fig-pc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-label="候補の年代の記録に参照元、対象、日と期間、年齢区分を添え、商品の買い手について確認する情報へ照合する図"><rect width="900" height="340" fill="#FFFFFF"/><path d="M63 41h458v242H63z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3"/><path d="M63 99h458m-458 59h458m-458 60h458M240 41v242" stroke="#D8DADE" stroke-width="2"/><path d="M548 167h67m-15-12 15 12-15 12" fill="none" stroke="#0B0C10" stroke-width="4"/><path d="M651 66h187v193H651z" fill="#D8FAF7"/><g font-family="sans-serif" fill="#0B0C10" font-size="24"><text x="88" y="80">参照元</text><text x="266" y="80">確認した場所</text><text x="88" y="139">対象</text><text x="266" y="139">誰についてか</text><text x="88" y="198">日・期間</text><text x="266" y="198">いつの情報か</text><text x="88" y="257">年齢区分</text><text x="266" y="257">元の区分を残す</text><g text-anchor="middle"><text x="744" y="123">商品の</text><text x="744" y="164">買い手と</text><text x="744" y="205">照合する</text><text x="450" y="322" font-size="23">不明な欄を別の割合で埋めず、次に確認する内容を残す</text></g></g></svg>
-<svg class="fig-sp" data-pc-sha="b805b9eadce377aa" viewBox="0 0 340 384" role="img" aria-label="候補の年代の記録に参照元、対象、日と期間、年齢区分を添え、商品の買い手について確認する情報へ照合する図">
+<figure data-column-chart="3"><div class="column-chart-frame column-chart-adapt"><div class="column-chart-title">年代データの記録項目</div><div class="column-chart-body"><svg xmlns="http://www.w3.org/2000/svg" class="column-chart-desktop" viewBox="0 0 900 340" role="img" aria-label="候補の年代の記録に参照元、対象、日と期間、年齢区分を添え、商品の買い手について確認する情報へ照合する図"><rect width="900" height="340" fill="#FFFFFF"></rect><path d="M63 41h458v242H63z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3"></path><path d="M63 99h458m-458 59h458m-458 60h458M240 41v242" stroke="#D8DADE" stroke-width="2"></path><path d="M548 167h67m-15-12 15 12-15 12" fill="none" stroke="#0B0C10" stroke-width="4"></path><path d="M651 66h187v193H651z" fill="#D8FAF7"></path><g font-family="sans-serif" fill="#0B0C10" font-size="24"><text x="88" y="80">参照元</text><text x="266" y="80">確認した場所</text><text x="88" y="139">対象</text><text x="266" y="139">誰についてか</text><text x="88" y="198">日・期間</text><text x="266" y="198">いつの情報か</text><text x="88" y="257">年齢区分</text><text x="266" y="257">元の区分を残す</text><g text-anchor="middle"><text x="744" y="123">商品の</text><text x="744" y="164">買い手と</text><text x="744" y="205">照合する</text><text x="450" y="322" font-size="23">不明な欄を別の割合で埋めず、次に確認する内容を残す</text></g></g></svg><svg class="column-chart-mobile" viewBox="0 0 340 384" role="img" aria-label="候補の年代の記録に参照元、対象、日と期間、年齢区分を添え、商品の買い手について確認する情報へ照合する図">
 <rect x="0" y="0" width="340" height="384" fill="#FFFFFF"/>
 <path d="M16 12 H324 V192 H16 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3"/>
 <path d="M16 57 H324 M16 102 H324 M16 147 H324 M126 12 V192" fill="none" stroke="#D8DADE" stroke-width="2"/>
@@ -431,7 +450,7 @@ svg.fig-sp{display:none}
 <text x="170" y="305.1" text-anchor="middle" font-size="15" font-weight="400" fill="#0B0C10">照合する</text>
 <text x="170" y="346.85" text-anchor="middle" font-size="13.5" font-weight="400" fill="#0B0C10">不明な欄を別の割合で埋めず、</text>
 <text x="170" y="368.55" text-anchor="middle" font-size="13.5" font-weight="400" fill="#0B0C10">次に確認する内容を残す</text>
-</svg><figcaption>候補の数字に対象と参照元を添えて照合する（編集部作成）</figcaption></figure>
+</svg></div></div><figcaption>候補の数字に対象と参照元を添えて照合する（編集部作成）</figcaption></figure>
 <h2 id="summary"><span class="no en">06</span>まとめ：公的な利用率から入り、商品と候補ごとの情報で年代を確かめます</h2>
 <p>総務省の年代別利用率には、若い年代以外の利用も表れています。利用者がいるかを調べる入口として、調査名・年度・対象・母数を付けて表を使ってください。原表の値を保ち、利用者全体の年齢構成やTikTok Shopの購入率へ読み替えないことが大切です。</p>
 <p>商品を選び、紹介を依頼する段階では、自社商品の買い手の年代と、候補のフォロワー・視聴者の情報を照合します。公式で確認できる対象と、別に確かめる情報を分けて記録しましょう。サービス全体の利用率から、個別の候補へそのまま結論を移さないことが、年代を使った候補選びの出発点です。</p>
