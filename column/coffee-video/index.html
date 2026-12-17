@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>コーヒーのTikTok Shop動画｜抽出の違いと飲用場面を見せる</title>
+<meta name="description" content="コーヒーのTikTok Shop動画を、豆・粉・ドリップバッグ別に設計。抽出比較の台本、食品表示、撮影費と見本出荷の見積もりをまとめます。">
+<link rel="canonical" href="https://leam.co.jp/column/coffee-video/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="コーヒーのTikTok Shop動画｜抽出の違いと飲用場面を見せる">
+<meta property="og:description" content="コーヒーのTikTok Shop動画を、豆・粉・ドリップバッグ別に設計。抽出比較の台本、食品表示、撮影費と見本出荷の見積もりをまとめます。">
+<meta property="og:url" content="https://leam.co.jp/column/coffee-video/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/coffee-video.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="コーヒーのTikTok Shop動画｜抽出の違いと飲用場面を見せる">
+<meta name="twitter:description" content="コーヒーのTikTok Shop動画を、豆・粉・ドリップバッグ別に設計。抽出比較の台本、食品表示、撮影費と見本出荷の見積もりをまとめます。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/coffee-video.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "コーヒーのTikTok Shop動画｜抽出の違いと飲用場面を見せる", "description": "コーヒーのTikTok Shop動画を、豆・粉・ドリップバッグ別に設計。抽出比較の台本、食品表示、撮影費と見本出荷の見積もりをまとめます。", "inLanguage": "ja", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/coffee-video/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/coffee-video.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/", "name": "消費者庁 食品表示法等とインターネット販売の情報提供"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?lang=ja-JP&knowledge_id=2721296229222161", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?lang=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁 ステルスマーケティングに関するQ&amp;A"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "コーヒーのTikTok Shop動画｜抽出の違いと飲用場面を見せる", "item": "https://leam.co.jp/column/coffee-video/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=coffee-video">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › コーヒーのTikTok Shop動画｜抽出の違いと飲用場面を見せる</p><span class="cat">食品</span><h1>コーヒーのTikTok Shop動画｜抽出の違いと飲用場面を見せる</h1><div class="meta"><time class="upd" datetime="2026-12-17">更新日：2026年12月17日</time><time datetime="2026-12-17">公開日：2026年12月17日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>コーヒーの抽出動画を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">コーヒーの動画は、香りを言葉で言い切るより、買った人が自宅で何を用意し、どう淹れるかが分かる映像にします。豆、粉、ドリップバッグでは必要な道具が変わります。袋を開ける場面からカップに注ぐところまで、届く商品の形に合わせて撮ります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>豆・粉・ドリップバッグの違いが伝わる画角</li><li>抽出条件をそろえて比べる方法</li><li>試飲やアレンジを販売内容と照らし合わせる手順</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">袋を開けてから使う道具を示す</a></li><li><a href="#s2">飲む場面で動画の始まりを変える</a></li><li><a href="#s3">食品・ドリンクの売上を位置づける</a></li><li><a href="#s4">豆の違いを比べる日は器具をそろえる</a></li><li><a href="#s5">試飲役には自分の感想を話してもらう</a></li><li><a href="#s6">袋と商品ページに同じ形態を載せる</a></li><li><a href="#s7">アレンジの映像で付属品の誤解を防ぐ</a></li><li><a href="#s8">紹介を頼む前に抽出環境をすり合わせる</a></li><li><a href="#s9">質問から撮り足す場面を決める</a></li><li><a href="#s10">撮影に使う豆と出荷用の袋を分ける</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>袋を開けてから使う道具を示す</h2>
+<p>豆のまま届ける商品なら、ミルに移すところを入れます。粉で届ける商品なら、袋から粉を出し、フィルターに移す手元を撮ります。ドリップバッグは袋を開けてカップに掛けるところから撮ると、器具を買い足す必要があるか判断できます。</p>
+<p>セットを紹介するときは、抽出シーンの前に、届く袋とセットの中身を並べます。撮影用のマグやケトルには「商品に含まれません」と字幕を添えます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="届く形で、用意する道具が変わる" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">届く形で、用意する道具が変わる</text><path d="M210 123 L210 484" fill="none" stroke="#90AAA9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M428 123 L428 484" fill="none" stroke="#90AAA9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="108" y="158" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">豆</text><text x="320" y="158" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">粉</text><text x="536" y="158" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="700" fill="#16292D">ドリップバッグ</text><rect x="58" y="200" width="100" height="94" rx="16" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><circle cx="95" cy="242" r="12" fill="#956139" stroke="none" stroke-width="3"/><circle cx="121" cy="264" r="13" fill="#956139" stroke="none" stroke-width="3"/><circle cx="129" cy="222" r="10" fill="#956139" stroke="none" stroke-width="3"/><rect x="270" y="200" width="100" height="94" rx="16" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><path d="M282 275 Q314 209 358 275Z" fill="#956139" stroke="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="488" y="200" width="96" height="94" rx="16" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><path d="M510 220H563L554 275H519Z" fill="#DFF3EF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M503 243 L519 252" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M554 252 L572 243" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 315 L108 367" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="108.0,367.0 98.6,354.1 117.4,354.1" fill="#006A68"/><path d="M320 315 L320 367" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="320.0,367.0 310.6,354.1 329.4,354.1" fill="#006A68"/><path d="M536 315 L536 367" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="536.0,367.0 526.6,354.1 545.4,354.1" fill="#006A68"/><text x="108" y="413" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">ミルが必要</text><text x="320" y="413" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">抽出器具へ</text><text x="536" y="413" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="500" fill="#16292D">カップに掛ける</text></svg><figcaption>届く商品の形と、抽出に必要な道具（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th>販売する形</th><th>届く物</th><th>家庭で用意する道具</th><th>撮影する動作</th><th>ページで購入前に伝えること</th></tr></thead><tbody><tr><td>豆</td><td>豆の入った袋</td><td>ミルと抽出器具</td><td>袋から出した豆を挽き、粉を器具へ移す</td><td>豆のまま届くこと、焙煎の表示、開封後の扱い</td></tr><tr><td>粉</td><td>挽いた状態のコーヒー</td><td>粒度に合う抽出器具</td><td>袋から粉を出し、器具に平らに入れる</td><td>粉で届くこと、粒度、想定する抽出方法</td></tr><tr><td>ドリップバッグ</td><td>フィルターに入ったコーヒー</td><td>適合する大きさのカップと湯</td><td>外袋を開け、フィルターをカップに掛ける</td><td>袋の開け方、掛け方、抽出の案内</td></tr></tbody></table></div><p class="cap">届く状態から逆算する撮影と商品ページ</p>
+<p>豆と粉を同時に扱う場合、色が同じ袋を並べても視聴者には違いが見えません。豆は手のひらに出し、粉は白い皿に広げると、開封した直後の状態で区別できます。動画の終わりで商品を指すときも、冒頭に映した袋とその中身をもう一度並べます。販売形態を選べる商品なら、購入画面の選択肢にも豆または粉と明記します。</p>
+<h2 id="s2"><span class="no en">02</span>飲む場面で動画の始まりを変える</h2>
+<p>朝の手早さを見せるなら、カップを出してから最初に口をつけるまでを追います。食後の一杯を紹介するなら、食卓で飲む量や片付けまで映します。氷で冷やす場合は、水や氷を足した後のカップを寄りで撮ると、どの飲み方の映像かが伝わります。</p>
+<p>朝の出勤前を想定する場合、湯を沸かし、カップを出して、飲み終わった後にフィルターを捨てるところまで手順を通してみます。編集で湯が沸く待ち時間を飛ばす際は、先に用意した湯を使ったことが分かる画にします。道具が多い豆の実演は、操作を早回しするより、挽く道具と抽出する道具を別々のアップにしておくと画面の目的が明確になります。</p>
+<p>冷たい飲み方を見せるときは、抽出した液を氷の入ったカップへ注ぐ場面まで残します。氷を先にグラスへ入れるか、抽出後に冷やすかで買い手の再現手順は変わります。動画で使った濃さや液量を商品共通の正解にせず、商品ラベルの案内を起点に、実際に撮影した飲み方として示します。ミルクを足す場面では、ブラックで出した色も別カットで残します。</p>
+<p>携帯用の容器に移して持ち出す場合は、買った人がそのまま飲める製品だと受け取らないよう、抽出済みの液を入れ替えた場面を映します。帰宅後や休憩時に飲む設定では、台所の小さな映像でも湯を注ぐ場所、使い終えた粉やバッグを片付ける場所まで見えると、抽出器具の準備を想像できます。抽出の工程は、見た人が自宅の道具に置き換えられる順序で見せます。ミルの音を避けたい人に粉で届く選択肢を示す場合も、選択欄で実際に選べる形態があるかを照合します。</p>
+<h2 id="s3"><span class="no en">03</span>食品・ドリンクの売上を位置づける</h2>
+<p>TikTok Shopの食品・ドリンク区分全体の11月の売上は約17億円でした（2026年11月30日時点・当社集計）。</p>
+<p>この区分にはコーヒー以外の食品や飲料も入ります。自社の候補を比べるときは、抽出器具の有無、開封後の使い切りやすさ、好みを選べる情報を見ます。</p>
+<p>動画の準備で次に決めるのは、初めて見る客にどこまで道具の用意を求める商品かです。既にミルを持つ人を想定する豆なら、香りの言葉に加えて挽く前の状態や選べる焙煎を見せます。器具を持たない人を想定するドリップバッグなら、掛けられるカップが手元にあるかを判断できる資料を作ります。</p>
+<p>企画会議には、試飲に使う現物、販売用ラベル、商品ページで選べる内容、家庭にある道具を想定した台本を持ち込みます。販促用に用意した器具がなければ成立しない映像なら、購入後の姿を説明できる別の撮影方法を考えます。仕入れや撮影の予算を決めるときも、区分全体の売上を豆や粉の見込み注文へ換算する根拠には使いません。</p>
+<h2 id="s4"><span class="no en">04</span>豆の違いを比べる日は器具をそろえる</h2>
+<p>焙煎や豆の違いを試飲で伝える日は、粒度、粉と湯の量、湯温、抽出時間、カップをそろえます。粒度の違いを見せる日は同じ豆を使い、変えた点を画面に出します。カメラの自動補正で液色が変わる場合は、背景と照明も固定します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="抽出の比較条件を固定する" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">抽出の比較条件を固定する</text><g transform="translate(250 200) scale(1.2)"><path d="M8 22H94L83 90H19Z" fill="#FFFFFF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 33H105Q123 33 118 57Q113 72 88 69" fill="none" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 59H83" fill="none" stroke="#956139" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="320" y="365" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">同じ抽出条件</text><rect x="47" y="111" width="546" height="398" rx="32" fill="none" stroke="#90AAA9" stroke-width="3"/><text x="155" y="162" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">粒度・粉の量</text><text x="482" y="162" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">湯温・湯量</text><text x="158" y="462" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">器具・カップ</text><text x="485" y="462" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">抽出時間</text><path d="M172 190 L238 234" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M450 190 L406 234" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 428 L258 383" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M431 429 L396 383" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>豆を比較する場合は抽出条件を固定し、変えた豆を明示する（LEAM作成）</figcaption></figure>
+<p>撮影前に揃えるのは「同じ銘柄だと聞いた」という口頭の情報より、袋と撮影条件の記録です。焙煎日や開封時期が異なるサンプルでは、同じ設定でも結果が変わることがあります。条件表には使った袋、開封した日、挽き方、器具とフィルター、粉と湯の量、湯温、注ぎ方を残します。比較の焦点が豆なら、カメラを止めるたびに粉やカップを入れ替えた担当が記録を更新します。</p>
+<p>比較した結果が見た目に出にくいとき、液の色に差を作るために片方だけ照明を当てたり、抽出を長くしたりすると、何を比べたかが変わります。その場合は「同じ条件で淹れ、試飲役が感じた違いを話す」構成へ戻します。湯の落ち方に差が出た場合も、豆や挽き方のどちらを変えた撮影かを画面の表示で明らかにします。違いが見えなかった撮影は、手順を説明する素材として使えます。</p>
+<h2 id="s5"><span class="no en">05</span>試飲役には自分の感想を話してもらう</h2>
+<p>香ばしさや後味に触れるときは「ミルクを入れて飲むと私はこう感じた」のように、条件と話し手が分かる言葉にします。産地や焙煎の情報は仕入れ資料や商品の表示で確かめます。体への作用や、飲めば眠気がなくなると受け取られる訴求は、試飲の台本から外します。</p>
+<p><strong>撮影台本の例　コーヒー粉をフィルターで淹れる</strong></p>
+<ul><li>冒頭〜4秒の目安。袋と中身を映し、「こちらは挽いた粉で届きます」と話します。購入画面で選ぶ表示と商品名を合わせます。</li><li>4〜13秒の目安。粉をフィルターへ入れ、注ぐ手元を撮ります。抽出を早送りした場合は、編集で時間を詰めていることが分かる字幕を入れます。</li><li>13〜22秒の目安。出来上がりを映し、試飲役が感じた香りを話します。最後は開封した袋と購入できる商品の画像を並べ、カップや器具の扱いを示します。</li></ul>
+<div class="tw"><table><thead><tr><th>話す場面</th><th>言ってよい言い方の例</th><th>避ける言い方の例</th><th>根拠・条件</th></tr></thead><tbody><tr><td>形態</td><td>「この袋は挽いた粉で届きます」</td><td>「映っている道具も全部届きます」</td><td>販売ページの選択欄と同梱品を照合</td></tr><tr><td>試飲</td><td>「この淹れ方では、私は香ばしさを感じました」</td><td>「飲めば誰でも同じ風味に感じます」</td><td>実際に飲んだ人と抽出条件をそろえる</td></tr><tr><td>アレンジ</td><td>「ここからはミルクを足した飲み方です」</td><td>「袋を開ければこの状態で飲めます」</td><td>足した材料と届く商品を画面で示す</td></tr></tbody></table></div><p class="cap">台本と字幕の言葉を確認する例</p>
+<h2 id="s6"><span class="no en">06</span>袋と商品ページに同じ形態を載せる</h2>
+<p>購入前に粉か豆かを見分けられるよう、選択肢の名称と袋の写真を合わせます。原材料、内容量、期限、保存方法など、該当する食品表示は現物の袋で確認します。食品・飲料はTikTok Shopの制限付き商品に当たり、出品前に承認が必要になる場合があります。最新のセラーセンターで食品カテゴリーの販売資格と対象商品の条件を確かめ、該当する法定表示が読めるラベル画像と、求められる書類を提出して承認を受けてから出品します。</p>
+<p>食品ラベルを撮ったら、表面の名称だけでなく、文字が潰れやすい袋の折り目や印字位置を確認します。期限や保存方法のある面は、公開用の写真で読める大きさにします。容量が違う場合に大きい袋の写真を流用すると、実際の注文内容が分かりにくくなります。商品ごとの袋と販売画面を並べ、どの画像を使ったか後から探せるようにします。</p>
+<p>自社で焙煎する商品、仕入れた商品、詰め合わせは、誰が表示内容を確認するかをそれぞれ決めます。自社で焙煎・粉砕・小分けをする場合は、営業許可や営業届出が要るかを管轄の保健所に確かめます。紹介者が「冷蔵庫で保存してください」と答える場合も、一般的な保存の好みをそのまま自社商品の扱いにせず、袋や製造・販売元が確認した資料を見て答えます。ギフトの外箱を用意する場合は、箱を見せる映像とは別に、中の袋の表示まで購入前に確かめられる画像を用意します。</p>
+<p>原材料の違いを動画に入れるときは、パッケージを並べて撮り、原材料欄を正面から見せます。香味を説明する比喩と、実際に混ぜた原材料は別です。試飲役が果物に例える場合は材料に使っているように見せず、果物を添える演出を使う場合もアレンジなのか試飲の比喩なのかが分かる画にします。加糖の飲み方を出すときは、どの時点で砂糖を加えたかを映し、販売品の表示と買い手が結び付けられるようにします。焙煎の具合や産地の表示を強調する場合も、タイプを変更した際に古い字幕が残らないよう、商品ごとの台本に資料の参照先を残します。</p>
+<h2 id="s7"><span class="no en">07</span>アレンジの映像で付属品の誤解を防ぐ</h2>
+<p>ミルク割りや氷を入れた飲み方は、アレンジの場面であることが分かるよう字幕で示します。実際に届く商品は冒頭か末尾で改めて映し、その商品ページにリンクします。異なる商品を扱う場合は、それぞれのページと映像の対応を先に一覧にします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="アレンジと届く物を見せ分ける" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">アレンジと届く物を見せ分ける</text><rect x="38" y="126" width="225" height="299" rx="16" fill="#FFFFFF" stroke="#90AAA9" stroke-width="3"/><rect x="381" y="126" width="220" height="299" rx="16" fill="#FFFFFF" stroke="#90AAA9" stroke-width="3"/><text x="150" y="170" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">動画の場面</text><text x="491" y="170" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">商品ページ</text><g transform="translate(82 208) scale(0.9)"><path d="M8 22H94L83 90H19Z" fill="#FFFFFF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 33H105Q123 33 118 57Q113 72 88 69" fill="none" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 59H83" fill="none" stroke="#956139" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M206 230.4 Q186.8 253.2 194 264 Q206 276 218 264 Q225.2 253.2 206 230.4Z" fill="#006A68" stroke="#006A68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="370" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">ミルク割り</text><path d="M431 217 H523 L549 244 V306 H431Z" fill="#FFFFFF" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="519" cy="242" r="5" fill="#006A68" stroke="none" stroke-width="3"/><text x="491" y="370" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">届く袋・付属品</text><path d="M278 270 L367 270" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="367.0,270.0 354.1,279.4 354.1,260.6" fill="#006A68"/><text x="321" y="504" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">映した商品にリンクする</text></svg><figcaption>アレンジ場面に使う材料と購入できる商品を、動画と商品ページで照合する（LEAM作成）</figcaption></figure>
+<p>撮影素材と販売する商品を混ぜないために、撮影用の一覧に「販売品」「紹介で使うだけの物」「別途販売する物」の欄を用意します。ミル、フィルター、カップのどれを入れるかは、映像に写っているかどうかと無関係に一覧で決め、購入者に届く物を商品ページに書きます。電動ミルなどの電気製品をセットに入れる場合は、電気用品安全法の対象かとPSEの表示、最新の出品要件を確かめます。販売するセットのバリエーションでは、どの品が入るかをそれぞれの選択肢に記載し、動画内のリンクを実際に開いて照合します。</p>
+<p>風味違いをライブで飲み比べるときは、袋ごとにカップも区別します。色の異なるカップでは液色を比較しづらいので、液の見え方を比べる場面は同じ器を使い、取り違え防止は画面外の札で行います。配信中にラベルを見せるときも、今話している袋と画面に表示している商品が違えば、案内を止めて付け直します。</p>
+<h2 id="s8"><span class="no en">08</span>紹介を頼む前に抽出環境をすり合わせる</h2>
+<p>紹介者にミルや温度を測る道具があるかを聞き、同梱される商品と撮影用の道具を伝えます。依頼による広告であることが視聴者に分かる表示を台本に入れ、投稿や配信のときにはTikTokの商用コンテンツの公開設定も有効にしてもらいます。風味の感想は実際に飲んだ本人の言葉にします。</p>
+<p>紹介者の自宅で撮る場合は、使う器具の写真を先に送ってもらうと、撮り直しの原因が分かります。手元にあるケトルでは注ぐ湯の量が見えにくいなら、計量する場面だけを別に撮り、抽出中の映像に戻します。ドリップバッグを掛けるには口の広すぎるカップもあるため、撮影日に現場で試す時間を見込んでおきます。</p>
+<p>撮影費は、試飲で開ける袋、同じ条件で撮り直す分、使う器具、紹介者に送る見本と送料、字幕作成を分けて見積もります。販売費は袋と梱包材、送料、販売手数料や紹介料、自社負担の値引きを注文単位で置きます。試飲で開けた袋を販売分の原価にも含めると費用を重ねて数えるため、どの在庫から出したか記録します。器具を借りる場合は、返送と破損時の負担も含めます。</p>
+<p>原価の計算は、注文で使った豆の費用と、開封後に残っても売れない見本の費用を分けた試算表を用意すると進めやすくなります。注文の手残りは、注文の代金から商品・袋・出荷と販売に直接かかる費用を引いて記録します。動画撮影で試飲し、スタッフが持ち帰った分はその計算の売上へ入れず、撮影側の在庫から出た費用に記録します。ギフトの比重を増やすと箱と詰め合わせの作業が変わるので、平袋の単品と同じ発送費を当てはめないようにします。紙の外装が大きくなる場合は、箱の大きさを決めた段階で発送方法も見直します。</p>
+<h2 id="s9"><span class="no en">09</span>質問から撮り足す場面を決める</h2>
+<p>「ミルがいるか」と聞かれたら開封直後を、「ミルクを入れてよいか」と聞かれたら加えた後の量を見せます。袋の形態を見違えた注文があれば、動画を足す前に商品名や選択欄を見直します。</p>
+<p><strong>出品前のチェックリスト</strong></p>
+<ul><li>販売する袋を未開封のまま撮り、豆・粉・ドリップバッグの選択欄と見比べる。セットなら入る袋をすべて机に並べ、動画を再生しながら確認する。</li><li>食品カテゴリーの出品の承認を受けたかを、最新のセラーセンターで確かめる。</li><li>ラベルの読み取り、保管条件、出荷する在庫の期限を確かめ、撮影用に開けた袋を販売に回さない担当を決める。</li><li>抽出手順で使った湯、器具、条件が見えるか、香りの表現が試飲役の感想だと分かるかを音声と字幕の両方で確認する。</li><li>スマホから実際の商品リンクを開き、届く商品、送料、出荷の見込みが選択中の内容と一致するか確認する。発送の枠を超えそうなら動画の公開前に販売在庫を調整する。</li></ul>
+<p>撮影だけを担当した人に、説明を見ず商品リンクから購入候補を選んでもらいます。豆を希望した人が粉を選んだ場合は、商品ページの選択肢の名称と写真の両方を見直します。ドリップバッグを選んだのに器具の有無で迷った場合は、購入ページの最初の画に袋を掛ける場面を置きます。公開した動画を増やしてから表示の問題に気付くと全部の紹介リンクを調べ直すため、公開前の段階で選びづらい画面を見つけます。テストで迷わなかった場合も、撮影素材を残し、取扱品を切り替えた後に同じ手順を通します。</p>
+<h2 id="s10"><span class="no en">10</span>撮影に使う豆と出荷用の袋を分ける</h2>
+<p>開封済みの袋は撮影用に回し、販売分の在庫や期限の管理から外します。試飲や撮り直しで使う豆、見本の送料、袋と箱の費用を見込んでおくと、撮影を増やせるか判断しやすくなります。</p>
+<p>よくある失敗は、動画の冒頭で粉を使っているのに、リンク先では豆が先に選択された状態になっていることです。撮り直す前に、商品画像と選択欄だけを見た人が粒度を識別できるか試します。選択した後の写真が変わらない画面なら、購入する物を文字で識別できるようにします。袋の変更があるときは、古い画像を現行ラベルに置き換え、既に出した動画の案内も確かめます。</p>
+<p>味の問い合わせで「酸味が強いですか」と聞かれた場合は、どの焙煎をどの飲み方で試した感想かを先に確かめます。短い動画に全ての飲み方を入れる必要はありません。繰り返し届く質問は商品説明に移し、届く物を間違えたという連絡は別に集めます。売上を伸ばす施策を足す前に、誤注文の原因になった画像やリンクを直します。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>豆と粉を動画でどう見分けてもらえますか？</summary><div class="a">最初に購入できる袋を映し、豆ならミルに入れる場面、粉なら器具へ移す場面を続けます。商品選択欄にも形態を書きます。</div></details><details><summary>抽出を公平に比べるには？</summary><div class="a">豆を比べるなら器具や抽出条件をそろえます。挽き方を比べるなら豆を同じにして、変えた挽き方を字幕に出します。</div></details><details><summary>味の感想はどう伝えますか？</summary><div class="a">飲む温度やミルクの有無を示し、その条件で本人が感じた香りや後味を話してもらいます。</div></details><details><summary>器具も届くと誤解されない工夫は？</summary><div class="a">届く袋と付属品をまとめて撮り、撮影用の器具には字幕を添えます。リンク先のセット内容も照合します。</div></details><details><summary>袋の裏側も映したほうがよいですか？</summary><div class="a">動画では買う場面に関わる項目を拾い、商品ページには読み取れるラベル画像を用意します。</div></details><details><summary>ライブで何を補えますか？</summary><div class="a">見る人が家に持っている器具や飲み方を聞き、どの販売形態が合うかを説明できます。抽出条件は準備した範囲で答えます。</div></details><details><summary>朝向けの動画で抽出時間を短く見せてもよいですか？</summary><div class="a">待ち時間や抽出を編集で詰めた箇所が分かるようにします。商品そのものの抽出時間として、編集後の動画の長さを伝えないようにします。</div></details><details><summary>豆と粉の取り違いが起きたら最初に何を見ますか？</summary><div class="a">注文された形態、リンク先の選択欄、袋の画像、倉庫で照合する商品名の順に見ます。映像から注文画面へ進み、どこで豆か粉かが読めなくなるかを確認します。</div></details></div>
+<div class="ctabox"><div class="ct">豆と抽出条件を見せる動画を相談する</div><p>豆・粉の売り分けから、試飲の撮影と購入ページの照合まで相談できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=coffee-video">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/" rel="noopener noreferrer" target="_blank">消費者庁 食品表示法等とインターネット販売の情報提供</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?lang=ja-JP&amp;knowledge_id=2721296229222161" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?lang=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" rel="noopener noreferrer" target="_blank">消費者庁 ステルスマーケティングに関するQ&amp;A</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図は、販売前に現物で確認するためにLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/food/">食品・飲料のTikTok Shop｜試食・期限・温度帯の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">袋を開けてから使う道具を示す</a></li><li><a href="#s2">飲む場面で動画の始まりを変える</a></li><li><a href="#s3">食品・ドリンクの売上を位置づける</a></li><li><a href="#s4">豆の違いを比べる日は器具をそろえる</a></li><li><a href="#s5">試飲役には自分の感想を話してもらう</a></li><li><a href="#s6">袋と商品ページに同じ形態を載せる</a></li><li><a href="#s7">アレンジの映像で付属品の誤解を防ぐ</a></li><li><a href="#s8">紹介を頼む前に抽出環境をすり合わせる</a></li><li><a href="#s9">質問から撮り足す場面を決める</a></li><li><a href="#s10">撮影に使う豆と出荷用の袋を分ける</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>コーヒーの抽出動画の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=coffee-video">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "豆と粉を動画でどう見分けてもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "最初に購入できる袋を映し、豆ならミルに入れる場面、粉なら器具へ移す場面を続けます。商品選択欄にも形態を書きます。"}}, {"@type": "Question", "name": "抽出を公平に比べるには？", "acceptedAnswer": {"@type": "Answer", "text": "豆を比べるなら器具や抽出条件をそろえます。挽き方を比べるなら豆を同じにして、変えた挽き方を字幕に出します。"}}, {"@type": "Question", "name": "味の感想はどう伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "飲む温度やミルクの有無を示し、その条件で本人が感じた香りや後味を話してもらいます。"}}, {"@type": "Question", "name": "器具も届くと誤解されない工夫は？", "acceptedAnswer": {"@type": "Answer", "text": "届く袋と付属品をまとめて撮り、撮影用の器具には字幕を添えます。リンク先のセット内容も照合します。"}}, {"@type": "Question", "name": "袋の裏側も映したほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "動画では買う場面に関わる項目を拾い、商品ページには読み取れるラベル画像を用意します。"}}, {"@type": "Question", "name": "ライブで何を補えますか？", "acceptedAnswer": {"@type": "Answer", "text": "見る人が家に持っている器具や飲み方を聞き、どの販売形態が合うかを説明できます。抽出条件は準備した範囲で答えます。"}}, {"@type": "Question", "name": "朝向けの動画で抽出時間を短く見せてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "待ち時間や抽出を編集で詰めた箇所が分かるようにします。商品そのものの抽出時間として、編集後の動画の長さを伝えないようにします。"}}, {"@type": "Question", "name": "豆と粉の取り違いが起きたら最初に何を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文された形態、リンク先の選択欄、袋の画像、倉庫で照合する商品名の順に見ます。映像から注文画面へ進み、どこで豆か粉かが読めなくなるかを確認します。"}}]}</script>
+</body>
+</html>
