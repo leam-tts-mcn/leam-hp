@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>【2026年12月版】TikTok Shopの中古・トレカ市場と出品の条件</title>
+<meta name="description" content="TikTok Shopの中古区分は2026年11月30日時点・当社集計で直近30日約17億円、ほぼトレカ。中古品は招待制の試しの運用、中古トレカは招待と事前承認。出品の条件と準備を整理。">
+<link rel="canonical" href="https://leam.co.jp/column/tiktok-shop-used-market/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="【2026年12月版】TikTok Shopの中古・トレカ市場と出品の条件">
+<meta property="og:description" content="TikTok Shopの中古区分は2026年11月30日時点・当社集計で直近30日約17億円、ほぼトレカ。中古品は招待制の試しの運用、中古トレカは招待と事前承認。出品の条件と準備を整理。">
+<meta property="og:url" content="https://leam.co.jp/column/tiktok-shop-used-market/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/tiktok-shop-used-market.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="【2026年12月版】TikTok Shopの中古・トレカ市場と出品の条件">
+<meta name="twitter:description" content="TikTok Shopの中古区分は2026年11月30日時点・当社集計で直近30日約17億円、ほぼトレカ。中古品は招待制の試しの運用、中古トレカは招待と事前承認。出品の条件と準備を整理。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/tiktok-shop-used-market.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【2026年12月版】TikTok Shopの中古・トレカ市場と出品の条件", "description": "TikTok Shopの中古区分は2026年11月30日時点・当社集計で直近30日約17億円、ほぼトレカ。中古品は招待制の試しの運用、中古トレカは招待と事前承認。出品の条件と準備を整理。", "inLanguage": "ja", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/tiktok-shop-used-market/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/tiktok-shop-used-market.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915867326209&lang=ja-JP", "name": "ギャンブルに関するコンテンツの案内"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁：優良誤認とは"}, {"@type": "WebPage", "url": "https://www.npa.go.jp/laws/notification/seian/seiki/20260514kobutsukaishaku.pdf", "name": "警察庁の古物営業法等の解釈運用基準"}, {"@type": "WebPage", "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kobutsu/kaisetsu/kobutsu_shinsei.html", "name": "警視庁の案内"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/pdf/20230421la02_07.pdf", "name": "消費者庁の通信販売の返品特約の表示についてのガイドライン"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&lang=ja-JP", "name": "TikTok Shop：サプライズ商品（2026年11月16日更新）"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721464349722369&lang=ja-JP", "name": "TikTok Shop：カテゴリー販売資格を申請するにはどうすればよいですか？（2025年10月31日更新）"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "【2026年12月版】TikTok Shopの中古・トレカ市場と出品の条件", "item": "https://leam.co.jp/column/tiktok-shop-used-market/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-used-market">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 【2026年12月版】TikTok Shopの中古・トレカ市場と出品の条件</p><span class="cat">中古・トレカ</span><h1>【2026年12月版】TikTok Shopの中古・トレカ市場と出品の条件</h1><div class="meta"><time class="upd" datetime="2026-12-17">更新日：2026年12月17日</time><time datetime="2026-12-17">公開日：2026年12月17日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="ケースに入ったトレーディングカード、未開封のBOXとパック、状態を確かめるルーペのイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="545" rx="520" ry="38" fill="#ECEEF1"/><rect x="150" y="110" width="240" height="340" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="172" y="132" width="196" height="296" rx="10" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><circle cx="270" cy="250" r="52" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M246 250L262 268L296 232" fill="none" stroke="#FE2C55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="196" y="340" width="148" height="22" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><rect x="196" y="374" width="110" height="22" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><path d="M470 270L620 220L770 270V470L620 520L470 470Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 270L620 320L770 270M620 320V520" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 330L620 380L770 330" fill="none" stroke="#FE2C55" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M820 180H930L940 210L930 240V440L940 470L930 500H820L810 470L820 440V240L810 210Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="838" y="290" width="76" height="90" rx="8" fill="#DFE0E2" stroke="#0B0C10" stroke-width="4"/><path d="M826 186V204" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M826 476V494" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M840 186V204" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M840 476V494" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M854 186V204" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M854 476V494" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M868 186V204" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M868 476V494" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M882 186V204" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M882 476V494" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M896 186V204" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M896 476V494" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M910 186V204" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M910 476V494" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M924 186V204" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M924 476V494" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1040" cy="330" r="72" fill="#EFF1F4" stroke="#0B0C10" stroke-width="10"/><path d="M1092 384L1150 446" fill="none" stroke="#0B0C10" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M1012 316Q1040 290 1066 316" fill="none" stroke="#5E6064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>ケースに入ったカード、封をしたままの箱とパック、状態を確かめるルーペ。中古品は出品の条件をそろえてから売る（LEAM作成）</figcaption></figure><p class="lead">中古品やトレーディングカード（トレカ）をTikTok Shopで扱うか検討している会社・トレカ店の担当者に向けた12月版です。2026年11月30日時点・当社集計で、TikTok Shopの中古区分の直近30日（2026年11月1日〜11月30日）の売上は<strong>約17億円</strong>で、中身はほぼすべてトレカでした。ただし、TikTok Shopでは中古品を誰でも出品できるわけではありません。この記事では、先に公式の出品条件を確かめ、そのうえで、招待や承認を受けた店の売り方と、招待を待つ間に整えておく準備を順に整理します。</p><div class="box box-warn"><div class="bt">出品の前に：TikTok Shopの公式の条件（2026年12月13日確認）</div><p style="margin-top:8px"><b>中古品（服・家電・おもちゃなど）</b>：「一時的に対象外」の商品です。いまは招待を受けたセラーだけが使える限定的な試しの運用で、招待を受けていない店は出品できません。中古の服や、おもちゃ・書籍・携帯電話などの「中古品－その他」も制限付き商品の「中古商品」の項に入り、招待に加えて出品前の承認と、古物商許可などの書類が要ります。</p><p style="margin-top:8px"><b>中古のトレカ・中古の高級品</b>：禁止商品と対象外商品の案内では中古品の項から外され、「制限付き商品」の「中古商品」の項に入っています。この項は招待された出品者だけが使え、招待を受けていない店は出品できません。招待に加えて出品の前に事前の承認が要り、古物商許可証などの書類を出します。</p><p style="margin-top:8px"><b>招待の前に承認を申請できるか</b>：公式の文には書かれていません。申請の前にセラーセンターで確かめます。</p><p style="margin-top:8px">出典：TikTok Shop <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">禁止商品と対象外商品</a>（2026年9月14日更新）・<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">制限付き商品</a>（2026年11月18日更新）</p></div><div class="summary-grid"><div class="summary-item"><b>中古区分の売上（直近30日）</b><br>約17億円（2026年11月30日時点・当社集計）</div><div class="summary-item"><b>集計した期間</b><br>2026年11月1日〜11月30日</div></div><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>中古区分の売上の規模と、その中身がほぼトレカであること</li><li>中古品の招待制の試しの運用と、中古トレカの出品の要件と書類</li><li>招待を待つ間に整える古物商許可・状態の基準・写真と記録</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">中古区分の規模と中身</a></li><li><a href="#s2">売れ方</a></li><li><a href="#s3">売る物ごとの条件</a></li><li><a href="#s4">中古トレカの事前承認</a></li><li><a href="#s5">ランダムな商品とブレイク</a></li><li><a href="#s6">古物商許可</a></li><li><a href="#s7">招待を待つ間の準備</a></li><li><a href="#s8">商品ページと返品の表示</a></li><li><a href="#s9">採算</a></li><li><a href="#s10">数字の読み方と更新</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>中古区分は直近30日で約17億円、中身はほぼトレカ</h2><p>2026年11月30日時点・当社集計で、TikTok Shopの中古区分の直近30日（2026年11月1日〜11月30日）の売上は約17億円でした。区分全体の売上を2桁に丸めた値で、当社が支援する店の売上も除いていません。</p><p>同じ時点で区分の中身を見ると、ほぼすべてがトレカでした。その中でも大きいのは、未開封のパック・ボックスと、パックを開けて中のカードを分けて売る形（ブレイク。認められている形は§05）です。「中古」という名前の区分ですが、服や家電の二次流通の市場ではありません。中古の服や電子機器を扱う会社は、この金額を自社の商材の市場の大きさとは読まないようにします。</p><p>もう1つの前提があります。冒頭の公式の条件のとおり、中古品はいま招待を受けた店だけが出品でき、中古トレカは招待に加えて出品の前に承認が要ります。この約17億円は区分全体の売上で、これから参入する店がすぐに入れる市場の大きさではありません。</p><div class="tw"><table><thead><tr><th>見るところ</th><th>2026年11月30日時点（当社集計）</th><th>読み方</th></tr></thead><tbody><tr><td>中古区分の売上</td><td>約17億円</td><td>直近30日（11月1日〜11月30日）の区分全体の値を2桁に丸めた値</td></tr><tr><td>区分の中身</td><td>ほぼトレカ</td><td>服や家電の二次流通の数字ではない</td></tr><tr><td>売れ方</td><td>商品カード経由が大半</td><td>ライブと動画以外の経路の売上が大きい</td></tr></tbody></table></div><p class="cap">中古区分の数字と読み方（2026年11月30日時点・当社集計／LEAM作成）</p><h2 id="s2"><span class="no en">02</span>売上の大半は商品カード経由、売り場は商品名と状態の表記</h2><p>同じ時点の当社集計では、中古区分の売上の大半が商品カード（ライブと動画以外の経路の売上をまとめた集計上の区分）経由でした。ライブ経由はそれよりずっと小さく、動画経由はさらに小さい区分です。</p><p>ライブと動画以外の経路の売上が大きいため、まず整えるのは、検索などで見つかる商品名と、状態が分かる商品ページです。商品名には、シリーズや弾の名前、カードの番号、レアリティ、未開封か開封済みか、状態の段階を、買い手が検索する言葉で入れます。</p><p>この売れ方は、招待や承認を受けて出品できるようになった後の話です。まだ出品できない店は、§03の売る物ごとの条件と、§07の準備から進めます。</p><h2 id="s3"><span class="no en">03</span>売る物ごとに、招待・事前の承認・表示の条件が重なる</h2><p>公式の案内を売る物ごとに並べ直すと、普通の店がいまできることは次のように分かれます。</p><div class="tw"><table><thead><tr><th>売る物</th><th>公式の扱い</th><th>普通の店がいまできること</th></tr></thead><tbody><tr><td>中古の服・家電・おもちゃ・書籍など</td><td>一時的に対象外。招待を受けた店だけの試しの運用。中古の服や、おもちゃ・書籍・携帯電話などの「中古品－その他」は、招待に加えて出品前の承認</td><td>招待を待ちながら、古物商許可と状態の基準をそろえる（§07）</td></tr><tr><td>中古のトレカ（バラ売り・開封済み・開封配信など）</td><td>制限付き商品。招待を受けたうえで、出品の前に事前の承認</td><td>書類と記録の台帳を作り、申請できるかをセラーセンターで確かめる（§04）</td></tr><tr><td>中古の高級品（ブランドの服・バッグ・時計など）</td><td>制限付き商品。招待を受けたうえで、出品の前に事前の承認。公式が挙げる業界団体の正会員かどうかで審査の条件が違い、会員でない店は、出せる商品の制限や追加の確認がある、より厳しい審査になる</td><td>古物商許可証と店舗の情報（許可証の記載とそろえる）。業界団体の正会員は有効な会員番号と、実店舗の証明か通販の店のURL。会員でない店は、ほかの主な通販サイトで正当かつ十分な販売の実績があることを示し、出す店の情報で購入者から続けて高い評価を得ていることと、取引と注文対応の実績が良好なことを示す。店の持ち主であることを示すログイン済みの画面の画像も出す（個人情報を含めない）</td></tr><tr><td>メーカーや卸から新品で仕入れた、封をしたままのパック・ボックス</td><td>中身が開けるまで分からない商品は「サプライズ商品」の条件がかかる</td><td>区分と条件を確かめ、受け取る可能性のある商品と金額を示す（§05）</td></tr></tbody></table></div><p class="cap">売る物ごとの出品の条件（TikTok Shopの公式の案内・2026年12月13日確認をもとにLEAM作成）</p><p>表の条件は、どれか1つを満たせば出せるという意味ではありません。表に挙げた中古の商品は、どれも招待と出品前の承認の両方が要るため、自店に何が要るかをセラーセンターで確かめます。</p><p>制限付き商品の案内では、未開封のパックでも、ほかの人から買った物は中古と見なされる場合があり、工場で封をされたままのパック・ボックスは別の要件がかかる場合があるものの、中古の区分で売ることもできる、と書かれています。どちらで出すかを仕入れ先の記録で説明できるようにしておきます。</p><h2 id="s4"><span class="no en">04</span>中古トレカの出品の要件と書類、申請の流れ</h2><p>中古のトレカを出品するには、TikTok Shopからの招待と、制限付き商品としての事前の承認の両方が要ります。対象には、バラ売りや工場の封が無いカード、未開封のパック、カードパックの開封配信、カードの関連用品が含まれます。開封配信（ブレイク）は、認められている形が決まっています（§05）。</p><div class="tw"><table><thead><tr><th>求められること</th><th>中身</th><th>社内で用意する物</th></tr></thead><tbody><tr><td>古物商許可証</td><td>中古品の取引に必要な許可</td><td>許可証の写し</td></tr><tr><td>真贋の証明</td><td>該当する場合、鑑定書など</td><td>鑑定書とケースの写真</td></tr><tr><td>状態が分かる画像</td><td>表面・裏面・側面と、傷や汚れの拡大</td><td>撮る角度と明るさの手順書</td></tr><tr><td>仕入れの記録</td><td>出どころと仕入れの証明</td><td>仕入れ先・購入・鑑定・取引の台帳</td></tr><tr><td>表記</td><td>題と説明に「中古／使用済み」、状態の段階、欠陥の申告、第三者の真贋確認の有無</td><td>状態の段階の社内の基準</td></tr><tr><td>高額のカード</td><td>30,000円以上は鑑定が要る場合がある</td><td>鑑定に出す価格の下限</td></tr><tr><td>記録の保管</td><td>最低3年間</td><td>台帳の置き場と担当</td></tr></tbody></table></div><p class="cap">中古トレカの出品の要件と必要書類（TikTok Shopの制限付き商品の案内・2026年12月13日確認をもとにLEAM作成）</p><p>偽物・レプリカのカードや、出どころが分からない・疑わしいカードは出品できません。状態は、業界で使われているグレーディングの用語で書きます。</p><p>招待を受けた後、中古トレカの申請先と出す書類をセラーセンターで確かめます。カテゴリー販売資格の申請の案内による一般的な流れは次のとおりで、申請はデスクトップのセラーセンターの資格認定センターから行います。</p><ol class="steps"><li><b>資格認定センターを開く</b><p>［マイアカウント］＞［アカウント設定］＞［資格認定センター］へ進みます（デスクトップのみ）。</p></li><li><b>カテゴリーを選ぶ</b><p>「カテゴリー資格」から「カテゴリー承認を追加」を押し、申請するカテゴリーを選びます。</p></li><li><b>書類を出す</b><p>有効な書類を出し、手で入れた情報と書類の中身が一致しているかを確かめます。虚偽の記録はペナルティの対象です。</p></li><li><b>申請を送る</b><p>申請の保留中はそのカテゴリーの申請や編集ができないため、書類がすべて正しいかを確かめてから送ります。</p></li><li><b>結果を待つ</b><p>結果はメールとメッセージセンターで届きます。承認されると、そのカテゴリーに商品を出せるようになります（招待が要る区分では、招待も要ります）。</p></li></ol><p>招待の無い店が中古トレカを申請できるかは、冒頭のとおり公式の文からは決めきれません。カテゴリーの一覧に中古トレカが出てこない場合は、招待の対象かどうかを先に確かめます。</p><h2 id="s5"><span class="no en">05</span>ランダムな組み合わせとブレイクは、認められた形だけ</h2><p>サプライズ商品の案内（2026年11月16日更新）では、ブランド・販売者・クリエイターが自分で組み合わせて作る、中身がランダムな商品（ランダムバンドル）は固く禁じられています。例外は、TikTok Shopが明示的に認めているオリパ（店が独自に組んだカードのパック）で、いまはトレーディングカードゲーム（TCG）のカードのオリパが認められ、オリパは中古品だけで組む必要があると書かれています。</p><p>メーカーが工場で封をした、開けるまで中身が分からないパックは、出品するカテゴリーで要る招待・承認を確かめたうえで、「サプライズ商品」の条件も満たして出品します。条件は、メーカーの元の包装や中身を変えずにそのまま売る、禁止・対象外の商品を含めない、受け取る可能性のある商品を示す画像、数量・種類・バリエーション、受け取る商品の金額を商品ページに書き、合計の金額をUSD100未満にする、などです。自店に招待や承認が要る区分かも、あわせて確かめます。</p><p>ライブでパックやボックスを開けて中身を渡す形（ブレイク）は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915867326209&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">ギャンブルに関するコンテンツの案内</a>（2026年6月12日更新）で、いまはトレカとメモラビリアだけが認められています。認められているのは、買い手がパック・ボックス・ケースを丸ごと買い、店が代わりに配信で開ける形と、買い手がチームや種類を選び、それに当たるカードを受け取る形です。カードをランダムに割り当てる形、ドラフト形式、バウンティ形式は禁止で、開ける前の商品は未開封で手を加えていない状態に限られ、買い手には1回の購入につき、ブレイクと同じカテゴリーの実物の商品を最低1点発送します。ブレイクはコレクター向け商品の決まりにも従い、対象の商品をすべて同じカテゴリーにそろえ、内容に最も合ったカテゴリーで出品します。商品説明にはカードやメモラビリアの種類と分け方の仕組みを書き、「最低◯円」「最大◯円の価値」のような価値をうたう言い方や、中身を希少な機会・賞品・投資のように見せる言い方は使いません。</p><div class="box box-warn"><div class="bt">写真に写した物と、届く物をそろえる</div><p>複数のカードをまとめて売るときは、中身を固定して、入っているカードをすべて写真と一覧で示します。写真に写した高額のカードが実際には入っていないような表示は、実際のものより著しく優良であると見せる表示として、景品表示法の優良誤認にあたるおそれがあります（<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" target="_blank" rel="noopener noreferrer">消費者庁：優良誤認とは</a>）。</p></div><h2 id="s6"><span class="no en">06</span>未開封でも古物になる仕入れと、古物商許可</h2><p>中古品を仕入れて売るには、古物営業法の古物商許可が要ります。<a href="https://www.npa.go.jp/laws/notification/seian/seiki/20260514kobutsukaishaku.pdf" target="_blank" rel="noopener noreferrer">警察庁の古物営業法等の解釈運用基準</a>（2026年5月14日付）は、小売店などから一度でも一般の消費者の手に渡った物は、まだ使われていなくても「古物」に当たるとしています。個人から買い取った未開封のパックやボックスも、古物として扱います。</p><p>反対に、メーカーや卸から新品として仕入れたパック・ボックスは、一般の消費者の手を通っていないため、この考え方の古物には当たりません。同じ未開封のボックスでも仕入れ先によって扱いが変わるので、仕入れ先ごとの記録を残します。</p><p>インターネットで古物を売るときは、許可を受けた公安委員会の名称、許可証の番号、氏名または名称をホームページに表示する義務があると、<a href="https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kobutsu/kaisetsu/kobutsu_shinsei.html" target="_blank" rel="noopener noreferrer">警視庁の案内</a>は説明しています。個人で許可を受けた場合は、営業所の名前だけでなく、許可を受けた人の氏名の表示が必要です。</p><div class="tw"><table><thead><tr><th>仕入れ先</th><th>古物に当たるか</th><th>必要なこと</th></tr></thead><tbody><tr><td>個人からの買取（未開封を含む）</td><td>当たる</td><td>古物商許可、法令に沿った相手方の確認と取引の記録</td></tr><tr><td>ほかの古物商から古物を仕入れる</td><td>当たる</td><td>古物商許可、法令に沿った相手方の確認と取引の記録</td></tr><tr><td>オークション・フリマでの仕入れ</td><td>当たる（一般の人の手に渡った物）</td><td>古物商許可、法令に沿った相手方の確認と取引の記録</td></tr><tr><td>メーカー・卸から新品で仕入れ</td><td>当たらない</td><td>仕入れの証憑の保管</td></tr></tbody></table></div><p class="cap">仕入れ先による違い（警察庁の解釈運用基準をもとにLEAM作成。個別の判断は管轄の警察署に確認）</p><h2 id="s7"><span class="no en">07</span>招待を待つ間に整える：状態の基準・写真・台帳</h2><p>中古の服・家電・おもちゃなどは、招待を受けるまで出品できません。招待を受けた後の承認や審査にすぐ進めるよう、制限付き商品の案内が中古の各項で求めている物を、扱う商品ごとに先にそろえます。</p><div class="tw"><table><thead><tr><th>準備</th><th>公式の案内で求められていること</th><th>社内で決めること</th></tr></thead><tbody><tr><td>状態の段階</td><td>「新品、未使用」「ほぼ新品」「非常に良い」「良い」「可」の5段階。明らかな不備がある商品は販売できない</td><td>段階ごとの基準と、検品で見る場所の一覧</td></tr><tr><td>写真</td><td>スキャンや加工の無い実物の写真。中古ファッションは衣類4枚、ハンドバッグと靴は5枚など</td><td>撮る角度と背景、明るさの決まり</td></tr><tr><td>開示</td><td>欠陥、付属品の欠品、修理履歴、機能の制限を商品ページに書く</td><td>検品の記録の様式</td></tr><tr><td>電子機器・携帯電話</td><td>電子機器は出品の前にデータを消す。携帯電話は物理SIMを外し、eSIMが設定されていない状態にする</td><td>消去の手順と記録</td></tr><tr><td>認証</td><td>PSE・PSC・技適など、該当する認証に適合していること</td><td>品目ごとの認証の確認表</td></tr><tr><td>許可と書類</td><td>古物商許可、本人確認書類（個人）、仕入れの証明、店舗の情報。中古ファッションの購入証明書は、発行日と購入日が過去6か月以内で、購入者名（許可証の名義と一致）、購入日、商品カテゴリー、商品名と数量、商品の特徴、仕入先名が書かれた物。事業の実態の証明として、実店舗があれば住所と外観の写真、無ければ運営中の通販の店のURL</td><td>許可証の名義と登録の名前をそろえ、出す時点で期限内かを確かめる</td></tr></tbody></table></div><p class="cap">招待を待つ間に整える物（TikTok Shopの制限付き商品の案内・2026年12月13日確認をもとにLEAM作成）</p><p>中古ファッションの項では、古物商許可証の名義が、法人ならTikTok Shopに登録した法人名と、個人なら本人確認書類の氏名と一致していることが求められています。中古の高級品・ファッション・その他の各項では、返品の扱いも通常の区分と違う例（返品を受け付ける期間が14日で固定、自動の承認なし、購入者の都合による返品は不可など）が挙がっています。招待や承認を受けたら、その時点の条件を読み直してから出品します。</p><h2 id="s8"><span class="no en">08</span>商品ページは状態の写真と、返品の条件を先に見せる</h2><p>中古の商品ページで買い手が一番知りたいのは、届く物の状態です。カードなら、表と裏、四隅、側面、光を当てたときの表面の傷を、同じ明るさ・同じ背景で撮ります。白い欠けや印刷のずれは正面の写真だけでは分かりにくいため、斜めからの写真を足します。状態の段階は、TikTok Shopの5段階に合わせ、社内の基準と対応させておきます。</p><p>まず、対象の区分に適用されるTikTok Shopの返品の決まりを確かめます。そのうえで購入者の都合による返品に特約（返品特約）を設けるなら、返品の可否・条件・返送料の負担を、商品ページと注文の最終確認の画面の両方で分かるようにします。<a href="https://www.no-trouble.caa.go.jp/pdf/20230421la02_07.pdf" target="_blank" rel="noopener noreferrer">消費者庁の通信販売の返品特約の表示についてのガイドライン</a>は、返品特約を広告と最終確認画面で明瞭に、ほかの事項に紛れて埋没しないように示す方法を挙げ、極めて小さな文字で表示する方法などを適切でない例に挙げています。TikTok Shopの注文の画面に何が出るかも確かめます。破損・誤配送・説明と違う商品への対応は、この特約とは分けて書きます。</p><div class="tw"><table><thead><tr><th>写真</th><th>撮り方</th><th>伝わること</th></tr></thead><tbody><tr><td>表面</td><td>正面から、反射を抑えて</td><td>印刷のずれ、表面の傷</td></tr><tr><td>裏面</td><td>正面から</td><td>白い欠け、汚れ</td></tr><tr><td>四隅・側面</td><td>斜めから近づけて</td><td>角の丸み、欠け</td></tr><tr><td>光の角度</td><td>ライトを動かして数枚</td><td>ホロの傷、へこみ</td></tr><tr><td>鑑定済みのケース</td><td>ラベルと全体</td><td>鑑定の内容、ケースの傷</td></tr></tbody></table></div><p class="cap">状態を伝える写真の撮り方（LEAM作成）</p><h2 id="s9"><span class="no en">09</span>採算は1枚ごとの梱包と送料、相場の上下を入れる</h2><p>カード1枚の発送は小さくても、折れや水濡れを防ぐスリーブ、硬いケース、追跡できる送り方が要ります。単価の低いカードほど、梱包と送料の重さが増します。TikTok Shopの<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">注文品配送ポリシー</a>では、店が発送するとき、TikTok Shopが認めた配送業者の追跡できる送り方を使い、配送業者と追跡番号を遅れずに正しく登録することになっています。そのうえで、何円以上なら補償付きにするかの社内の基準を作ります。</p><p>在庫の値動きも採算に入れます。カードの相場は発売の直後や需要の変化で上下し、仕入れた時の値段で売れるとは限りません。高額のカードは、鑑定の費用と戻るまでの日数、その間に相場が動くことも見込みます。販売手数料の率は区分で変わるため、自社に適用される最新の料率で一件ごとの残りを計算します（<a href="https://leam.co.jp/column/tiktok-shop-fees/">カテゴリー別の手数料</a>）。</p><div class="tw"><table><thead><tr><th>費目</th><th>中身</th><th>決めておくこと</th></tr></thead><tbody><tr><td>梱包</td><td>スリーブ、硬いケース、防水の袋</td><td>価格帯ごとの梱包の基準</td></tr><tr><td>送料</td><td>追跡できる送り方と補償</td><td>何円以上で補償付きにするか</td></tr><tr><td>鑑定</td><td>費用と戻るまでの日数</td><td>鑑定に出す価格の下限</td></tr><tr><td>相場の上下</td><td>発売直後や需要の変化</td><td>値下げを決める基準</td></tr><tr><td>返品</td><td>状態の受け取り方の違い</td><td>写真と状態の表記の見直し</td></tr></tbody></table></div><p class="cap">中古トレカの採算表の項目（LEAM作成）</p><h2 id="s10"><span class="no en">10</span>数字を読むときの前提と、次の版で見ること</h2><p>この記事は月ごとに中身を差し替え、URLはそのまま使います。載せる数字は、区分全体の売上の規模と、その時点だけにしています。掲載した規模は直近30日の値です。仕入れの量を決めるときは、自社の販売の記録と合わせて読みます。</p><p>次の版では、同じ集計方法で中古区分の規模と中身を確かめ、あわせて公式の出品条件を読み直します。招待制の試しの運用が広がるか、中古トレカの申請の条件が変わるかが、最初の確認点です。</p><div class="tw"><table><thead><tr><th>版</th><th>データの時点</th><th>更新内容</th></tr></thead><tbody><tr><td>2026年12月版</td><td>2026年11月30日時点（直近30日＝11月1日〜11月30日）</td><td>公式の出品条件（2026年12月13日確認）を冒頭に掲載。区分の規模と中身、出品できる道、事前承認の書類、招待を待つ間の準備を整理</td></tr></tbody></table></div><p class="cap">中古市況ページの改訂の記録</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopの中古区分はどれくらいの規模ですか？</summary><div class="a">2026年11月30日時点・当社集計で、直近30日（2026年11月1日〜11月30日）の売上は約17億円でした。中身はほぼすべてトレカで、服や家電の二次流通の数字ではありません。</div></details><details><summary>中古の服や家電はTikTok Shopで出品できますか？</summary><div class="a">いまは招待を受けたセラーだけの限定的な試しの運用で、招待を受けていない店は出品できません（TikTok Shopの禁止商品と対象外商品の案内・2026年9月14日更新）。中古の服や、おもちゃ・書籍・携帯電話などは、制限付き商品の案内の「中古商品」の項に入り、招待に加えて出品前の承認と、古物商許可・仕入れの証明・店舗の情報などの書類が要ります。招待を受けた後に備え、古物商許可、状態の基準、写真と記録をそろえておきます。</div></details><details><summary>中古のトレカを出品するには何が必要ですか？</summary><div class="a">TikTok Shopからの招待と、出品の前の事前の承認の両方が要ります。公式の案内の「出品および必要書類」には、古物商許可証、該当する場合の真贋の証明、表・裏・側面と傷の拡大の画像、出どころと仕入れの記録の証明、題と説明への「中古／使用済み」の表示が挙がっています。申請の時に出す物はセラーセンターで確かめます。記録は最低3年間保管し、30,000円以上のカードは鑑定を求められる場合があります。</div></details><details><summary>招待を受けていない店でも中古トレカの承認を申請できますか？</summary><div class="a">申請だけできるかは、公式の文には書かれていません。中古トレカは制限付き商品の「中古商品」の項に入り、この項の頭には「招待された出品者のみ利用可能」「未招待の出品者による出品は許可されていません」と書かれているため、出品には招待と承認の両方が要ります。申請の前にセラーセンターで確かめます。</div></details><details><summary>未開封のパックを売るのに古物商許可は要りますか？</summary><div class="a">一度でも一般の消費者の手に渡った物かどうかで変わります。警察庁の解釈運用基準は、一度でも一般の消費者の手に渡った物は使われていなくても古物に当たるとしているため、個人から買い取った未開封のパックは古物で、買い取って売る商売には古物商許可が要ります。メーカーや卸から新品で仕入れた物は、この考え方の古物には当たりません。</div></details><details><summary>店で組んだランダムなパック（オリパ）は売れますか？</summary><div class="a">販売者が自分で組む、中身がランダムな組み合わせは固く禁じられています。例外はTikTok Shopが明示的に認めたオリパで、2026年11月16日更新の案内では、いまはトレーディングカードゲーム（TCG）のカードのオリパが認められ、オリパは中古品だけで組む必要があります。出品の前に、自店に要る招待・承認と商品ごとの条件を確かめます。</div></details></div><div class="ctabox"><div class="ct">中古品・トレカの出品準備を相談する</div><p>TikTok Shopの運用支援とクリエイター事務所を手がけるLEAMが、公式の出品条件の確認、承認の申請に向けた書類と記録の整理、状態の写真と商品ページの作り方まで、自社の商材に合わせて一緒に整えます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-used-market">中古品の出品を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：禁止商品と対象外商品（2026年9月14日更新）</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：制限付き商品（2026年11月18日更新）</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：サプライズ商品（2026年11月16日更新）</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721464349722369&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：カテゴリー販売資格を申請するにはどうすればよいですか？（2025年10月31日更新）</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915867326209&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：ギャンブルに関するコンテンツ（2026年6月12日更新）</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：注文品配送ポリシー（2026年7月6日更新）</a>（2026年12月13日確認）</li><li><a href="https://www.npa.go.jp/laws/notification/seian/seiki/20260514kobutsukaishaku.pdf" target="_blank" rel="noopener noreferrer">警察庁：古物営業法等の解釈運用基準について（2026年5月14日）</a>（2026年12月13日確認）</li><li><a href="https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kobutsu/kaisetsu/kobutsu_shinsei.html" target="_blank" rel="noopener noreferrer">警視庁：古物商許可申請をされる方へ</a>（2026年12月13日確認）</li><li><a href="https://www.no-trouble.caa.go.jp/pdf/20230421la02_07.pdf" target="_blank" rel="noopener noreferrer">消費者庁：通信販売における返品特約の表示についてのガイドライン</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" target="_blank" rel="noopener noreferrer">消費者庁：優良誤認とは</a>（2026年12月13日確認）</li></ul><p class="src">中古区分の売上（約17億円）は、当社が毎営業日蓄積しているTikTok Shopの販売データを自社で集計した値で、2026年11月30日時点の直近30日（2026年11月1日〜11月30日）の区分全体の売上を2桁に丸めたものです。当社が支援する店の売上も除いていません。区分の中身と売れ方の大小は、同じ時点の集計を下の区分と売り方で見比べたものです。商品名・店名・会社名は掲載していません。出品の条件は2026年12月13日に確認したTikTok Shopの公式の案内によります。本文の手順と表はLEAMの設計例で、売上を約束するものではありません。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">出品の前に</span><b><a href="https://leam.co.jp/column/prohibited-items/">TikTok Shopの禁止商品・制限商品ガイド</a></b><span>承認が要る商品と出せない商品を確かめる</span></div><div class="relcard"><span class="rc">近い売り場</span><b><a href="https://leam.co.jp/column/toys-hobby/">おもちゃ・ホビーのTikTok Shop｜ライブで売れる理由と準備</a></b><span>ホビーの売り方と配信の準備を見る</span></div><div class="relcard"><span class="rc">返品の扱い</span><b><a href="https://leam.co.jp/column/returns-refunds/">TikTok Shopの返品・返金｜セラーの対応期限と自動承認</a></b><span>返品の期限と対応の流れを確かめる</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">中古区分の規模と中身</a></li><li><a href="#s2">売れ方</a></li><li><a href="#s3">売る物ごとの条件</a></li><li><a href="#s4">中古トレカの事前承認</a></li><li><a href="#s5">ランダムな商品とブレイク</a></li><li><a href="#s6">古物商許可</a></li><li><a href="#s7">招待を待つ間の準備</a></li><li><a href="#s8">商品ページと返品の表示</a></li><li><a href="#s9">採算</a></li><li><a href="#s10">数字の読み方と更新</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>中古品の出品条件を整理する</b><p>招待制の試しの運用と、トレカの事前承認の準備を相談できます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-used-market">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopの中古区分はどれくらいの規模ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計で、直近30日（2026年11月1日〜11月30日）の売上は約17億円でした。中身はほぼすべてトレカで、服や家電の二次流通の数字ではありません。"}}, {"@type": "Question", "name": "中古の服や家電はTikTok Shopで出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "いまは招待を受けたセラーだけの限定的な試しの運用で、招待を受けていない店は出品できません（TikTok Shopの禁止商品と対象外商品の案内・2026年9月14日更新）。中古の服や、おもちゃ・書籍・携帯電話などは、制限付き商品の案内の「中古商品」の項に入り、招待に加えて出品前の承認と、古物商許可・仕入れの証明・店舗の情報などの書類が要ります。招待を受けた後に備え、古物商許可、状態の基準、写真と記録をそろえておきます。"}}, {"@type": "Question", "name": "中古のトレカを出品するには何が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopからの招待と、出品の前の事前の承認の両方が要ります。公式の案内の「出品および必要書類」には、古物商許可証、該当する場合の真贋の証明、表・裏・側面と傷の拡大の画像、出どころと仕入れの記録の証明、題と説明への「中古／使用済み」の表示が挙がっています。申請の時に出す物はセラーセンターで確かめます。記録は最低3年間保管し、30,000円以上のカードは鑑定を求められる場合があります。"}}, {"@type": "Question", "name": "招待を受けていない店でも中古トレカの承認を申請できますか？", "acceptedAnswer": {"@type": "Answer", "text": "申請だけできるかは、公式の文には書かれていません。中古トレカは制限付き商品の「中古商品」の項に入り、この項の頭には「招待された出品者のみ利用可能」「未招待の出品者による出品は許可されていません」と書かれているため、出品には招待と承認の両方が要ります。申請の前にセラーセンターで確かめます。"}}, {"@type": "Question", "name": "未開封のパックを売るのに古物商許可は要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "一度でも一般の消費者の手に渡った物かどうかで変わります。警察庁の解釈運用基準は、一度でも一般の消費者の手に渡った物は使われていなくても古物に当たるとしているため、個人から買い取った未開封のパックは古物で、買い取って売る商売には古物商許可が要ります。メーカーや卸から新品で仕入れた物は、この考え方の古物には当たりません。"}}, {"@type": "Question", "name": "店で組んだランダムなパック（オリパ）は売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売者が自分で組む、中身がランダムな組み合わせは固く禁じられています。例外はTikTok Shopが明示的に認めたオリパで、2026年11月16日更新の案内では、いまはトレーディングカードゲーム（TCG）のカードのオリパが認められ、オリパは中古品だけで組む必要があります。出品の前に、自店に要る招待・承認と商品ごとの条件を確かめます。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>【2026年12月版】TikTok Shopのペット用品市場と出品の条件</title>
+<meta name="description" content="TikTok Shopのペット用品は、2026年11月30日時点・当社集計で売上上位100店の直近30日の合計が約7,500万円。シーツ・猫砂・服・ベッドを中心に、出品の条件と売れ方を整理。">
+<link rel="canonical" href="https://leam.co.jp/column/tiktok-shop-pets-market/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="【2026年12月版】TikTok Shopのペット用品市場と出品の条件">
+<meta property="og:description" content="TikTok Shopのペット用品は、2026年11月30日時点・当社集計で売上上位100店の直近30日の合計が約7,500万円。シーツ・猫砂・服・ベッドを中心に、出品の条件と売れ方を整理。">
+<meta property="og:url" content="https://leam.co.jp/column/tiktok-shop-pets-market/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/tiktok-shop-pets-market.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="【2026年12月版】TikTok Shopのペット用品市場と出品の条件">
+<meta name="twitter:description" content="TikTok Shopのペット用品は、2026年11月30日時点・当社集計で売上上位100店の直近30日の合計が約7,500万円。シーツ・猫砂・服・ベッドを中心に、出品の条件と売れ方を整理。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/tiktok-shop-pets-market.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【2026年12月版】TikTok Shopのペット用品市場と出品の条件", "description": "TikTok Shopのペット用品は、2026年11月30日時点・当社集計で売上上位100店の直近30日の合計が約7,500万円。シーツ・猫砂・服・ベッドを中心に、出品の条件と売れ方を整理。", "inLanguage": "ja", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/tiktok-shop-pets-market/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/tiktok-shop-pets-market.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "制限付き商品"}, {"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/", "name": "農林水産省"}, {"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/petfood/pdf/Petfood-Leaflet.pdf", "name": "農林水産省の事業者向け資料"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/336AC0000000234", "name": "電気用品安全法"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "ステルスマーケティングに関するQ&amp;A"}, {"@type": "WebPage", "url": "https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok?lang=ja", "name": "商用コンテンツ公開設定"}, {"@type": "WebPage", "url": "https://www.env.go.jp/nature/dobutsu/aigo/petfood/", "name": "環境省：ペットフード安全法"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "【2026年12月版】TikTok Shopのペット用品市場と出品の条件", "item": "https://leam.co.jp/column/tiktok-shop-pets-market/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-pets-market">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 【2026年12月版】TikTok Shopのペット用品市場と出品の条件</p><span class="cat">ペット用品</span><h1>【2026年12月版】TikTok Shopのペット用品市場と出品の条件</h1><div class="meta"><time class="upd" datetime="2026-12-17">更新日：2026年12月17日</time><time datetime="2026-12-17">公開日：2026年12月17日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="犬とペットシーツ、ブラシ、冬用の服のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V300C1000 350 800 270 600 306S200 360 0 290Z" fill="#F6F7F9"/><ellipse cx="600" cy="540" rx="520" ry="38" fill="#ECEEF1"/><rect x="120" y="300" width="250" height="200" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6"/><rect x="120" y="300" width="250" height="56" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="6"/><path d="M150 392H340M150 426H340M150 460H340" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round"/><circle cx="600" cy="300" r="112" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6"/><path d="M506 238C470 250 462 318 494 340C514 318 520 272 506 238Z" fill="#96989c" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round"/><path d="M694 238C730 250 738 318 706 340C686 318 680 272 694 238Z" fill="#96989c" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round"/><circle cx="562" cy="292" r="12" fill="#0B0C10"/><circle cx="638" cy="292" r="12" fill="#0B0C10"/><ellipse cx="600" cy="330" rx="22" ry="15" fill="#0B0C10"/><path d="M576 362C590 376 610 376 624 362" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round"/><path d="M520 404C548 430 652 430 680 404L690 470H510Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round"/><path d="M532 444H668" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><rect x="850" y="250" width="200" height="96" rx="20" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6"/><path d="M876 346V372M904 346V372M932 346V372M960 346V372M988 346V372M1016 346V372" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round"/><rect x="924" y="160" width="52" height="92" rx="14" fill="#25F4EE" stroke="#0B0C10" stroke-width="6"/><circle cx="920" cy="470" r="20" fill="#D8DADE"/><circle cx="968" cy="452" r="14" fill="#D8DADE"/><circle cx="1004" cy="478" r="14" fill="#D8DADE"/><circle cx="960" cy="500" r="10" fill="#D8DADE"/></svg><figcaption>ペットシーツ、冬の服を着た犬、お手入れのブラシ。毎日使う用品と季節の用品が売り場の中心（LEAM作成）</figcaption></figure><p class="lead">TikTok Shopでペット用品を扱うメーカーや販売店の担当者に向けた12月版です。2026年11月30日時点・当社集計で、ペット用品の売上上位100店の直近30日（2026年11月1日〜11月30日）の売上の合計は<strong>約7,500万円</strong>でした。区分全体の数字ではなく、区分全体の売上はこれより大きくなります。ペット用品は、商品によって出品の条件が大きく違います。この記事では、先に公式の出品条件を確かめ、出品できる用品に絞って、上位に並ぶ用品、撮り方、表示の決まり、冬物の準備、採算を整理します。</p><div class="box box-warn"><div class="bt">出品の前に：TikTok Shopの公式の条件（2026年12月13日確認）</div><p style="margin-top:8px"><b>ペット用医薬品（ノミ・ダニ対策用品）</b>：「一時的に対象外」の商品で、出品できません。動物向けの未承認の医薬品は禁止です。</p><p style="margin-top:8px"><b>ペットフード・グルーミング用品</b>：「制限付き商品」で、出品の前にTikTok Shopの承認が要ります。法令が求める情報を載せた商品ラベルの画像、原材料、生産者名と原産国、内容量、有効期限、注意事項など、該当する場合は飼料事業の届出の書類も出します。</p><p style="margin-top:8px"><b>目・耳・口のケア用品</b>：TikTok Shopでは動物用医薬部外品に関わるカテゴリーとして扱われ、法令が求める情報を載せたラベルの画像と、該当する場合は製造・流通の許可の書類を出して、出品の前に承認を受けます。</p><p style="margin-top:8px"><b>ペット用のビタミン・サプリメント</b>：制限付き商品の案内はペット用品の例に挙げる一方、禁止商品と対象外商品の案内は「医薬品およびサプリメント」を禁止の項と一時的に対象外の項に挙げており、書き方が分かれます。この記事では売り方を扱いません。</p><p style="margin-top:8px">出典：TikTok Shop <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">禁止商品と対象外商品</a>（2026年9月14日更新）・<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">制限付き商品</a>（2026年11月18日更新）</p></div><div class="summary-grid"><div class="summary-item"><b>ペット用品の売上上位100店の合計（直近30日）</b><br>約7,500万円（2026年11月30日時点・当社集計）</div><div class="summary-item"><b>集計した期間</b><br>2026年11月1日〜11月30日</div></div><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>ペット用品の売上上位100店の合計と、数字の読み方</li><li>出品できない用品・書類が要る用品と、上位に並ぶ用品の形</li><li>撮り方、表示の決まり、冬物の準備と採算</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">売上の規模</a></li><li><a href="#s2">出品前に確かめる条件</a></li><li><a href="#s3">上位に並ぶ用品</a></li><li><a href="#s4">商品名と規格</a></li><li><a href="#s5">紹介動画の撮り方</a></li><li><a href="#s6">表示の決まり</a></li><li><a href="#s7">冬物の準備</a></li><li><a href="#s8">採算</a></li><li><a href="#s9">初回の試し方</a></li><li><a href="#s10">数字の読み方と更新</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>ペット用品の売上上位100店の合計は、直近30日で約7,500万円</h2><p>2026年11月30日時点・当社集計で、ペット用品の売上上位100店の直近30日（2026年11月1日〜11月30日）の売上の合計は約7,500万円でした。上位100店の外の店は含まないため、ペット用品全体はこれより大きくなります。当社が支援する店の売上も除いていません。</p><p>11月は11月11日前後やブラックフライデーの販促が重なる月です。普段の月の規模として使うときは、販促の影響が入っている点に気をつけて読みます。この記事で載せる数字は、この規模と時点だけにしています。</p><div class="tw"><table><thead><tr><th>見るところ</th><th>2026年11月30日時点（当社集計）</th><th>読み方</th></tr></thead><tbody><tr><td>売上上位100店の合計</td><td>約7,500万円</td><td>直近30日（11月1日〜11月30日）。上位100店の外は含まない</td></tr><tr><td>上位に並ぶ用品</td><td>トイレ用品・冬のベッド・服・お手入れ用品</td><td>毎日使う消耗品と、季節の用品が中心</td></tr><tr><td>フード・おやつ</td><td>上位には少ない</td><td>フードを扱うなら、承認と書類の準備を先にする</td></tr></tbody></table></div><p class="cap">ペット用品の数字と読み方（2026年11月30日時点・当社集計／LEAM作成）</p><h2 id="s2"><span class="no en">02</span>出品できない用品と、書類が要る用品を先に分ける</h2><p>ペット用品は、TikTok Shopの公式の案内で扱いが分かれます。仕入れや撮影の前に、売りたい用品がどこに当たるかを確かめます。</p><div class="tw"><table><thead><tr><th>用品</th><th>TikTok Shopでの扱い</th><th>出品の前にすること</th></tr></thead><tbody><tr><td>ペット用医薬品に当たるノミ・ダニ対策用品</td><td>一時的に対象外</td><td>出品しない</td></tr><tr><td>ペットフード・おやつ</td><td>制限付き商品（事前の承認）</td><td>法令が求める情報を載せたラベルの画像、原材料、原産国、内容量、期限など、該当する場合は飼料事業の届出の書類を出し、承認を受ける</td></tr><tr><td>シャンプーなどのペット用グルーミング用品</td><td>制限付き商品（事前の承認）</td><td>ラベルの画像と表示を確かめて出し、承認を受ける。ブラシなどの道具は、出品のカテゴリーで扱いを確かめる</td></tr><tr><td>目・耳・口のケア用品</td><td>動物用医薬部外品に関わる物の扱い（事前の承認）</td><td>法令が求める情報を載せたラベルの画像、該当する場合は製造・流通の許可の書類を出し、承認を受ける</td></tr><tr><td>ビタミン・サプリメント</td><td>公式の案内どうしで書き方が分かれる</td><td>出品の前にセラーセンターで確かめる</td></tr><tr><td>シーツ・猫砂・服・ベッド・おもちゃ</td><td>上の項目に名前が無い用品。成分や表示で扱いが変わる物もある</td><td>出品のカテゴリーと最新の条件を確かめ、サイズと規格の表記をそろえる。電気用品安全法の対象の物はPSEの表示を確かめる</td></tr></tbody></table></div><p class="cap">ペット用品の出品の扱い（TikTok Shopの禁止商品と対象外商品・制限付き商品の案内・2026年12月13日確認をもとにLEAM作成）</p><p>成分や書き方によって扱いが変わる点にも注意します。<a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/" target="_blank" rel="noopener noreferrer">農林水産省</a>は、ペットフード、サプリメント、ペット用シャンプーであっても、含まれる成分、効能効果の表示、形状などによっては動物用医薬品等に当たるとし、医薬品的な成分が含まれていたり「病気を予防する」といった表示をしたりする場合を例に挙げています。動物用医薬品等を製造・輸入して売るには、薬機法に基づく製造販売業や製造業の許可と、品目ごとの承認申請または届出が要ります。言葉を避けるだけでなく、商品そのものが当たらないかを先に確かめ、商品ページ、動画の発言、テロップのどこでも「治る」「予防できる」を使いません。この記事では、病気の予防や治療をうたう用品は扱いません。</p><h2 id="s3"><span class="no en">03</span>上位にはトイレ用品と冬のベッド・服、お手入れ用品が並ぶ</h2><p>同じ時点で売上の上位に入った商品の名前を確かめると、ペットシーツや猫砂、おむつなどのトイレ用品が多く、冬用のドーム型ベッド、服、ブラシやドライヤーなどのお手入れ用品、おもちゃが続きました。フードやおやつは、上位には少数でした。上位の商品名には、ペット用品ではない物が分類されている例もあるため、名前で確かめた傾向として読みます。</p><p>トイレ用品は毎日使い、なくなれば買い足す物です。ペットシーツはレギュラーやワイドといったサイズと枚数の組み合わせが多く、猫砂は紙・木・おから・鉱物などの素材で固まり方や重さが変わります。上位の商品名にも、1枚あたりの価格や消臭の機能を書いた物が見られます。</p><div class="box box-point"><div class="bt">フードを主力にする場合の読み替え</div><p>フードは制限付き商品で、ラベルの画像などの書類を出し、承認を受けてから出品します。上位の売れ方は、トイレ用品と季節の用品の売れ方なので、フードに同じ組み方がそのまま当てはまるとは限りません。少数の商品から始め、書類と表示を整えてから広げます。</p></div><h2 id="s4"><span class="no en">04</span>商品名と規格をそろえ、買い足しを取りこぼさない</h2><p>消耗品は、前回と同じ物を探して買い足す買い手が多い用品です。商品名と規格の書き方が、そのまま見つけてもらえるかどうかに関わります。ペットシーツならサイズ（レギュラー・ワイドなど）と枚数、猫砂なら素材と重さ、服なら対応する体重の目安と首回り・胴回り・着丈を、検索で使われる言葉でそろえておきます。</p><p>ショップのページでは、シーツならサイズ違い、猫砂なら重さ違いを同じ商品の選択肢にまとめておくと、前回と同じ物を探す手間が減ります。枚数や重さで価格が大きく変わる用品は、「1枚あたり」「1kgあたり」の価格を添えると、ほかの店と比べてもらいやすくなります。</p><div class="tw"><table><thead><tr><th>用品</th><th>商品名に入れる言葉</th><th>商品ページに載せること</th></tr></thead><tbody><tr><td>ペットシーツ</td><td>サイズ、枚数、厚さ、消臭の有無</td><td>1枚あたりの価格</td></tr><tr><td>猫砂</td><td>素材、重さ、固まるか、流せるか</td><td>1kgあたりの価格</td></tr><tr><td>服</td><td>対応する体重、首回り・胴回り・着丈</td><td>サイズ表と送料を並べて載せる</td></tr><tr><td>ベッド</td><td>大きさ、形（ドーム型など）、洗えるか</td><td>中に入ったときの大きさの写真</td></tr></tbody></table></div><p class="cap">ペット用品の商品名と価格の見せ方（LEAM作成）</p><h2 id="s5"><span class="no en">05</span>紹介動画は、抜け毛・吸水・固まり方を同じ条件で比べる</h2><p>ペット用品の動画は、商品よりペットに目が行きやすい分、何が良くなったのかが伝わりにくくなります。比べる場面を1つに絞り、条件をそろえて見せます。ブラシなら同じ犬の同じ部位を同じ時間とかした抜け毛の量、ペットシーツなら決めた量の水を注いで裏まで染みるか、猫砂なら固まり方と、すくったときに崩れないかです。</p><p>撮影では動物に無理をさせません。嫌がっている場面を続けて撮らない、ドライヤーの温風を近づけすぎない、サイズの合わない服で歩かせない、の3つを依頼の条件に入れます。撮影を短い時間に区切り、休ませながら撮ることも書き添えます。依頼は、犬種・猫種や体の大きさが違うペットを飼う数人に分けて出します。小型犬と大型犬では、同じシーツや服でも見せるべき点が変わるためです。</p><div class="tw"><table><thead><tr><th>用品</th><th>映す比較</th><th>そろえる条件</th></tr></thead><tbody><tr><td>ブラシ</td><td>抜け毛の量</td><td>同じ犬・同じ部位・同じ時間</td></tr><tr><td>ペットシーツ</td><td>吸水と裏への染み</td><td>注ぐ水の量と待つ時間</td></tr><tr><td>猫砂</td><td>固まり方と崩れにくさ</td><td>水の量と待つ時間</td></tr><tr><td>服</td><td>着せやすさと歩き方</td><td>首回り・胴回り・着丈の測り方</td></tr><tr><td>ベッド</td><td>中に入ったときの大きさ</td><td>同じ犬・猫で、横になった姿勢</td></tr></tbody></table></div><p class="cap">ペット用品の撮影で比べる場面とそろえる条件（LEAM作成）</p><h2 id="s6"><span class="no en">06</span>表示の決まり：ペットフード安全法と電気用品、広告の表示</h2><p>犬と猫のフードは、ペットフード安全法の対象です。<a href="https://www.maff.go.jp/j/syouan/tikusui/petfood/pdf/Petfood-Leaflet.pdf" target="_blank" rel="noopener noreferrer">農林水産省の事業者向け資料</a>では、①名称、②賞味期限、③原材料名、④原産国名、⑤事業者名と住所を、日本語で表示することが義務とされています。名称は、犬用か猫用かが分かるように書きます。輸入・製造をする事業者は事業を始める前の届出が要り、輸入・製造・卸売をする事業者は帳簿の記載と保存が要ります（小売は帳簿の義務の対象外）。TikTok Shopでも、フードは法令が求める情報を載せた商品ラベルの画像などを出し、承認を受けてから出品します。</p><p>ペット用のドライヤーや充電式のバリカンなど電気を使う用品は、本体や付属のACアダプターが電気用品安全法の対象かを確かめ、対象ならPSEマークの表示を確かめます。<a href="https://laws.e-gov.go.jp/law/336AC0000000234" target="_blank" rel="noopener noreferrer">電気用品安全法</a>第27条は、電気用品の製造・輸入・販売の事業を行う者が、表示の付いていない電気用品を販売し、または販売の目的で陳列することを、原則として禁じています。</p><p>クリエイターに個別に紹介を頼み、報酬を払うときは、投稿の内容を指定しなくても、広告であることが見る人にはっきり分かるようにします。消費者庁は、事業者が内容の決定に関わった表示で、広告であることが分かりにくい物を、景品表示法の不当表示として扱っています。個別に投稿を頼んで報酬を払う場合は、内容を指定していなくても事業者の表示に当たる可能性が高いとしています（<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">ステルスマーケティングに関するQ&amp;A</a>）。TikTokでは、ブランド・商品・サービスを宣伝する投稿に<a href="https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok?lang=ja" target="_blank" rel="noopener noreferrer">商用コンテンツ公開設定</a>を有効にする必要があり、適切に開示していない投稿は削除や制限の対象になる場合があります。</p><div class="tw"><table><thead><tr><th>用品</th><th>確かめる決まり</th><th>出品前にそろえる物</th></tr></thead><tbody><tr><td>犬・猫のフード</td><td>ペットフード安全法の表示5項目、TikTok Shopの承認</td><td>法令が求める情報を載せた日本語のラベル画像。輸入・製造をするなら事業の届出をし、その書類もTikTok Shopに出す</td></tr><tr><td>シャンプーなどのお手入れ用品</td><td>動物用医薬品等に当たらない成分・表示か、TikTok Shopの承認</td><td>法令が求める情報を載せた商品ラベルの画像。成分と広告に使う文言も先に確かめる</td></tr><tr><td>目・耳・口のケア用品</td><td>動物用医薬部外品に関わる扱い（TikTok Shopの承認）</td><td>法令が求める情報を載せたラベル画像、該当する場合は製造・流通の許可の書類</td></tr><tr><td>ドライヤー・バリカン</td><td>電気用品安全法（PSE）</td><td>本体・付属のACアダプターのうち、法の対象に当たる物のPSE表示</td></tr><tr><td>紹介動画</td><td>ステマ規制（景品表示法）</td><td>投稿に広告と分かる表記と、TikTokの商用コンテンツ公開設定</td></tr></tbody></table></div><p class="cap">ペット用品の出品前に確かめる決まり（農林水産省・消費者庁・e-Gov・TikTok Shop・TikTokの公開資料をもとにLEAM作成）</p><h2 id="s7"><span class="no en">07</span>冬物は、ベッドと服のサイズの伝え方を先に整える</h2><p>11月30日時点の上位には、冬用のドーム型ベッドや、裏起毛・ボアの服が入っていました。冬物は売れる時期が短いため、在庫と紹介動画を早めにそろえ、季節が終わった後の在庫の扱いも先に決めておきます。</p><p>服は、サイズの合わない注文が返品の原因になりやすい用品です。犬種ごとの目安だけでなく、首回り・胴回り・着丈の測り方を写真付きでページに載せ、動画でも測る場面を見せます。体重だけで選ばせると、同じ体重でも胴の長さで合わないことがあります。「裏起毛」「ボア」などの素材の言葉は、洗濯の方法や毛玉のできやすさと一緒に説明すると、届いてからの問い合わせを減らせます。</p><p>ベッドは、写真だけでは大きさが伝わりにくい用品です。中に入った犬や猫の体の大きさと一緒に見せ、洗えるかどうか、カバーを外せるかどうかを書きます。</p><h2 id="s8"><span class="no en">08</span>ペット用品の採算は、送料と交換の費用、買い足しまで見込む</h2><p>受注を始める前に、猫砂やシーツの送料と、服のサイズ交換の往復送料を見積もります。返品は、TikTok Shopの返品の決まりに沿って、購入者の都合による返品と、破損・誤配送への対応を確かめ、そのうえで服のサイズ違いや開封した消耗品の扱いを商品ページにはっきり書きます。</p><p>試用品は、消耗品なら何日分を送るかを決めます。ペットシーツは犬の大きさで1日に使う枚数が変わるため、撮影に要る枚数だけでなく、数日使った感想を話せる量を送ります。猫砂は、トイレ1台を入れ替えられる重さが目安になります。トイレ用品のように買い足される用品は、1回目の注文の採算だけで判断せず、2回目の注文が来るまでの日数と、その間の在庫の量を見て、まとめ買いの価格を設計します。</p><div class="tw"><table><thead><tr><th>費用の項目</th><th>ペット用品で見ること</th></tr></thead><tbody><tr><td>販売手数料・紹介料</td><td>自社の契約で適用される率を、そのつど確かめる</td></tr><tr><td>送料</td><td>猫砂の重さ、シーツのかさ、まとめ買い時の箱の大きさ</td></tr><tr><td>返品・交換</td><td>服のサイズ違い、開封後の消耗品の扱い</td></tr><tr><td>試用品</td><td>体の大きさが違う犬・猫で試す数人分、消耗品は何日分を送るか</td></tr><tr><td>問い合わせ</td><td>素材、対象の体重や年齢、サイズへの回答</td></tr><tr><td>値引き</td><td>まとめ買いの単価の示し方、元の価格の記録</td></tr></tbody></table></div><p class="cap">受注を始める前に見積もるペット用品の費用（LEAM作成）</p><h2 id="s9"><span class="no en">09</span>初回は用品を1つに絞り、買い足しまで見る</h2><p>ペット用品の初回は、トイレ用品、冬のベッド・服、お手入れ用品のうち1つに絞ります。次の5段階はLEAMの設計例で、売上を約束するものではありません。</p><ol class="steps"><li><b>用品を1つ選び、出品の条件を確かめる</b><p>§02の表で、売りたい用品が禁止・対象外・制限付き商品・それ以外のどれに当たるかを、仕入れや撮影の前に確かめます。</p></li><li><b>規格と価格をそろえる</b><p>枚数・重さ・サイズと、1枚あたりなどの比べやすい価格をページに載せます。</p></li><li><b>数人に試用を頼む</b><p>犬種・猫種や体の大きさが違うペットを飼う数人に、比べる場面とそろえる条件を渡します。</p></li><li><b>売れた経路を分けて見る</b><p>2〜4週間で、動画・ライブ・商品カードのどこから注文が来たかを分けます。</p></li><li><b>買い足しを確かめる</b><p>2回目の注文が来るかで、在庫と価格の設計を決め直します。</p></li></ol><h2 id="s10"><span class="no en">10</span>数字を読むときの前提と、次の版で見ること</h2><p>この記事は月ごとに中身を差し替え、URLはそのまま使います。載せる数字は、売上上位100店の合計の規模と、その時点だけにしています。直近30日の値で、販促の時期の影響を受けるため、1か月の値だけで仕入れの量を決めず、自社の販売の記録と合わせて読みます。</p><p>次の版では、同じ集計方法でその時点の直近30日の規模を確かめ、年末の販促の後もトイレ用品が上位に並ぶか、冬物がどこまで続くかを見ます。あわせて、公式の出品条件（ペット用医薬品やサプリメントの扱い）を読み直します。</p><div class="tw"><table><thead><tr><th>版</th><th>データの時点</th><th>更新内容</th></tr></thead><tbody><tr><td>2026年12月版</td><td>2026年11月30日時点（直近30日＝11月1日〜11月30日）</td><td>公式の出品条件（2026年12月13日確認）を冒頭に掲載。売上上位100店の合計、出品できる範囲、上位に並ぶ用品、撮り方・表示・採算を整理</td></tr></tbody></table></div><p class="cap">ペット用品市況ページの改訂の記録</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopのペット用品の売上規模はどのくらいですか？</summary><div class="a">2026年11月30日時点・当社集計で、ペット用品の売上上位100店の直近30日（2026年11月1日〜11月30日）の売上の合計は約7,500万円でした。上位100店の外の店は含まないため、ペット用品全体はこれより大きくなります。</div></details><details><summary>ペット用医薬品のノミ・ダニ対策用品はTikTok Shopで売れますか？</summary><div class="a">売れません。TikTok Shopの禁止商品と対象外商品の案内（2026年9月14日更新）では、ペット用医薬品（ノミ・ダニ対策用品）は「一時的に対象外」の商品です。</div></details><details><summary>TikTok Shopで売れているペット用品は何ですか？</summary><div class="a">2026年11月30日時点の当社集計では、上位にペットシーツや猫砂などのトイレ用品、冬用のベッド、服、ブラシやドライヤーなどのお手入れ用品が並び、フードやおやつは少数でした。</div></details><details><summary>ペットフードを出品するときに必要なことは？</summary><div class="a">TikTok Shopではペットフードは制限付き商品で、法令が求める情報を載せた商品ラベルの画像と、該当する場合は飼料事業の届出の書類などを出し、承認を受けてから出品します。ペットフード安全法の対象になる犬・猫用のフードには、名称、賞味期限、原材料名、原産国名、事業者名と住所の5項目を日本語で表示する義務があります。</div></details><details><summary>ペット用シャンプーの説明で気をつけることは？</summary><div class="a">農林水産省は、ペット用のシャンプーやサプリメントでも、医薬品的な成分を含んだり「病気を予防する」といった表示をしたりすると動物用医薬品等に当たると説明しています。TikTok Shopでは、ペット用医薬品に当たるノミ・ダニ対策用品は一時的に対象外、動物向けの未承認の医薬品は禁止です。成分や表示から当たるかもしれないシャンプーは、法令上の区分と出品できるかを先に確かめます。ふつうのグルーミング用品は制限付き商品で、ラベルの画像などを出し、承認を受けてから出品します。</div></details><details><summary>ペット用サプリメントは出品できますか？</summary><div class="a">公式の案内どうしで書き方が分かれます。制限付き商品の案内はペット用品の例にサプリメントを挙げる一方、禁止商品と対象外商品の案内は「医薬品およびサプリメント」を禁止の項と一時的に対象外の項に挙げています。出品の前にセラーセンターで確かめます。</div></details></div><div class="ctabox"><div class="ct">ペット用品の出品準備を相談する</div><p>TikTok Shopの運用支援とクリエイター事務所を手がけるLEAMが、公式の出品条件の確認、規格と価格の見せ方、撮影の条件と表示の確認まで、自社の用品に合わせて一緒に整えます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-pets-market">ペット用品の販売を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：禁止商品と対象外商品（2026年9月14日更新）</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：制限付き商品（2026年11月18日更新）</a>（2026年12月13日確認）</li><li><a href="https://www.maff.go.jp/j/syouan/tikusui/petfood/pdf/Petfood-Leaflet.pdf" target="_blank" rel="noopener noreferrer">農林水産省：ペットフードの安全確保のために（事業者向け資料・令和8年7月版）</a>（2026年12月13日確認）</li><li><a href="https://www.env.go.jp/nature/dobutsu/aigo/petfood/" target="_blank" rel="noopener noreferrer">環境省：ペットフード安全法</a>（2026年12月13日確認）</li><li><a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/" target="_blank" rel="noopener noreferrer">農林水産省：動物用医薬品等に該当するか否かの考え方</a>（2026年12月13日確認）</li><li><a href="https://laws.e-gov.go.jp/law/336AC0000000234" target="_blank" rel="noopener noreferrer">e-Gov法令検索：電気用品安全法</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&amp;A</a>（2026年12月13日確認）</li><li><a href="https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok?lang=ja" target="_blank" rel="noopener noreferrer">TikTok：商用コンテンツ公開設定を有効にする方法（2026年1月更新）</a>（2026年12月13日確認）</li></ul><p class="src">ペット用品の売上（約7,500万円）は、当社が毎営業日蓄積しているTikTok Shopの販売データを自社で集計した値で、2026年11月30日時点の直近30日（2026年11月1日〜11月30日）に、ペット用品の区分の売上が大きかった上位100店の売上を足したものです。区分全体の売上ではなく、区分全体はこれより大きくなります。当社が支援する店の売上も除いていません。上位に並ぶ用品の傾向は、同じ時点の売上上位の商品を商品名で分類し、目視で確かめたものです。商品名・店名・会社名は掲載していません。出品の条件は2026年12月13日に確認したTikTok Shopの公式の案内によります。本文の手順と表はLEAMの設計例で、売上を約束するものではありません。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">ページを整える</span><b><a href="https://leam.co.jp/column/product-page-cvr/">TikTok Shopの商品登録と売れる商品ページの作り方</a></b><span>規格と価格の見せ方を確認する</span></div><div class="relcard"><span class="rc">人数を決める</span><b><a href="https://leam.co.jp/column/how-many-creators/">TikTok Shopで最初に頼む人数｜クリエイターの決め方</a></b><span>少人数から始める依頼の組み方を見る</span></div><div class="relcard"><span class="rc">出品の前に</span><b><a href="https://leam.co.jp/column/prohibited-items/">TikTok Shopの禁止商品・制限商品ガイド</a></b><span>事前承認が要る商品を確かめる</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">売上の規模</a></li><li><a href="#s2">出品前に確かめる条件</a></li><li><a href="#s3">上位に並ぶ用品</a></li><li><a href="#s4">商品名と規格</a></li><li><a href="#s5">紹介動画の撮り方</a></li><li><a href="#s6">表示の決まり</a></li><li><a href="#s7">冬物の準備</a></li><li><a href="#s8">採算</a></li><li><a href="#s9">初回の試し方</a></li><li><a href="#s10">数字の読み方と更新</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ペット用品の出品準備を整理する</b><p>出品の条件と、規格・撮影の準備を相談できます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-pets-market">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopのペット用品の売上規模はどのくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計で、ペット用品の売上上位100店の直近30日（2026年11月1日〜11月30日）の売上の合計は約7,500万円でした。上位100店の外の店は含まないため、ペット用品全体はこれより大きくなります。"}}, {"@type": "Question", "name": "ペット用医薬品のノミ・ダニ対策用品はTikTok Shopで売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "売れません。TikTok Shopの禁止商品と対象外商品の案内（2026年9月14日更新）では、ペット用医薬品（ノミ・ダニ対策用品）は「一時的に対象外」の商品です。"}}, {"@type": "Question", "name": "TikTok Shopで売れているペット用品は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点の当社集計では、上位にペットシーツや猫砂などのトイレ用品、冬用のベッド、服、ブラシやドライヤーなどのお手入れ用品が並び、フードやおやつは少数でした。"}}, {"@type": "Question", "name": "ペットフードを出品するときに必要なことは？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopではペットフードは制限付き商品で、法令が求める情報を載せた商品ラベルの画像と、該当する場合は飼料事業の届出の書類などを出し、承認を受けてから出品します。ペットフード安全法の対象になる犬・猫用のフードには、名称、賞味期限、原材料名、原産国名、事業者名と住所の5項目を日本語で表示する義務があります。"}}, {"@type": "Question", "name": "ペット用シャンプーの説明で気をつけることは？", "acceptedAnswer": {"@type": "Answer", "text": "農林水産省は、ペット用のシャンプーやサプリメントでも、医薬品的な成分を含んだり「病気を予防する」といった表示をしたりすると動物用医薬品等に当たると説明しています。TikTok Shopでは、ペット用医薬品に当たるノミ・ダニ対策用品は一時的に対象外、動物向けの未承認の医薬品は禁止です。成分や表示から当たるかもしれないシャンプーは、法令上の区分と出品できるかを先に確かめます。ふつうのグルーミング用品は制限付き商品で、ラベルの画像などを出し、承認を受けてから出品します。"}}, {"@type": "Question", "name": "ペット用サプリメントは出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式の案内どうしで書き方が分かれます。制限付き商品の案内はペット用品の例にサプリメントを挙げる一方、禁止商品と対象外商品の案内は「医薬品およびサプリメント」を禁止の項と一時的に対象外の項に挙げています。出品の前にセラーセンターで確かめます。"}}]}</script>
+</body>
+</html>

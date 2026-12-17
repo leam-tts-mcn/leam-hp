@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>【2026年12月版】TikTok Shopのおもちゃ市場と売れ方</title>
+<meta name="description" content="TikTok Shopのおもちゃ・ホビーの売上は、2026年11月30日時点・当社集計で直近30日約9億円。ライブ中心の売れ方、上位の商品の形、対象年齢ごとの決まりを解説。">
+<link rel="canonical" href="https://leam.co.jp/column/tiktok-shop-toys-market/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="【2026年12月版】TikTok Shopのおもちゃ市場と売れ方">
+<meta property="og:description" content="TikTok Shopのおもちゃ・ホビーの売上は、2026年11月30日時点・当社集計で直近30日約9億円。ライブ中心の売れ方、上位の商品の形、対象年齢ごとの決まりを解説。">
+<meta property="og:url" content="https://leam.co.jp/column/tiktok-shop-toys-market/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/tiktok-shop-toys-market.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="【2026年12月版】TikTok Shopのおもちゃ市場と売れ方">
+<meta name="twitter:description" content="TikTok Shopのおもちゃ・ホビーの売上は、2026年11月30日時点・当社集計で直近30日約9億円。ライブ中心の売れ方、上位の商品の形、対象年齢ごとの決まりを解説。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/tiktok-shop-toys-market.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【2026年12月版】TikTok Shopのおもちゃ市場と売れ方", "description": "TikTok Shopのおもちゃ・ホビーの売上は、2026年11月30日時点・当社集計で直近30日約9億円。ライブ中心の売れ方、上位の商品の形、対象年齢ごとの決まりを解説。", "inLanguage": "ja", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/tiktok-shop-toys-market/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/tiktok-shop-toys-market.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20260123/", "name": "消費者庁：子供PSCマーク"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/", "name": "消費者庁：器具・容器包装、おもちゃ、洗浄剤"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/20090914-1_1.pdf", "name": "Q&amp;A"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/council/csic/council/csic/application/assets/csic_cms201_240718_04.pdf", "name": "消費者庁掲載の資料"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/", "name": "不実証広告規制"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/premium_regulation/", "name": "消費者庁：景品規制の概要"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&lang=ja-JP", "name": "TikTok Shop：サプライズ商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2714558918313745&lang=ja-JP", "name": "TikTok Shop：プレゼントと購入ベースのインセンティブ"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop：キャンセル、返品及び返金に関するポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "【2026年12月版】TikTok Shopのおもちゃ市場と売れ方", "item": "https://leam.co.jp/column/tiktok-shop-toys-market/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-toys-market">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 【2026年12月版】TikTok Shopのおもちゃ市場と売れ方</p><span class="cat">おもちゃ</span><h1>【2026年12月版】TikTok Shopのおもちゃ市場と売れ方</h1><div class="meta"><time class="upd" datetime="2026-12-17">更新日：2026年12月17日</time><time datetime="2026-12-17">公開日：2026年12月17日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="ケーキの形のスクイーズ、中身の分からない箱、贈り物の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><path d="M140 470V380C140 350 160 330 190 330H360C390 330 410 350 410 380V470Z" fill="#FFECF0" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 380C175 410 210 360 245 390S315 360 345 390S395 370 410 380" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="462" width="290" height="30" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="275" cy="300" r="26" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M275 274C280 256 292 248 304 246" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round"/><rect x="600" y="330" width="200" height="170" rx="10" fill="#25F4EE" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 380H800" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="700" cy="440" r="22" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="700" cy="440" r="7" fill="#0B0C10"/><path d="M640 330L660 290H740L760 330" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="870" y="380" width="200" height="120" rx="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="856" y="346" width="228" height="42" rx="8" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="958" y="346" width="24" height="154" fill="#25F4EE" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M970 344C935 296 905 316 925 344M970 344C1005 296 1035 316 1015 344" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1110 220L1120 246L1148 248L1126 264L1134 290L1110 276L1086 290L1094 264L1072 248L1100 246Z" fill="#FFE3A6" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/></svg><figcaption>感触を楽しむおもちゃ、中身の分からない箱、贈り物。手に取って見せる売り方が中心（LEAM作成）</figcaption></figure><p class="lead">おもちゃ・ホビーをTikTok Shopで売る、または仕入れて扱うか迷っている担当者に向けた12月版です。2026年11月30日時点・当社集計で、おもちゃ・ホビーの直近30日（2026年11月1日〜11月30日）の売上は<strong>約9億円</strong>でした。この記事では、この規模を前提に、ライブが中心の売れ方、上位に並ぶ商品の形、3歳未満・6歳未満で変わる決まり、ブラインドボックスやおまけの扱いを、出典とあわせて整理します。</p><div class="summary-grid"><div class="summary-item"><b>おもちゃ・ホビーの売上（直近30日）</b><br>約9億円（2026年11月30日時点・当社集計）</div><div class="summary-item"><b>集計した期間</b><br>2026年11月1日〜11月30日</div></div><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>おもちゃ・ホビーの売上の規模と、数字の読み方</li><li>ライブが中心の売れ方と、上位に並ぶスクイーズ・ブラインドボックス</li><li>3歳未満・6歳未満で変わる表示、マグネットセットの規制、おまけの上限</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">おもちゃ・ホビーの売上の規模</a></li><li><a href="#s2">ライブが中心の売れ方</a></li><li><a href="#s3">上位に並ぶ商品の形</a></li><li><a href="#s4">値付けとまとめ買い</a></li><li><a href="#s5">対象年齢ごとの決まり</a></li><li><a href="#s6">ストレス解消グッズの決まり</a></li><li><a href="#s7">12月の準備</a></li><li><a href="#s8">初回の試し方</a></li><li><a href="#s9">数字の読み方と更新</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>おもちゃ・ホビーは直近30日で約9億円</h2><p>2026年11月30日時点・当社集計で、おもちゃ・ホビーの直近30日（2026年11月1日〜11月30日）の売上は約9億円でした。区分全体の売上を2桁に丸めた値で、当社が支援する店の売上も分けずに含みます。</p><p>11月は11月11日前後やブラックフライデーの販促が重なり、クリスマスに向けた商品も出始める月です。普段の月と比べるときは、販促の影響を含む値である点に注意します。</p><p>この記事では、載せる数字は区分全体の規模と時点だけにしています。このほかの節では、売れ方（§02）、上位に並ぶ商品の形（§03）、値付け（§04）、対象年齢ごとの決まり（§05）、ストレス解消グッズの決まり（§06）、12月の準備と初回の試し方（§07・§08）を扱います。</p><div class="tw"><table><thead><tr><th>見るところ</th><th>2026年11月30日時点（当社集計）</th><th>読み方</th></tr></thead><tbody><tr><td>おもちゃ・ホビーの売上</td><td>約9億円</td><td>直近30日（11月1日〜11月30日）の区分全体の値を2桁に丸めた値</td></tr><tr><td>売り方</td><td>ライブが最も大きい</td><td>配信を見ている最中に買われる売上が中心</td></tr><tr><td>上位に並ぶ商品</td><td>スクイーズ・ブラインドボックス</td><td>感触と開ける瞬間を見せて売る商品が多い</td></tr></tbody></table></div><p class="cap">おもちゃ・ホビーの数字と読み方（2026年11月30日時点・当社集計／LEAM作成）</p><h2 id="s2"><span class="no en">02</span>売上はライブ経由が最も大きい</h2><p>2026年11月30日時点の当社集計では、おもちゃ・ホビーの売上を売り方で分けると、ライブ経由が動画経由や商品カード経由より大きい区分でした。上位の商品名にも「ライブ専用」「ライブ限定」と書かれた商品がいくつも並んでいました。</p><p>売り方の内訳から理由までは分かりませんが、上位の商品の形を見ると、配信で見せやすい商品が多く並んでいます。握ったときの沈み方や戻る速さ、音は写真では伝わりません。中身を選べない箱は、開ける瞬間に見ている人の関心が集まります。配信の時間の中で「どんな感触か」「何が出るか」を見せられることが、ライブと相性のよい点と考えられます。</p><p>動画は、配信の一部を切り抜いて感触の見本と次の配信の告知に使います。配信の組み立ては<a href="https://leam.co.jp/column/live-commerce-guide/">ライブコマース入門</a>でも整理しています。</p><h2 id="s3"><span class="no en">03</span>上位に並ぶのは、スクイーズとブラインドボックス</h2><p>同じ時点で売上の上位に入った商品の名前を確かめると、ケーキやバター、野菜、動物の形をしたシリコン製のスクイーズ（握るとゆっくり戻る感触を楽しむおもちゃ）が中心でした。中身を選べないブラインドボックスやランダムボックス、福袋、クリスマス限定の形も目立ちます。知育玩具やぬいぐるみは、上位には少数でした。</p><div class="box box-point"><div class="bt">知育玩具・ぬいぐるみを売る場合の読み替え</div><p>上位の売れ方は、ほぼスクイーズとブラインドボックスの売れ方です。知育玩具やぬいぐるみは同じ配信の組み方がそのまま当てはまるとは限りません。遊び方の説明が長い商品は、短い動画で遊び方を見せ、ライブでは対象年齢や片付け方の質問に答える、という分け方から試します。</p></div><p>上位の商品名には「開封後のキャンセル・返品はできません」「おまけ付き」「3個セット」のような条件も書かれています。これらはそれぞれ、サプライズ商品の出品条件と返品の扱い、おまけの決まり、1回の注文額の組み方に関わります（§04・§06）。</p><h2 id="s4"><span class="no en">04</span>千円台〜2千円台が中心。まとめ買いで1回の注文額を組む</h2><p>上位の商品は千円台から2千円台の物が中心で、3個セットや2点以上の購入でおまけを付ける組み方が見られます。1,000円台の商品をライブで売ると、1回の注文額が小さいぶん、売上に対する送料と梱包費の割合が大きくなります。2個・3個の組み合わせを配信の中で案内し、1回の注文額を上げる組み方を先に決めます。</p><p>値付けでは、販売価格から原価・販売手数料・クリエイターへの成果報酬・送料と梱包費・破損時の再送を引いた残りを1注文ごとに出します。料率は自社に適用される最新の条件で確かめます（<a href="https://leam.co.jp/column/tiktok-shop-fees/">カテゴリー別の手数料</a>）。シリコン製品のように軽くても形が崩れやすい物は、緩衝材の費用も1個あたりに入れておきます。</p><h2 id="s5"><span class="no en">05</span>3歳未満向けは子供PSCマーク、6歳未満は指定おもちゃを確認</h2><p>消費者庁の案内によると、2025年12月25日以降に製造・輸入される3歳未満向けのおもちゃ（乳幼児用玩具）は、消費生活用製品安全法の「子供用特定製品」として、国の技術基準への適合と、対象年齢や使用上の注意の表示が義務になり、その証として「子供PSCマーク」の表示が必要です（<a href="https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20260123/" target="_blank" rel="noopener noreferrer">消費者庁：子供PSCマーク</a>）。それより前に製造・輸入された製品は、マークが無くても販売できるとされています。</p><p>食品衛生法では、乳幼児が口に触れることで健康を損なうおそれのあるおもちゃが「指定おもちゃ」として規格基準の対象で、消費者庁が所管しています（<a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/" target="_blank" rel="noopener noreferrer">消費者庁：器具・容器包装、おもちゃ、洗浄剤</a>）。指定おもちゃの範囲を示した<a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/20090914-1_1.pdf" target="_blank" rel="noopener noreferrer">Q&amp;A</a>では、乳幼児は6歳未満の小児として扱われ、「対象年齢：6歳以上」のように乳幼児向けではない旨が製品に明りょうに表示されている物は、基本的に対象外として扱えると示されています。ただし同じQ&amp;Aは、乳幼児向けと明らかに分かる形で売りながら規制を避けようとする場合はこの限りではないとし、表示だけでなく乳幼児向けと受け取られない売り方をすることが重要だとしています。3歳未満向けに当たる物は、子供PSCマークと指定おもちゃの規格基準の両方を確かめます。</p><div class="tw"><table><thead><tr><th>対象年齢</th><th>確かめること</th><th>配信とページで伝えること</th></tr></thead><tbody><tr><td>3歳未満向け</td><td>子供PSCマーク、対象年齢と使用上の注意の表示</td><td>マークの有無と対象年齢</td></tr><tr><td>6歳未満を含む</td><td>指定おもちゃの規格基準</td><td>対象年齢、口に入れない注意</td></tr><tr><td>6歳以上</td><td>製品に対象年齢が明りょうに表示され、乳幼児向けと受け取られない売り方か</td><td>乳幼児に渡さない物であること</td></tr></tbody></table></div><p class="cap">対象年齢ごとに確かめること（消費者庁の資料をもとにLEAM作成）</p><h2 id="s6"><span class="no en">06</span>マグネットセット・材質の言い方・おまけの上限</h2><p>磁石を引き合わせて遊ぶマグネットセット（磁石製娯楽用品）と、水で膨らむボール（吸水性合成樹脂製玩具）は、磁石や膨らむ部分が省令で定める大きさ以下の物に限って、消費生活用製品安全法の特定製品として規制の対象とされています。当てはまる物は、技術基準への適合とPSCマークの表示を販売前に確かめます。経済産業省がオンラインモールの運営事業者に出した協力依頼では、マグネットセットが「14歳以上向けストレス解消」などの記載で売られている場合も、子供向けではない製品として新たな規制の対象になり、基準を満たさない物は販売できなくなると書かれています（<a href="https://www.caa.go.jp/policies/council/csic/council/csic/application/assets/csic_cms201_240718_04.pdf" target="_blank" rel="noopener noreferrer">消費者庁掲載の資料</a>）。「大人向け」と書けば対象外になる、という考え方は通りません。</p><p>シリコン製のスクイーズでは、商品名に「無毒」「食品グレード」のような材質の安全をうたう言葉が入っている例があります。こうした性能の表示は、景品表示法の<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/" target="_blank" rel="noopener noreferrer">不実証広告規制</a>により、裏付けとなる合理的な根拠を示す資料の提出を求められることがあります。試験成績書などで示せる範囲にとどめ、口に入れてもよいと受け取られる言い方は避けます。</p><p>購入者全員に付けるおまけは景品表示法の総付景品にあたり、取引価額が1,000円未満なら200円まで、1,000円以上なら取引価額の10分の2までが上限です（<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/premium_regulation/" target="_blank" rel="noopener noreferrer">消費者庁：景品規制の概要</a>）。ライブで一部の注文にだけ追加の品が当たる形は、景品表示法では懸賞の扱いになり別の上限があります。TikTok Shopの購入特典の案内も、公式のプロモーション機能を使わない場合はすべての購入者に同じ価格・同じカテゴリーの特典を付けることを求め、ルーレットのような運任せの仕組みを使うことを認めていません。おまけは全員に同じ物を付け、仕組み・特典の内容・期間を配信か商品ページに書きます。ブラインドボックスや福袋は、TikTok Shopではサプライズ商品として扱われ、工場で封をした物に限られます。販売者が自分で中身を組み合わせるランダムな詰め合わせは禁止です。商品ページには、届く可能性のある商品の画像、数量・カテゴリー・バリエーション、届く商品の金額を書き、合計額の上限（案内ではUSD100未満）も最新の案内で確かめます。開封後の返品を受けない条件を書く場合も、破損・欠陥・説明と異なる商品の返品や返金は、TikTok Shopの返品・返金ポリシーに沿って受け付けます。</p><div class="box box-warn"><div class="bt">配信で映す場面にも気を配る</div><p>スクイーズや小さな部品のあるおもちゃは、乳幼児の手が届く場所で遊ぶ映像を避け、対象年齢を配信の冒頭と商品ページの両方で伝えます。台本には安全や効果を言い切る表現を「言わないこと」として書いておきます。</p></div><h2 id="s7"><span class="no en">07</span>12月はクリスマスと年末年始、贈る人に向けた準備</h2><p>11月30日時点で、上位の商品にはすでにクリスマス限定の形や冬限定の福袋が入っていました。12月はクリスマスとお年玉の時期で、遊ぶ本人ではなく贈る人が買う注文が出てきます。贈る人は、遊ぶ子どもの年齢や好みを細かく知らないことがあるため、対象年齢、遊び方、届く日、包装の有無を、配信の冒頭と商品ページの両方に置きます。</p><div class="tw"><table><thead><tr><th>準備すること</th><th>配信で伝えること</th><th>商品ページに書くこと</th></tr></thead><tbody><tr><td>対象年齢</td><td>何歳向けか、乳幼児に渡さない物か</td><td>対象年齢、注意の表示、マークの有無</td></tr><tr><td>ブラインドボックス</td><td>中身の種類と、重なることがあるか</td><td>届く可能性のある商品の画像・数量・種類・金額、返品とキャンセルの条件</td></tr><tr><td>おまけ</td><td>購入者全員に同じ物が付くこと</td><td>おまけの内容・期間と、上限の範囲か</td></tr><tr><td>到着日</td><td>クリスマス前に届く注文の締め日</td><td>発送の目安と締め日</td></tr><tr><td>包装</td><td>ギフト包装を選べるか</td><td>包装の費用と、届く状態の写真</td></tr></tbody></table></div><p class="cap">おもちゃの12月の準備（LEAM作成の確認表）</p><h2 id="s8"><span class="no en">08</span>初回は1商品の感触を見せるライブから試す</h2><p>上位の売れ方に合わせるなら、最初の一手は動画を何本も出すことより、1商品を手に取って見せる短い配信です。次の順で組み立てます。</p><ol class="steps"><li><b>年齢の区分を確かめる</b><p>商品の作りや遊び方、売り方から、3歳未満向け・6歳未満を含む・6歳以上のどれに当たるかの根拠を確かめ、マークと表示をそろえます。</p></li><li><b>感触を映す台本を作る</b><p>握る、戻る、音の3つを、照明と画角を固定して映します。加工で質感を変えません。</p></li><li><b>価格を2つ用意する</b><p>単品とまとめ買いの2通りの価格を出します。</p></li><li><b>配信ごとに記録する</b><p>視聴者数、注文、質問、キャンセルの依頼を配信ごとに残します。</p></li><li><b>切り抜きを入口にする</b><p>配信の一部を短い動画にして、次の配信の告知と、感触の見本に使います。</p></li></ol><p>仕入れて売る場合は、配信の前に、マークや表示の写真、対象年齢の根拠、輸入時期が分かる書類を手元にそろえます。開封の見せ方は<a href="https://leam.co.jp/column/unboxing-video/">開封動画の撮り方</a>にまとめています。</p><h2 id="s9"><span class="no en">09</span>数字を読むときの前提と、次の版で見ること</h2><p>この記事は月ごとに中身を差し替え、URLはそのまま使います。載せる数字は、区分全体の売上の規模と、その時点だけにしています。規模は直近30日の値で、販促の多い月とそうでない月で上下するため、1か月の値だけで仕入れの量を決めず、自社の販売の記録と合わせて読みます。</p><p>次の版では、12月の30日でスクイーズとブラインドボックスの並びが続くか、クリスマスに向けて知育玩具やぬいぐるみが上位に増えるかを、同じ集計方法で確かめます。</p><div class="tw"><table><thead><tr><th>版</th><th>データの時点</th><th>更新内容</th></tr></thead><tbody><tr><td>2026年12月版</td><td>2026年11月30日時点（直近30日＝11月1日〜11月30日）</td><td>売上の規模・売れ方・上位の商品の形・対象年齢ごとの決まりを掲載</td></tr></tbody></table></div><p class="cap">おもちゃ市況ページの改訂の記録</p><h2 id="faq"><span class="no en">10</span>よくある質問</h2><div class="faq"><details><summary>TikTok Shopのおもちゃ市場の規模はどのくらいですか？</summary><div class="a">2026年11月30日時点・当社集計で、おもちゃ・ホビーの直近30日（2026年11月1日〜11月30日）の売上は約9億円でした。区分全体の値を2桁に丸めたもので、11月の販促期間を含みます。</div></details><details><summary>おもちゃはライブと動画のどちらで売れていますか？</summary><div class="a">2026年11月30日時点・当社集計では、ライブ経由の売上が動画経由や商品カード経由より大きい区分でした。感触や開ける瞬間を配信で見せ、動画は切り抜きを告知と見本に使う組み方をおすすめします。</div></details><details><summary>どんなおもちゃが上位に入っていますか？</summary><div class="a">食べ物や動物の形をしたシリコン製のスクイーズと、中身を選べないブラインドボックスが中心で、クリスマス限定の形や福袋も入っていました。知育玩具やぬいぐるみは上位に少数でした。</div></details><details><summary>3歳未満向けのおもちゃを売るには何が必要ですか？</summary><div class="a">2025年12月25日以降に製造・輸入した3歳未満向けのおもちゃは、国の技術基準への適合と対象年齢・使用上の注意の表示が義務で、子供PSCマークの表示が必要です。6歳未満を含むおもちゃは、食品衛生法の指定おもちゃの規格基準も確かめます。</div></details><details><summary>ストレス解消用のマグネットは「大人向け」と書けば売れますか？</summary><div class="a">いいえ。磁石や部品が省令で定める大きさ以下のマグネットセットは、「14歳以上向けストレス解消」などの記載で売る場合も規制の対象で、基準を満たさない製品は販売できなくなります。</div></details><details><summary>ライブで付けるおまけに上限はありますか？</summary><div class="a">購入者全員に付けるおまけは総付景品にあたり、取引価額が1,000円未満なら200円まで、1,000円以上なら取引価額の10分の2までです。一部の注文にだけ当たる形は懸賞の扱いになり別の上限があるうえ、TikTok Shopの購入特典の案内では全員に同じ特典を付けることが求められています。</div></details></div><div class="ctabox"><div class="ct">おもちゃのライブと表示の準備を相談する</div><p>TikTok Shopの運用支援とクリエイター事務所を手がけるLEAMが、感触を見せる配信の台本、まとめ買いの組み方、対象年齢ごとの表示とおまけの上限の確認まで、自社の商品に合わせて一緒に整えます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-toys-market">おもちゃの販売を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">11</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20260123/" target="_blank" rel="noopener noreferrer">消費者庁：こども向けの製品に関する新しい制度「子供PSCマーク」</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/council/csic/council/csic/application/assets/csic_cms201_240718_04.pdf" target="_blank" rel="noopener noreferrer">経済産業省：磁石製娯楽用品及び吸水性合成樹脂製玩具の規制への協力依頼（消費者庁掲載）</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/" target="_blank" rel="noopener noreferrer">消費者庁：器具・容器包装、おもちゃ、洗浄剤</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/20090914-1_1.pdf" target="_blank" rel="noopener noreferrer">厚生労働省：指定おもちゃの範囲等に関するQ&amp;A（消費者庁掲載）</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/premium_regulation/" target="_blank" rel="noopener noreferrer">消費者庁：景品規制の概要</a>（2026年12月13日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/" target="_blank" rel="noopener noreferrer">消費者庁：表示規制の概要（不実証広告規制）</a>（2026年12月13日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：サプライズ商品</a>（2026年12月16日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2714558918313745&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：プレゼントと購入ベースのインセンティブ</a>（2026年12月16日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：キャンセル、返品及び返金に関するポリシー</a>（2026年12月16日確認）</li></ul><p class="src">おもちゃ・ホビーの売上（約9億円）は、当社が毎営業日蓄積しているTikTok Shopの販売データを自社で集計した値で、2026年11月30日時点の直近30日（2026年11月1日〜11月30日）の区分全体の売上を2桁に丸めたものです。当社が支援する店の売上も集計に含みます。売り方の大小と上位に並ぶ商品の形は、同じ時点の集計を商品名などで分類し、目視で確かめたものです。商品名・店名・会社名は掲載していません。本文の手順と表はLEAMの設計例で、売上を約束するものではありません。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">このジャンルの基本</span><b><a href="https://leam.co.jp/column/toys-hobby/">おもちゃ・ホビーのTikTok Shop｜ライブで売れる理由と準備</a></b><span>出品前の準備と配信の考え方を確認する</span></div><div class="relcard"><span class="rc">ライブの始め方</span><b><a href="https://leam.co.jp/column/live-commerce-guide/">TikTok Shopライブコマース入門｜やり方と準備</a></b><span>配信の組み立てと始める前の準備を見る</span></div><div class="relcard"><span class="rc">開封の見せ方</span><b><a href="https://leam.co.jp/column/unboxing-video/">開封動画とは？TikTok Shopで頼む撮り方の指示</a></b><span>ブラインドボックスの開封を頼むときの指示</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">おもちゃ・ホビーの売上の規模</a></li><li><a href="#s2">ライブが中心の売れ方</a></li><li><a href="#s3">上位に並ぶ商品の形</a></li><li><a href="#s4">値付けとまとめ買い</a></li><li><a href="#s5">対象年齢ごとの決まり</a></li><li><a href="#s6">ストレス解消グッズの決まり</a></li><li><a href="#s7">12月の準備</a></li><li><a href="#s8">初回の試し方</a></li><li><a href="#s9">数字の読み方と更新</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>おもちゃの売り方を整理する</b><p>感触を見せる配信と、対象年齢ごとの表示を相談できます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tiktok-shop-toys-market">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TikTok Shopのおもちゃ市場の規模はどのくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計で、おもちゃ・ホビーの直近30日（2026年11月1日〜11月30日）の売上は約9億円でした。区分全体の値を2桁に丸めたもので、11月の販促期間を含みます。"}}, {"@type": "Question", "name": "おもちゃはライブと動画のどちらで売れていますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日時点・当社集計では、ライブ経由の売上が動画経由や商品カード経由より大きい区分でした。感触や開ける瞬間を配信で見せ、動画は切り抜きを告知と見本に使う組み方をおすすめします。"}}, {"@type": "Question", "name": "どんなおもちゃが上位に入っていますか？", "acceptedAnswer": {"@type": "Answer", "text": "食べ物や動物の形をしたシリコン製のスクイーズと、中身を選べないブラインドボックスが中心で、クリスマス限定の形や福袋も入っていました。知育玩具やぬいぐるみは上位に少数でした。"}}, {"@type": "Question", "name": "3歳未満向けのおもちゃを売るには何が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2025年12月25日以降に製造・輸入した3歳未満向けのおもちゃは、国の技術基準への適合と対象年齢・使用上の注意の表示が義務で、子供PSCマークの表示が必要です。6歳未満を含むおもちゃは、食品衛生法の指定おもちゃの規格基準も確かめます。"}}, {"@type": "Question", "name": "ストレス解消用のマグネットは「大人向け」と書けば売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。磁石や部品が省令で定める大きさ以下のマグネットセットは、「14歳以上向けストレス解消」などの記載で売る場合も規制の対象で、基準を満たさない製品は販売できなくなります。"}}, {"@type": "Question", "name": "ライブで付けるおまけに上限はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入者全員に付けるおまけは総付景品にあたり、取引価額が1,000円未満なら200円まで、1,000円以上なら取引価額の10分の2までです。一部の注文にだけ当たる形は懸賞の扱いになり別の上限があるうえ、TikTok Shopの購入特典の案内では全員に同じ特典を付けることが求められています。"}}]}</script>
+</body>
+</html>
