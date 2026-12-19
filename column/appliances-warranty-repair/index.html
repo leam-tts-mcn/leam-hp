@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>家電のTikTok Shop出店｜初期不良と修理窓口を決める</title>
+<meta name="description" content="到着時と使用中の家電の不具合を、注文画面から確認する手順を解説。返品・返金、購入者向け保証、メーカー修理、交換在庫と費用を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/appliances-warranty-repair/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="家電のTikTok Shop出店｜初期不良と修理窓口を決める">
+<meta property="og:description" content="到着時と使用中の家電の不具合を、注文画面から確認する手順を解説。返品・返金、購入者向け保証、メーカー修理、交換在庫と費用を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/appliances-warranty-repair/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/appliances-warranty-repair.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="家電のTikTok Shop出店｜初期不良と修理窓口を決める">
+<meta name="twitter:description" content="到着時と使用中の家電の不具合を、注文画面から確認する手順を解説。返品・返金、購入者向け保証、メーカー修理、交換在庫と費用を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/appliances-warranty-repair.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "家電のTikTok Shop出店｜初期不良と修理窓口を決める", "description": "到着時と使用中の家電の不具合を、注文画面から確認する手順を解説。返品・返金、購入者向け保証、メーカー修理、交換在庫と費用を整理します。", "inLanguage": "ja", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/appliances-warranty-repair/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/appliances-warranty-repair.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop 禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop 「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/129AC0000000089", "name": "民法 第562条 買主の追完請求権"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?lang=ja-JP&knowledge_id=2735097048762128", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?lang=ja-JP&knowledge_id=2703061874116368", "name": "TikTok Shop 注文フルフィルメントタイムライン"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/what/mailorder/", "name": "消費者庁 特定商取引法ガイド 通信販売"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "家電のTikTok Shop出店｜初期不良と修理窓口を決める", "item": "https://leam.co.jp/column/appliances-warranty-repair/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=appliances-warranty-repair">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 家電のTikTok Shop出店｜初期不良と修理窓口を決める</p><span class="cat">家電</span><h1>家電のTikTok Shop出店｜初期不良と修理窓口を決める</h1><div class="meta"><time class="upd" datetime="2026-12-19">更新日：2026年12月19日</time><time datetime="2026-12-19">公開日：2026年12月19日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>家電を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">家電を出品する前に、買い手から「動かない」と連絡が来たときの担当を決めます。不具合が見つかった時期を問わず、まず注文画面で返品・返金の対象と申請状況を確認します。注文番号、型式、症状を聞き取り、販売店の対応とメーカー保証の手続きも確認します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>異常時に通電や分解を求めない受け付け方</li><li>返品・返金と保証修理の振り分け</li><li>発送期限に間に合う在庫と担当の配置</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">受け付けでは注文番号と型式をそろえる</a></li><li><a href="#s2">発熱や発煙の訴えは使用中止を先に伝える</a></li><li><a href="#s3">家電製品の集計と自社の対応費</a></li><li><a href="#s4">到着時の問題は注文画面で追えるようにする</a></li><li><a href="#s5">購入者都合の返品と製品保証を表示する</a></li><li><a href="#s6">使用中の修理は保証の主体を確かめる</a></li><li><a href="#s7">発送に回せる在庫を先に確保する</a></li><li><a href="#s8">パッキンの欠品も本体交換と分けて記録する</a></li><li><a href="#s9">問い合わせ文面を症状別に用意する</a></li><li><a href="#s10">出品数を増やす前に注文を通しで確認する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>受け付けでは注文番号と型式をそろえる</h2>
+<p>注文番号、製品ラベルの型式と製造番号、いつ不具合が起きたかを確認します。梱包の破損なら外箱と緩衝材、欠品なら箱の中身を安全に撮れる範囲で確認してもらいます。注文と個体を特定できると、色違いや付属部品の誤案内を防げます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="受け付けで確認する資料" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">受け付けで確認する資料</text><path d="M57 168 H228 L254 194 H583 V481 H57Z" fill="#FFFFFF" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="85" y="242" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">注文番号</text><path d="M85 268 L557 268" fill="none" stroke="#90AAA9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 294 H209 L235 321 V397 H84Z" fill="#FFFFFF" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="205" cy="319" r="5" fill="#006A68" stroke="none" stroke-width="3"/><text x="105" y="361" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">型式</text><rect x="280" y="296" width="273" height="107" rx="16" fill="#DFF3EF" stroke="none" stroke-width="3"/><text x="309" y="343" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">いつ起きたか</text><text x="309" y="383" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">安全に撮れる写真</text><text x="320" y="529" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#A7203A">異常時は使用中止を案内</text></svg><figcaption>注文番号・個体・状況を結び付けると担当者間で引き継げる（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th>受け付ける連絡</th><th>先に確かめる資料</th><th>購入者への最初の案内</th><th>担当が見る先</th></tr></thead><tbody><tr><td>箱つぶれ・到着直後の破損</td><td>入手できる範囲の外箱や商品の写真、配達記録</td><td>危険があれば開封や操作を続けず、状態を知らせてください</td><td>注文の返品・返金画面、配送記録</td></tr><tr><td>欠品・異なる型式が届いた</td><td>届いた箱とラベル、ページのセット内容、出荷記録</td><td>実際に届いた物を先に確認します</td><td>注文情報、商品と倉庫の記録</td></tr><tr><td>初回の使用で動かない</td><td>型式、製造番号、操作の経緯、購入履歴</td><td>安全に確認できる範囲を知らせてください</td><td>注文画面、当該型式の説明書</td></tr><tr><td>使用中の故障・消耗</td><td>使用状況、保証条件、預かり先</td><td>注文時の保証内容と受付先を確認します</td><td>該当注文の申請、製造元・修理窓口</td></tr><tr><td>異臭・発煙・異常発熱</td><td>安全に確認できる型式、報告内容、回収情報</td><td>使用を中止してください</td><td>製造元の安全担当と販売側の責任者</td></tr></tbody></table></div><p class="cap">最初の連絡を症状別に整理する受付表</p>
+<p>症状を聞いたら、取引を担当する人が注文と個体を同じ記録に結び付けます。複数の色やセットを持つ販売店では、商品ページの画像だけでは異なる商品が届いたか分かりません。購入者の選んだ項目、出荷時の送り状と倉庫の記録、届いた品番を順に見ます。注文内容の違いが店に起因する場合、在庫の補充より商品の選択欄と出荷棚を確認するほうが再発防止につながります。</p>
+<p>窓口の管理表には、申請の区分と時刻、確認している担当者、対応期限、次に購入者へ知らせる内容を入れます。情報を写真のやり取りから探し続けると再確認が遅れるので、注文ごとの記録に、写真の有無と確認できた事実を書きます。メーカーへ照会を始めた段階で、購入者へ次の連絡をする日時と担当を決めておきます。メーカーに再確認の予定を伝える場合も、購入者との約束と同じ内容になっているかを照らし合わせます。受付の文面で返金を約束する前に、注文画面で該当する理由と申請の状態を確認します。</p>
+<h2 id="s2"><span class="no en">02</span>発熱や発煙の訴えは使用中止を先に伝える</h2>
+<p>異臭、発煙、異常な発熱、コードに傷があるという場合は使用中止を案内し、安全を確保した後に状況を確認します。動作の動画を撮るための再通電や、内部の分解は求めません。販売側は型式と製造番号をもとに、メーカーの安全対応や回収情報を照合します。</p>
+<p>安全に関わる報告は主観を足さず、購入者が使った言葉と、こちらが確認できた情報を残します。「少し臭うなら問題ない」「もう一度電源を入れて音を録ってください」といった応答は事態を悪化させるおそれがあります。電源の扱いを自分で説明しきれない状況では、製品の安全手順やメーカーの窓口へつなぐところまでを受付の台本にします。</p>
+<p>担当者間で引き継ぐときは、利用者に話した使用中止の案内、メーカー側に伝えた情報、次に連絡する人を把握できるようにします。製造番号で対象を探すときに、似た型式の別商品を一律に当てはめません。画像が安全に入手できない状態では、撮影を必須にせず、購入履歴と販売元が保有する出荷の記録を先に調べます。</p>
+<h2 id="s3"><span class="no en">03</span>家電製品の集計と自社の対応費</h2>
+<p>家電製品の売上上位100店の合計は約4.4億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。区分全体はこれより大きい規模です。</p>
+<p>型式ごとに、交換品の確保費、返送・再発送の送料、検品費、修理費を見積もります。販売分と交換分で在庫を取り合わないよう、出荷可能数も倉庫と合わせます。</p>
+<p>家電の見積もりで、初回販売に合わせるべきなのは売上予測より対応能力です。交換用の品が倉庫にあっても、注文を確認する担当がいない休日は判断が遅れます。故障箇所を工場で調べられる機種と、部品を取り替えられない機種では、検品や修理の往復の手間が違います。初回出荷を増やす前に、返品や故障時の費用負担を自社の型式別に見積もります。</p>
+<p>見積もりでは、返送送料、交換品送料、梱包、開梱後の検品、修理の見積もり連絡、再販売できない個体の扱い、保留品を置く場所を別々に出します。例えば、付属品だけ取り寄せるケースでも、担当者が部品番号を特定し、購入者へ説明する時間が掛かります。架空の費用内訳を試算する場合も、販売手数料や想定売上と混ぜず、症状ごとの費用と日々の対応を持つ部署を見積書に記録します。</p>
+<h2 id="s4"><span class="no en">04</span>到着時の問題は注文画面で追えるようにする</h2>
+<p>届いた時点の破損、誤配送、説明と異なる商品、不具合は、TikTok Shopの返品・返金手続きで扱います。受け付け時は問題の種類と取得できる資料を記録し、返金や交換の判断と期限を注文画面で確認します。</p>
+<p>購入者に写真を頼む場合は、どこを写すと処理が進むかを説明します。外箱の損傷が問題なら、梱包を開けた状態で片付ける前の写真が役立つ場合があります。ラベルを写すときは住所や連絡先が不要に映らないよう気を付け、受付を操作画面の外へ移さず、プラットフォームで使える手段と社内の個人情報の扱いに沿ってやり取りします。</p>
+<p>注文の返品・返金と製造元の保証窓口を同時に案内すると、購入者がどちらへ返送すべきか迷います。返送先や回収手段が確定する前に、購入者に箱を送るよう求めません。プラットフォーム上の申請が来たときは、回答期限と判断担当を確認し、メーカーの回答待ちで申請を放置しないようにします。返品処理で求められる資料は、別の部署にあっても参照できるようにします。</p>
+<h2 id="s5"><span class="no en">05</span>購入者都合の返品と製品保証を表示する</h2>
+<p>購入者都合でも、対象の注文にはプラットフォームが定める返品期間と条件があります。販売者の保証期間やメーカーの無償修理の案内をもとに、返品申請を一律に断る運用は避けます。家電の購入者都合の返品は、対象注文かを確認し、ラベル・包装の未開封、商品の未使用、付属品の返送などの条件に沿って案内します。通信販売では返品の可否、期間・条件、返送料の負担を広告に表示し、返品特約がある場合は申込みの最終確認画面にも明瞭に表示します。保証修理の受付先は別に案内します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="返品・返金と修理の入口" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">返品・返金と修理の入口</text><rect x="158" y="117" width="324" height="87" rx="16" fill="#DFF3EF" stroke="none" stroke-width="3"/><text x="320.0" y="170.5" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">購入者からの連絡</text><path d="M319 205 L147 292" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="147.0,292.0 154.3,277.8 162.8,294.5" fill="#006A68"/><path d="M323 205 L493 292" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="493.0,292.0 477.2,294.5 485.8,277.7" fill="#006A68"/><rect x="39" y="306" width="249" height="135" rx="16" fill="#DFF3EF" stroke="none" stroke-width="3"/><text x="163.5" y="363.5" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">到着時の問題</text><text x="163.5" y="403.5" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">注文画面で確認</text><rect x="352" y="306" width="249" height="135" rx="16" fill="#F8E9C9" stroke="none" stroke-width="3"/><text x="476.5" y="363.5" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">使用中の故障</text><text x="476.5" y="403.5" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">保証の主体を確認</text><text x="320" y="511" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#A7203A">異臭・発煙時は再通電を求めない</text></svg><figcaption>到着時も使用中も、まず注文画面で返品・返金の条件を確認し、必要に応じて保証の受付先を確認する（LEAM作成）</figcaption></figure>
+<p><strong>撮影台本の例　届いて動かないときの問い合わせ先を見せる</strong></p>
+<ul><li>冒頭〜5秒の目安。販売する本体と箱を置き、「注文画面で購入した商品を確認します」と伝える。画面は説明用に用意し、個人の注文番号や送り状を公開しない。</li><li>5〜15秒の目安。本体の銘板に寄り、型式が読める位置を見せる。初期不良、欠品、動作中の異常は原因を決めつけず、どこを記録するかを順に説明する。</li><li>15〜25秒の目安。「異臭や異常発熱がある場合は使用を中止してください」と伝え、注文から問い合わせに進む流れを見せる。異常の再現や分解は撮影演出に入れない。</li></ul>
+<div class="tw"><table><thead><tr><th>答える場面</th><th>言ってよい言い方の例</th><th>避ける言い方の例</th></tr></thead><tbody><tr><td>到着時の不具合</td><td>「注文の申請内容を確認し、適用される手続きで対応します」</td><td>「開封したので一切返品できません」</td></tr><tr><td>異臭や発熱</td><td>「使用を中止して、注文情報と型式を知らせてください」</td><td>「動作中の動画を撮るために、もう一度電源を入れてください」</td></tr><tr><td>保証の照会</td><td>「保証の主体と確認に必要な資料を調べます」</td><td>「どの型式も無条件で新品に交換します」</td></tr></tbody></table></div><p class="cap">短い案内動画と受付の言葉を合わせる</p>
+<h2 id="s6"><span class="no en">06</span>使用中の修理は保証の主体を確かめる</h2>
+<p>不具合が見つかった時期を問わず、まず注文画面で返品・返金の対象と申請状況を確認します。通常の返品期間を過ぎた破損・欠陥・説明との相違は、対象注文であればTikTok Shopの購入者向け保証で相談できる場合があります。商品が種類・品質・数量の点で契約内容に適合しないとき、買主は売主に修理や代替品の引渡しなどを請求できます。販売店としての対応と、メーカー保証の受付先を分けて確認します。有償になる場合はどの時点で見積もりを伝えるか、集荷の手配や送料を誰が負担するかも事前に確認します。</p>
+<p>メーカー保証の説明を作るときは、返品・返金の適用条件、販売店独自の保証、メーカーの保証を、問い合わせ担当が画面で見分けられるようにします。保証書の有無だけでは、購入履歴をどう示すか、有償になる場合に誰が連絡するか分かりません。窓口の受付日、預かり時の付属品、修理後の返送といった実務事項を共有します。</p>
+<p>本体を送るよう案内する場合は、元箱があるときとないときの梱包を確認し、修理に必要な部品だけを特定します。不足した付属品の届け直しと、保証対象か調べるための預かりでは、必要な箱と送料の負担が違います。購入者に思い込みで送料を負担させず、注文の条件とメーカーの案内を照らし合わせます。故障が解消しなかった場合に受付を再開できる担当も決めます。</p>
+<p>修理先が営業所によって異なる機種では、購入者の住む地域に対応する窓口と、販売店が送るべき宛先を分けます。メーカーからの通知を転送する前に、購入者の返信が必要か、販売店が次に手配する作業があるかを一言で説明します。処置の内容が分からない時点で、何日で戻るかや交換の可否を約束しません。箱を確保できない人への集荷方法、購入記録の提示方法、代替品の貸し出しの有無も、自社の保証条件とメーカーの仕組みを合わせて確かめます。</p>
+<h2 id="s7"><span class="no en">07</span>発送に回せる在庫を先に確保する</h2>
+<p>撮影用に開封した個体、検品保留品、交換用に確保した個体を、通常の販売在庫から切り離します。受注後に調達先を探し始めると締切に間に合わないおそれがあります。配送業者への引き渡しまでを現行の発送期限から逆算し、休日の出荷担当を決めます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="出せる在庫を区別する" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">出せる在庫を区別する</text><rect x="44" y="147" width="552" height="322" rx="18" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><path d="M44 311 L596 311" fill="none" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M321 150 L321 466" fill="none" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="231" r="21" fill="#DFF3EF" stroke="#006A68" stroke-width="3"/><path d="M76 231 l7 8 13 -16" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="120" y="240" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">販売分</text><text x="461" y="244" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">交換用</text><text x="181" y="394" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">撮影で開封</text><text x="464" y="394" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#A7203A">検品保留</text><text x="320" y="522" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#16292D">引き渡し期限から担当を決める</text></svg><figcaption>販売できる在庫を確保し、交換用や検品保留の個体を販売枠から分ける（LEAM作成）</figcaption></figure>
+<p>発送時は、販売可能な台数と倉庫が期限内に引き渡せる件数を別々に管理します。セールや配信で注文が集中しても、倉庫にあることだけで出荷完了が保証されるわけではありません。出荷の締切は当該注文のセラーセンターと日本向けの最新案内で確認し、休業日と集荷枠を見て販売在庫を調整します。ラベルを出した段階と、配送業者が荷物を受け取った段階も記録で区別します。</p>
+<p>交換で保留している機種に新規注文が付いたときは、棚の品番表示だけで発送しないよう、在庫表の区分を照合します。返品品や撮影に使った個体は、状態と付属品を確認するまで販売在庫から外します。使用済み品を新品として出品せず、中古品を扱う場合は、対象カテゴリーと出品資格を日本向けセラーセンターで確認します。不良品や破損品は出品せず、安全上の懸念があれば写真と個体情報を残してメーカー窓口へつなぎます。</p>
+<p>梱包試験では、実際の箱を開けて購入者が本体に到達する順番と、付属品が何の袋に入っているかを撮影します。開封後の連絡で不足品が申し出られた場合に、見つけにくい位置の部品の確認を案内できる資料になります。小さな部品を緩衝材の隙間に入れる場合は、部品袋に名前を付けることも検討します。ラベルを貼った箱を待機棚に置いた後、集荷を逃したときに注文状況へ反映する人も決めます。書類がそろった時点を発送済みとして扱わず、業者への引き渡しと追跡情報が確認できるところまで担当者が見ます。</p>
+<h2 id="s8"><span class="no en">08</span>パッキンの欠品も本体交換と分けて記録する</h2>
+<p>不足分だけ手配できるか確認するときは、メーカー用の部品名称と、購入者が見られる説明書の名称を結び付けます。部品の発送を提案する場合も、申請への対応を注文画面で続け、購入者の合意や連絡内容を記録します。</p>
+<p>付属品を再送する前に、本体との対応や交換の範囲を製品担当と確認します。例えばパッキンに見える部品でも、型式により材質や寸法、取付箇所が異なる場合があります。部品を届けた後に買い手が取り付けられるかは説明書に従い、使用者が分解して取り替える前提にしません。注文画面の申請が開いている場合は、記録の更新を担当する人を決めます。</p>
+<p>交換・返金の理由は、未着、開梱時の破損、欠品、誤配送、初回不具合、後日の故障などに分けて残します。すべてを「返品」とだけ入れると、緩衝材を変えるべきなのか、型式の棚を離すべきなのか分かりません。仕分けで判断がつかなかった事象は、備考に分かっている状況を書いて、原因が確認できてから分類を変えます。</p>
+<h2 id="s9"><span class="no en">09</span>問い合わせ文面を症状別に用意する</h2>
+<p>「電源が入らない」「異臭がする」「届いた箱がつぶれている」では、聞くべきことが変わります。説明書に沿った安全な確認を案内できるケースと、使用中止や交換の案内から入るケースの文面を用意します。</p>
+<p><strong>出品を始める前の確認</strong></p>
+<ul><li>注文情報と現物の型式を、商品ページ担当と倉庫担当が同じ画面で照合できる。保証の説明と返品手続きの説明が別々に読める。</li><li>異臭や発煙の連絡から始まる場合の台本を、営業時間外でも見つけられる。購入者に再通電や分解を求めない。</li><li>返品・返金の申請通知と期限を確認する担当が決まっている。窓口の休業日でも、返信の必要な案件を取りこぼさない経路がある。</li><li>交換在庫を別に確保し、返品保留品が誤って注文品の棚に戻らない。集荷と再出荷に使える箱と緩衝材が確保できている。</li></ul>
+<p>販売前の通し確認では、店の担当が買い手役になり、説明書を読んでも解決できない症状を想定して注文窓口へ伝える練習をします。写真を安全に撮れない相談、型式が分かっているが付属品の袋を捨てた相談、到着直後に申請が届いたが倉庫が休みのケースを試します。解決までの時間を減らす材料になるのは、担当者が別の人に引き継いだ後も、誰が判断するかと次に伝えることを見失わない記録です。</p>
+<h2 id="s10"><span class="no en">10</span>出品数を増やす前に注文を通しで確認する</h2>
+<p>実物の梱包、出荷担当への引き継ぎ、到着後の申請確認、修理窓口への連絡を順に確かめます。担当が休みでも注文画面の通知に気付けることと、交換品を誤って売りに出さないことを確認します。</p>
+<p>よくある失敗は、メーカー窓口の連絡先を案内した段階で、販売店側が受け付けを完了にすることです。その間に注文画面の申請へ回答しないと、購入者には対応が止まったように見えます。メーカーの見立てが必要な場合でも、販売店が把握している申請と、購入者へ案内した内容を注文単位で記録します。</p>
+<p>別の失敗は、外箱の状態だけで中身は動くとみなして返品申請を閉じることです。外箱と内部、ラベル、実際の症状で確認できることを区別します。判断がつかない案件を急いで次へ送る前に、担当を付け、購入者の申請期限と店の返答期限を確認します。動画に載せる問い合わせの画面も、手順が変わったら置き換えます。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>電源が入らないと連絡が来たら？</summary><div class="a">注文と型式、状況を確認します。危険の兆候があれば使用中止を先に伝え、再通電や分解は求めません。</div></details><details><summary>箱が破れたとき何を頼みますか？</summary><div class="a">安全に撮影できる範囲で外箱、緩衝材、商品が届いた状態の写真を確認します。</div></details><details><summary>到着時から不具合なら修理を案内しますか？</summary><div class="a">不具合が見つかった時期を問わず、まず注文画面で返品・返金の対象と申請状況を確認します。対象注文は、通常の申請期間を過ぎても購入者向け保証で相談できる場合があります。販売店の対応とメーカー保証も確認します。</div></details><details><summary>保証書には何を示しますか？</summary><div class="a">保証の主体、対象となる範囲、相談先を確認し、注文情報をどう提示するかも案内します。</div></details><details><summary>購入者都合なら店の規定だけで決められますか？</summary><div class="a">対象注文かを確認し、家電に適用される未開封・未使用、付属品の返送などの条件に沿って案内します。返品特約は広告と申込みの最終確認画面で確認できるようにします。</div></details><details><summary>交換用の在庫をどう扱いますか？</summary><div class="a">通常の販売在庫と分け、型式と色を記録します。返品品と撮影に使った個体は状態を確認し、使用済み品を新品扱いせず、中古品は対象カテゴリーと出品資格を確認します。不良品や破損品は出品しません。</div></details><details><summary>メーカーへ直接送るよう案内する前に確認することは？</summary><div class="a">該当注文の申請状況、適用される返品や保証、返送先と送料の扱いを確認します。販売店が回答する事項とメーカーが判断する事項も記録します。</div></details><details><summary>保証の説明動画に実際の注文画面を出してもよいですか？</summary><div class="a">画面の案内用に注文情報を含まない素材を用意します。実際の操作を伝える場合も購入者の氏名、住所、注文番号、配送ラベルが出ない状態で撮ります。</div></details></div>
+<div class="ctabox"><div class="ct">返品・交換と修理窓口の段取りを相談する</div><p>受付時の質問、返金・交換の担当、メーカー窓口への引き継ぎを整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=appliances-warranty-repair">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 禁止商品と対象外商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 「不要になった」商品の返品</a></li><li><a href="https://laws.e-gov.go.jp/law/129AC0000000089" rel="noopener noreferrer" target="_blank">民法 第562条 買主の追完請求権</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?lang=ja-JP&amp;knowledge_id=2735097048762128" rel="noopener noreferrer" target="_blank">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?lang=ja-JP&amp;knowledge_id=2703061874116368" rel="noopener noreferrer" target="_blank">TikTok Shop 注文フルフィルメントタイムライン</a></li><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/" rel="noopener noreferrer" target="_blank">消費者庁 特定商取引法ガイド 通信販売</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図は、販売前に現物で確認するためにLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/beauty-gadgets/">美容家電のTikTok Shop｜比較・実演・保証の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">受け付けでは注文番号と型式をそろえる</a></li><li><a href="#s2">発熱や発煙の訴えは使用中止を先に伝える</a></li><li><a href="#s3">家電製品の集計と自社の対応費</a></li><li><a href="#s4">到着時の問題は注文画面で追えるようにする</a></li><li><a href="#s5">購入者都合の返品と製品保証を表示する</a></li><li><a href="#s6">使用中の修理は保証の主体を確かめる</a></li><li><a href="#s7">発送に回せる在庫を先に確保する</a></li><li><a href="#s8">パッキンの欠品も本体交換と分けて記録する</a></li><li><a href="#s9">問い合わせ文面を症状別に用意する</a></li><li><a href="#s10">出品数を増やす前に注文を通しで確認する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>家電の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=appliances-warranty-repair">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "電源が入らないと連絡が来たら？", "acceptedAnswer": {"@type": "Answer", "text": "注文と型式、状況を確認します。危険の兆候があれば使用中止を先に伝え、再通電や分解は求めません。"}}, {"@type": "Question", "name": "箱が破れたとき何を頼みますか？", "acceptedAnswer": {"@type": "Answer", "text": "安全に撮影できる範囲で外箱、緩衝材、商品が届いた状態の写真を確認します。"}}, {"@type": "Question", "name": "到着時から不具合なら修理を案内しますか？", "acceptedAnswer": {"@type": "Answer", "text": "不具合が見つかった時期を問わず、まず注文画面で返品・返金の対象と申請状況を確認します。対象注文は、通常の申請期間を過ぎても購入者向け保証で相談できる場合があります。販売店の対応とメーカー保証も確認します。"}}, {"@type": "Question", "name": "保証書には何を示しますか？", "acceptedAnswer": {"@type": "Answer", "text": "保証の主体、対象となる範囲、相談先を確認し、注文情報をどう提示するかも案内します。"}}, {"@type": "Question", "name": "購入者都合なら店の規定だけで決められますか？", "acceptedAnswer": {"@type": "Answer", "text": "対象注文かを確認し、家電に適用される未開封・未使用、付属品の返送などの条件に沿って案内します。返品特約は広告と申込みの最終確認画面で確認できるようにします。"}}, {"@type": "Question", "name": "交換用の在庫をどう扱いますか？", "acceptedAnswer": {"@type": "Answer", "text": "通常の販売在庫と分け、型式と色を記録します。返品品と撮影に使った個体は状態を確認し、使用済み品を新品扱いせず、中古品は対象カテゴリーと出品資格を確認します。不良品や破損品は出品しません。"}}, {"@type": "Question", "name": "メーカーへ直接送るよう案内する前に確認することは？", "acceptedAnswer": {"@type": "Answer", "text": "該当注文の申請状況、適用される返品や保証、返送先と送料の扱いを確認します。販売店が回答する事項とメーカーが判断する事項も記録します。"}}, {"@type": "Question", "name": "保証の説明動画に実際の注文画面を出してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "画面の案内用に注文情報を含まない素材を用意します。実際の操作を伝える場合も購入者の氏名、住所、注文番号、配送ラベルが出ない状態で撮ります。"}}]}</script>
+</body>
+</html>

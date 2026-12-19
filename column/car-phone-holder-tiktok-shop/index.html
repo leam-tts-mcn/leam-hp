@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>車載ホルダーはTikTok Shopで売れる？適合と取り付けの実演</title>
+<meta name="description" content="車載ホルダーの吹き出し口や吸着面、端末ケースとの適合を駐車して実演。取付位置の基準、同梱品と出品前の確認を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/car-phone-holder-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="車載ホルダーはTikTok Shopで売れる？適合と取り付けの実演">
+<meta property="og:description" content="車載ホルダーの吹き出し口や吸着面、端末ケースとの適合を駐車して実演。取付位置の基準、同梱品と出品前の確認を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/car-phone-holder-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/car-phone-holder-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="車載ホルダーはTikTok Shopで売れる？適合と取り付けの実演">
+<meta name="twitter:description" content="車載ホルダーの吹き出し口や吸着面、端末ケースとの適合を駐車して実演。取付位置の基準、同梱品と出品前の確認を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/car-phone-holder-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "車載ホルダーはTikTok Shopで売れる？適合と取り付けの実演", "description": "車載ホルダーの吹き出し口や吸着面、端末ケースとの適合を駐車して実演。取付位置の基準、同梱品と出品前の確認を解説します。", "inLanguage": "ja", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/car-phone-holder-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/car-phone-holder-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/336AC0000000234", "name": "電気用品安全法 販売の制限"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://wwwtb.mlit.go.jp/chubu/seibi/image/kensyusiryo.pdf#page=36", "name": "国土交通省 中部運輸局 自動車検査員研修資料"}, {"@type": "WebPage", "url": "https://www.npa.go.jp/bureau/traffic/keitai/info.html", "name": "警察庁 運転中の携帯電話等使用について"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?lang=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "車載ホルダーはTikTok Shopで売れる？適合と取り付けの実演", "item": "https://leam.co.jp/column/car-phone-holder-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=car-phone-holder-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 車載ホルダーはTikTok Shopで売れる？適合と取り付けの実演</p><span class="cat">車</span><h1>車載ホルダーはTikTok Shopで売れる？適合と取り付けの実演</h1><div class="meta"><time class="upd" datetime="2026-12-19">更新日：2026年12月19日</time><time datetime="2026-12-19">公開日：2026年12月19日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>車載スマホホルダーを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">車載ホルダーの動画は、端末が付く瞬間の前に、車側の取付面と端末側の条件を見せます。吹き出し口の形、ケースを付けたときの厚み、運転席から見た位置が分かると、取り付けられるかを購入前に判断しやすくなります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>吹き出し口・吸盤・端末側で見る適合箇所</li><li>停車中に取り付けを撮る画角</li><li>取付具・金属プレート・充電部品の見分け方</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">取付面を寄りで撮ってから固定具を映す</a></li><li><a href="#s2">ケースと端末のどこを保持するかを見る</a></li><li><a href="#s3">車・バイク区分の集計を位置づける</a></li><li><a href="#s4">撮影は安全な場所に駐車して行う</a></li><li><a href="#s5">運転席からの見え方と周囲を照合する</a></li><li><a href="#s6">固定の強さには試した条件を添える</a></li><li><a href="#s7">箱を開けて注文内容を映す</a></li><li><a href="#s8">適合を尋ねられたときの写真を決めておく</a></li><li><a href="#s9">バリエーションを固定方法で見分ける</a></li><li><a href="#s10">返品理由を確認して適合の画像を直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>取付面を寄りで撮ってから固定具を映す</h2>
+<p>吹き出し口型は羽根の向きと奥行き、クリップの掛かり方を写します。吸盤型は吸着面の形状と材質を先に確認し、車両と製品の取扱説明書および道路運送車両の保安基準に適合する位置を選びます。似た形状でも可動部や曲面で固定が変わるので、広い適合を断定せず試した取付条件を示します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="吹き出し口とクリップを見る" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">吹き出し口とクリップを見る</text><rect x="63" y="153" width="356" height="247" rx="28" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><path d="M107 212H388 M107 273H388 M107 334H388" fill="none" stroke="#90AAA9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M382 273 H448 Q472 273 472 297 V325 H535 V384 H447 V321 H381Z" fill="#DFF3EF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="70" y="453" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">羽根の向き・奥行き</text><path d="M240 431 L237 352" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="237.0,352.0 246.9,364.6 228.1,365.3" fill="#006A68"/><text x="488" y="454" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">掛かる箇所</text><path d="M506 426 L455 376" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="455.0,376.0 470.8,378.3 457.7,391.8" fill="#006A68"/></svg><figcaption>羽根の向きや奥行きと、クリップが掛かる場所を照合する（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th>固定方式</th><th>実車で見るところ</th><th>端末側で見るところ</th><th>撮影・商品説明に入れる条件</th></tr></thead><tbody><tr><td>吹き出し口のクリップ</td><td>羽根の向き、奥行き、周囲のつまみ</td><td>保持部とケースの厚み、端末の重さ</td><td>試した吹き出し口の形、掛かる位置、使えない形状</td></tr><tr><td>吸着面に固定</td><td>表面の状況、曲面や凹凸、設置時の視界、保安基準に適合する取付位置</td><td>端末を付けたときの傾きと外す向き</td><td>指定の材質、補助プレートの同梱有無</td></tr><tr><td>磁力で端末を保持</td><td>台座の取付方法、運転席からの位置</td><td>対応ケースや金属プレート、充電の条件</td><td>試した端末とケース、プレート・電源の有無</td></tr><tr><td>異なる取付具が付くセット</td><td>各取付具に適した設置面</td><td>保持方法が共通か</td><td>箱ごとの同梱品、選択肢と仕様</td></tr></tbody></table></div><p class="cap">車側・端末側・同梱品を分けて購入前の適合を判断する</p>
+<p>吹き出し口を接写する際は、固定具の爪が入る箇所と、空調の向きを変える部品を別に見せます。外から同じ見た目でも羽根の裏側の奥行きで掛かり方が変わることがあります。奥まで入らず固定できない場合は、押し込む姿だけを隠して成功した状態を撮らず、別の位置や取付方式を検討する条件として記録します。</p>
+<p>吸着面は、汚れや凹凸が見えにくい車内で確認するため、光を斜めに当てて表面を撮ります。補助プレートを使う製品なら、どこに取り付けた物か、そのまま剥がせるかの案内は資料に照らします。商品ごとに指定の手順が違うので、準備方法を別方式の取扱いから流用しません。加工を伴う設置を誰にでも勧めないよう、車と製品双方の指示を確認します。</p>
+<p>空調の羽根へクリップを取り付けるとき、羽根が奥へ押される状態や、風向きを操作するつまみが動かなくなる状態も写します。手前から見て固定できていても、奥側で無理な力が掛かっている場合があります。取り付け前の遊びと装着後の違いを確認し、回転や取り外しの操作を力任せに見せないようにします。複数の固定具を比較する場合は、同じ車と端末で試した条件を控え、どの固定具がどの形の取付面に対応するかを説明書で確認します。</p>
+<h2 id="s2"><span class="no en">02</span>ケースと端末のどこを保持するかを見る</h2>
+<p>アームが厚いケースに掛かるか、側面ボタンを押さえ込まないか、充電端子が隠れないか確認します。磁石式では対応するケースや金属プレートの条件を明記し、充電機能がある場合は給電に必要な部品も示します。</p>
+<p>端末を縦と横に動かせる場合は、実際に支持できる向きと、回したときにボタンやケーブルが当たる位置を確認します。取付直後の位置だけを撮ると、充電ケーブルを接続したときの張りや、厚いケースでボタンが押される状態を見落としがちです。普段の使い方を想定し、ケースを外した状態と付けた状態で差がある場合は、その違いを画面に出します。</p>
+<p>手帳型ケースや背面にスタンドが付いた端末は、平らなケースと当たり方が変わります。磁石式で背面プレートが必要な機種は、プレートの位置、ケースとの組み合わせ、充電機能と干渉しないかを製品の資料で確認します。磁力で固定できた事実を、機器の充電にも対応するという説明に広げないようにします。どの機種でも使えるという宣伝を避け、試した組み合わせを示します。</p>
+<h2 id="s3"><span class="no en">03</span>車・バイク区分の集計を位置づける</h2>
+<p>車・バイク区分全体の売上は約10億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p>
+<p>車載ホルダーを選ぶ場面では、カテゴリの売上額より、取付面の条件を画像で照合できることと、返品時の案内に使える情報がそろっていることが重要です。</p>
+<p>家で使う卓上のホルダーと比べる場合、車載向けの商品は、取付面と運転者の周囲の空間に応じて選ぶ必要があります。車・バイク区分全体の売上には別の用品も含まれるため、発注数は、用意できる取付方法と、適合や同梱品に関する質問を誰が受けられるかから考えます。設置条件を確認できるメーカー資料が手元にない商品は、型式や外観だけを頼りに仕入れを増やしません。</p>
+<p>展示用の車で撮影し、同一仕様の市販車や別の年式にそのまま使えると書いてしまうと、購入者は自分の車も同じだと思いがちです。取付面の形状と、適合の判断に必要な寸法を示します。製品に適合表がある場合は、どの条件まで対象になるかを担当者が読める資料にし、案内できない範囲を問い合わせ担当に伝えます。</p>
+<h2 id="s4"><span class="no en">04</span>撮影は安全な場所に駐車して行う</h2>
+<p>固定具を付けるところから端末を外すところまで駐車状態で撮ります。走行中に画面を注視したり操作したりする使い方は実演しません。警察庁の案内を踏まえ、操作方法を見せる画も停止した車内で撮ります。</p>
+<p><strong>撮影台本の例　停車中にクリップ型を取り付ける</strong></p>
+<ul><li>冒頭〜4秒の目安。安全な場所に車を止め、使う取付具と端末ケースを並べる。説明するホルダーが商品ページで選べる仕様か確かめる。</li><li>4〜14秒の目安。吹き出し口に寄り、羽根と爪が掛かるところを映す。端末を持ち上げる前に、固定具だけの状態も残す。</li><li>14〜26秒の目安。端末を付けて着座位置から引きで撮り、取付位置と周囲の操作部を確認する。販売する箱の部品を示し、着脱も停車したまま撮る。</li></ul>
+<p>撮影担当がカメラを持って後席に座る場合も、車を動かしながら手元を撮る構成は避けます。固定の強さを見せたいからといって、公道で急な操作や強い段差を使った演出をしません。駐車した状態で確認できる爪の掛かりや端末の固定を説明し、揺れ方については撮影条件を添えます。走行時の性能をうたう場合は、製造元が示す根拠と条件を確認します。</p>
+<h2 id="s5"><span class="no en">05</span>運転席からの見え方と周囲を照合する</h2>
+<p>着座位置から車外がどれだけ見えるか、スイッチやシフト操作、吹き出しの調節に物が当たらないかを確かめます。エアバッグの展開を妨げる位置を避け、車両と製品の取扱説明書に加え、道路運送車両の保安基準に照らして取付位置を決めます。前面ガラスや運転席・助手席側の窓ガラスに取り付ける撮影案は、窓ガラスの装着・貼付に関する規定を先に確認します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="運転席からの位置を確認する" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">運転席からの位置を確認する</text><path d="M80 309 Q105 141 320 130 Q535 141 559 309Z" fill="#FFFFFF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 310H574 L596 445H45Z" fill="#DFF3EF" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="227" cy="380" r="59" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><circle cx="227" cy="380" r="15" fill="#006A68" stroke="none" stroke-width="3"/><rect x="409" y="250" width="56" height="92" rx="14" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><path d="M428.04 264 L445.96 264" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M437 339 L437 379" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M229 308 L230 199" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="230.0,199.0 239.3,212.0 220.5,211.9" fill="#006A68"/><text x="223" y="185" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">視界</text><text x="430" y="119" text-anchor="start" font-family="sans-serif" font-size="27" font-weight="500" fill="#16292D">ホルダー</text><path d="M491 131 L448 245" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="448.0,245.0 443.8,229.6 461.4,236.2" fill="#006A68"/><text x="320" y="513" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">着座した位置から見比べる</text></svg><figcaption>駐車した状態で、視界や操作の妨げになる位置を確かめる（LEAM作成）</figcaption></figure>
+<p>運転席から撮る画角は、カメラをハンドル中央の高い位置に置くと実際の目線とずれます。普段の着座位置を起点に、メーター、車外の見える範囲、スイッチなどの位置を写し、視界を遮らない範囲で取り付けたか確認します。この撮影で全車に対する設置の安全性を保証できるわけではないため、買い手の車両の取扱説明・製品の条件と照らすことをページでも案内します。</p>
+<p><strong>販売前に確認する一覧</strong></p>
+<ul><li>安全な場所で停車し、実物の固定具を使って爪や吸着面を確認した。画面を注視する使い方を促す演出を入れていない。</li><li>着座時の視界、エアバッグや操作部への干渉を確認し、取付位置は車両と製品の説明書および保安基準と照らした。</li><li>端末とケース、保持する箇所、充電端子の位置を照合し、販売する付属品の有無を注文画面で確認した。</li><li>適合を聞かれたときに確認する写真を決め、試していない取付面に使えると断定しない回答を共有した。</li></ul>
+<p>右ハンドルと左ハンドル、車内パネルのレイアウト、助手席へ置く荷物でも、ホルダー周囲の状態が異なります。撮影では位置を案内する場合に、写真で使った車の状態の範囲を説明します。充電ケーブルが必要な機種は、接続した状態で操作部や通気口の近くを通らないかも確認します。着脱の画を撮るときは、解除ボタンが指の届く場所にあるのか、端末を外す方向に余裕があるのかを、停止中の車内で見せます。運転中の着脱を勧めるようなナレーションや速度を競う演出は避けます。</p>
+<h2 id="s6"><span class="no en">06</span>固定の強さには試した条件を添える</h2>
+<p>手で揺らした映像は、その端末と取付面で行った確認として見せます。路面を問わず落ちないと約束すると、動画の確認範囲を超えます。端末を着脱したときにクリップまで外れないかも、説明書に沿った操作で確認します。</p>
+<div class="tw"><table><thead><tr><th>動画で伝えること</th><th>言ってよい表現の例</th><th>避ける表現の例</th></tr></thead><tbody><tr><td>クリップ</td><td>「この形状の羽根に掛けた状態です」</td><td>「すべての吹き出し口に付きます」</td></tr><tr><td>固定の実演</td><td>「停止中に、この端末を付け外ししました」</td><td>「どの道でも外れません」</td></tr><tr><td>磁石と充電</td><td>「この型式で確認した固定方法です」</td><td>「磁石で付くのでどの端末も充電できます」</td></tr><tr><td>使用位置</td><td>「車両と製品の取扱説明書および保安基準に沿って取付位置を選んでください」</td><td>「どこに付けても運転の邪魔になりません」</td></tr></tbody></table></div><p class="cap">実演で確認した範囲と案内を合わせる</p>
+<p>画面に何度も「しっかり固定」と出す場合も、押す向きや端末の重さ、検証した取付面が見えなければ根拠を確認できません。自社で行った確認の記録には、いつ使用したか、取付具の状態、撮影時の条件、途中で位置を直したかを入れます。貼り直した場合は、貼り直し直後の結果なのか、製品の指定時間を置いた後の結果なのかが分かるようにします。</p>
+<h2 id="s7"><span class="no en">07</span>箱を開けて注文内容を映す</h2>
+<p>本体、取付具、プレート、ケーブルを箱から出し、同梱の有無を実物で照合します。撮影に使った付属品が別売の場合は、その場面の字幕と商品ページの説明をそろえます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="箱から出した内容を照合する" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">箱から出した内容を照合する</text><path d="M66 221 L125 166 H499 L565 221 L522 468 H106Z" fill="#FFFFFF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 221 L564 221" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="110" y="251" width="135" height="126" rx="16" fill="#DFF3EF" stroke="none" stroke-width="3"/><rect x="258" y="251" width="121" height="126" rx="16" fill="#F8E9C9" stroke="none" stroke-width="3"/><rect x="392" y="251" width="128" height="126" rx="16" fill="#DFF3EF" stroke="none" stroke-width="3"/><rect x="144" y="263" width="63" height="97" rx="14" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><path d="M165.42000000000002 277 L185.58 277" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M275 309h58v-23h27v47h-85Z" fill="#FFFFFF" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M451 275 L437 307 H454 L446 337 L478 299 H459 L468 275Z" fill="#F8E9C9" stroke="#006A68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="179" y="429" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">本体</text><text x="318" y="429" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">取付具</text><text x="457" y="429" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">充電部品</text><text x="320" y="530" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">別売の物は映像でも明記</text></svg><figcaption>本体・取付具・充電用の部品を並べ、販売する組み合わせを確認する（LEAM作成）</figcaption></figure>
+<p>物流の担当者には、ホルダー本体と付属品を照合する写真を渡します。固定具のねじやプレートのような小さい部品が個別の袋に入っていれば、開けた人が見落としやすい場所を同梱説明に示します。別売品に同じようなパッケージがあると、倉庫でも選択を取り違えるので、商品ページの呼び方と出荷棚の名称を合わせます。</p>
+<p>出品前に、商品の仕様と出品カテゴリーを照合します。TikTok Shopで制限対象の「自動車・オートバイ商品」に該当する場合は、法人セラーの要件を満たし、必要な事前承認を受けます。充電機能付きの本体と同梱する電源部品は、電気用品安全法の対象かをそれぞれ確認し、対象品の法定表示を確かめます。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。撮影で配線のために用意した道具が付属品に見えないようにし、商品説明で購入者自身が揃えるべき物を明記します。説明動画の公開後に同梱物が替わった場合は、前の動画が新しい箱の説明として残っていないかを確認します。</p>
+<p>本体と取付具が別々の袋で包装され、どちらかが似た別のセットにも入る場合は、カメラの前で注文欄の商品に合わせてセットを組み、倉庫で追加する物とメーカーの梱包品を間違えないようにします。種類の違う付属品をまとめて写しても、注文した箱に全部入ると思われることがあります。選択欄で固定方式を変えたときに内容の画像も変わるかを、購入者が見る順番で確認します。</p>
+<h2 id="s8"><span class="no en">08</span>適合を尋ねられたときの写真を決めておく</h2>
+<p>問い合わせでは、車内の取付候補の形、端末をケースに入れた状態、保持する箇所の状態が分かる写真を案内します。確かめていない組み合わせは、適合表に載っているように回答せず、確認できた条件を伝えます。</p>
+<p>適合の問い合わせを受けたら、取付候補の箇所とケースを付けた端末が分かる写真を依頼します。車内を撮れない人には、説明書にある形状の確認箇所や、製品のサイズを採寸した方向を案内します。画像を使う場合も、不要な個人情報が写らない箇所だけで判断できるようにします。</p>
+<p>よくある失敗は、取付面は合っていても、端末のケースを外さないと保持できないことです。ケースを外した状態だけの実演を使っている場合は、購入者が厚みの条件を選べる写真を商品ページに足します。聞かれるたびに「おそらく付く」と答えるより、何を確認するまで回答を保留するかを窓口に決めておきます。</p>
+<p>適合表を作る際には、試した箇所と試していない箇所を、車種の推測ではなく、羽根の向きや奥行き、端末ケースの厚み、設置面の材質などの条件で表に入れます。問い合わせが具体的でも情報が不足している場合は、一度に多くの写真を求めるより、設置を判断するのに欠けている箇所を案内します。返品を受け付けることになった際にも、何を聞いてどこまで確認していたかが分かるように、回答の根拠にした写真や資料を保管します。</p>
+<h2 id="s9"><span class="no en">09</span>バリエーションを固定方法で見分ける</h2>
+<p>同じシリーズでも、固定具の付け替えができる場合と、モデルごとに仕様が異なる場合があります。商品画像と実演には、リンク先で実際に選べる仕様の取付具を使います。固定方法によって届く部品が変わる場合は、選択肢ごとに取付方式と実物の写真、同梱品を示します。撮影用の別売品が映る場合は、その場面で別売と明記します。</p>
+<p>費用はホルダー本体と付属品、梱包材、送料、同梱漏れの再送、注文内容と合わなかった場合の返品や検品を分けて見積もります。実演では、協力車両と駐車場所、書類の確認、使う端末とケース、取付面を傷めないための準備、撮影後の原状確認が必要です。当初の見積もりには、固定具の種類ごとに実車を変えて撮り直す場合の負担も入れます。</p>
+<p>販売ページの選択欄に合わせて写真を準備できない場合、出品を増やすほど適合の条件が不明瞭になります。固定方法や同梱品の違いを、購入前に見比べられる商品に絞ります。購入者が別売の取付具を組み合わせなければ自分の車に合わないときは、その条件を先に示し、後から追加購入を前提にしたページにしません。</p>
+<h2 id="s10"><span class="no en">10</span>返品理由を確認して適合の画像を直す</h2>
+<p>「羽根に掛からない」「端末の重さで角度が変わる」など、要因ごとにどの説明を見て選んだかを確かめます。取り付けの条件が不足していた場合は、商品画像に該当箇所の拡大を足します。</p>
+<p>返品理由が「付かなかった」でしか記録されていないと、商品説明のどこを直すか分かりません。吹き出し口の羽根に掛からなかった、端末ケースが分厚かった、運転席の周囲に当たったなど、どの箇所で起きたかを質問し、画像と合わせて分類します。固定部が壊れた場合や走行中の危険が申し出られた場合は適合違いと混ぜず、使用を中止するよう案内し、仕入れ先に確認します。</p>
+<p>修正した動画は、吹き出し口の形を映すカットから商品リンクを開いて、選んでいる取付方式が合うか確認します。リストの中で前の商品の写真が残る場合は、動画の字幕を変えるだけでは解決しません。対応できる取り付け方を画像と選択欄まで反映し、関連する問い合わせの内容が変わったかを見ます。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>吹き出し口で最初に何を見ますか？</summary><div class="a">羽根の向き、奥行き、つまみや周囲の形を見ます。固定具を掛ける部分を寄りで写します。</div></details><details><summary>ケースを付けたまま使えるかどう伝えますか？</summary><div class="a">実際に試した状態を映し、ボタンや端子が塞がれないかも記載します。</div></details><details><summary>走行中の映像を入れるべきですか？</summary><div class="a">操作は安全な場所に駐車して撮ります。着座位置での見え方と、固定状態を確認できます。</div></details><details><summary>金属プレートは同梱されますか？</summary><div class="a">販売する型式の箱を開けて確認し、必要な部品か、追加で買うものかを商品ページに書きます。</div></details><details><summary>磁石式なら充電できますか？</summary><div class="a">固定方式と充電機能は仕様で別々に確認します。充電機能付きの本体や付属電源はそれぞれ電気用品安全法の対象かを確認し、対象品の法定表示と、出品時に求められる資料を確かめます。</div></details><details><summary>取り付けられるか質問が来たら？</summary><div class="a">車内の取付候補と端末の状態を確認し、製品説明書や自社で照合できる適合条件を案内します。</div></details><details><summary>ホルダーの位置を動画で安全だと言えますか？</summary><div class="a">撮影した車両で確認した設置位置と周囲の様子を示します。取付位置は、車と製品の取扱説明書および道路運送車両の保安基準に照らし、視界や操作部、エアバッグへの干渉を確認します。</div></details><details><summary>固定方法が選べるときに、同じ実演を使えますか？</summary><div class="a">リンク先で実際に選べる仕様の取付具を使います。固定方法で届く部品が変わる場合は、選択肢ごとに実物の写真と同梱品を示します。撮影用の別売品が映る場面は、別売と明記します。</div></details></div>
+<div class="ctabox"><div class="ct">車載ホルダーの適合の見せ方を相談する</div><p>取付面、ケース付き端末、運転席からの見え方を、実物に沿った動画とページにまとめます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=car-phone-holder-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://laws.e-gov.go.jp/law/336AC0000000234" rel="noopener noreferrer" target="_blank">電気用品安全法 販売の制限</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://wwwtb.mlit.go.jp/chubu/seibi/image/kensyusiryo.pdf#page=36" rel="noopener noreferrer" target="_blank">国土交通省 中部運輸局 自動車検査員研修資料</a></li><li><a href="https://www.npa.go.jp/bureau/traffic/keitai/info.html" rel="noopener noreferrer" target="_blank">警察庁 運転中の携帯電話等使用について</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?lang=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図は、販売前に現物で確認するためにLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/car-bike-goods/">車・バイク用品のTikTok Shop｜取り付け動画と保安基準の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">取付面を寄りで撮ってから固定具を映す</a></li><li><a href="#s2">ケースと端末のどこを保持するかを見る</a></li><li><a href="#s3">車・バイク区分の集計を位置づける</a></li><li><a href="#s4">撮影は安全な場所に駐車して行う</a></li><li><a href="#s5">運転席からの見え方と周囲を照合する</a></li><li><a href="#s6">固定の強さには試した条件を添える</a></li><li><a href="#s7">箱を開けて注文内容を映す</a></li><li><a href="#s8">適合を尋ねられたときの写真を決めておく</a></li><li><a href="#s9">バリエーションを固定方法で見分ける</a></li><li><a href="#s10">返品理由を確認して適合の画像を直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>車載スマホホルダーの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=car-phone-holder-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "吹き出し口で最初に何を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "羽根の向き、奥行き、つまみや周囲の形を見ます。固定具を掛ける部分を寄りで写します。"}}, {"@type": "Question", "name": "ケースを付けたまま使えるかどう伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "実際に試した状態を映し、ボタンや端子が塞がれないかも記載します。"}}, {"@type": "Question", "name": "走行中の映像を入れるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "操作は安全な場所に駐車して撮ります。着座位置での見え方と、固定状態を確認できます。"}}, {"@type": "Question", "name": "金属プレートは同梱されますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する型式の箱を開けて確認し、必要な部品か、追加で買うものかを商品ページに書きます。"}}, {"@type": "Question", "name": "磁石式なら充電できますか？", "acceptedAnswer": {"@type": "Answer", "text": "固定方式と充電機能は仕様で別々に確認します。充電機能付きの本体や付属電源はそれぞれ電気用品安全法の対象かを確認し、対象品の法定表示と、出品時に求められる資料を確かめます。"}}, {"@type": "Question", "name": "取り付けられるか質問が来たら？", "acceptedAnswer": {"@type": "Answer", "text": "車内の取付候補と端末の状態を確認し、製品説明書や自社で照合できる適合条件を案内します。"}}, {"@type": "Question", "name": "ホルダーの位置を動画で安全だと言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "撮影した車両で確認した設置位置と周囲の様子を示します。取付位置は、車と製品の取扱説明書および道路運送車両の保安基準に照らし、視界や操作部、エアバッグへの干渉を確認します。"}}, {"@type": "Question", "name": "固定方法が選べるときに、同じ実演を使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "リンク先で実際に選べる仕様の取付具を使います。固定方法で届く部品が変わる場合は、選択肢ごとに実物の写真と同梱品を示します。撮影用の別売品が映る場面は、別売と明記します。"}}]}</script>
+</body>
+</html>

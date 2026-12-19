@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>フェイスマスクはTikTok Shopで売れる？枚数と使う場面</title>
+<meta name="description" content="フェイスマスクの個包装と複数枚入りを、開封・取り出し・保管の手順で比較。枚数の表示、出品前の確認、破損と購入者都合の返品対応を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/sheet-masks-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="フェイスマスクはTikTok Shopで売れる？枚数と使う場面">
+<meta property="og:description" content="フェイスマスクの個包装と複数枚入りを、開封・取り出し・保管の手順で比較。枚数の表示、出品前の確認、破損と購入者都合の返品対応を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/sheet-masks-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/sheet-masks-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="フェイスマスクはTikTok Shopで売れる？枚数と使う場面">
+<meta name="twitter:description" content="フェイスマスクの個包装と複数枚入りを、開封・取り出し・保管の手順で比較。枚数の表示、出品前の確認、破損と購入者都合の返品対応を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/sheet-masks-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>
+article .e2-table table{width:100%;min-width:0;table-layout:fixed} article .source-list{overflow-wrap:anywhere} .shell{grid-template-columns:minmax(0,1fr)} @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}article .e2-table td,article .e2-table th{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:599px){article .e2-table td,article .e2-table th{font-size:13px;padding:7px 5px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "フェイスマスクはTikTok Shopで売れる？枚数と使う場面", "description": "フェイスマスクの個包装と複数枚入りを、開封・取り出し・保管の手順で比較。枚数の表示、出品前の確認、破損と購入者都合の返品対応を整理します。", "inLanguage": "ja", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/sheet-masks-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/sheet-masks-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop 「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1", "name": "厚生労働省 化粧品の効能の範囲の改正について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省 医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721296229222161", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2735097048762128", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "フェイスマスクはTikTok Shopで売れる？枚数と使う場面", "item": "https://leam.co.jp/column/sheet-masks-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=sheet-masks-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › フェイスマスクはTikTok Shopで売れる？枚数と使う場面</p><span class="cat">美容</span><h1>フェイスマスクはTikTok Shopで売れる？枚数と使う場面</h1><div class="meta"><time class="upd" datetime="2026-12-19">更新日：2026年12月19日</time><time datetime="2026-12-19">公開日：2026年12月19日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>フェイスマスクを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">フェイスマスクをTikTok Shopで売るなら、袋を開けたときに何が何枚入っていて、どの順で使い、残りをどうしまうかを視聴者が判断できる動画から始めます。個包装と複数枚入りでは、動画で示す取り出し方や、開封後の保管の説明が変わります。まず現物を開け、動画・商品ページ・出荷の説明が同じ袋を指すようにします。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>使う場面に合わせて撮る物を選ぶ</li><li>開ける手元から始める撮影台本</li><li>出品前に開封と梱包を試す</li></ul></div><nav aria-label="目次" class="toc-inline"><div class="tt">CONTENTS</div><ol><li><a href="#s1">開封した人が最初に迷うこと</a></li><li><a href="#s2">使う場面に合わせて撮る物を選ぶ</a></li><li><a href="#s3">市場の数字を売り場の判断に使う</a></li><li><a href="#s4">開ける手元から始める撮影台本</a></li><li><a href="#s5">字幕が使用感を言い換えすぎないようにする</a></li><li><a href="#s6">商品ページと倉庫の袋を合わせる</a></li><li><a href="#s7">紹介を依頼してから返事を受け取るまで</a></li><li><a href="#s8">出品前に開封と梱包を試す</a></li><li><a href="#s9">見積もりに入れる袋ごとの費用</a></li><li><a href="#s10">よくある失敗と変更する順番</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>開封した人が最初に迷うこと</h2>
+<p>個包装を手に取る人は、その袋で使い切れるか、持ち出す間に開封が必要かを知りたいかもしれません。複数枚入りでは、まとめて使う頻度を売り手が決めつけるより、袋を置く場所と取り出し口、開けた後に閉める形を見せるほうが生活の中に置き換えやすくなります。フェイスマスクそのものをきれいに並べる前に、箱や袋を裏返して販売時の表示を読んでください。</p>
+<p>担当者が倉庫で開封サンプルを作るときは、先に撮影用と出荷用を分けます。売り物として残す袋と、何度もチャックを開けた袋が同じ棚にあると、誤って出荷したり、密封されている状態を撮れなかったりします。撮影側には出荷と同じ包装の見本を渡し、開封済みの物には区別できる札を付けます。撮れた映像には、未開封側の袋と開封後の袋の境目が分かるよう、切り替えを残します。</p>
+<p>単品の試し買いと、同じ商品を複数まとめて送る販売では、袋に入っているシートの枚数と、注文する袋の数を混同しやすくなります。表示に何枚入と書いてあっても、注文欄で指す単位が一致するかは別に確認します。選択欄の語を読み上げながら同じ袋を机に置けるなら、問い合わせにも説明を転用できます。</p>
+<h2 id="s2"><span class="no en">02</span>使う場面に合わせて撮る物を選ぶ</h2>
+<div class="tw e2-table"><table><thead><tr><th>買う場面</th><th>現物で見る所</th><th>動画と販売欄</th></tr></thead><tbody><tr><td>外泊に持って行く</td><td>個包装の外寸と封</td><td>未開封の袋をポーチに入れる。ポーチは撮影小物と示す</td></tr><tr><td>洗面所に置く</td><td>大袋の開け口と閉じ口</td><td>取り出した後の袋を撮り、表示どおりの保管を案内</td></tr><tr><td>種類を選ぶ</td><td>シートの形、目と口の開き</td><td>袋の正面と広げた実物を対応させる</td></tr><tr><td>贈り物に用意する</td><td>外箱と個包装の関係</td><td>箱、袋、枚数の単位を分けて同梱欄へ</td></tr></tbody></table></div><p class="cap">袋の形と使用場面から、説明に使う現物を選ぶ</p>
+<p>用途を決めても、購入者に使う頻度をすすめる前に製造販売元の使用方法を確認します。入浴後のシーンを撮る場合も、浴室に置くことや濡れた手で大袋を扱うことまで推奨する映像にしないよう、撮る場所と保管条件を切り離します。旅行向けの動画では、袋を開けたまま持ち歩く演出を入れると携帯の利点が伝わっても保管の説明と矛盾します。</p>
+<p>導入でどの袋を見せるか迷ったら、先に商品ページでいちばん多く説明が必要な箇所を確認します。シートが重なって出る形なら、広げた顔の形を映すより、袋を押さえる手とシートを取り出す手を同じ画角に置くほうが購入前の質問に答えやすくなります。折りたたみが特徴なら、切り返しを減らして開き方を順に映すと、顔に触れる前の作業まで分かります。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="袋の違いと使う場所。個包装と携帯する、大袋と閉じ口を見る" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">袋の違いと使う場所</text><rect x="42" y="124" width="267" height="356" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="176" y="171" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">個包装</text><g transform="translate(110 211) scale(1.81)"><path d="M14 6H58L62 66H10Z M14 17H58 M26 34H46V52H26Z" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="176" y="420" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">携帯する</text><rect x="329" y="124" width="267" height="356" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><text x="463" y="171" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">大袋</text><g transform="translate(397 211) scale(1.81)"><path d="M13 13H59L64 61H8Z M14 24H58 M16 30H56 M26 44h20" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="463" y="420" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">閉じ口を見る</text></svg><figcaption>袋の違いと使う場所（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>市場の数字を売り場の判断に使う</h2>
+<p>美容・パーソナルケアの売上は約27億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計、区分全体）。</p>
+<p>この値が示すのは、フェイスマスクだけの売上ではなく、化粧品や身の回りのケア商品を含む区分の規模です。自社の使い切り用と複数枚入りのどちらが向くか、送り先ごとの運賃を含めて利益が残るかは、この数字からは分かりません。企画を決めるときは、袋の仕様、販売品の表示、棚に確保できる在庫、倉庫が扱える梱包を先に並べます。</p>
+<p>市場の値を会議資料に写すなら、数値の横に何を含む区分かを書きます。社内でフェイスマスクの用途別の比較をしたい場合は、出荷できる現物と動画で説明できる点を表にして、別々の論点として扱います。たとえば個包装の薄さを購入理由の候補にした場合でも、折れや圧迫がない方法で送れるか、出荷後の袋の状態を先に確かめる余地があります。別商品を足して注文額を上げる案は、その販売品の中身とページを照合できてから扱います。</p>
+<h2 id="s4"><span class="no en">04</span>開ける手元から始める撮影台本</h2>
+<p>冒頭の五秒ほどは、未開封の袋の表と裏を画面の中央に置き、販売欄と同じ包装であることを伝えます。次の十秒ほどで袋の端から開け、取り出したシートを受け皿の上で広げます。最後の五秒ほどは、販売品が大袋なら閉じ口、個包装なら使い切りの包装をアップにし、使い方と保管方法の確認先を示します。カットの中で枚数を回答する必要があるときは、発注した見本の袋の印刷と販売欄を見ながら収録します。</p>
+<p>接写は袋の文字とシートの表面を別に撮ります。袋の表面に照明が反射して文字が読みにくい場合は、照明をずらし、字の読める状態をモニターで確認してから撮ります。シートのぬれ具合を見せるために中身を足す演出は避け、実際に開けたところを使います。手元から顔の使用例につなぐなら、その商品が対象とする部位と表示の条件を守り、使用後の表情や照明の切り替えで変化を強調しない構成にします。</p>
+<p>素材を受け取った編集者には、袋を開く前から閉め終わるまでの連続素材も渡します。抜き出したカットだけを並べると、開けた商品と広げたシートが別物でも見分けにくくなります。製品担当が確認した位置に編集点の印を付け、動画の終わりだけを別の包装の撮り置きで埋めないようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="未開封から取り出しまで。袋の表裏、受け皿で広げる、使い方を案内" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">未開封から取り出しまで</text><rect x="47" y="120" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="138" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 146) scale(0.78)"><path d="M14 6H58L62 66H10Z M14 17H58 M26 34H46V52H26Z" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="185" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">袋の表裏</text><rect x="47" y="252" width="546" height="112" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="270" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 278) scale(0.78)"><path d="M36 6Q61 8 61 35Q58 62 36 66Q14 62 11 35Q11 8 36 6Z M20 30h9m14 0h9M29 48q7 4 14 0" fill="#FFE5EB" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="317" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">受け皿で広げる</text><rect x="47" y="384" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="402" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 410) scale(0.78)"><path d="M13 13H59L64 61H8Z M14 24H58 M16 30H56 M26 44h20" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="449" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">使い方を案内</text></svg><figcaption>未開封から取り出しまで（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>字幕が使用感を言い換えすぎないようにする</h2>
+<div class="tw e2-table"><table><thead><tr><th>伝えること</th><th>使える言い方の例</th><th>避ける言い方</th></tr></thead><tbody><tr><td>袋から出す</td><td>「ここから一枚取り出します」</td><td>使えば誰でも同じ変化が出ると約束する</td></tr><tr><td>シートの形</td><td>「目と口の部分に開きがあります」</td><td>どんな顔にもぴったり合うと保証する</td></tr><tr><td>使用後の手順</td><td>「外した後の扱いは袋の表示を確認してください」</td><td>袋にない使用時間や保管方法を断定する</td></tr><tr><td>本人の使用感</td><td>「この撮影ではシートが手に沿って折れました」</td><td>感想を製品全体の効能の証明として使う</td></tr></tbody></table></div><p class="cap">シートの状態と確認先を伝える字幕の例</p>
+<p>袋の印刷だけでは、会社が広告で使える言葉の範囲まで確定しないことがあります。化粧品なら厚生労働省の効能の範囲と当該商品の資料、医薬部外品なら当該商品の承認内容を製造販売元と確認します。動画の画面、字幕、ライブでの回答を一緒に渡すと、短い言葉の組み合わせがどのように受け取られるか確認しやすくなります。</p>
+<p>感想を入れる場合は、撮影した人が実際に見たり触れたりした内容を使います。乾きや刺激の感じ方を別の人にも当てはまる結論に広げると、想像していた使い心地とのズレが生まれます。使用上の注意に答える必要がある質問は、感想を続けずラベルや案内窓口につなぎます。消費者庁の優良誤認に関する説明を踏まえ、拡大写真や色補正も広告の一部として確認します。</p>
+<h2 id="s6"><span class="no en">06</span>商品ページと倉庫の袋を合わせる</h2>
+<p>TikTok Shopの出品ポリシーに従い、詳細ページごとに一つの商品を掲載し、購入者に届く商品と付属品を正確に示します。複数の内容を画面で並べて案内するときも、販売欄を開けば注文する袋と枚数を特定できるようにします。撮影用のタオルや保管ケースを映すなら、付属する物と受け取られないように場面を選びます。</p>
+<p>倉庫の棚に旧包装と現包装が並ぶと、写真の色が似ているため見落としやすくなります。袋の表面だけでなく、印刷の位置、識別情報、箱の封を撮って出荷指示に添えます。包装だけの差なのか、シートや使用方法の変更を含むのかを製品担当が把握してから、掲載画像を変更します。出荷担当に新旧両方送ってよいと伝える前に、購入者が選択欄を見て想像する物と実際の袋が一致するかを順に見ます。</p>
+<p>美容・パーソナルケア商品の購入者都合の返品では、発送時のラベルや包装が未開封で、商品が未使用であることが求められます。破損・不足・説明との不一致は、注文内容と届いた状態を確認し、該当する返品・返金の手続きに沿って対応します。最新の条件は該当注文と公式ポリシーで確認します。販売前には発送済みの更新期限と集荷予定を確認し、同梱内容の調整が当日の梱包を止めない体制を用意します。</p>
+<p>出品前に、販売品が化粧品か医薬部外品かを製造販売元に確認します。法令上の必須事項が読めるラベル画像と、該当する許可関係書類を用意します。TikTok Shopの制限付き商品に該当する場合は、出品前に承認を受けます。対象外商品の扱いと最新の提出要件は日本向けセラーセンターで確認します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="枚数と袋数の照合。袋の表示、注文する袋、出荷する袋" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">枚数と袋数の照合</text><path d="M320 219v70m-10-12 10 12 10-12M320 354v68m-10-12 10 12 10-12" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="99" y="132" width="442" height="85" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(118 145) scale(0.79)"><path d="M13 13H59L64 61H8Z M14 24H58 M16 30H56 M26 44h20" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="184" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">袋の表示</text><rect x="117" y="267" width="406" height="85" rx="16" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(136 280) scale(0.79)"><path d="M14 6H58L62 66H10Z M14 17H58 M26 34H46V52H26Z" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="319" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">注文する袋</text><rect x="135" y="402" width="370" height="85" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(154 415) scale(0.79)"><path d="M7 25 37 12l28 13v29L37 65 7 54Z M7 25l30 13 28-13m-28 13v27" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="454" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">出荷する袋</text></svg><figcaption>枚数と袋数の照合（LEAM作成）</figcaption></figure>
+<h2 id="s7"><span class="no en">07</span>紹介を依頼してから返事を受け取るまで</h2>
+<p>依頼する人へ送る封筒には、未開封の販売品と商品ページの控え、撮ってほしい動作を入れます。「使用した感想を話してほしい」だけだと、肌の変化を主役にした編集が上がる場合があります。開け方、シートを広げる方向、袋を閉めるところなど、映像で確かめたい動作を先に書き、感じ方を指定しません。紹介の広告表示は企画担当が確認し、撮影者に渡す連絡文にも残します。</p>
+<p>ライブの質問表は、手元で答えられること、袋を見て答えること、製造販売元に確認して返すことに分けます。袋の単位は、同じ物を机の上に置いたうえで表示を読むところから説明できます。一方、肌質ごとの相性を聞かれたときは一律の保証をせず、販売欄や使用上の注意を示します。確認が必要な話題が出たら、回答を推測で足さず、その質問がどの商品や使用場面を指しているかを配信中に記録します。</p>
+<p>収録素材の確認を終えたら、誰がどの袋を開けたかと、紹介から開くページを控えに残します。追加で撮影を頼むときは、すでに完成した動画から新しい言い回しをコピーする前に、袋と画像の版を再確認します。撮影者の入れ替えで袋の扱いが大きく異なった場合は、各自の感想をそろえるのではなく、販売品の取り出し方と表示箇所を共通にします。</p>
+<h2 id="s8"><span class="no en">08</span>出品前に開封と梱包を試す</h2>
+<ul><li>袋と箱を開け、表示上の枚数と販売欄が同じ単位か読む。</li><li>開け口と閉じ口を撮影し、保管方法を現物表示と照合する。</li><li>開封に使った袋を売り物と分け、出荷棚に戻らない印を付ける。</li><li>梱包後の袋に折れや圧迫がなく、ぬれや汚れを点検できるか見る。</li><li>商品リンクから選ぶ包装を開き、静止画と届く物を読み合わせる。</li><li>破損・不足・開封後の相談を受けた場合の引き継ぎ先を決める。</li></ul>
+<p>試し梱包の際は袋を封筒に入れて終わりにせず、向きを変えたり、複数の袋を同梱したりして、外装を開けたときの状態を見ます。薄い袋でも、折り目に力が集中すると、開封前に見た目が変わります。保護材を増やすつど発送サイズや作業時間が変わるため、梱包担当が現物の写真と使った資材を残します。通販に使う他の商品を隣に置くときは、補充担当がシートの種類まで区別できる配置を選びます。</p>
+<p>問い合わせ用の画像には撮影台の整った袋だけでなく、届く状態の外装も載せられるよう控えます。外から見た破れと、開封時に気づく液漏れは確認に必要な写真が違います。購入者に詳細を聞く前に、注文した袋の単位とそもそも何が不足しているかを確かめ、その後に該当箇所だけの写真を案内します。住所や送り状の情報を動画素材の確認用に共有する必要はありません。</p>
+<h2 id="s9"><span class="no en">09</span>見積もりに入れる袋ごとの費用</h2>
+<p>販売時にかかる費用は、袋と外箱の仕入れ、保護材、ピッキング、封入、配送、売り場の手数料、紹介報酬で分けます。大袋と個包装では同じシートでも梱包方法や配送サイズが変わるため、仕入れ単価だけを比べると想定と合わなくなります。液漏れの調査や交換、返送の受付にかかる対応も、通常の発送作業と切り分けて見積もります。</p>
+<p>最初にまとめてかかる制作費には、開封で使い切る見本、撮影する場所の準備、使い方を確認する人の時間、字幕と資料を照らす作業を入れます。開封シーンの撮り直しは未開封の袋が要るので、編集の費用だけでは済みません。個包装と大袋の二種類を同日に撮るなら、どちらを撮り直しても他方の販売ページに差し替えが起きないよう、素材名や編集指示を先に分けておきます。</p>
+<p>倉庫にすでにある封筒を使う場合も、保護に必要な資材を足すと箱に変更するかもしれません。見積書には梱包を試した条件と、箱の仕入れや同梱物の変更で再度金額を確認する箇所を添えます。開封済みの商品を再び販売できる前提を置かず、返品や破損の記録を見てから、袋の種類ごとの費用を見直します。</p>
+<h2 id="s10"><span class="no en">10</span>よくある失敗と変更する順番</h2>
+<p>大袋の動画で別の個包装が届く問い合わせが来たら、説明を増やす前に公開中のリンクと倉庫の品番を照らします。リンク先が正しい場合は、冒頭で個包装だけを見せていないか、画像の脇にある枚数が袋と箱のどちらに掛かると読めるかを確認します。違う袋の印象が強い動画は、袋の正面を撮り直し、確認後に同じページにつなぎ直します。</p>
+<p>液漏れの相談が相次いだときは、破れ方と届いた外装、同梱物の有無を確認します。袋の仕様を決めつけて説明するより、保管や配送のどの段階で異常に気づけるかを担当者へ戻します。使用感について繰り返し質問が出たときは、個人の感覚に基づく字幕を足す前に、シートの質感や広げた状態を映すカットが十分に残っているか見直します。</p>
+<p>次の撮影で大きく内容を変える前に、問い合わせを袋の単位、扱い方、使用感、配送の問題に分けて残します。同じ動画から来ても、解くべき不一致が別なら直す担当も異なります。販売ページに追記した回答は、ライブで使う確認表や倉庫への指示と合わせ、似た包装に切り替わったときも現在の情報を参照できるようにします。</p>
+<p>複数枚入りの袋では、開封動画と普段の保管を同じ順に見せる必要はありません。初めて開封するカットで取り出し口の位置を確認した後、紙の台に移して閉じ方だけを撮ると、袋の手前が手で隠れにくくなります。袋だけを映す画面では何枚目を出しているかは分からないので、残り枚数のイメージを字幕で補う前に、袋の記載と撮影した中身を照合します。シートの裏表やフィルムの有無に違いがある商品は、製造販売元の説明の順に広げ、手元を逆再生して取り出す演出も使いません。</p>
+<p>倉庫で見つかった不一致は、製品担当へ「枚数が違う」とだけ伝えず、箱に入る袋数、個包装の数、大袋の枚数のどこで違ったかまで記録します。袋の差し替えで枚数が変わっていなくても、倉庫の識別写真が旧版なら、似た品目を誤って選ぶ余地が残ります。公開素材を差し替える担当と、棚の指示を更新する担当がそれぞれ照合した結果を一箇所に置き、入庫した次の便の時点で同じ確認をやり直せるようにします。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>最初に動画で何を見せるとよいですか？</summary><div class="a">未開封の袋、開け口、シートを広げた状態の順に見せます。使う場面も伝えるなら、袋の使用方法から離れない演出を選びます。</div></details><details><summary>大袋の枚数はどこに書きますか？</summary><div class="a">販売する袋を特定し、その袋に入る枚数と注文時の袋の数を分けて表示します。</div></details><details><summary>開封後の保管方法は共通に案内できますか？</summary><div class="a">製造販売元が示す当該商品の扱いに従います。取り出し口の形が似ていても、同じ条件と決めつけません。</div></details><details><summary>使用感を話すときは何を確認しますか？</summary><div class="a">撮影者が実際に見たり触れたりした範囲で言い、商品を使った人に同じ変化が出るような編集になっていないか確認します。</div></details><details><summary>サンプルを送る際は何を添えますか？</summary><div class="a">販売品と同じ未開封の袋、商品ページの控え、撮影で見せたい動作と表示の確認先を添えます。</div></details><details><summary>袋が破れて届いたと言われたら？</summary><div class="a">注文内容と外装、袋の状態を確認し、破損として適用される返品・返金の手続きに沿って対応します。未開封・未使用は、美容・パーソナルケア商品の購入者都合の返品に適用される条件です。</div></details></div>
+<div class="ctabox"><div class="ct">フェイスマスクの撮影と商品ページを相談する</div><p>開ける手元から始める撮影台本から、動画と商品ページの準備を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=sheet-masks-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 「不要になった」商品の返品</a></li><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&amp;dataType=1" rel="noopener noreferrer" target="_blank">厚生労働省 化粧品の効能の範囲の改正について</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" rel="noopener noreferrer" target="_blank">厚生労働省 医薬品等の広告規制について</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721296229222161" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2735097048762128" rel="noopener noreferrer" target="_blank">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 注文品配送ポリシー</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図はLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">開封した人が最初に迷うこと</a></li><li><a href="#s2">使う場面に合わせて撮る物を選ぶ</a></li><li><a href="#s3">市場の数字を売り場の判断に使う</a></li><li><a href="#s4">開ける手元から始める撮影台本</a></li><li><a href="#s5">字幕が使用感を言い換えすぎないようにする</a></li><li><a href="#s6">商品ページと倉庫の袋を合わせる</a></li><li><a href="#s7">紹介を依頼してから返事を受け取るまで</a></li><li><a href="#s8">出品前に開封と梱包を試す</a></li><li><a href="#s9">見積もりに入れる袋ごとの費用</a></li><li><a href="#s10">よくある失敗と変更する順番</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>フェイスマスクの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=sheet-masks-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "最初に動画で何を見せるとよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "未開封の袋、開け口、シートを広げた状態の順に見せます。使う場面も伝えるなら、袋の使用方法から離れない演出を選びます。"}}, {"@type": "Question", "name": "大袋の枚数はどこに書きますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する袋を特定し、その袋に入る枚数と注文時の袋の数を分けて表示します。"}}, {"@type": "Question", "name": "開封後の保管方法は共通に案内できますか？", "acceptedAnswer": {"@type": "Answer", "text": "製造販売元が示す当該商品の扱いに従います。取り出し口の形が似ていても、同じ条件と決めつけません。"}}, {"@type": "Question", "name": "使用感を話すときは何を確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "撮影者が実際に見たり触れたりした範囲で言い、商品を使った人に同じ変化が出るような編集になっていないか確認します。"}}, {"@type": "Question", "name": "サンプルを送る際は何を添えますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売品と同じ未開封の袋、商品ページの控え、撮影で見せたい動作と表示の確認先を添えます。"}}, {"@type": "Question", "name": "袋が破れて届いたと言われたら？", "acceptedAnswer": {"@type": "Answer", "text": "注文内容と外装、袋の状態を確認し、破損として適用される返品・返金の手続きに沿って対応します。未開封・未使用は、美容・パーソナルケア商品の購入者都合の返品に適用される条件です。"}}]}</script>
+</body>
+</html>

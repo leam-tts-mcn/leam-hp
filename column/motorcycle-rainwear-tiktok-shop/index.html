@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>バイク用レインウェアはTikTok Shopで売れる？着用と収納</title>
+<meta name="description" content="バイク用レインウェアを重ね着と停車時の乗車姿勢で撮影。サイズ、繊維製品のはっ水表示、防水の説明、付属品と交換の費用を確認します。">
+<link rel="canonical" href="https://leam.co.jp/column/motorcycle-rainwear-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="バイク用レインウェアはTikTok Shopで売れる？着用と収納">
+<meta property="og:description" content="バイク用レインウェアを重ね着と停車時の乗車姿勢で撮影。サイズ、繊維製品のはっ水表示、防水の説明、付属品と交換の費用を確認します。">
+<meta property="og:url" content="https://leam.co.jp/column/motorcycle-rainwear-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/motorcycle-rainwear-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="バイク用レインウェアはTikTok Shopで売れる？着用と収納">
+<meta name="twitter:description" content="バイク用レインウェアを重ね着と停車時の乗車姿勢で撮影。サイズ、繊維製品のはっ水表示、防水の説明、付属品と交換の費用を確認します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/motorcycle-rainwear-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "バイク用レインウェアはTikTok Shopで売れる？着用と収納", "description": "バイク用レインウェアを重ね着と停車時の乗車姿勢で撮影。サイズ、繊維製品のはっ水表示、防水の説明、付属品と交換の費用を確認します。", "inLanguage": "ja", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/motorcycle-rainwear-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/motorcycle-rainwear-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_04.html", "name": "消費者庁 繊維製品品質表示規程"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?lang=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "バイク用レインウェアはTikTok Shopで売れる？着用と収納", "item": "https://leam.co.jp/column/motorcycle-rainwear-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=motorcycle-rainwear-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › バイク用レインウェアはTikTok Shopで売れる？着用と収納</p><span class="cat">車</span><h1>バイク用レインウェアはTikTok Shopで売れる？着用と収納</h1><div class="meta"><time class="upd" datetime="2026-12-19">更新日：2026年12月19日</time><time datetime="2026-12-19">公開日：2026年12月19日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>バイク用レインウェアを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">バイク用レインウェアの販売を検討するなら、製品の寸法に加え、重ね着したときのゆとりと、停車した車体で腕を伸ばしたときの着用感を現物で確かめます。座ると袖や裾が上がるか、外した後に収納袋へ入るかまで撮ると、通勤やツーリングで使う場面を想像しやすくなります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>上着を重ねて袖口と裾を確かめる方法</li><li>撥水と防水を混同させない実演</li><li>濡れた後の扱いと収納袋の見せ方</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">上着を着た実寸で選び方を示す</a></li><li><a href="#s2">停車した車体で袖と裾の位置を撮る</a></li><li><a href="#s3">車・バイク全体の売上を参考にする</a></li><li><a href="#s4">水をはじく生地と雨が入りうる箇所を映す</a></li><li><a href="#s5">製品の品質表示を確認する</a></li><li><a href="#s6">着るときに外す装備を確認する</a></li><li><a href="#s7">収納袋は入れる前後を映す</a></li><li><a href="#s8">上下と小物の注文内容を分けて示す</a></li><li><a href="#s9">尺を使うなら首回りと前開きに充てる</a></li><li><a href="#s10">サイズ違いの連絡から表記を直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>上着を着た実寸で選び方を示す</h2>
+<p>試着役は普段乗るときの上着の上から着用し、胸まわりと腰が窮屈にならないか確かめます。素材に伸縮性がある場合も、商品ページでは測った箇所を写真で示します。</p>
+<div class="tw"><table><thead><tr><th>使う場面</th><th>試着に使う下の服</th><th>見ておく箇所</th><th>動画とページで伝えること</th></tr></thead><tbody><tr><td>上着を重ねる通勤</td><td>普段羽織る服と手袋</td><td>胸と肩、袖口と手袋の重なり</td><td>着用した上着の種類、測った位置、選ぶ際の注意</td></tr><tr><td>長く座る移動</td><td>走行時に近い厚みの服と靴</td><td>腰まわり、ひざ、足首の裾</td><td>座った姿勢の見え方、裾の調整や開き方</td></tr><tr><td>降りた後に歩く</td><td>荷物を持った状態</td><td>裾の落ち方、肩や腕の動き</td><td>歩くときの広がり、収納袋などの同梱品</td></tr><tr><td>着脱を繰り返す場面</td><td>実際に使う靴や手袋</td><td>前開き、裾、脱いだ後に触る面</td><td>靴を履いたまま着られるか、乾燥と保管方法</td></tr></tbody></table></div><p class="cap">想定する場面を決めて、試着担当が確認する箇所を変える</p>
+<p>試着動画では、服を重ねる前の見本と、上着の上に着た状態を同じ人で撮ります。姿勢や上着を変えずに撮っても、肩や脇のゆとりは前のファスナーを閉めた後に変わることがあります。商品ページに示す衣服の寸法と、撮影時に下へ着たものを分けて説明します。身長だけで推奨サイズを決めると、上着が厚くなったときの動きやすさを説明できません。</p>
+<p>試着担当は、着用した後にファスナーを上げられるか、腕を前へ動かしたときに背中が引きつらないか、手袋の端をどう収めるかを確認します。体の正面だけの画では、袖を伸ばす動きや横から見た裾が伝わりません。正面から整え、横から腕を伸ばし、背中側も現物で確認する順にして、サイズ感をひと言で断定しない映像にします。</p>
+<p>同じサイズ表記の中で上と下の丈がどう違うかは、上下をそれぞれ平らに置いて、どの方向から測ったかを撮影します。体が動くと背中やひざの位置が変わるため、平置き寸法と立った状態のサイズ感だけでは判断しにくいことがあります。候補を選ぶときは、上着の上で前が閉じるか、座って曲げたひざに余裕があるかをセットで確かめます。ウエストを調整できる商品なら、すそと腰の調整の位置がどこにあるかも、購入者が使う姿勢で見せます。</p>
+<h2 id="s2"><span class="no en">02</span>停車した車体で袖と裾の位置を撮る</h2>
+<p>車体を安全に支持し、エンジンを切ります。横から腕を伸ばした姿勢を撮り、手袋と袖口、靴と裾がどの位置で重なるかを示します。余った生地が操作を妨げないかを確認し、商品ごとの説明書に沿って調整します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="乗車姿勢で袖口と裾を見る" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">乗車姿勢で袖口と裾を見る</text><circle cx="275" cy="155" r="37" fill="#F8E9C9" stroke="#006A68" stroke-width="3"/><path d="M247 193 Q254 184 280 196 L364 243 L442 249 L440 275 H352 L296 248 L281 323 H218Z" fill="#DFF3EF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M228 320 H295 L364 373 L341 468 H311 L320 389 L238 370Z" fill="#DFF3EF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 373 H299 M378 267 V346 H429 M171 452 H277 M365 455 H463" fill="none" stroke="#90AAA9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="472" y="232" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">袖口</text><path d="M502 244 L447 254" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="447.0,254.0 458.1,242.4 461.4,260.9" fill="#006A68"/><text x="430" y="440" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">裾</text><path d="M430 448 L354 459" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="354.0,459.0 365.5,447.8 368.2,466.5" fill="#006A68"/><text x="320" y="532" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">安全に停車した状態で撮る</text></svg><figcaption>上着の上に着て、停車状態で袖口と裾がどう動くか確認する（LEAM作成）</figcaption></figure>
+<p>停車した車両で撮影するときは、車体が不安定にならないよう撮影場所を選びます。車体にまたがりにくい場合は、座面と腕の位置が似た設定を使った試着として説明します。実車で撮った場合も、車両の違いで前傾姿勢や足の曲がり方が変わるため、どの体勢で裾がどこへ動いたかを示します。転倒を避けるために、動画の見栄えを理由に車体を傾けてポーズを撮らないようにします。</p>
+<p><strong>撮影台本の例　重ね着して袖口と裾を比べる</strong></p>
+<ul><li>冒頭〜5秒の目安。普段着ている上着とウェアを並べ、下に着た服の厚みを示す。</li><li>5〜15秒の目安。前開きを閉めた後、安定した停車状態で腕を伸ばし、手袋と袖口の重なり、裾と靴の位置を横から映す。</li><li>15〜26秒の目安。着用したウェアを脱いで畳み、空の収納袋に入れる様子を撮る。収納袋が同梱かはこの場面と商品ページで揃える。</li></ul>
+<p>動画で着る服と靴は、紹介者がその日にたまたま持っていた服だけで判断せず、ページにある使い方の例に合わせます。上着のフードやえりと前開きが重なる場合、停車した状態で顔を左右に向け、フードや襟が視界を遮ったり、首の動きを妨げたりしないかを確かめます。商品を着た姿を走行映像へつなぐ編集を選ぶ場合でも、操作や着脱を走行中に行っているように受け取られない構成にします。停止状態で見せることができる袖や裾の実演を優先し、車体との接触が画面に見える距離で撮ります。</p>
+<h2 id="s3"><span class="no en">03</span>車・バイク全体の売上を参考にする</h2>
+<p>車・バイク区分全体の売上は約10億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p>
+<p>着用時のサイズ間違いを減らすため、販売する型と同じウェアを試着し、上着の厚みと姿勢が分かるように撮ります。</p>
+<p>車・バイク区分では、ウェア以外のアクセサリーや車の用品も売上に含まれます。販売を始める判断では、サイズの違いを写真で伝えられる量と、交換連絡に対応できる在庫を考えます。上下のサイズがセットで固定される場合は、上着がちょうどでも裾が合わない購入者に何を案内できるかを、上下を試着してから決めます。</p>
+<p>用意する型を絞るときは、最初から「誰でも着られる」と広げず、下に着用する衣服、車両へまたがったときの姿勢、収納場所を想定します。雨天でも作業が多い通勤を想定する場合、立った全身の見た目だけでは荷物を持ったまま着られるか分かりません。普段の荷物を身に付け、前開き、袖、荷物の出し入れのどこを実演できるか整理します。</p>
+<h2 id="s4"><span class="no en">04</span>水をはじく生地と雨が入りうる箇所を映す</h2>
+<p>生地表面の水滴と、縫い目・前開き・袖口の構造を分けて撮ります。短い散水では、長時間の雨や着用中の浸入を確かめることはできません。防水性を表示するなら、試験が生地単体か製品かを資料で確認し、説明する範囲を合わせます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="表面の水滴と服の構造" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">表面の水滴と服の構造</text><rect x="54" y="165" width="221" height="267" rx="22" fill="#DFF3EF" stroke="#006A68" stroke-width="3"/><path d="M123 200.0 Q83.0 247.5 98 270 Q123 295 148 270 Q163.0 247.5 123 200.0Z" fill="#006A68" stroke="#006A68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 258.4 Q174.8 290.7 185 306 Q202 323 219 306 Q229.2 290.7 202 258.4Z" fill="#006A68" stroke="#006A68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="166" y="390" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">表面の水滴</text><path d="M359 216 L420 161 H485 L549 213 L526 274 L502 259 V426 H402 V259 L379 274Z" fill="#FFFFFF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M452 164 V425 M403 263 H501" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="451" y="465" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="500" fill="#16292D">縫い目・前開き・袖口</text><text x="320" y="530" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#16292D">防水表示は確認資料に合わせる</text></svg><figcaption>水滴の観察とは別に、縫い目・前開き・袖口の構造と適用条件を説明する（LEAM作成）</figcaption></figure>
+<p>前立てを閉じる前後では、表から見えるファスナーが同じでも、内側に重なる生地の位置が変わります。外側を短く散水したときに水滴が転がる様子だけを、内側がぬれないことの証明に使いません。縫い目や袖口、ファスナーの防水の扱いを説明する場合は、製品資料で対象箇所と試験条件を読みます。風圧や座った状態での水の溜まりなど、撮影で試していない状況まで写したかのような説明は避けます。</p>
+<div class="tw"><table><thead><tr><th>表示すること</th><th>言ってよい言い方の例</th><th>避ける言い方の例</th><th>必要な確認</th></tr></thead><tbody><tr><td>表地の水滴</td><td>「撮影時の表地で、水滴がこのように動きました」</td><td>「これなら雨が一切入りません」</td><td>使った面、散水と映像の条件</td></tr><tr><td>生地の性能</td><td>「資料はこの表地を対象にした試験です」</td><td>「服全体で同じ性能を保証します」</td><td>資料の対象箇所と試験条件</td></tr><tr><td>袖・裾の重なり</td><td>「この手袋と靴で、座った姿勢を撮りました」</td><td>「誰の装備にも隙間なく合います」</td><td>着用した装備と調整の範囲</td></tr></tbody></table></div><p class="cap">水の見え方、試験、着用状態を同じ意味で扱わないための対比</p>
+<h2 id="s5"><span class="no en">05</span>製品の品質表示を確認する</h2>
+<p>対象となる繊維製品では、繊維の組成、取扱表示、表示者名と連絡先を確認します。繊維製のコートを「レインコート」などと表示する場合は、表地が規程の試験基準を満たし、製品に所定のはっ水表示があるか確かめます。水洗いやドライクリーニングではっ水効果が失われる生地は、規程が認める条件を満たす場合に限り、その旨を付記して表示できます。「完全防水」のように使用条件を超えて読まれる文言は避けます。</p>
+<p>販売するウェアの値札やタグから、素材と手入れの表示が現行の販売品のものか確認します。上着とパンツで素材や扱いが違う場合は、同じ商品ページでも版を分けて記録します。衣料品の対象区分によって表示事項が異なり、樹脂のシートを使う製品もあるため、商品名だけで繊維製品品質表示規程の扱いを判定しません。</p>
+<p>問合せ窓口には、表地にはっ水性がある場合に使える用語、製品として防水を表示するときの資料、洗った後の扱いを分けたメモを渡します。表地の試験結果だけで、前開きやしぼりの部分からも水が入らないと案内すると、購入者は別の条件を期待します。洗濯や手入れで指定がある場合は、絵表示が読める画像か、衣服のラベルに照らせる説明を掲載します。</p>
+<h2 id="s6"><span class="no en">06</span>着るときに外す装備を確認する</h2>
+<p>上下セットを急いで着る場面は、靴や手袋を外す必要があるかが分かるように撮ります。前開きや裾の開閉を手元で映し、手袋のまま操作できると伝える場合は、試した手袋の状態を示します。</p>
+<p>着替えを撮るときは、前開きを操作する手と、裾を調整する手の位置が分かるようにします。通常の靴で通った裾が、厚い靴でも通るとは限りません。どの靴の上から履いて確かめたかを示し、購入者が自分の靴に合わせて判断できる寸法や開き方を伝えます。手袋を外さずに操作できた場合も、試した手袋の厚さや状態を撮影資料に控えておきます。</p>
+<p>試着動画では、締め具を最大まで絞る場面より、脱いだときに戻しやすいかも確認します。ゆとりを作ろうとして裾や腕を大きく余らせると、車両の操作に触れるおそれがあります。調整の仕方は製品説明書の範囲で示し、固定用とは別のひもや道具を流用する例は入れません。右側と左側で操作が異なる場合は、見えやすい方向からそれぞれの箇所を撮ります。</p>
+<p>上下セットに収納袋が付いていても、着脱の動作やブーツの形によって、使う前に手に持つ時間が変わります。雨が降り始めてから短時間で着られると話す場合は、どの場所で停車し、靴を脱いだか、着る順序をどうしたかが分かるようにします。編集して早く着られた映像の長さを、着脱時間として説明しません。撮影前に実際に着用を行った人に、ファスナーが見えにくかった場所や手袋を外した場面を聞き、字幕と販売ページの説明に戻します。</p>
+<h2 id="s7"><span class="no en">07</span>収納袋は入れる前後を映す</h2>
+<p>畳む前のウェアと空の袋から撮り始め、畳んだ形と収納後の厚みを見せます。収納袋の同梱は現物で確かめます。使用後は説明書に沿って水分を取り、乾かす方法を商品ページで案内します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="着用後から収納まで" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">着用後から収納まで</text><path d="M45 153 H589 L500 225 H141Z" fill="#DFF3EF" stroke="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="197" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">水分・乾燥の扱いを確認</text><path d="M141 246 H500 L429 322 H211Z" fill="#F8E9C9" stroke="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="294" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">畳んだ形を見せる</text><path d="M320 329 L320 380" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="320.0,380.0 310.6,367.1 329.4,367.1" fill="#006A68"/><path d="M232 416 L264 386 H375 L408 416 V487 H232Z" fill="#FFFFFF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 417 L387 417" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="460" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">収納袋</text><text x="320" y="529" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="500" fill="#16292D">入れた状態の厚みを映す</text></svg><figcaption>水分の扱いは説明書を確認し、畳み方と袋に入った形を映す（LEAM作成）</figcaption></figure>
+<p>濡れたウェアと乾いたウェアでは、畳みやすさや他の荷物と一緒にしまえるかが変わります。収納袋に入れるのはどの状態か画面で示し、製品説明にある乾燥や保管とは区別します。撮影後のウェアを濡れたまま袋へ入れて長く押し込むなど、使用後の扱いが分からない演出を避けます。収納袋の素材が本体と違う場合も、防水の仕様が同じだと判断しません。</p>
+<p><strong>出品前に確認する一覧</strong></p>
+<ul><li>販売するサイズと上下の組み合わせが試着品と同じ。撮影者が重ねた上着や手袋、靴を記録した。</li><li>衣服を閉じてから座ったときの袖口、裾、ひざの位置が確認でき、危険な乗車・走行中の撮影を勧めていない。</li><li>はっ水や防水の説明を、対象素材や製品資料と照合した。表面の水滴を長時間の性能の根拠にしていない。</li><li>収納袋や付属品が選択欄と合い、濡れた後の乾燥と保管、交換時の条件が読める。</li></ul>
+<h2 id="s8"><span class="no en">08</span>上下と小物の注文内容を分けて示す</h2>
+<p>上着単品と上下セットは、出品ポリシーに沿って登録します。セットは注文できる組み合わせごとに、上下の内訳と収納袋の有無を商品詳細と画像で明記します。グローブや靴を着用する実演では、ウェアと一緒に届くものが別カットで分かるようにします。</p>
+<p>見積もりでは、見本用の上下、試着者の装備、試着と撮り直しの費用、外で撮る場合の場所、散水する場合の用具と乾燥場所を制作側へ置きます。販売側では、縫い目やファスナーの検品、折りたたんだときに合う包装、送り返した商品の検品、交換在庫と送料を別々に積みます。ぬれたまま返ってきた商品をそのまま販売できる前提で原価を計算しません。</p>
+<p>上着と下のサイズを別々に選べる商品と、組み合わせが固定の商品では、倉庫の管理方法も変わります。販売できるセットと撮影だけで組んだ組み合わせを区別します。販売品は該当する商品ページに載せ、購入者が選んだ上下の内容が画像と配送で合うよう、ピッキング時に確かめる箇所を決めます。</p>
+<p>サイズ交換の在庫を見込む場合、売れ筋のサイズだけを倉庫に置くと、元の注文と異なるサイズへの交換に対応できないときがあります。販売時に上下の片方だけ代替があるか、同じ色の上下の組み合わせが必要かを確認します。出荷の箱で上下のタグを照合できるようにし、交換の際も合う組み合わせがあるかを確認してから購入者に連絡します。着た状態を撮影した見本は、販売する在庫と分けて保管し、散水後の乾燥や手入れに掛かった時間も見積もりに含めます。</p>
+<h2 id="s9"><span class="no en">09</span>尺を使うなら首回りと前開きに充てる</h2>
+<p>襟、前開き、手首、裾のうち、購入前の質問が多い箇所を寄りで撮ります。全身の映像と同じ着用状態を保つと、重なり方を確認しやすくなります。</p>
+<p>重ね着のゆとりについて質問があれば、どこを測った寸法か、下にどんな服を着たか、腕を伸ばしたときにどう見えるかを写真で示します。着用サイズが同じでも、人と上着が変われば印象が異なるので、試着役が合わせた装備の条件も記載します。</p>
+<p>雨の使い方を聞かれたとき、当日の散水で試した場面を説明したうえで、それ以上の時間や雨の強さについては、資料で分かる性能の範囲を伝えます。フードや袖口の調整が必要な場合は、購入者が説明書や商品ページで同じ箇所を見つけられる画像を追加します。動かしやすさと雨への対応を同じ尺度で約束しないことが大切です。</p>
+<h2 id="s10"><span class="no en">10</span>サイズ違いの連絡から表記を直す</h2>
+<p>袖が短い、上着の上から着られない、裾がきついなどの連絡は、どの姿勢で合わなかったかを聞きます。寸法表に加え、重ね着や着座時の写真を更新します。</p>
+<p>サイズ違いの連絡が来たら、上着の上から着たか、どの箇所がきつかったか、立った状態と座った状態のどちらで困ったかを聞きます。対応状況の記録には、選んだ商品と商品ページを見たときの画像を結び付けます。サイズ違いでも適用される交換・返品の条件は注文によって確認し、新たな商品を勝手に発送する前に購入者とやり取りします。</p>
+<p>よくある失敗は、最初に立った全身しか撮らず、走行時に手袋と袖の間が開くか、靴を履くと裾が通るかが分からないことです。買う前の悩みを聞き、同じウェアを使って手や足を動かす場面を撮り足します。収納についての質問が多い場合は、空の収納袋と畳んだ後の厚みを映し、濡れた状態で保管できると誤って受け取られないか見直します。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>サイズは普段着と同じでよいですか？</summary><div class="a">普段の上着を着た上から寸法と動かしやすさを確かめ、販売品のサイズ表と照合します。</div></details><details><summary>どの姿勢を撮影しますか？</summary><div class="a">安全に停車した車体で、腕を前に伸ばした状態の袖口と、座った状態の裾を横から映します。</div></details><details><summary>水滴が転がれば防水と書けますか？</summary><div class="a">水滴の映像は生地表面で起きた現象として示します。防水の表示は、該当する試験内容と範囲を資料で確かめます。</div></details><details><summary>表示でどの法令を確認しますか？</summary><div class="a">消費者庁の繊維製品品質表示規程に沿って、対象品目の組成、取扱表示、表示者情報を確認します。繊維製のコートに「レインコート」などの用語を使う場合は、規程の試験基準と所定のはっ水表示を確認します。</div></details><details><summary>収納袋はどう撮りますか？</summary><div class="a">空の袋から始め、ウェアを入れたときの厚みと、販売品に袋が含まれるかを確認できるようにします。</div></details><details><summary>濡れたウェアはすぐ袋にしまえますか？</summary><div class="a">使用後の扱いは商品ごとの取扱説明に従います。乾燥や保管方法を、収納の実演と一緒に案内します。</div></details><details><summary>生地の試験資料がある場合、動画へ何を載せますか？</summary><div class="a">資料が示す対象箇所と条件を確かめてから、実演で見せている面がその範囲に当たるか照合します。表地の試験結果を縫い目や服全体に広げないようにします。</div></details><details><summary>靴を履いたままの着脱はどこまで紹介できますか？</summary><div class="a">動画で実際に使った靴とウェアを示し、裾が開く位置や幅を確認します。異なる形の靴でも同じように着脱できると約束しないようにします。</div></details></div>
+<div class="ctabox"><div class="ct">乗車姿勢と収納の撮り方を相談する</div><p>上着を着た状態の試着、裾の見せ方、収納状態の撮り分けから確認できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=motorcycle-rainwear-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_04.html" rel="noopener noreferrer" target="_blank">消費者庁 繊維製品品質表示規程</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?lang=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図は、販売前に現物で確認するためにLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/car-bike-goods/">車・バイク用品のTikTok Shop｜取り付け動画と保安基準の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">上着を着た実寸で選び方を示す</a></li><li><a href="#s2">停車した車体で袖と裾の位置を撮る</a></li><li><a href="#s3">車・バイク全体の売上を参考にする</a></li><li><a href="#s4">水をはじく生地と雨が入りうる箇所を映す</a></li><li><a href="#s5">製品の品質表示を確認する</a></li><li><a href="#s6">着るときに外す装備を確認する</a></li><li><a href="#s7">収納袋は入れる前後を映す</a></li><li><a href="#s8">上下と小物の注文内容を分けて示す</a></li><li><a href="#s9">尺を使うなら首回りと前開きに充てる</a></li><li><a href="#s10">サイズ違いの連絡から表記を直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>バイク用レインウェアの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=motorcycle-rainwear-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "サイズは普段着と同じでよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "普段の上着を着た上から寸法と動かしやすさを確かめ、販売品のサイズ表と照合します。"}}, {"@type": "Question", "name": "どの姿勢を撮影しますか？", "acceptedAnswer": {"@type": "Answer", "text": "安全に停車した車体で、腕を前に伸ばした状態の袖口と、座った状態の裾を横から映します。"}}, {"@type": "Question", "name": "水滴が転がれば防水と書けますか？", "acceptedAnswer": {"@type": "Answer", "text": "水滴の映像は生地表面で起きた現象として示します。防水の表示は、該当する試験内容と範囲を資料で確かめます。"}}, {"@type": "Question", "name": "表示でどの法令を確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "消費者庁の繊維製品品質表示規程に沿って、対象品目の組成、取扱表示、表示者情報を確認します。繊維製のコートに「レインコート」などの用語を使う場合は、規程の試験基準と所定のはっ水表示を確認します。"}}, {"@type": "Question", "name": "収納袋はどう撮りますか？", "acceptedAnswer": {"@type": "Answer", "text": "空の袋から始め、ウェアを入れたときの厚みと、販売品に袋が含まれるかを確認できるようにします。"}}, {"@type": "Question", "name": "濡れたウェアはすぐ袋にしまえますか？", "acceptedAnswer": {"@type": "Answer", "text": "使用後の扱いは商品ごとの取扱説明に従います。乾燥や保管方法を、収納の実演と一緒に案内します。"}}, {"@type": "Question", "name": "生地の試験資料がある場合、動画へ何を載せますか？", "acceptedAnswer": {"@type": "Answer", "text": "資料が示す対象箇所と条件を確かめてから、実演で見せている面がその範囲に当たるか照合します。表地の試験結果を縫い目や服全体に広げないようにします。"}}, {"@type": "Question", "name": "靴を履いたままの着脱はどこまで紹介できますか？", "acceptedAnswer": {"@type": "Answer", "text": "動画で実際に使った靴とウェアを示し、裾が開く位置や幅を確認します。異なる形の靴でも同じように着脱できると約束しないようにします。"}}]}</script>
+</body>
+</html>

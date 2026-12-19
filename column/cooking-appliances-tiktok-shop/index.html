@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>調理家電はTikTok Shopで売れる？仕上がりと片付けの実演</title>
+<meta name="description" content="調理家電のTikTok Shop動画を準備から調理・洗浄まで設計。型式と同梱品の選び方、PSE表示と出品前の確認、出荷・交換費用を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/cooking-appliances-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="調理家電はTikTok Shopで売れる？仕上がりと片付けの実演">
+<meta property="og:description" content="調理家電のTikTok Shop動画を準備から調理・洗浄まで設計。型式と同梱品の選び方、PSE表示と出品前の確認、出荷・交換費用を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/cooking-appliances-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/cooking-appliances-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="調理家電はTikTok Shopで売れる？仕上がりと片付けの実演">
+<meta name="twitter:description" content="調理家電のTikTok Shop動画を準備から調理・洗浄まで設計。型式と同梱品の選び方、PSE表示と出品前の確認、出荷・交換費用を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/cooking-appliances-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "調理家電はTikTok Shopで売れる？仕上がりと片付けの実演", "description": "調理家電のTikTok Shop動画を準備から調理・洗浄まで設計。型式と同梱品の選び方、PSE表示と出品前の確認、出荷・交換費用を整理します。", "inLanguage": "ja", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/cooking-appliances-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/cooking-appliances-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=1134978877638418&lang=ja-JP", "name": "TikTok Shop ショッピング動画の公式ガイド"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html", "name": "厚生労働省 食品等輸入手続について"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/337CO0000000324", "name": "電気用品安全法施行令 別表第二"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/336AC0000000234", "name": "電気用品安全法 販売の制限"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?lang=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "調理家電はTikTok Shopで売れる？仕上がりと片付けの実演", "item": "https://leam.co.jp/column/cooking-appliances-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=cooking-appliances-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 調理家電はTikTok Shopで売れる？仕上がりと片付けの実演</p><span class="cat">家電</span><h1>調理家電はTikTok Shopで売れる？仕上がりと片付けの実演</h1><div class="meta"><time class="upd" datetime="2026-12-19">更新日：2026年12月19日</time><time datetime="2026-12-19">公開日：2026年12月19日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>調理家電を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">調理家電を動画で紹介するなら、料理ができたところから片付けまで撮ってください。買い手は、出来上がりとあわせて、台所に置けるか、使った後に何を洗うかを見ています。料理、型式、洗浄の手順を先に決めると、動画と商品ページの説明をそろえやすくなります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>仕上がりと洗い物が伝わる撮影順</li><li>設置・給電と付属品を実物で確かめる手順</li><li>調理家電の型式に応じたPSEの確認先</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">食材は機能の差が説明できるものを選ぶ</a></li><li><a href="#s2">家電製品の集計を読む</a></li><li><a href="#s3">台所に置いたときの奥行きを映す</a></li><li><a href="#s4">片付けは外せる部品と本体を仕分ける</a></li><li><a href="#s5">動画で使った付属品を注文内容と照合する</a></li><li><a href="#s6">電源の種類と型式から対象を確かめる</a></li><li><a href="#s7">紹介者が手順を変える箇所を決める</a></li><li><a href="#s8">配送の箱と交換部品を準備する</a></li><li><a href="#s9">実演後の質問をページの画像に戻す</a></li><li><a href="#s10">試す料理を増やす前に説明を通す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>食材は機能の差が説明できるものを選ぶ</h2>
+<p>混ぜる、焼く、温めるなど、見せたい機能と食材を結び付けます。焼きむらを示す場合は、切った直後に断面を映します。混ぜる場合は、途中で止めて見せる操作が説明書の範囲に収まるか確認します。</p>
+<p>調理時間に触れるときは、予熱を含むか、材料の準備をどこから数えるかを動画内でそろえます。出来上がりの映像を先に使っても、条件が分かる場面に戻れるよう編集します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="調理から片付けまでの画角" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">調理から片付けまでの画角</text><path d="M126 184 L292 184" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="292.0,184.0 279.1,193.4 279.1,174.6" fill="#006A68"/><path d="M348 184 L512 184" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="512.0,184.0 499.1,193.4 499.1,174.6" fill="#006A68"/><path d="M539 212 L539 329" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="539.0,329.0 529.6,316.1 548.4,316.1" fill="#006A68"/><path d="M511 362 L128 362" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="128.0,362.0 140.9,352.6 140.9,371.4" fill="#006A68"/><circle cx="101" cy="184" r="19" fill="#006A68" stroke="none" stroke-width="3"/><circle cx="321" cy="184" r="19" fill="#006A68" stroke="none" stroke-width="3"/><circle cx="539" cy="184" r="19" fill="#006A68" stroke="none" stroke-width="3"/><circle cx="539" cy="362" r="19" fill="#006A68" stroke="none" stroke-width="3"/><circle cx="101" cy="362" r="19" fill="#006A68" stroke="none" stroke-width="3"/><text x="101" y="139" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">材料準備</text><text x="321" y="139" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">予熱・操作</text><text x="539" y="139" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">調理</text><text x="539" y="430" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">盛り付け</text><text x="101" y="430" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">分解・洗浄</text><text x="315" y="521" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="500" fill="#445C60">手元と器具を同じ画面に入れる</text></svg><figcaption>材料と操作、皿に移した仕上がり、洗う部品を順に撮る（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th>見せたい工程</th><th>候補となる機種・機能</th><th>撮影できる違い</th><th>購入前に補う情報</th></tr></thead><tbody><tr><td>材料を入れて調理する</td><td>電気なべなど</td><td>ふたの開き方と材料の入れやすさ</td><td>使える容量、置き場所、加熱中の注意</td></tr><tr><td>焼き上がりを取り出す</td><td>プレートを備えた機種</td><td>焼き面と料理の持ち上げ方</td><td>プレートが同梱か別売か、外せるか</td></tr><tr><td>混ぜてから容器を外す</td><td>撹拌用の容器がある機種</td><td>材料を入れる位置、止めてから外す動き</td><td>使える材料、フタ、刃の手入れの条件</td></tr><tr><td>盛り付け後に洗う</td><td>内鍋やトレイを外せる機種</td><td>洗う部品と拭く本体の違い</td><td>洗剤や食器洗い機の可否、乾燥方法</td></tr></tbody></table></div><p class="cap">商品を選ぶ段階で確認する実演の入口</p>
+<p>料理名の知名度で選ぶと、撮った動画が機能の説明から離れることがあります。自動調理の様子を見せるなら、音を付けずに再生しても、いつ材料を入れ、いつ取り出したか分かるものを選びます。機能に関係しない飾り付けに画面を使うより、内鍋の底、ふたの開閉、取り出した直後の状態を優先します。</p>
+<p>大容量の機種を扱うときは、卓上で使う人の手の動かし方も変わります。調理済みの容器を片手で持てるという印象を作るのでなく、実際の食材を入れた状態の運び方と、取り出しやすい置き台を写します。実演用の小さな材料だけで撮る場合も、普段の使用で見込む量との違いが分かるようにします。安全上の条件を説明できない調理の演出は販売ページに流用せず、ふたを開閉する手元や操作ボタンの位置など確認可能な場面へ差し替えます。</p>
+<h2 id="s2"><span class="no en">02</span>家電製品の集計を読む</h2>
+<p>家電製品の売上上位100店の合計は約4.4億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。区分全体はこれより大きい規模です。</p>
+<p>この金額には調理以外の家電も含まれます。紹介する機種は、材料を入れる前後の変化と後片付けの負担を、実物で説明できるものから選びます。</p>
+<p>型式を比較する会議には、箱入りの現物を販売品と同じ状態で持ち込みます。試作品を使って撮影した場合は、ボタンの位置や内鍋のコーティング、同梱する説明書に違いがないかを営業と製造側で照合します。品番が変わって外見がほぼ同じでも、使えるプレートが異なる場合があるので、写真の管理では料理名より型式を優先します。</p>
+<p>判断材料にするのは、店が受け取れる質問の範囲です。例えば「炊くときに水をどこまで入れるか」の問い合わせは説明書から答えられますが、「容器を直火に掛けてよいか」などの質問は想定する使い方と照らして確認が必要です。自社が回答できること、メーカーに照会すること、取り扱いを案内できない場合を、公開前に決めます。</p>
+<h2 id="s3"><span class="no en">03</span>台所に置いたときの奥行きを映す</h2>
+<p>本体だけを正面から撮ると、ふたが開く高さや引き出しを抜く奥行きが伝わりません。設置する台の端、後方の壁、コードの出口まで引きの画に入れます。放熱や設置の条件はその型式の説明書に沿って案内します。</p>
+<p>設置を撮影する前に、置き台の奥行き、上に棚があるか、作業者がふたの取っ手を持てるか、コンセントの位置を確認します。本体と壁との間隔は、現物の説明書で指定があるときはその条件に従います。延長コードで仮置きしたスタジオの映像を家庭での推奨配置として見せないよう、電源についての注意も台本に入れます。</p>
+<p>蒸気が出る機種では、上から撮ろうとしてカメラや手が蒸気に近づかない位置を探します。安全な画角で内部が見えなければ、ふたを開けてよいタイミングを待ち、取り出し部分を別撮りにします。購入者がふたを開く順序を想像できるように、むやみに前後を入れ替えず、仕上がりの先出しには完成例だと分かる表示を添えます。</p>
+<p>購入者が自宅で設置場所を測れるよう、収納時の本体寸法と、使うときに必要な空間を分けて示します。取扱説明書でふたを開けられるタイミングを確認し、開閉に必要な高さと、容器を手前に取り出すための奥行きを測ります。販売ページの画像が本体の外寸だけなら、設置や取り出しに必要な余地も分かる向きで撮影し直します。電源を抜く際に手を入れられる位置か、コードを本体の熱い部分の近くへ通していないかも、撮影時の取り回しから確認することができます。</p>
+<h2 id="s4"><span class="no en">04</span>片付けは外せる部品と本体を仕分ける</h2>
+<p>片付けの説明は、電源を切り、説明書が指定する冷却や取り外しを済ませてから撮ります。洗える部品、拭き取りで手入れする場所、乾かしてから組む部品を並べます。食器洗い機を使える部品があれば、対応する部品を名指しします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="片付ける部品を仕分ける" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">片付ける部品を仕分ける</text><text x="320" y="129" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">電源を切り、冷ましてから</text><rect x="217" y="174" width="206" height="139" rx="24" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><rect x="235" y="190" width="170" height="77" rx="16" fill="#DFF3EF" stroke="#90AAA9" stroke-width="3"/><circle cx="320" cy="287" r="8" fill="#006A68" stroke="none" stroke-width="3"/><path d="M236 301 L162 369" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="162.0,369.0 165.2,353.3 177.9,367.2" fill="#006A68"/><path d="M405 302 L480 369" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="480.0,369.0 464.1,367.4 476.6,353.4" fill="#006A68"/><rect x="45" y="377" width="238" height="110" rx="16" fill="#DFF3EF" stroke="none" stroke-width="3"/><text x="164.0" y="422.0" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">外せる部品</text><text x="164.0" y="462.0" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">洗い方を示す</text><rect x="357" y="377" width="238" height="110" rx="16" fill="#F8E9C9" stroke="none" stroke-width="3"/><text x="476.0" y="422.0" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">本体</text><text x="476.0" y="462.0" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">拭く箇所を示す</text></svg><figcaption>電源と冷却の確認後、説明書に沿って洗う物と拭く物を見せる（LEAM作成）</figcaption></figure>
+<p>洗浄は、撮影が終わった後の片付け仕事として扱わず、実演の一部として時間を確保します。こびり付きが出た内鍋を撮る場合は、表面を傷つける器具を使って見栄えを整えず、製造元が案内する手入れ方法を撮ります。ふたの内側に取り外せる部品がある場合は、外す順番より取り付けた状態が見える映像を残し、誤った向きに付ける例を推奨してしまわないようにします。</p>
+<p>水洗いできる部品でも、取り外す前の扱いや乾燥後の組み立ての条件があります。商品ページで洗える部品を挙げるときは、その部品の名称を実物と合わせます。外せない加熱部を布で拭く場面は、作業前の電源と温度の確認が伝わる画にします。撮影スタッフが別の型式の知識で手順を省かないよう、手元に該当する説明書を置きます。</p>
+<h2 id="s5"><span class="no en">05</span>動画で使った付属品を注文内容と照合する</h2>
+<p>調理した皿の横に、販売する箱から取り出した付属品を並べます。別売プレートを使う場合は、その場面で「別売・セットには含まれません」と表示し、商品ページにも同じ内容を記載します。届くセットだけで実演を再現できない場合は、同梱品で撮り直します。型式や同梱物が異なる商品には対応するページを使います。</p>
+<p><strong>撮影台本の例　焼き上がりと洗う部品を見せる</strong></p>
+<ul><li>冒頭〜5秒の目安。使う器具と材料を並べ、「この機種の付属プレートで調理します」と伝えます。切った断面を先に映す場合は、完成時の映像だと分かる文字を載せます。</li><li>5〜16秒の目安。設定、材料を入れる位置、取り出しを撮ります。調理を短く編集する場合は、実際の工程を画面上で確認できるようにし、動画の長さを調理時間として案内しません。</li><li>16〜28秒の目安。皿へ移した後、電源を切り、説明書に従って冷ました状態に場面を切り替えます。「洗う部品はこちら」と指し、付属しない道具はその場面で説明します。</li></ul>
+<div class="tw"><table><thead><tr><th>出したい言葉</th><th>話せる例</th><th>避ける例と理由</th></tr></thead><tbody><tr><td>加熱</td><td>「この設定で、この材料を調理しました」</td><td>「どんな材料も同じ早さで焼ける」。撮影条件を越える</td></tr><tr><td>手入れ</td><td>「この内鍋を外して、説明書どおりに洗います」</td><td>「全部丸洗いできます」。本体まで洗えると誤認しうる</td></tr><tr><td>注文内容</td><td>「このプレートは今回の販売品に含まれます」</td><td>「これで同じ料理が作れます」。別売部品が必要な場合は条件が抜ける</td></tr></tbody></table></div><p class="cap">セリフと商品ページを照らし合わせる例</p>
+<p>セットを比較する場合は、それぞれ販売する箱の内容を机に出して確認し、商品選択欄で選んだ状態と照らし合わせます。同じ機種の付属部品が違う組み合わせを扱う場合、販売セットの同梱品で実演し、動画の商品リンクと箱の内容を合わせます。別の本体を紹介する場面では、その本体の商品ページへリンクを分けます。問い合わせ担当にも、料理に使った用品の一覧を渡しておくと、視聴した人から「同じ材料を同じように焼けるか」と聞かれた際に確認できます。</p>
+<h2 id="s6"><span class="no en">06</span>電源の種類と型式から対象を確かめる</h2>
+<p>電気用品安全法施行令の別表には電気がまや電気なべなどが掲載されています。対象範囲は製品の構造や定格で異なります。出品前に、本体と付属電源がそれぞれ電気用品安全法の対象かを確認します。対象品は、現物にPSEマークと届出事業者名などの法定表示があることを確かめ、必要な表示が確認できなければ出品を見合わせます。自社で製造・輸入する場合は、事業の届出、技術基準への適合確認、検査など、該当する手続きも確認します。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。食品に直接触れる内鍋やプレートなどを販売用に輸入する場合は、食品衛生法に基づく規格・基準と輸入届出を確認します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="電源と型式の確認箇所" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">電源と型式の確認箇所</text><rect x="90" y="156" width="241" height="204" rx="28" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><rect x="106" y="179" width="209" height="58" rx="16" fill="#DFF3EF" stroke="#90AAA9" stroke-width="3"/><circle cx="206" cy="296" r="17" fill="#006A68" stroke="none" stroke-width="3"/><path d="M350 147 H497 L523 174 V266 H350Z" fill="#FFFFFF" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="493" cy="172" r="5" fill="#006A68" stroke="none" stroke-width="3"/><text x="371" y="217" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">型式・定格</text><path d="M330 270 L372 260" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 360V420Q210 469 285 469H356" fill="none" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="357" y="432" width="116" height="73" rx="16" fill="#F8E9C9" stroke="#006A68" stroke-width="3"/><path d="M474 453 L507 453" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M474 480 L507 480" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="148" y="409" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">本体</text><text x="460" y="540" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#16292D">付属電源も確認</text></svg><figcaption>本体の型式・定格と付属電源を分けて確認し、対象品の現物表示を照合する（LEAM作成）</figcaption></figure>
+<p>輸入元と販売元が異なる場合は、販売する品番の現物、PSEマークがある場所、事業者名、同梱される電源の種類を一覧にします。電気用品への該当判断は、料理の用途や国内でよく見かける外観だけで行いません。定格と構造の資料が商品と結び付かない場合は、取引先に該当機種の資料を求めて整理します。</p>
+<p>銘板を商品ページ用に撮るときは、試用した別の機種のラベルを使わないようにします。製造される版や付属電源が切り替わる場合は、倉庫で今出す箱の品番と照合します。説明書の古い版が残っていると、紹介者が別仕様の扱いを案内する原因になります。販売開始前に、動画内の製品、販売用の写真、出荷する商品の識別情報を照らし合わせます。</p>
+<h2 id="s7"><span class="no en">07</span>紹介者が手順を変える箇所を決める</h2>
+<p>撮影前にレシピと説明書を共有し、入れる分量、ふたを開けるタイミング、触れてはいけない部分を確認します。好みで調整できる味付けと、安全上守る操作を分けて渡すと、別の台所で撮るときも手順がぶれにくくなります。</p>
+<p>調理は台本どおりに進めても、材料の厚さや初期温度で仕上がりに違いが出ます。再撮影する場合は、材料を切り直したのか、設定を変更したのかを当日のメモに記録します。途中で追加した油や敷いたシートが製品の使用上必要なら、省くと同じ状況を再現できません。購入者が家庭で確認する部分は、条件が読めるカットを残します。</p>
+<p>使い方の質問を受けるライブを予定するなら、説明担当には、使える材料や分量、触れてはいけない部分、洗い方をまとめた資料と、不明点の確認先を渡します。準備した料理以外の使い方を聞かれて分からないときは、操作を試して答えるより、取扱説明書とメーカー資料で確かめた内容を案内します。</p>
+<h2 id="s8"><span class="no en">08</span>配送の箱と交換部品を準備する</h2>
+<p>出荷箱に入れたときにガラスのふたや内鍋が動かないか確かめます。内鍋やパッキンだけ交換できるか、誰が在庫を持つかも先に決めます。部品の問い合わせを本体交換に回す前に、型式と不足品を照合できる窓口を用意します。</p>
+<p>費用の見積もりは、商品本体の原価と付属品、出荷箱、保護材、発送費をまず注文単位に分けます。調理の撮影では、材料の買い直し、台所やガス・電源の利用、作業と清掃の時間、再撮影用の貸出機、紹介者への返送を制作枠に置きます。貸出機を販売できる状態として計算すると、試用した個体と新品在庫が混ざります。</p>
+<p>交換時には、不足した付属品だけ手配する場合、初期不良で本体を返送してもらう場合、破損した箱を受け取り直す場合で、費用が変わります。受付の担当者が型式と部品の在庫を見られる状態にし、購入者に回答してから部品の仕入れ先を探すような段取りを減らします。保証負担の範囲はメーカーと自社の両方の資料を確認します。</p>
+<p>在庫の見積もりで盲点になりやすいのは、交換には使えるものの、通常の棚から出荷してはいけない部品の保管場所です。交換用に取っておいた内鍋を箱入りの新品と混ぜると、売った後に部品を届けられません。初期不良の受付からメーカーへ照会するまでの作業も、注文を受け付ける人の手間に含めます。撮影費と販売費を合わせて判断する場合は、まず通常の注文に掛かった費用を確かめ、その後に試作材料、機材、編集と見本の支出を回収できるかを検討します。返送や検品の費用を誰が引き受けるかは、メーカーの保証資料とプラットフォーム上の注文条件から決めます。</p>
+<h2 id="s9"><span class="no en">09</span>実演後の質問をページの画像に戻す</h2>
+<p>入れられる量について質問があったら、説明書の範囲内で容器の目盛りと材料を撮り直します。「ふたが開かない」が続くなら置き場所と開く向きを加えます。製品の仕様に関わる質問は、商品ページで先に読める位置へ移します。</p>
+<p><strong>出品前のチェックリスト</strong></p>
+<ul><li>料理、型式、説明書、同梱品を揃え、内鍋や替えプレートの版が撮影品と倉庫在庫で同じか確認する。</li><li>台に置き、ふたを開け、蒸気から手や撮影機材を離せるか、コードの経路や放熱に必要な空間が取れるかを確かめる。</li><li>試作時の材料、設定、加熱と冷却、洗浄を撮り、台本の手順と説明書で異なる指示がないかを製品担当と見る。</li><li>規制対象となる本体・付属電源の法定表示と、セラーセンターの出品要件を確認する。商品ページの注文内容と動画リンクを照合する。倉庫で保護材、発送の手配、欠品部品の受付まで確認する。</li></ul>
+<h2 id="s10"><span class="no en">10</span>試す料理を増やす前に説明を通す</h2>
+<p>最初の撮影では一品を選び、準備、調理、配膳、洗浄の順で通します。工程中に説明書や部品を取りに行った場面を控え、商品ページのセット内容や付属資料に反映します。</p>
+<p>よくある失敗は、盛り付けだけが印象に残って、実際に使ったプレートが分からないことです。該当商品を開封する映像と、プレートを本体へ取り付ける手元を商品ページか動画に追加します。対応する部品が型式で違うなら、選択中の商品の写真と部品の対応を購入画面の近くへ移します。</p>
+<p>別の失敗は「洗える」と伝えた後で、購入者が本体を流しへ持っていく場面を想像してしまうことです。洗う部品は外した状態で、拭く部分は電源を切った本体に付いたままで見せます。動画の終わりにも部品名を出して、購入者が手入れの場面を見返せるようにします。問い合わせが減ったかは、ページの更新日と質問の内容を合わせて確かめます。</p>
+<p>販売前に食品を載せて試作する段階で、説明書にないレシピのほうが見栄えがよいという理由で企画を広げると、視聴者の再現時に操作が分かれます。社内の確認ではまず推奨される使い方を撮り、写真を見ただけで作業の順が判断できるかを確かめます。型式の違う商品のページにも同じ説明を載せる場合は、条件が共通しているか製品担当が照合します。公開後に「手入れが映像より大変だった」といった感想が届けば、何を外してどの状態まで片付けるかが伝わっているか、映像と付属資料を突き合わせます。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>最初に何を調理すると伝わりますか？</summary><div class="a">販売したい機能が使われ、仕上がりと洗い物の違いが説明できる料理を選びます。</div></details><details><summary>調理時間はどこから測りますか？</summary><div class="a">予熱や下ごしらえを含むかを先に決めて示します。実演の条件と合わせ、どの区間の時間かが分かるようにします。</div></details><details><summary>食器洗い機への対応はどう書きますか？</summary><div class="a">説明書を確認し、対応する部品名と条件を記載します。本体の手入れ方法も別に示します。</div></details><details><summary>PSEはどこを見ますか？</summary><div class="a">出品前に、本体と付属電源がそれぞれ電気用品安全法の対象かを確認します。対象品は、現物にPSEマークと届出事業者名などの法定表示があることを確かめ、必要な表示が確認できなければ出品を見合わせます。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。</div></details><details><summary>別売プレートで撮ってもよいですか？</summary><div class="a">別売プレートを使う場合は、その場面で「別売・セットには含まれません」と表示し、商品ページにも同じ内容を記載します。届くセットだけで実演を再現できない場合は、同梱品で撮り直します。</div></details><details><summary>初回の問い合わせに備えるには？</summary><div class="a">設置寸法、洗える部品、同梱物、破損や欠品の受付先について、画像と担当を用意します。</div></details><details><summary>付属プレートが変わる場合、以前の動画を使えますか？</summary><div class="a">動画の商品リンクが示す型式と、現行の箱に入る部品を照合します。映像と販売品で部品が異なる場合は、届く内容を購入前に理解できる素材に差し替えます。</div></details><details><summary>調理と片付けを同じ撮影日に収めるコツは？</summary><div class="a">電源を切って部品が冷めるまでの時間を予定に入れ、取り外した状態の写真と洗浄の動画を撮る担当を決めます。次のレシピを始める前に元の状態へ戻せるかも確認します。</div></details></div>
+<div class="ctabox"><div class="ct">調理から洗浄までの実演を相談する</div><p>撮影に使う料理の選び方と、実際の付属品をそろえた商品ページの作り方を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cooking-appliances-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=1134978877638418&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop ショッピング動画の公式ガイド</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html" rel="noopener noreferrer" target="_blank">厚生労働省 食品等輸入手続について</a></li><li><a href="https://laws.e-gov.go.jp/law/337CO0000000324" rel="noopener noreferrer" target="_blank">電気用品安全法施行令 別表第二</a></li><li><a href="https://laws.e-gov.go.jp/law/336AC0000000234" rel="noopener noreferrer" target="_blank">電気用品安全法 販売の制限</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?lang=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図は、販売前に現物で確認するためにLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/beauty-gadgets/">美容家電のTikTok Shop｜比較・実演・保証の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">食材は機能の差が説明できるものを選ぶ</a></li><li><a href="#s2">家電製品の集計を読む</a></li><li><a href="#s3">台所に置いたときの奥行きを映す</a></li><li><a href="#s4">片付けは外せる部品と本体を仕分ける</a></li><li><a href="#s5">動画で使った付属品を注文内容と照合する</a></li><li><a href="#s6">電源の種類と型式から対象を確かめる</a></li><li><a href="#s7">紹介者が手順を変える箇所を決める</a></li><li><a href="#s8">配送の箱と交換部品を準備する</a></li><li><a href="#s9">実演後の質問をページの画像に戻す</a></li><li><a href="#s10">試す料理を増やす前に説明を通す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>調理家電の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cooking-appliances-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "最初に何を調理すると伝わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売したい機能が使われ、仕上がりと洗い物の違いが説明できる料理を選びます。"}}, {"@type": "Question", "name": "調理時間はどこから測りますか？", "acceptedAnswer": {"@type": "Answer", "text": "予熱や下ごしらえを含むかを先に決めて示します。実演の条件と合わせ、どの区間の時間かが分かるようにします。"}}, {"@type": "Question", "name": "食器洗い機への対応はどう書きますか？", "acceptedAnswer": {"@type": "Answer", "text": "説明書を確認し、対応する部品名と条件を記載します。本体の手入れ方法も別に示します。"}}, {"@type": "Question", "name": "PSEはどこを見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "出品前に、本体と付属電源がそれぞれ電気用品安全法の対象かを確認します。対象品は、現物にPSEマークと届出事業者名などの法定表示があることを確かめ、必要な表示が確認できなければ出品を見合わせます。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。"}}, {"@type": "Question", "name": "別売プレートで撮ってもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "別売プレートを使う場合は、その場面で「別売・セットには含まれません」と表示し、商品ページにも同じ内容を記載します。届くセットだけで実演を再現できない場合は、同梱品で撮り直します。"}}, {"@type": "Question", "name": "初回の問い合わせに備えるには？", "acceptedAnswer": {"@type": "Answer", "text": "設置寸法、洗える部品、同梱物、破損や欠品の受付先について、画像と担当を用意します。"}}, {"@type": "Question", "name": "付属プレートが変わる場合、以前の動画を使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "動画の商品リンクが示す型式と、現行の箱に入る部品を照合します。映像と販売品で部品が異なる場合は、届く内容を購入前に理解できる素材に差し替えます。"}}, {"@type": "Question", "name": "調理と片付けを同じ撮影日に収めるコツは？", "acceptedAnswer": {"@type": "Answer", "text": "電源を切って部品が冷めるまでの時間を予定に入れ、取り外した状態の写真と洗浄の動画を撮る担当を決めます。次のレシピを始める前に元の状態へ戻せるかも確認します。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>美容液のTikTok Shop表示｜成分の説明と効能の線引き</title>
+<meta name="description" content="美容液の成分表示と効能の線引きを解説。特定成分を強調する場合の配合目的の併記、動画での伝え方と出品資料を確認します。">
+<link rel="canonical" href="https://leam.co.jp/column/serum-claims-labeling/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="美容液のTikTok Shop表示｜成分の説明と効能の線引き">
+<meta property="og:description" content="美容液の成分表示と効能の線引きを解説。特定成分を強調する場合の配合目的の併記、動画での伝え方と出品資料を確認します。">
+<meta property="og:url" content="https://leam.co.jp/column/serum-claims-labeling/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/serum-claims-labeling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="美容液のTikTok Shop表示｜成分の説明と効能の線引き">
+<meta name="twitter:description" content="美容液の成分表示と効能の線引きを解説。特定成分を強調する場合の配合目的の併記、動画での伝え方と出品資料を確認します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/serum-claims-labeling.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "美容液のTikTok Shop表示｜成分の説明と効能の線引き", "description": "美容液の成分表示と効能の線引きを解説。特定成分を強調する場合の配合目的の併記、動画での伝え方と出品資料を確認します。", "inLanguage": "ja", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/serum-claims-labeling/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/serum-claims-labeling.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省 医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc9762&dataType=1&pageNo=1", "name": "厚生労働省 化粧品における特定成分の特記表示について"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?lang=ja-JP&knowledge_id=2721296229222161", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁 ステルスマーケティングに関するQ&amp;A"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "美容液のTikTok Shop表示｜成分の説明と効能の線引き", "item": "https://leam.co.jp/column/serum-claims-labeling/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=serum-claims-labeling">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 美容液のTikTok Shop表示｜成分の説明と効能の線引き</p><span class="cat">美容</span><h1>美容液のTikTok Shop表示｜成分の説明と効能の線引き</h1><div class="meta"><time class="upd" datetime="2026-12-19">更新日：2026年12月19日</time><time datetime="2026-12-19">公開日：2026年12月19日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>美容液を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">美容液の成分を紹介するときは、容器や箱の表示と製造販売元の資料から、配合の事実と説明できる範囲を確かめます。動画では、容器から出したときの状態や本人が感じた使用感を確認できるようにし、成分名だけで製品の効能を連想させる構成を避けます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>ラベルと成分資料を照合する順番</li><li>使用感が画面で伝わる撮り方</li><li>販売形態ごとに確認する表示と資料</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">容器と箱で販売する商品を特定する</a></li><li><a href="#s2">化粧品と医薬部外品で台本の根拠を変える</a></li><li><a href="#s3">美容・パーソナルケアの集計を位置づける</a></li><li><a href="#s4">特定の成分を見出しで強調するときの確認</a></li><li><a href="#s5">使用感は出す・広げる・なじませる場面で見せる</a></li><li><a href="#s6">台本・字幕・画像が一緒に伝える意味を読む</a></li><li><a href="#s7">出品資料と商品詳細ページを照らし合わせる</a></li><li><a href="#s8">紹介者の質問対応は確認範囲を共有する</a></li><li><a href="#s9">販促素材を更新するときに旧版を探す</a></li><li><a href="#s10">初稿を確認する人に現物と資料を渡す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>容器と箱で販売する商品を特定する</h2>
+<p>同じシリーズでも、容量や処方、表示の区分が違う場合があります。撮影に使う容器と販売する外箱を合わせ、成分を話す前に、どの商品のどの版のラベルかを記録します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="現物と資料の版を合わせる" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">現物と資料の版を合わせる</text><rect x="60" y="184" width="121" height="205" rx="16" fill="#DFF3EF" stroke="#006A68" stroke-width="3"/><rect x="91" y="145" width="59" height="46" rx="16" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><rect x="76" y="250" width="89" height="64" rx="16" fill="#FFFFFF" stroke="#90AAA9" stroke-width="3"/><path d="M231 196 L269 160 H367 V388 H231Z" fill="#F8E9C9" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M269 161 L269 387" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M427 171 H555 L581 198 V372 H427Z" fill="#FFFFFF" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="551" cy="196" r="5" fill="#006A68" stroke="none" stroke-width="3"/><path d="M452 234H549 M452 269H549 M452 306H549" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="119" y="451" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">容器</text><text x="301" y="451" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">外箱</text><text x="507" y="451" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">成分資料</text><text x="320" y="519" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">販売する商品の版を確認</text></svg><figcaption>撮影に使う容器と販売する外箱を特定して、対応する成分資料を開く（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th>伝えたい内容</th><th>確認に使う資料</th><th>そのまま映せる材料</th><th>先に確認が必要な場面</th></tr></thead><tbody><tr><td>配合の事実</td><td>販売品の外箱や容器の成分表示、製造販売元の資料</td><td>商品ラベル、確認済みの成分名</td><td>旧処方の資料や他商品の成分を参考に書くとき</td></tr><tr><td>配合目的</td><td>製造販売元が当該商品について用意した根拠</td><td>確認済みの配合目的と成分の関係</td><td>成分名を強調して有効成分と受け取られないか判断がいるとき</td></tr><tr><td>使い方・使用感</td><td>表示された使用方法、実際の撮影記録</td><td>容器から出した状態、伸び方、本人が感じた使用感</td><td>編集や照明で肌の状態が変わったように見えるとき</td></tr><tr><td>商品区分</td><td>ラベル、製造販売元に確認した区分、必要に応じて承認資料</td><td>外箱と容器の区分が確認できる箇所</td><td>同じシリーズの別区分の商品と台本を共用するとき</td></tr></tbody></table></div><p class="cap">話したい内容ごとに確認する資料と映す物を選ぶ</p>
+<p>現物の確認は、販売名が似ている商品を同じ机で開封するときほど大切です。容器に識別情報が小さく表示される場合は外箱を保管し、どの販売品の資料が添付されているか確認します。ラベルの写真を撮ったら、表面と成分欄を別の商品の写真から継ぎ合わせないようにします。届く商品が切り替わるときは、ページ内の画像と出荷する品の識別を同じ機会に確かめます。</p>
+<h2 id="s2"><span class="no en">02</span>化粧品と医薬部外品で台本の根拠を変える</h2>
+<p>法令上の区分を製造販売元に確認します。化粧品の説明は、その商品に該当する化粧品の効能の範囲で扱います。医薬部外品は該当商品の承認内容を確認し、別商品にも同じ説明が使えるかを商品ごとに判断します。</p>
+<p>製造販売元に問い合わせるときは、「この成分を言っていいか」だけで済ませず、使う見出し、字幕、ナレーション、映像の前後を示します。配合の事実が合っていても、劇的な変化が起こるように見える編集や切り取りをすると、広告としての意味は変わります。やり取りした回答は商品情報と結び付け、別シリーズの確認結果をそのまま移さないようにします。</p>
+<p>化粧品と医薬部外品が同じ売り場に並ぶ場合は、販売ページや配信で説明する商品を切り替えるタイミングを決めます。前の商品で確認できた説明が次の商品にも当てはまるとは限りません。配信中にラベルを見せながら話す場合も、手元に置く容器と画面へ出す商品カードを一致させます。薬機法に関わる表現の判断は製品の区分と資料を起点にします。</p>
+<p>基準となる原稿は、商品区分と販売品の版が分かる場所に置き、台本の各行がどの資料で確認したものか辿れる形にします。確認を求める場合は、確かめたい一文だけでなく、その言葉を強調する理由と掲載する画面を相手に伝えます。配合目的は製造販売元が当該商品について用意した資料を使い、成分一般を説明する資料と混ぜて扱いません。メーカーの回答を得た後に文章を短縮した場合は、条件まで落ちていないか確認します。</p>
+<h2 id="s3"><span class="no en">03</span>美容・パーソナルケアの集計を位置づける</h2>
+<p>美容・パーソナルケア区分全体の売上は約27億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p>
+<p>美容液を撮影するときは、集計区分の金額から販売量を読み替えず、商品の表示、使い方、テクスチャーを購入前に確認できるようにします。</p>
+<p>美容・パーソナルケアには、肌に使う商品以外に複数の形態が含まれます。対象の美容液を出すか考える際は、その商品のパッケージと使い方をページで説明できるか、提供した見本と出荷品を照合できるかを見るほうが、撮影や在庫の判断につながります。市場全体の数字を、成分別や美容液だけの販売見込みに置き換えません。</p>
+<p>打ち合わせでは、広告に使う成分の数を増やす前に、買い手が確認したい物を選びます。容器の押し方を見たい人、液が垂れるかを見たい人、手順を知りたい人では、先に見たい画が異なります。購入者が商品を手に取る前に確認できる情報から、台本の最初の画を決め、残すべき表示はページの読める位置へ置きます。</p>
+<h2 id="s4"><span class="no en">04</span>特定の成分を見出しで強調するときの確認</h2>
+<p>厚生労働省の通知では、化粧品の広告で特定成分を強調する表示は原則として行わず、通知の条件を満たす場合に限り認められます。特記する場合は、配合の事実をラベルと資料で確認し、客観的な裏付けのある配合目的を成分名と併記します。動画では画面やナレーションで配合目的が容易に分かるようにし、広告全体で有効成分との誤認や薬理作用の暗示を避けます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="成分を強調する前の確認" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">成分を強調する前の確認</text><path d="M67 128H322 L392 228 L322 325 H67Z" fill="#DFF3EF" stroke="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="95" y="185" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">配合の事実</text><text x="95" y="259" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">配合目的の根拠</text><path d="M390 229 L449 229" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="449.0,229.0 436.1,238.4 436.1,219.6" fill="#006A68"/><circle cx="504" cy="230" r="88" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><text x="504" y="221" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="500" fill="#16292D">字幕と</text><text x="504" y="263" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">映像</text><path d="M504 317 V403 H319" fill="none" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="464" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">広告全体の意味を確認</text><text x="320" y="510" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="500" fill="#445C60">有効成分との誤認を防ぐ</text></svg><figcaption>配合の事実と目的を確認し、字幕と映像が合わせて伝える意味を見る（LEAM作成）</figcaption></figure>
+<p>成分の特記表示を点検する際、成分欄の文字が一致しているかに加え、強調した見出しや映像で何を伝える広告になっているかを見ます。特記する成分に併記する配合目的は、対象商品について裏付けのある資料に沿って説明します。原料一般に関する研究の説明から、その処方や使い方で同じ結果が出ると話を進めないようにします。商品説明に載せる言葉を確認したら、画面のフォントの大きさや配置も見ます。</p>
+<p>資料で判断できない場合は、原料名の説明を増やす前に、手に取った量の見え方、容器、塗り広げる順序など、商品自体で確認できる場面を選びます。確認済みの表示が編集で省かれ、短いフレーズだけが切り出される場合は、冒頭の音声と字幕を読み直します。条件を末尾に載せただけでは、途中で見た人が異なる意味に受け取ることがあります。</p>
+<h2 id="s5"><span class="no en">05</span>使用感は出す・広げる・なじませる場面で見せる</h2>
+<p>光とカメラの距離をそろえ、手元で容器から出したときの粘度や広がりを撮ります。香りや肌に触れた感覚は、使った人が感じたこととして扱います。明るさを変えた別カットをつないで、肌そのものが変化したように見せる編集は避けます。</p>
+<p><strong>撮影台本の例　容器とテクスチャーを見せる</strong></p>
+<ul><li>冒頭〜5秒の目安。販売する箱と容器を机に置き、形や開け方を見せる。映っている容器が実際に届く商品かを確認してから撮る。</li><li>5〜15秒の目安。同じ光で液を手に取り、広げる動きを映す。使う人が感じた触感を話す場合は、話し手の感想であることが伝わる文にする。</li><li>15〜25秒の目安。使い方と注意を商品ラベルに照らして示し、同じ商品の購入ページへ誘導する。肌の変化を約束する画や照明の切り替えを組み込まない。</li></ul>
+<div class="tw"><table><thead><tr><th>場面</th><th>言ってよい言い方の例</th><th>避ける言い方や映像の例</th></tr></thead><tbody><tr><td>容器を見せる</td><td>「この容器は、先端から液を出して使います」</td><td>届かない試作品の容器を販売品として映す</td></tr><tr><td>使用感の感想</td><td>「私は広げたときに、さらっと感じました」</td><td>誰が使っても同じ使用感になると断言する</td></tr><tr><td>成分の説明</td><td>「成分欄は箱のこの面に記載されています」</td><td>成分を強調した直後に、薬理作用や肌の変化を連想させる画像を挟む</td></tr></tbody></table></div><p class="cap">テクスチャーの実演と表示の根拠を合わせる</p>
+<p>容器を手に持った状態で見せる場合は、手で覆われる位置に販売名や注意表示がないか確認します。小さい容器の成分欄を動画に映して読めないときは、無理に短い字幕へ転載するより、商品ページで全体が見える画像を用意します。テクスチャーに寄った場面は、映像の目的が成分表示の説明と変わるため、字幕も手元で起きていることに絞ります。配合目的の説明とナレーションが同時に進むなら、別々の場面のように受け取られないよう、字幕が説明する商品を写真で特定します。</p>
+<h2 id="s6"><span class="no en">06</span>台本・字幕・画像が一緒に伝える意味を読む</h2>
+<p>薬機法の広告規制は、直接述べる文言に加えて、画像や話の流れで効能を暗示する表示にも及びます。成分を強調した字幕の後に肌の写真を置くと何を約束する映像に見えるか、商品ページへの導線を含めて確認します。</p>
+<p>液を撮るときは、色のある照明、背景と液体の反射、手元に使う光を揃えます。同じ量を複数の撮影で撮った場合も、見せ方の都合で倍に出したり薄めたりした映像を同じ使い方として使いません。容器から出す場面で量を案内する場合は、商品説明で使い方の目安があるか事前に確認します。</p>
+<p>広告素材のチェックでは、音を消して字幕だけを見る、画面を見ずに音声だけを聞く、冒頭から商品リンクを押して販売品に移る、のように受け手が見られる情報を絞って確かめます。原文の趣旨から外れた表現が生まれやすいのは、短尺へ再編集した場合や、一部の素材だけを紹介者が使う場合です。商品の使用感を話した場面を、肌の状態をうたう文とつながるように切り出さないようにします。</p>
+<h2 id="s7"><span class="no en">07</span>出品資料と商品詳細ページを照らし合わせる</h2>
+<p>販売する商品の区分を確認し、法令上の必須事項が読めるラベル画像と、該当する許可関係書類を用意します。TikTok Shopの制限付き商品に該当する場合は、出品前に承認を受けます。対象外商品の扱いと最新の提出要件は日本向けセラーセンターで確認し、撮影品と商品ページの表示を照合します。</p>
+<p>商品詳細ページでは、現物の外箱と容器の表示を読める写真にし、注意事項の記載が必要な場合は販売する版に沿って載せます。ラベルの画像で読みにくい部分を文章で補うなら、表示どおりの文字を使います。法令やTikTok Shopの提出資料の要否は商品区分と販売形態で確認し、他の商品で通った書類を流用しません。</p>
+<p><strong>出品前に現物と照合する一覧</strong></p>
+<ul><li>容器と外箱、販売する版、処方資料、商品区分が揃っている。別の容量や既に切り替えたラベルが混ざっていない。</li><li>特定成分を強調する場合は、通知の条件を満たすことと、配合目的の裏付けを製造販売元に確認し、成分名と配合目的を併記した。強調した字幕の前後も確認した。</li><li>使用感、使い方、注意事項を台本と商品詳細ページで照合し、映像の編集で製品にない性質を連想させていない。</li><li>紹介者が使う製品と購入ページの販売品が合い、広告であることが見える形になっている。</li></ul>
+<p>パッケージを切り替える際は、商品ページの写真に写る包装と実際に出荷する包装が一致するかを商品担当と確認します。写真だけを新しくし、配送する箱には旧版が入る扱いでは、購入者がどちらを注文したか見分けられません。異なる処方や版を扱う場合は、選択時に確認できる情報を整え、倉庫が箱から識別できる状態まで用意します。変更点に表示の責任を持つ事業者が関わる場合は、商品ページに載せる表現も確認してから公開素材に反映します。</p>
+<h2 id="s8"><span class="no en">08</span>紹介者の質問対応は確認範囲を共有する</h2>
+<p>依頼時は指定商品、ラベル、使い方、回答できる範囲を共有します。成分と症状について質問が出たら、その場で使えるかを判断せず、商品の注意事項と問い合わせ先を案内します。広告としての表示が視聴者に分かる位置も決めます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="公開前に照合する掲載面" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">公開前に照合する掲載面</text><circle cx="321" cy="292" r="90" fill="#F8E9C9" stroke="#006A68" stroke-width="3"/><text x="321" y="283" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">販売品の</text><text x="321" y="326" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">ラベル</text><rect x="175" y="111" width="291" height="70" rx="16" fill="#DFF3EF" stroke="none" stroke-width="3"/><text x="320.5" y="156.0" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">商品ページ</text><path d="M320 183 L320 198" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="320.0,198.0 310.6,185.1 329.4,185.1" fill="#006A68"/><rect x="43" y="405" width="247" height="78" rx="16" fill="#DFF3EF" stroke="none" stroke-width="3"/><text x="166.5" y="454.0" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">動画と配信</text><path d="M202 402 L254 352" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="254.0,352.0 251.2,367.8 238.2,354.2" fill="#006A68"/><rect x="353" y="405" width="247" height="78" rx="16" fill="#DFF3EF" stroke="none" stroke-width="3"/><text x="476.5" y="454.0" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">紹介者の資料</text><path d="M442 402 L391 353" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="391.0,353.0 406.8,355.2 393.8,368.7" fill="#006A68"/><text x="320" y="531" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="500" fill="#16292D">ラベルが変わったら各掲載面を確認</text></svg><figcaption>商品ページ、動画・配信、紹介者に渡す資料を、販売するラベルと突き合わせる（LEAM作成）</figcaption></figure>
+<p>紹介者に渡すメモには、試してもらう商品、映してよい容器、使い方の範囲、答えを確認してから返す質問を入れます。感想を社内で統一した文に置き換えると、実際に使った人の感想かどうか分かりにくくなります。配信中に製品の適合を尋ねられたら、個別の症状を判断する説明ではなく、商品の注意表示や相談先を示します。何を答えたかは、使用した版や撮影時の資料と合わせて残します。</p>
+<p>商品提供や報酬がある紹介では、来た人が動画の途中から見ても広告であることに気付けるかを確認します。字幕が背景と同じ色で読みづらい場合や、説明欄を開かなければ読めない場合は、投稿の掲載形式に合う表示を検討します。紹介者が別商品と比較する映像を撮り始めたら、台本と映像の確認範囲が変わるため確認に戻します。</p>
+<h2 id="s9"><span class="no en">09</span>販促素材を更新するときに旧版を探す</h2>
+<p>ラベルや処方が変わった場合は、商品ページ、固定コメント、動画字幕、紹介者向け資料に残る旧版の表示を探します。旧品と新品の両方を扱う場合は、どの注文にどちらが届くか確認できるようにします。</p>
+<p>費用を積むときは、販売分の容器、外箱、梱包、送料、開封後に戻った品の確認を販売側の費用として扱います。撮影では、開封する見本、商品を容器から出す度に使う中身、手元の照明と机、字幕の確認と差し替え、紹介者への発送、製造販売元との照会対応を工程別に見積もります。同じ映像を編集して使う場合も、別の媒体向けに短く切るだけで済むか、字幕の承認がもう一度必要か確認します。</p>
+<p>処方や外箱が変わると、撮り直しが必要になるのは成分を話したカットだけではありません。容器を持つ場面、箱の形が見える画像、動画の購入リンク、紹介者へ渡した説明が、どの版を前提としたものか確認します。旧版と新版が同時に倉庫にある期間は、注文時に案内した商品を出せるよう、在庫の識別と表示の更新時期を担当間で合わせます。</p>
+<h2 id="s10"><span class="no en">10</span>初稿を確認する人に現物と資料を渡す</h2>
+<p>公開前に、担当が画面だけで確認する場面と、容器・外箱・説明資料を照らし合わせる場面を設けます。配合目的や動画での表現に判断が必要なら、製造販売元に該当箇所を示して確認します。</p>
+<p>よくある失敗は、製造販売元に確認したのが商品ページの文章だけで、動画の冒頭に別の意味を伝える見出しが残ることです。公開前に、画面の全体を確認する担当と、文字と根拠を一対一で照らす担当が同じ素材を見ます。疑問が出た場合は、動画の該当箇所と前後の画、読める文字をセットで扱い、口頭で商品区分だけを確認して終えないようにします。</p>
+<p>注文後に、購入者からページにある成分と実際のラベルが違うと連絡が来た場合は、注文した版、届いた箱、ページの画像を照合します。撮影用の旧ラベルが残っていれば、広告と商品ページを修正し、既に出荷した注文について確認が必要かを窓口で判断します。新しい説明への差し替えで旧版の動画が見えなくなるか、紹介者の版も含めて探します。</p>
+<p>確認の最後は、台本の文章だけを順に読むのではなく、視聴者と同じ画面で公開予定の動画を見て、販売ページを開きます。音声と字幕で異なる説明をしていた場合は、どちらが確認済みか記録できる資料に戻り、素材を作り直します。商品リンクの候補に同シリーズの商品が複数ある場合も、実際の容器と同じページが選ばれているかを確認します。同じ確認結果を出演者の別投稿へ使う場合は、どの素材を切り出したか、字幕を変えたか、どの版が公開されたかを区別して保管します。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>まずどの表示を見ますか？</summary><div class="a">販売する容器と外箱で商品を特定し、処方や区分と資料の版を照合します。</div></details><details><summary>成分名を動画の見出しにできますか？</summary><div class="a">化粧品の広告における特記表示は原則として行いません。通知の条件を満たして成分を特記する場合は、客観的な裏付けのある配合目的を成分名と併記し、動画では画面やナレーションで分かるようにします。</div></details><details><summary>使用感はどう映しますか？</summary><div class="a">容器から出した状態や広げる様子を同じ照明で撮ります。感想は使った本人の言葉にします。</div></details><details><summary>医薬部外品と化粧品の台本を共有できますか？</summary><div class="a">適用される表示の範囲を商品ごとに確認し、区分ごとのラベルや承認資料を台本に結び付けます。</div></details><details><summary>症状について配信で聞かれた場合は？</summary><div class="a">使用可否を個別に判断せず、商品の注意事項と問い合わせ先を案内します。</div></details><details><summary>ラベル変更で見直す場所は？</summary><div class="a">商品ページや画像に加え、動画字幕、配信の台本、紹介者向け資料が販売する版と合っているかを確かめます。</div></details><details><summary>成分の説明を短い動画へ切り出してもよいですか？</summary><div class="a">切り出した映像でも対象商品と説明が対応しているか確かめます。特定成分を強調する場合は、成分名に併記した配合目的が画面やナレーションで容易に分かる構成にします。</div></details><details><summary>色味を補正した動画はどう確認しますか？</summary><div class="a">容器や液体の見え方が撮影条件で違うときは元の素材と見比べます。肌の変化が起きたように見える加工を含まず、使った状態を伝えられる映像を選びます。</div></details></div>
+<div class="ctabox"><div class="ct">美容液の成分説明と台本を相談する</div><p>ラベル、商品ページ、動画字幕、配信で答える範囲を照らし合わせる進め方を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=serum-claims-labeling">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" rel="noopener noreferrer" target="_blank">厚生労働省 医薬品等の広告規制について</a></li><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tc9762&amp;dataType=1&amp;pageNo=1" rel="noopener noreferrer" target="_blank">厚生労働省 化粧品における特定成分の特記表示について</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?lang=ja-JP&amp;knowledge_id=2721296229222161" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" rel="noopener noreferrer" target="_blank">消費者庁 ステルスマーケティングに関するQ&amp;A</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図は、販売前に現物で確認するためにLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">容器と箱で販売する商品を特定する</a></li><li><a href="#s2">化粧品と医薬部外品で台本の根拠を変える</a></li><li><a href="#s3">美容・パーソナルケアの集計を位置づける</a></li><li><a href="#s4">特定の成分を見出しで強調するときの確認</a></li><li><a href="#s5">使用感は出す・広げる・なじませる場面で見せる</a></li><li><a href="#s6">台本・字幕・画像が一緒に伝える意味を読む</a></li><li><a href="#s7">出品資料と商品詳細ページを照らし合わせる</a></li><li><a href="#s8">紹介者の質問対応は確認範囲を共有する</a></li><li><a href="#s9">販促素材を更新するときに旧版を探す</a></li><li><a href="#s10">初稿を確認する人に現物と資料を渡す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>美容液の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=serum-claims-labeling">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "まずどの表示を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する容器と外箱で商品を特定し、処方や区分と資料の版を照合します。"}}, {"@type": "Question", "name": "成分名を動画の見出しにできますか？", "acceptedAnswer": {"@type": "Answer", "text": "化粧品の広告における特記表示は原則として行いません。通知の条件を満たして成分を特記する場合は、客観的な裏付けのある配合目的を成分名と併記し、動画では画面やナレーションで分かるようにします。"}}, {"@type": "Question", "name": "使用感はどう映しますか？", "acceptedAnswer": {"@type": "Answer", "text": "容器から出した状態や広げる様子を同じ照明で撮ります。感想は使った本人の言葉にします。"}}, {"@type": "Question", "name": "医薬部外品と化粧品の台本を共有できますか？", "acceptedAnswer": {"@type": "Answer", "text": "適用される表示の範囲を商品ごとに確認し、区分ごとのラベルや承認資料を台本に結び付けます。"}}, {"@type": "Question", "name": "症状について配信で聞かれた場合は？", "acceptedAnswer": {"@type": "Answer", "text": "使用可否を個別に判断せず、商品の注意事項と問い合わせ先を案内します。"}}, {"@type": "Question", "name": "ラベル変更で見直す場所は？", "acceptedAnswer": {"@type": "Answer", "text": "商品ページや画像に加え、動画字幕、配信の台本、紹介者向け資料が販売する版と合っているかを確かめます。"}}, {"@type": "Question", "name": "成分の説明を短い動画へ切り出してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "切り出した映像でも対象商品と説明が対応しているか確かめます。特定成分を強調する場合は、成分名に併記した配合目的が画面やナレーションで容易に分かる構成にします。"}}, {"@type": "Question", "name": "色味を補正した動画はどう確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "容器や液体の見え方が撮影条件で違うときは元の素材と見比べます。肌の変化が起きたように見える加工を含まず、使った状態を伝えられる映像を選びます。"}}]}</script>
+</body>
+</html>

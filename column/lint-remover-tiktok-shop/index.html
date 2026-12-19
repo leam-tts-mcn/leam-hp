@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>毛玉クリーナーはTikTok Shopで売れる？生地別の見せ方</title>
+<meta name="description" content="毛玉クリーナーの生地別実演を設計。試し当て、同じ箇所での処理前後の撮影、替え刃や給電方式、出品前のPSE表示を確認します。">
+<link rel="canonical" href="https://leam.co.jp/column/lint-remover-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="毛玉クリーナーはTikTok Shopで売れる？生地別の見せ方">
+<meta property="og:description" content="毛玉クリーナーの生地別実演を設計。試し当て、同じ箇所での処理前後の撮影、替え刃や給電方式、出品前のPSE表示を確認します。">
+<meta property="og:url" content="https://leam.co.jp/column/lint-remover-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/lint-remover-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="毛玉クリーナーはTikTok Shopで売れる？生地別の見せ方">
+<meta name="twitter:description" content="毛玉クリーナーの生地別実演を設計。試し当て、同じ箇所での処理前後の撮影、替え刃や給電方式、出品前のPSE表示を確認します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/lint-remover-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "毛玉クリーナーはTikTok Shopで売れる？生地別の見せ方", "description": "毛玉クリーナーの生地別実演を設計。試し当て、同じ箇所での処理前後の撮影、替え刃や給電方式、出品前のPSE表示を確認します。", "inLanguage": "ja", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/lint-remover-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/lint-remover-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2498606331332368&lang=ja-JP", "name": "TikTok Shop 誤解を招くコンテンツ"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=3774052926097168&lang=ja-JP", "name": "TikTok Shop 製品安全規制の要件"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/336AC0000000234", "name": "電気用品安全法 販売の制限"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/meeting_001/2026/assets/local_cooperation_cms204_260430_31.pdf#page=19", "name": "経済産業省 製品安全に関する取組（電池の取り扱い）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?lang=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "毛玉クリーナーはTikTok Shopで売れる？生地別の見せ方", "item": "https://leam.co.jp/column/lint-remover-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=lint-remover-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 毛玉クリーナーはTikTok Shopで売れる？生地別の見せ方</p><span class="cat">家電</span><h1>毛玉クリーナーはTikTok Shopで売れる？生地別の見せ方</h1><div class="meta"><time class="upd" datetime="2026-12-19">更新日：2026年12月19日</time><time datetime="2026-12-19">公開日：2026年12月19日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>毛玉クリーナーを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">毛玉クリーナーは、毛玉が取れた画と一緒に、どの生地に、どの当て方をしたかを映します。平らな編み地での仕上がりを見せ、縫い目や装飾など避ける部分を同じ服で示すと、買った後の使い方まで伝わります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>編み地・縫い目・起毛した部分の撮り分け</li><li>処理前後の比較で固定する条件</li><li>手入れ部品と給電方式の確認箇所</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">服を平らに置いて当てる場所を選ぶ</a></li><li><a href="#s2">家電製品の売上と毛玉取りの用途</a></li><li><a href="#s3">目立たない場所を試してから画を寄せる</a></li><li><a href="#s4">色や照明で変化を大きく見せない</a></li><li><a href="#s5">回収ケースが満ちたら作業を切り替える</a></li><li><a href="#s6">替え刃とカバーを手入れの順に並べる</a></li><li><a href="#s7">給電の方式で確認する部品を変える</a></li><li><a href="#s8">紹介役に手持ちの衣類を聞く</a></li><li><a href="#s9">ページで用途の問い合わせに先回りする</a></li><li><a href="#s10">返品の理由を仕様の説明に戻す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>服を平らに置いて当てる場所を選ぶ</h2>
+<p>説明書で使用できる素材を読み、試す服はしわを伸ばして平らな台に置きます。縫い目や段差がある場所を別に映すと、どこに刃を近づけないか伝えやすくなります。服を着たままの実演は避け、使える面の端から撮ります。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="平らな生地と縫い目を分ける" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">平らな生地と縫い目を分ける</text><path d="M175 200 L236 161 L274 161 Q317 212 368 161 H406 L471 200 L428 284 L395 261 V458 H245 V261 L216 284Z" fill="#DFF3EF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M247 265 V453 M395 265 V453" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="277" y="276" width="88" height="100" rx="17" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><circle cx="298" cy="314" r="6" fill="#006A68" stroke="none" stroke-width="3"/><circle cx="332" cy="338" r="8" fill="#006A68" stroke="none" stroke-width="3"/><text x="39" y="389" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">縫い目</text><path d="M139 379 L235 353" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="235.0,353.0 225.0,365.5 220.0,347.3" fill="#006A68"/><text x="437" y="417" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">平らな面</text><path d="M467 376 L368 343" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="368.0,343.0 383.3,338.2 377.3,356.0" fill="#006A68"/><text x="320" y="517" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">服を平らに置いて撮る</text></svg><figcaption>同じ衣類で、説明書に沿って試す面と避ける部分を識別する（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th>生地・箇所</th><th>販売側が確かめること</th><th>動画で撮る切り口</th><th>購入前に案内する情報</th></tr></thead><tbody><tr><td>平らな編み地</td><td>説明書で使用できるか、試した後に糸が引かれていないか</td><td>台に広げて当て、光を動かさず仕上がりを見る</td><td>撮影した生地と使い方、避ける部分</td></tr><tr><td>縫い目と端</td><td>厚みや縫い代で本体が傾かないか</td><td>縫い目を指し、当てていない範囲を見せる</td><td>縫い目や段差についての機種の注意</td></tr><tr><td>起毛や装飾のある部分</td><td>毛羽や刺しゅうが対象外に当たるか</td><td>処理する場面と分け、使い方の注意として寄りで映す</td><td>禁止される生地や装飾があるときは該当箇所を示す</td></tr><tr><td>薄手・伸びる素材</td><td>目立たない場所で試せるか</td><td>しわが伸びた状態を手前から映す</td><td>対象素材、張り方や押し付け方の注意</td></tr></tbody></table></div><p class="cap">生地の違いを把握してから撮影する場所を決める</p>
+<p>生地に出ている毛羽と、取り除く毛玉を同じ表現で説明すると、製品の本来の使い方から離れます。撮影前に生地の状態を確認し、長く出た糸、小さな装飾、段差は、製品の注意に照らして扱いを決めます。毛玉の大きさや場所が違えば同じ服でも見え方が変わるので、同じ箇所に沿って手元を追い、当てなかった部分を画面に残します。</p>
+<p>ニットを置いた向きが変わると、目の向きと本体を動かす方向の関係が分かりにくくなります。一方で、動画の都合を理由に本体を強く当てると、糸が刃へ入るおそれがあります。安全に実演できる向きを先に探し、照明の向きが変わらないよう布を置く台に印を付けます。使用する素材を複数用意した場合は、試した後の面をひとまとめにせず、布と手順の組み合わせが後から分かる写真を残します。</p>
+<h2 id="s2"><span class="no en">02</span>家電製品の売上と毛玉取りの用途</h2>
+<p>家電製品の売上上位100店の合計は約4.4億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。区分全体はこれより大きい規模です。</p>
+<p>機種選びのときは、誰が何の衣類を手入れするかを決めます。日常のニットの手入れと、厚い生地の広い面を整える作業では、見せる刃の当たり方や持ち方が変わります。</p>
+<p>棚に置く商品を決める目安として、電源の種類、作業面の広さ、集めた毛玉を捨てやすい構造を比べます。衣類が何枚もある家庭と、旅行先で使いたい人では、付属の掃除用具や保管のしやすさの見せ方が変わります。替え刃を用意できる機種であれば、付属する替え刃と追加で買える替え刃を混同しない商品写真が用意できるかを見ます。</p>
+<p>市場の集計から想定の販売量は計算できないため、動画で触る生地を店が確保できるか、実演どおりに仕様の確認を続けられるかを見ます。布見本に適合しないものばかりを集めると、商品の特徴より使用上の制限が目立ちます。店が扱う衣類の中から、実際に購入後に手入れしたい面と、説明書が対象とする面が重なる場面を選びます。</p>
+<h2 id="s3"><span class="no en">03</span>目立たない場所を試してから画を寄せる</h2>
+<p>許容されている生地でも、取扱説明書で試し当てが案内されていればそれに沿って確かめます。毛羽や糸の飛び出しがある場合は、どう処理するかを自己流で案内せず、生地の状態と製品の説明書を照合します。</p>
+<p>試し当ての前に、操作する人の手の角度と本体の置き方を揃えます。同じ生地でも一方だけ強く押し付けると、仕上がりの違いを機種の差とは言えません。持ち方の指定がある製品は説明書にあわせ、放置できない作業中の機器を台に置く演出は避けます。画角の都合で本体や生地が動いてしまうときは、作業台とカメラの固定からやり直します。</p>
+<p>布に引っ掛かった感触があったら、無理に動かさず製品の手順に沿って止めます。生地に傷みが出た場合、同じ箇所にもう一度当ててきれいに見える状態を作ると、購入前に知っておくべき点が隠れます。撮影素材に使用するかは、説明書と撮影条件を確かめ、危険な操作を手本として見せない前提で判断します。試し当てで傷んだ衣類は、撮影担当者が区別して保管します。</p>
+<p>試す面を広げる前に、平らになりやすい背中側と、段差が出やすい袖口のように、同じ衣類でも条件が違う箇所を並べます。袖の付け根に段差がある服では、本体が傾いた際に生地が入りやすくなるため、説明書に沿って作業する箇所を選びます。洗濯表示で素材を確かめて、毛玉を取れそうな見た目だけで使えると判断する運用を避けます。色の違う毛玉が外から付いている場合は、どの面で増えたかをあとから判断できるよう、処理前の素材をカメラに残します。</p>
+<h2 id="s4"><span class="no en">04</span>色や照明で変化を大きく見せない</h2>
+<p>処理前後は、同じ箇所を同じ照明・距離・角度で撮ります。隣り合う部分を並べる場合は「処理した面」「未処理の面」と表示します。毛玉以外の糸やほこりを先に取り除いた場合は、その前処理を画面に入れます。景品表示法の優良誤認を避けるため、特定の生地での結果をすべての衣類に広げて言い切らない構成にします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="同じカメラ位置で前後を撮る" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">同じカメラ位置で前後を撮る</text><path d="M283 145L311 121H361L385 145V200H263V145Z" fill="#FFFFFF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="325" cy="167" r="21" fill="#DFF3EF" stroke="#006A68" stroke-width="3"/><path d="M306 201L88 326 M344 201L552 326" fill="none" stroke="#90AAA9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="56" y="316" width="252" height="139" rx="16" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><rect x="330" y="316" width="252" height="139" rx="16" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><circle cx="123" cy="372" r="10" fill="#006A68" stroke="none" stroke-width="3"/><circle cx="175" cy="366" r="13" fill="#006A68" stroke="none" stroke-width="3"/><circle cx="225" cy="352" r="8" fill="#006A68" stroke="none" stroke-width="3"/><circle cx="459" cy="361" r="6" fill="#006A68" stroke="none" stroke-width="3"/><text x="181" y="422" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">処理前</text><text x="457" y="422" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">処理後</text><text x="320" y="519" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">照明・距離・角度を固定</text></svg><figcaption>生地や照明をそろえ、処理した範囲を比べる（LEAM作成）</figcaption></figure>
+<p><strong>撮影台本の例　編み地の前後を同じ位置で比べる</strong></p>
+<ul><li>冒頭〜5秒の目安。使う機種と編み地を並べ、縫い目と試す平らな面を指す。近寄る前の画で何の衣類か分かるようにする。</li><li>5〜15秒の目安。説明書の範囲で布に当てる。処理前後に同じ場所を映せるよう、見本の外側に印を置く。加工や照明の変更で差をつけない。</li><li>15〜25秒の目安。処理した箇所を処理前と同じ距離・角度から映す。片付けを見せる場合は電源を切った後に切り替える。</li></ul>
+<div class="tw"><table><thead><tr><th>伝えること</th><th>言ってよい言い方の例</th><th>避ける言い方の例</th></tr></thead><tbody><tr><td>仕上がり</td><td>「この編み地で、処理した面を同じ光で撮りました」</td><td>「どの服にも使えて、新品のようになります」</td></tr><tr><td>対象箇所</td><td>「こちらの平らな面で試しています」</td><td>「縫い目や飾りの上も同じように扱えます」</td></tr><tr><td>片付け</td><td>「電源を切り、説明書に沿ってケースを外します」</td><td>「動いたままケースを開けても大丈夫です」</td></tr></tbody></table></div><p class="cap">撮影条件とセリフを合わせて確認する例</p>
+<h2 id="s5"><span class="no en">05</span>回収ケースが満ちたら作業を切り替える</h2>
+<p>途中でケースの容量や取り外し方を見せます。フタや刃の周囲に糸が絡んだときは、電源を切り、製品の手入れ方法に沿って処理します。刃の周囲の清掃は付属の用具など、説明書で指定された方法で行います。</p>
+<p>ケースを外す実演は、中に入っていた毛玉が散らばらない置き台の上で撮ります。外したケースの表裏を見せ、留め具の向きと、溜まった毛玉を取り除く場所を分けます。溜まった量を強調するために別の衣類から回収した毛玉を足すと、どの作業で出た量か分からなくなります。大きさや色がたまたま見えにくいなら、白い紙に移して光の向きを調整します。</p>
+<p>電源を切る場面とケースを外す場面は、同じ手元で続けて撮れると順序が伝わります。ケースの位置を直そうとして刃の近くに指が行く角度では撮らず、撮影する人自身にもカバーや収め方を確認してもらいます。掃除ブラシが本体専用品か市販の用具でよいかも、説明書の指定があれば従います。使用後にケースを戻した状態を撮っておくと、戻したかどうか確認しやすくなります。</p>
+<h2 id="s6"><span class="no en">06</span>替え刃とカバーを手入れの順に並べる</h2>
+<p>刃を保護するカバー、掃除用のブラシ、替え刃を並べ、箱に入るものと追加購入が必要なものを明記します。替え刃が用意されているときは、対応型式と注文方法も知らせます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="掃除と部品の確認箇所" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">掃除と部品の確認箇所</text><rect x="46" y="120" width="548" height="87" rx="16" fill="#F8E9C9" stroke="none" stroke-width="3"/><path d="M101 132 L87 164 H104 L96 194 L128 156 H109 L118 132Z" fill="#F8E9C9" stroke="#006A68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="153" y="175" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">先に電源を切る</text><circle cx="320" cy="321" r="78" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><circle cx="320" cy="321" r="46" fill="#DFF3EF" stroke="#90AAA9" stroke-width="3"/><circle cx="320" cy="321" r="11" fill="#006A68" stroke="none" stroke-width="3"/><rect x="82" y="258" width="125" height="135" rx="16" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><path d="M93 283H197 M95 366H194" fill="none" stroke="#90AAA9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M237 321 L211 321" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="211.0,321.0 223.9,311.6 223.9,330.4" fill="#006A68"/><rect x="456" y="274" width="114" height="88" rx="14" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><path d="M480 294l66 47 M480 341l66-47" fill="none" stroke="#90AAA9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="145" y="460" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">回収ケース</text><text x="320" y="460" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">刃とカバー</text><text x="510" y="460" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">替え刃</text><text x="320" y="520" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="500" fill="#445C60">同梱品と追加購入品を照合</text></svg><figcaption>電源を切って説明書を参照し、回収ケースと替え刃の扱いを確かめる（LEAM作成）</figcaption></figure>
+<p>替え刃や保護カバーは商品写真の小物扱いにすると、箱に入るものか判断しにくくなります。開梱時に取り出した順に並べ、別売品には異なる背景を使います。互換の替え刃が複数ある場合は、形を見せるだけでなく、販売中の機種の型式から選べるようにします。箱の外側の表記に替え刃の有無があるなら、商品ページの文章と照らし合わせます。</p>
+<p>購入後の問い合わせでは、刃が回らない、本体が閉じない、ケースが落ちるなど、どこで困ったかを聞き取ります。見本の写真や説明書の番号を相手と合わせ、本体の分解や安全機構の回避を指示しないようにします。購入した商品がどの型式か確認できないまま、別機種の替え刃を案内しないよう、問い合わせ先で注文履歴と商品表示を結び付けます。</p>
+<h2 id="s7"><span class="no en">07</span>給電の方式で確認する部品を変える</h2>
+<p>乾電池式、充電式、コードで給電する機種では確認する構成が異なります。出品前に、本体、付属のACアダプター、別売りや交換用として同梱する充電池が電気用品安全法の対象かを、それぞれの仕様と販売形態に照らして確認します。対象品は、PSEマークや届出事業者名などの法定表示が現物に付いていることを確かめます。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。</p>
+<p>電源の説明では、乾電池が必要な場合に同梱されるか、充電用ケーブルだけなのか電源アダプターも入るのかを、販売する箱で確認します。端子の形だけを写して、あらゆる充電器で使えるかのように見せないよう、当該製品の説明書で電源の条件と関連する表示を確認します。充電中の使用の可否も、撮影者の都合で判断しません。</p>
+<p><strong>実演前・出品前のチェックリスト</strong></p>
+<ul><li>現物の型式、電源方式、同梱品を確認した。規制対象品のPSEマークと届出事業者名などの法定表示、セラーセンターで求められる書類・画像も確認した。</li><li>生地の状態と説明書での対象箇所と避ける箇所を示す接写、試し当ての場所を記録した。服を着た状態や刃の露出を勧める映像は使っていない。</li><li>処理した位置の印、照明、カメラ固定、切り替え位置を試し撮りで確認した。</li><li>回収ケース、清掃用具、替え刃の扱いを購入前に確認でき、問い合わせ先がどの商品か判断できる状態にした。</li></ul>
+<p>検品に使う場合は、機器を充電してから撮るのか、新品の乾電池を入れるのかを担当間で共有します。電池が弱った状態で止まりかけた映像だけを使うと、本体の不具合と誤って判断されるかもしれません。一方で、端子が曲がって接続できない機器を無理に動かしては危険です。初回の撮影では本体の給電条件と部品の装着状態が確認できる写真を残し、説明書を見ても判断できない場合はメーカーへ照会します。</p>
+<h2 id="s8"><span class="no en">08</span>紹介役に手持ちの衣類を聞く</h2>
+<p>撮影の依頼時に生地の種類と表面の状態を聞き、使えない生地を明記します。撮影中に引っ掛かる場合は続けず、止めた場面を残して説明に使うか判断します。</p>
+<p>紹介者への見本は、機器だけでなく使ってよい生地の条件と手順のメモを添えます。本人が普段着ている服を使う場合、組成が同じでも加工や装飾で実演に向かない箇所があるため、撮影前に全体写真と試す面の写真を確認します。サイズを合わせて用意した試験布を同梱する場合も、その布が販売する箱の付属品に見えない説明を入れます。</p>
+<p>費用を積むときは、本体と同梱部品、替え刃などの交換用の在庫、出荷箱と送料を販売側に置きます。撮影側には試験用の服、実演で消耗した布、資料を撮る作業、貸出機を清掃して回収する人件費を置きます。試着用の服を提供してもらう場合は、傷みや処理で元に戻せない可能性について扱いを決め、見本の返送だけで費用を終わらせません。</p>
+<h2 id="s9"><span class="no en">09</span>ページで用途の問い合わせに先回りする</h2>
+<p>使える生地、避ける部分、掃除の方法、付属品を写真で確認できるようにします。別タイプを載せるときは、その型式の刃やケースを写した画像と説明に分けます。</p>
+<p>商品ページの先頭では、広い範囲を短時間で手入れできるといった印象の文より、使う面の例と扱えない部分の写真を置きます。装飾のついた服に使えると思った、という連絡があった場合は、仕上がりの写真だけが表示されていないかを確認します。生地の名称だけで区別しにくい場合は、写真で縫い目や起毛を指し、どの状態を避けるか分かる補足を添えます。</p>
+<p>販売する型式が変わる場合に、既存の型式と使える生地の範囲や付属品が同じだと仮定しません。販売する画像と注文画面を見て、同じ機種の色違いなのか、刃や電源に違いがある別モデルなのか判断できるようにします。別モデルは、そのモデルの写真と付属品を使って商品ページを用意します。商品に合わない案内が残っていないかを動画のリンクから点検します。</p>
+<p>刃の名称やケースの呼び方は、商品ページ、紹介者の台本、問い合わせ窓口で統一します。写真だけで判断する人向けに、替え刃の梱包や固定具の見え方を載せると、交換する物を特定しやすくなります。本体を買った人がいつでも部品を購入できると約束する場合は、供給できる型式と手配窓口を確かめます。旧型と新型の交換部品が似ていても、仕入れ担当が聞いた話だけで互換品を販売しません。案内を誤ると、費用だけでなく使い方に関わる問題につながるため、販売する本体と部品の適合情報を先に確認します。</p>
+<h2 id="s10"><span class="no en">10</span>返品の理由を仕様の説明に戻す</h2>
+<p>「思った生地に使えなかった」「替え刃も届くと思った」などの連絡は、注文時に何を見て選んだかを窓口で確認します。選択欄と画像に対応する答えがあるかを映像の撮り直しより先に見直します。</p>
+<p>処理前後で差が映らなかったときは、片方だけ光を足すより、接写の距離を変えて同じ条件で両方を撮り直します。斜めからの方が毛玉の状態を確認しやすい場合は、処理前後を同じ斜めの角度から撮ります。回収した毛玉の画を加える場合も、衣類の見た目と回収物はそれぞれ何を示すかを分けます。</p>
+<p>「すぐに引っ掛かった」「ケースを外したら部品が見つからない」といった連絡は、同じ苦情として集計せず、使った生地と不具合の生じた工程に分けます。布の状態に起因する可能性があるときは、説明書で確認できる使用条件をページに補います。商品の不具合が疑われる場合は使用中止の案内を先に行い、注文画面で適用される返品や保証の対応を確認します。</p>
+<p>「薄手の服で穴が空いた」と連絡があった場合は、使用を中止してもらい、製品の型式、服の部位、生地の状態、使い方を分かる範囲で確認します。傷みの原因を購入者の操作だけに帰さず、当てた生地が説明書の対象か、刃のカバーが本来の状態か、同様の連絡が来ているかを調べます。確認のために機器を押し当てる再現や、刃を開ける撮影を頼まないようにします。届いた商品の初期不良が疑われる場合と、使用箇所の説明が不十分だった場合では、対応窓口とページに戻す内容も変わります。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>どの生地から撮ればよいですか？</summary><div class="a">説明書で使える生地のうち、平らな面と縫い目が同じ服にあるものから始めます。</div></details><details><summary>処理前後は何をそろえますか？</summary><div class="a">同じ箇所を同じ照明・距離・角度で撮ります。隣り合う部分を並べる場合は、処理した面と未処理の面を区別します。</div></details><details><summary>着たまま実演してもよいですか？</summary><div class="a">服を脱いで平らな台に置き、製品の説明書が指定する方法で撮ります。</div></details><details><summary>充電式ならどこを確認しますか？</summary><div class="a">出品前に、本体、付属のACアダプター、別売りや交換用として同梱する充電池の該当性をそれぞれ確認します。対象品では法定表示を現物で確かめます。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。</div></details><details><summary>替え刃はトップ画像に出せますか？</summary><div class="a">同梱されるものはセット内容として示します。別売りなら、画像や動画の中で購入条件が分かるようにします。</div></details><details><summary>ケースの掃除はいつ見せますか？</summary><div class="a">仕上がりを撮った後、電源を切って、説明書で指定されている方法を映します。</div></details><details><summary>処理した場所はどう残せばよいですか？</summary><div class="a">布の外に印を置き、処理範囲と縫い目が同じ位置に見える画を始めと終わりに撮ります。前後で照明を変えていないかも再生して確認します。</div></details><details><summary>掃除用具や替え刃を一緒に映すときの注意は？</summary><div class="a">販売品の箱から出した物と撮影のために用意した物を分けます。替え刃が別売なら対応型式と入手条件を商品ページに示します。</div></details></div>
+<div class="ctabox"><div class="ct">毛玉クリーナーの生地別実演を相談する</div><p>試す生地の選定、生地の状態や処理した範囲が分かる撮影、交換部品の表示を一緒に組み立てます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=lint-remover-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2498606331332368&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 誤解を招くコンテンツ</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=3774052926097168&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 製品安全規制の要件</a></li><li><a href="https://laws.e-gov.go.jp/law/336AC0000000234" rel="noopener noreferrer" target="_blank">電気用品安全法 販売の制限</a></li><li><a href="https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/meeting_001/2026/assets/local_cooperation_cms204_260430_31.pdf#page=19" rel="noopener noreferrer" target="_blank">経済産業省 製品安全に関する取組（電池の取り扱い）</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?lang=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図は、販売前に現物で確認するためにLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/beauty-gadgets/">美容家電のTikTok Shop｜比較・実演・保証の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">服を平らに置いて当てる場所を選ぶ</a></li><li><a href="#s2">家電製品の売上と毛玉取りの用途</a></li><li><a href="#s3">目立たない場所を試してから画を寄せる</a></li><li><a href="#s4">色や照明で変化を大きく見せない</a></li><li><a href="#s5">回収ケースが満ちたら作業を切り替える</a></li><li><a href="#s6">替え刃とカバーを手入れの順に並べる</a></li><li><a href="#s7">給電の方式で確認する部品を変える</a></li><li><a href="#s8">紹介役に手持ちの衣類を聞く</a></li><li><a href="#s9">ページで用途の問い合わせに先回りする</a></li><li><a href="#s10">返品の理由を仕様の説明に戻す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>毛玉クリーナーの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=lint-remover-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どの生地から撮ればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "説明書で使える生地のうち、平らな面と縫い目が同じ服にあるものから始めます。"}}, {"@type": "Question", "name": "処理前後は何をそろえますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ箇所を同じ照明・距離・角度で撮ります。隣り合う部分を並べる場合は、処理した面と未処理の面を区別します。"}}, {"@type": "Question", "name": "着たまま実演してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "服を脱いで平らな台に置き、製品の説明書が指定する方法で撮ります。"}}, {"@type": "Question", "name": "充電式ならどこを確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "出品前に、本体、付属のACアダプター、別売りや交換用として同梱する充電池の該当性をそれぞれ確認します。対象品では法定表示を現物で確かめます。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。"}}, {"@type": "Question", "name": "替え刃はトップ画像に出せますか？", "acceptedAnswer": {"@type": "Answer", "text": "同梱されるものはセット内容として示します。別売りなら、画像や動画の中で購入条件が分かるようにします。"}}, {"@type": "Question", "name": "ケースの掃除はいつ見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "仕上がりを撮った後、電源を切って、説明書で指定されている方法を映します。"}}, {"@type": "Question", "name": "処理した場所はどう残せばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "布の外に印を置き、処理範囲と縫い目が同じ位置に見える画を始めと終わりに撮ります。前後で照明を変えていないかも再生して確認します。"}}, {"@type": "Question", "name": "掃除用具や替え刃を一緒に映すときの注意は？", "acceptedAnswer": {"@type": "Answer", "text": "販売品の箱から出した物と撮影のために用意した物を分けます。替え刃が別売なら対応型式と入手条件を商品ページに示します。"}}]}</script>
+</body>
+</html>

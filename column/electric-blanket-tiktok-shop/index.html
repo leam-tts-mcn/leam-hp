@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>電気毛布のTikTok Shop販売｜使い方・保管・安全確認</title>
+<meta name="description" content="電気毛布の置き方、就寝前の操作、コードの配置、洗濯と保管を実演。出品前のPSE表示と返品案内、費用の見積もりを整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/electric-blanket-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="電気毛布のTikTok Shop販売｜使い方・保管・安全確認">
+<meta property="og:description" content="電気毛布の置き方、就寝前の操作、コードの配置、洗濯と保管を実演。出品前のPSE表示と返品案内、費用の見積もりを整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/electric-blanket-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/electric-blanket-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="電気毛布のTikTok Shop販売｜使い方・保管・安全確認">
+<meta name="twitter:description" content="電気毛布の置き方、就寝前の操作、コードの配置、洗濯と保管を実演。出品前のPSE表示と返品案内、費用の見積もりを整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/electric-blanket-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "電気毛布のTikTok Shop販売｜使い方・保管・安全確認", "description": "電気毛布の置き方、就寝前の操作、コードの配置、洗濯と保管を実演。出品前のPSE表示と返品案内、費用の見積もりを整理します。", "inLanguage": "ja", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/electric-blanket-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/electric-blanket-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop 返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/what/mailorder/", "name": "消費者庁 特定商取引法ガイド 通信販売"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/337CO0000000324", "name": "電気用品安全法施行令 別表第二"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/336AC0000000234", "name": "電気用品安全法 販売の制限"}, {"@type": "WebPage", "url": "https://www.nite.go.jp/jiko/chuikanki/mailmagazin/2025fy/vol493_260127.html", "name": "製品評価技術基盤機構 電気マット、電気毛布、電気あんかの事故"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "電気毛布のTikTok Shop販売｜使い方・保管・安全確認", "item": "https://leam.co.jp/column/electric-blanket-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=electric-blanket-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 電気毛布のTikTok Shop販売｜使い方・保管・安全確認</p><span class="cat">家電</span><h1>電気毛布のTikTok Shop販売｜使い方・保管・安全確認</h1><div class="meta"><time class="upd" datetime="2026-12-19">更新日：2026年12月19日</time><time datetime="2026-12-19">公開日：2026年12月19日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>電気毛布を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">電気毛布は、触り心地を映す前に、敷く製品か掛ける製品かを伝えます。コントローラーやコードの位置、洗濯できる範囲、しまうときの扱いまで確認できると、購入前に、自分の寝具に合うか判断しやすくなります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>用途を取り違えにくい画像と選択欄</li><li>接続部・コード・手入れの撮影箇所</li><li>取扱説明書とPSE表示の確認順</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">寝具のどこに置く製品かを先に示す</a></li><li><a href="#s2">家電製品の売上を位置づける</a></li><li><a href="#s3">コントローラーと接続口を同じ場面で見せる</a></li><li><a href="#s4">コードの経路を引きの画で確認する</a></li><li><a href="#s5">就寝シーンで安全を約束しない</a></li><li><a href="#s6">洗濯できる範囲を部品別に示す</a></li><li><a href="#s7">出品前に現物のPSE表示を確認する</a></li><li><a href="#s8">季節が終わった後のしまい方を撮る</a></li><li><a href="#s9">写真を見て購入者が選べる選択欄を作る</a></li><li><a href="#s10">異常を知らせる問い合わせには使用中止を案内する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>寝具のどこに置く製品かを先に示す</h2>
+<p>敷き用なら寝具のどの位置に敷くか、掛け用ならどの向きに掛けるかを、説明書に沿って真上から撮ります。兼用なら各用途の配置を個別に示します。掛け布団と敷きパッドが別売りのときは、映像で使用した寝具と販売する毛布が分かるようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="敷く型と掛ける型を見せる" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">敷く型と掛ける型を見せる</text><text x="174" y="140" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">敷き用</text><text x="466" y="140" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">掛け用</text><rect x="65" y="174" width="218" height="300" rx="22" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><rect x="92" y="194" width="164" height="64" rx="16" fill="#F8E9C9" stroke="#90AAA9" stroke-width="3"/><rect x="91" y="269" width="166" height="181" rx="16" fill="#DFF3EF" stroke="#006A68" stroke-width="3"/><path d="M102 303 L246 303" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 351 L246 351" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 399 L246 399" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="357" y="174" width="218" height="300" rx="22" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><rect x="384" y="194" width="164" height="64" rx="16" fill="#F8E9C9" stroke="#90AAA9" stroke-width="3"/><rect x="379" y="269" width="176" height="181" rx="16" fill="#DFF3EF" stroke="#006A68" stroke-width="3"/><path d="M380 270 L414 301 H555 M414 301 V271" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="528" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="500" fill="#16292D">機種ごとの向きと位置を確認</text></svg><figcaption>対応する用途の配置を、寝具と一緒に真上から示す（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th>候補の用途</th><th>購入者が見たい箇所</th><th>動画で撮る場面</th><th>ページで照合する事項</th></tr></thead><tbody><tr><td>敷き用</td><td>寝具との重なり、接続部の場所</td><td>寝具に置いた毛布を真上から映す</td><td>使用できる寝具や向き、寸法、接続口</td></tr><tr><td>掛け用</td><td>体の上に載せるときの向きとコード</td><td>実際の寝具で掛け方を示す</td><td>掛けるときの条件、設定の注意</td></tr><tr><td>敷き掛け兼用</td><td>各用途で変わる置き方と設定</td><td>同じ毛布を使い、場面を切り替える</td><td>両方に対応する根拠と、用途ごとに異なる制限</td></tr><tr><td>用途を判別できない商品</td><td>取引先の案内と箱の説明</td><td>用途を確かめてから撮影する</td><td>当該型式の説明書、販売・表示の責任者</td></tr></tbody></table></div><p class="cap">用途から寝具への置き方と撮る場面を決める</p>
+<p>寝具と一緒に撮る場合は、毛布がマットレスの端まで届くか、頭側と足側の指定がどこにあるかを、寝具を敷く方向と同じ向きで画面に出します。袋に付いたイラストだけでは、コントローラーをどちらから操作するか判断しにくいことがあります。購入者が床に座る、ベッドから手を伸ばすなど、操作する位置で映り方が変わるため、寝具を置いた部屋でも引きの画を撮ります。</p>
+<p>電気敷き毛布を掛けて使う演出や、掛け用の商品を体の下へ入れる描写は、販売する型式の説明書に照らして可否を確認します。色や柄の選択肢が同じでも、同じ名称で用途の異なる製品を扱う場合は、一覧画像の中で区別できるようにします。サイズの違いを表地の色だけで識別する運用にすると、照明で色味が変わったときに判断できなくなります。</p>
+<h2 id="s2"><span class="no en">02</span>家電製品の売上を位置づける</h2>
+<p>家電製品の売上上位100店の合計は約4.4億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。区分全体はこれより大きい規模です。</p>
+<p>電気毛布の販売量は、この区分の数字からは判断できません。自社ページでは、毛布の寸法と使う寝具、洗濯の条件まで読んだ人が選べることを優先します。</p>
+<p>導入を検討するときは、出荷する型式の選択肢が、購入者が想定する寝具と体の置き方に対応しているかを先に確認します。家電製品区分全体の数字には他の暖房器具や別の家電も含まれるため、毛布単体の発注量を決める目安に読み替えると判断を誤ります。用途、手入れ、好みの柄、持っている寝具がそれぞれ選ばれる理由になるため、どの説明の不足で問い合わせが来るかを追える状態にします。</p>
+<p>商品企画では、販売する毛布と、箱に入るコントローラーを使い、説明書に沿って電源接続から電源を切るまでを先に通します。棚に置いて眺めるだけでは、明るい寝室で表示が読めるか、手元に置くとコードに負荷が掛からないか分かりません。家のどこで使うかが決まってから、画像と取扱いの説明を作ります。</p>
+<h2 id="s3"><span class="no en">03</span>コントローラーと接続口を同じ場面で見せる</h2>
+<p>表裏と頭側・足側の指定がある機種は、接続口と一緒に映します。就寝前に寝具を温める操作と、眠る前に電源を切る操作を分けて撮ります。温度設定や使用時間は、販売する型式の取扱説明書に沿って案内します。</p>
+<p>操作パネルを接写する場合、設定を変えた直後と、本体がどの状態にあるかを一続きで示します。機種によっては設定ランプ、タイマー、温度の名称が異なるので、別機種の画を使うと誤った操作の案内になります。照明が映り込んでランプが見えにくい場合は、映像の編集で点灯状態を描き足すより、部屋の光と角度を変えて読み取れる素材を撮ります。</p>
+<p>映像では、数字を並べて暖かさを誇張する代わりに、取扱説明書の対象となる操作をそのまま示します。設定値や設定できる時間を商品ページに書く場合は、実機の画面と当該型式の資料を照合します。自動停止の有無を動画で話すなら、どの運転モードで使える機能かを製造元に確認します。操作を省略した短い動画は、その操作を補える画像か説明へつなげます。</p>
+<p>コントローラーの表示が離れたところから読めない場合は、寝具の上に置いたままではなく、使う場所の引きの画とパネルの接写を分けます。リモコンの操作で毛布の状態が変わる演出をするなら、手元と商品の関係が見える素材を使います。別の機種の操作パネルを手本にして、現行の販売品も同じ表示や設定があるかのように紹介しないよう、撮影後に箱の型式を見比べます。夜間使用を想定した暗い素材では、画面の文字が明るい場面で確認できる案内も用意します。</p>
+<h2 id="s4"><span class="no en">04</span>コードの経路を引きの画で確認する</h2>
+<p>コードを寝具の下で挟んだり、家具で踏んだりしない配置を、ベッドの外側から撮ります。接続部を引っ張らない位置にコントローラーを置きます。製品評価技術基盤機構は、電源コードに繰り返し力が加わり、断線による接触不良が出火につながったとみられる事例を紹介しています。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="接続口からコードの先を追う" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">接続口からコードの先を追う</text><rect x="57" y="178" width="372" height="183" rx="21" fill="#FFFFFF" stroke="#006A68" stroke-width="3"/><rect x="75" y="196" width="332" height="125" rx="9" fill="#DFF3EF" stroke="#90AAA9" stroke-width="3"/><path d="M57 337 L429 337" fill="none" stroke="#90AAA9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="398" cy="279" r="12" fill="#006A68" stroke="none" stroke-width="3"/><path d="M398 279 H481 Q516 279 516 327 V385" fill="none" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="478" y="384" width="77" height="95" rx="17" fill="#F8E9C9" stroke="#006A68" stroke-width="3"/><circle cx="516" cy="416" r="11" fill="#006A68" stroke="none" stroke-width="3"/><text x="435" y="160" text-anchor="start" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">接続口</text><path d="M473 173 L409 264" fill="none" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="409.0,264.0 408.8,248.0 424.1,258.8" fill="#006A68"/><text x="253" y="409" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">寝具の外に通す</text><text x="500" y="513" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="700" fill="#16292D">コントローラー</text></svg><figcaption>寝具の下や家具でコードを挟まず、接続部に力が掛からない位置を映す（LEAM作成）</figcaption></figure>
+<p>撮影は、寝具を整える段階と使用時のコードの置き方を分けて考えます。ベッドのフレームと敷物の間に挟まりやすい場所や、電源接続部に力が掛かる場所は、床側からカメラを寄せます。使用シーンを美しく見せるためにコードを布で覆うと、買い手が寝具の下に隠す設置をまねる可能性があります。動画では、作業の邪魔にならない経路と接続部の位置を一緒に見せます。</p>
+<p><strong>撮影台本の例　敷き用の置き方と操作を紹介する</strong></p>
+<ul><li>冒頭〜5秒の目安。販売する毛布と寝具を真上から見せ、「こちらは敷き用です」と案内する。用途の違う撮影素材を同じ商品リンクに混ぜない。</li><li>5〜14秒の目安。寝具の横から接続部とコードの経路を示し、コントローラーの位置を映す。電源を入れる前に当該型式の注意に沿って配置したことを示す。</li><li>14〜24秒の目安。手元を寄りで撮り、説明書にある操作を実演する。最後は眠る前に電源を切る手元を映し、商品ページの注意表示につなぐ。</li></ul>
+<h2 id="s5"><span class="no en">05</span>就寝シーンで安全を約束しない</h2>
+<p>お手本の動画では、使用時間や設定は販売する型式の説明書に従います。長時間触れ続ける使い方には低温やけどのおそれがあるため、温度設定や就寝時の注意を読み取れる位置に表示します。製品評価技術基盤機構は、就寝前に寝具を温め、就寝中は電源を切るよう案内しています。体を温める機能の説明にとどめ、体調に関する効果を台本に入れません。</p>
+<div class="tw"><table><thead><tr><th>話す項目</th><th>言ってよい言い方の例</th><th>避ける言い方の例</th><th>判断に使う資料</th></tr></thead><tbody><tr><td>使い方</td><td>「この型式の説明書に沿って敷いています」</td><td>「敷いても掛けても同じように使えます」</td><td>用途と使用位置の指定</td></tr><tr><td>就寝前の操作</td><td>「就寝前に寝具を温め、眠る前に電源を切ります。操作と注意は取扱説明書で確かめてください」</td><td>「強めの温度で朝まで使っても安心です」</td><td>使用時間、対象者、設定の注意</td></tr><tr><td>保温</td><td>「生地を広げた状態で操作を見せます」</td><td>「この商品を使えば体調が良くなります」</td><td>製品の使用目的と実演の範囲</td></tr></tbody></table></div><p class="cap">使用場面を説明するセリフを事前に確認する</p>
+<p>暖かそうな映像だけを優先すると、使用に注意が必要な人への説明が見えにくくなります。説明書に対象者や寝具の条件がある製品は、使用者の設定や画面の字幕が注意の範囲に収まるかを確認します。子どもや体温調整に不安がある人への使用可否をコメントで聞かれたときは、その場で判断せず、説明書とメーカーの問い合わせ先を案内します。</p>
+<h2 id="s6"><span class="no en">06</span>洗濯できる範囲を部品別に示す</h2>
+<p>コントローラーを外せる機種でも、洗濯の可否や乾燥方法は製品ごとに変わります。表示と説明書を読み、外す部品、洗濯方法、再接続前に確かめる状態を商品ページに載せます。</p>
+<p>「洗える」という表示を見て購入した人は、本体と接続部をそのまま水に入れられるかを知りたい場合があります。撮影で使う型式の説明書に従い、洗える部分と取り外す部品を並べます。洗濯できる場合でも、洗濯機の使い方、脱水や乾燥の条件を自社の判断で追加せず、製造元の案内を確認します。映像で手順を再現できない場合は、該当箇所の説明とラベルをページで示します。</p>
+<p>初回販売時に問い合わせ担当者へ渡す短いメモには、電源を外す箇所と洗える物、禁止されている洗い方、乾燥後に確かめることを分けて書きます。乾燥具合の個別の判断は映像から難しいため、接続部が濡れた場合の対応を製品の説明書や窓口で確かめるよう案内します。洗濯直後の映像の次に通電の場面を置く場合は、場面が時間をおいて切り替わったことが伝わるようにします。</p>
+<h2 id="s7"><span class="no en">07</span>出品前に現物のPSE表示を確認する</h2>
+<p>電気用品安全法施行令の別表には、電気毛布が含まれています。出品前に、本体と付属電源がそれぞれ電気用品安全法の対象かを確認します。対象品は、現物にPSEマークと届出事業者名などの法定表示があることを確かめ、必要な表示が確認できなければ出品を見合わせます。自社で製造・輸入する場合は、届出や検査などの要件も確認します。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。</p>
+<p>販売する型式の確認では、毛布本体の銘板と事業者名だけでなく、箱に入っているコントローラーの型式や接続形状も確認します。似た本体との組み替えを案内しないよう、付属品も現物を撮り、取引先から渡された資料に紐づけます。仕様の異なる輸入品について国内の販売品の表示を流用しないよう、実物と書類の対応を型式ごとに確かめます。</p>
+<p><strong>出品前に確認する一覧</strong></p>
+<ul><li>用途は箱の説明、毛布本体の表示、取扱説明書、販売ページの選択欄で一致しているか。</li><li>出品前に、対象品のPSE表示と届出事業者名が現物で読めるか。付属電源の該当性とセラーセンターの出品要件も確認したか。</li><li>コントローラーの型式と接続位置が実演したものに合うか。寝具に挟む、配線を引くなど危険な置き方が動画にないか。</li><li>洗濯の可否、外す部分、乾燥・保管条件をページから確認できるか。取扱説明書の注意が購入者に伝わるか。</li></ul>
+<p>撮影の日に用意した毛布は、使用中の温度やタイマーの仕様を確認した型式と同じであることを照合します。仕入れ先がコントローラーを交換した場合は、接続口が似ていても元の部品と互換だと判断せず、変更後の資料を取り寄せます。違う型式のマークを写した写真がページにあると、購入者がどの品が届くか判断できません。出荷する商品の入れ替えに合わせて商品ページのラベル画像と販売する選択肢も見直します。</p>
+<h2 id="s8"><span class="no en">08</span>季節が終わった後のしまい方を撮る</h2>
+<p>説明書に従って電源を外し、乾いた状態にして保管します。折り方に指定がある場合は、ヒーター線を強く折り曲げずに収納する場面を映します。コントローラーと説明書をどこに保管するかまで見せると、次に使うときに探す手間を減らせます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="洗濯と保管は説明書で確認" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F4F8F7" stroke="none" stroke-width="3"/><text x="36" y="62" text-anchor="start" font-family="sans-serif" font-size="35" font-weight="700" fill="#16292D">洗濯と保管は説明書で確認</text><path d="M67 183 H263 V490 H67Z" fill="#FFFFFF" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M377 183 H573 V490 H377Z" fill="#FFFFFF" stroke="#006A68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="165" y="151" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">洗濯前</text><text x="475" y="151" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="700" fill="#16292D">保管前</text><path d="M165 194.4 Q121.8 245.7 138 270 Q165 297 192 270 Q208.2 245.7 165 194.4Z" fill="#006A68" stroke="#006A68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M418 258 Q475 222 530 258 L523 289 H425Z" fill="#DFF3EF" stroke="#006A68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="165" y="346" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">外す部品</text><text x="165" y="386" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">洗濯の可否</text><text x="165" y="426" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">乾燥方法</text><text x="475" y="346" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">乾いた状態</text><text x="475" y="386" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">折り方の指定</text><text x="475" y="426" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="500" fill="#16292D">コードの位置</text><path d="M307 183 L307 481" fill="none" stroke="#90AAA9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M333 183 L333 481" fill="none" stroke="#90AAA9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>洗う前としまう前で確認する項目を分ける（LEAM作成）</figcaption></figure>
+<p>季節の終わりにしまう動画では、使い終えた毛布を畳む前の状態を映し、コントローラーやコードを一緒に巻き込まないことを製品ごとの指示に沿って伝えます。収納袋がなくても小さくまとめられるという演出で、強い折り曲げや圧縮を勧めないようにします。接続部が布に押し付けられていないかを確認し、次に取り出したときに同じ付属品を見つけられる位置へ保管します。</p>
+<p>収納後に状態を確認する場面も、動画の補足として用意できます。久しぶりに取り出した場合は、コード表面や接続部、本体に傷みが見られないか、使う前に説明書に沿って見ることを案内します。不具合を見つけた人には自分で補修する手順を案内せず、製造元へ相談する経路を伝えます。しわや表地の傷が見えただけで内部の状態を断定しないことも重要です。</p>
+<h2 id="s9"><span class="no en">09</span>写真を見て購入者が選べる選択欄を作る</h2>
+<p>色に加え、用途や寸法が異なる場合は選択欄に違いを明記します。敷き用と掛け用を同じ画像で代用すると、届いた商品の使い方が分からなくなります。付属のコントローラーも販売品の写真で照らし合わせます。</p>
+<p>費用を見積もるときは、毛布本体と付属品、圧縮条件に合う箱、発送費、交換用在庫、問い合わせ対応を別々に置きます。撮影では寝具や寝室を借りる費用、洗濯表示や説明書を読める大きさで撮る作業、洗濯の動画を撮る際に乾燥を待つ場所が必要です。売れる時期だけの回収を期待して多く発注すると、季節が終わって保管する箱や在庫の扱いも費用になります。</p>
+<p>用途を間違えて注文した人の連絡が来た場合は、届いた商品名と選択中に見ていた画像を確認します。サイズや用途の表示が見つけにくい場合は、前面の画像に寝具への置き方を補います。購入者が選択を間違えた場合と、案内や注文内容と異なる商品が届いた場合を分けて確認します。返品特約を設ける場合は、商品ページなどの広告と申込みの最終確認画面に明瞭に表示します。返品・返金の受付は、注文に適用されるTikTok Shopの最新ポリシーに従います。商品の案内を直した日と返品対応の記録を残しておくと、取扱形態の変更が混ざりません。</p>
+<h2 id="s10"><span class="no en">10</span>異常を知らせる問い合わせには使用中止を案内する</h2>
+<p>異臭、局所的な発熱、コードの傷みが報告された場合は、使用を中止するよう案内し、型式と状況を確認します。再び通電して再現するよう求めず、製造元の対応窓口につなぎます。</p>
+<p>「スイッチは入るが違うところだけが熱い」と連絡があった場合に、動画を撮るようお願いすると購入者が再び通電するかもしれません。まず使用を止めるよう案内し、安全に確認できる範囲で型式、購入履歴、いつから起きたかを聞きます。発送前の倉庫では、同じ型式や同じ出荷分のどこまでを確認対象とするか製造元と照合します。</p>
+<p>よくある行き違いは、説明動画が接続部を見せず、購入者が向きや機種を誤ってコントローラーを差し込もうとすることです。端子が入らない場合は無理に差し込まず、電源をつながない状態で、付属品の型式と端子の向きを取扱説明書で確認するよう案内します。分かりづらかった映像の箇所は、接続する前の手元写真に差し替え、無理な接続を勧める説明がないか読み返します。</p>
+<p>安全に関する質問を受けたときに、窓口の人が説明書をすぐ見つけられるかは、掲載前に試せます。該当する型式の注意を開き、洗濯についての質問、コードの傷みに関する連絡、用途を取り違えた注文の相談を順に当てます。異常の報告は、洗濯や保管についての通常の問い合わせと分け、販売してはいけない可能性がある個体を倉庫でも止められるようにします。状態の写真は、再使用させず安全な範囲で確認できる場合にだけ求めます。問い合わせ文面から購入者への案内が進まない場合は、説明書だけを送る前に、必要なページや該当箇所を指定しておきます。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>敷き用と掛け用はどう見分けてもらいますか？</summary><div class="a">使う向きと接続口を、寝具と一緒に写します。用途は商品名と写真にもそろえます。</div></details><details><summary>洗濯前に何を確かめますか？</summary><div class="a">洗濯表示と説明書で、洗える部分、外す部品、乾燥方法を確かめます。</div></details><details><summary>コードはどの場面で映しますか？</summary><div class="a">寝具を敷いた後、横から全体を映し、接続口からコントローラーまでの経路を示します。</div></details><details><summary>電気毛布のPSEはどう確認しますか？</summary><div class="a">出品前に、本体と付属電源がそれぞれ電気用品安全法の対象かを確認します。対象品は、現物にPSEマークと届出事業者名などの法定表示があることを確かめ、必要な表示が確認できなければ出品を見合わせます。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。</div></details><details><summary>収納を紹介するときの注意は？</summary><div class="a">乾いている状態から撮り、製品ごとの説明書にある折り方や保管場所の条件を伝えます。</div></details><details><summary>局所的に熱いという連絡が来たら？</summary><div class="a">使用中止を伝え、再通電を求めずに型式や状態を聞き取り、製造元の対応に沿って案内します。</div></details><details><summary>敷き掛け兼用なら同じ動画で両方を紹介できますか？</summary><div class="a">販売する型式の説明書で両方の用途が確認できる場合に、用途を字幕で切り替え、各場面の寝具との位置と注意を別々に映します。</div></details><details><summary>別の毛布のコントローラーを付けられますか？</summary><div class="a">互換性は見た目だけで判断せず、販売する型式に対応する部品を製造元の資料で確かめます。製品に合わない可能性があるときは接続を案内しません。</div></details></div>
+<div class="ctabox"><div class="ct">電気毛布の使い方と注意表示を相談する</div><p>用途別に撮る場面を絞り、取扱説明書と商品ページをそろえる段取りを相談できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=electric-blanket-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 返品・返金ポリシー</a></li><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/" rel="noopener noreferrer" target="_blank">消費者庁 特定商取引法ガイド 通信販売</a></li><li><a href="https://laws.e-gov.go.jp/law/337CO0000000324" rel="noopener noreferrer" target="_blank">電気用品安全法施行令 別表第二</a></li><li><a href="https://laws.e-gov.go.jp/law/336AC0000000234" rel="noopener noreferrer" target="_blank">電気用品安全法 販売の制限</a></li><li><a href="https://www.nite.go.jp/jiko/chuikanki/mailmagazin/2025fy/vol493_260127.html" rel="noopener noreferrer" target="_blank">製品評価技術基盤機構 電気マット、電気毛布、電気あんかの事故</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図は、販売前に現物で確認するためにLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/beauty-gadgets/">美容家電のTikTok Shop｜比較・実演・保証の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">寝具のどこに置く製品かを先に示す</a></li><li><a href="#s2">家電製品の売上を位置づける</a></li><li><a href="#s3">コントローラーと接続口を同じ場面で見せる</a></li><li><a href="#s4">コードの経路を引きの画で確認する</a></li><li><a href="#s5">就寝シーンで安全を約束しない</a></li><li><a href="#s6">洗濯できる範囲を部品別に示す</a></li><li><a href="#s7">出品前に現物のPSE表示を確認する</a></li><li><a href="#s8">季節が終わった後のしまい方を撮る</a></li><li><a href="#s9">写真を見て購入者が選べる選択欄を作る</a></li><li><a href="#s10">異常を知らせる問い合わせには使用中止を案内する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>電気毛布の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=electric-blanket-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "敷き用と掛け用はどう見分けてもらいますか？", "acceptedAnswer": {"@type": "Answer", "text": "使う向きと接続口を、寝具と一緒に写します。用途は商品名と写真にもそろえます。"}}, {"@type": "Question", "name": "洗濯前に何を確かめますか？", "acceptedAnswer": {"@type": "Answer", "text": "洗濯表示と説明書で、洗える部分、外す部品、乾燥方法を確かめます。"}}, {"@type": "Question", "name": "コードはどの場面で映しますか？", "acceptedAnswer": {"@type": "Answer", "text": "寝具を敷いた後、横から全体を映し、接続口からコントローラーまでの経路を示します。"}}, {"@type": "Question", "name": "電気毛布のPSEはどう確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "出品前に、本体と付属電源がそれぞれ電気用品安全法の対象かを確認します。対象品は、現物にPSEマークと届出事業者名などの法定表示があることを確かめ、必要な表示が確認できなければ出品を見合わせます。最新の出品条件と必要な書類・画像は、日本向けセラーセンターで確認します。"}}, {"@type": "Question", "name": "収納を紹介するときの注意は？", "acceptedAnswer": {"@type": "Answer", "text": "乾いている状態から撮り、製品ごとの説明書にある折り方や保管場所の条件を伝えます。"}}, {"@type": "Question", "name": "局所的に熱いという連絡が来たら？", "acceptedAnswer": {"@type": "Answer", "text": "使用中止を伝え、再通電を求めずに型式や状態を聞き取り、製造元の対応に沿って案内します。"}}, {"@type": "Question", "name": "敷き掛け兼用なら同じ動画で両方を紹介できますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する型式の説明書で両方の用途が確認できる場合に、用途を字幕で切り替え、各場面の寝具との位置と注意を別々に映します。"}}, {"@type": "Question", "name": "別の毛布のコントローラーを付けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "互換性は見た目だけで判断せず、販売する型式に対応する部品を製造元の資料で確かめます。製品に合わない可能性があるときは接続を案内しません。"}}]}</script>
+</body>
+</html>
