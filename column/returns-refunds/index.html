@@ -240,7 +240,8 @@
 <style id="fig-sp-css">
 /* スマホ用の図（2026-12-02）：画面719px以下では、字を13px以上にして並べ替えた図に切り替える。PC の図は変えない */
 svg.fig-sp{display:none}
-@media (max-width:719px){svg.fig-pc{display:none}svg.fig-sp{display:block;max-width:440px;margin:0 auto}}
+@media (max-width:719px){svg.fig-pc{display:none!important}svg.fig-sp{display:block;max-width:440px;margin:0 auto}}
+@media (max-width:719px){article .column-chart-adapt .column-chart-body svg.fig-sp ~ svg.column-chart-mobile{display:none}}
 </style>
 </head>
 <body>
@@ -473,7 +474,7 @@ svg.fig-sp{display:none}
       <rect x="245" y="386" width="230" height="58" rx="10" fill="#F6F6F8" stroke="#E6E7EB"></rect>
       <text x="360" y="410" text-anchor="middle" font-size="12" font-weight="800" fill="#454956" data-chart-font="" style="--chart-font: 12.2685px;">プラットフォームが裁定</text>
       <text x="360" y="430" text-anchor="middle" font-size="10" fill="#787D8A" data-chart-font="" style="--chart-font: 12.2685px;">証拠に基づき返金の要否を判断</text>
-      </svg><svg class="column-chart-mobile fig-sp" viewBox="0 0 340 654" role="img" aria-label="返品リクエストの流れ図：購入者が配達後30日以内にリクエスト、セラーが2営業日以内に対応、承認なら返送・検品・返金へ、拒否なら購入者は再申請または異議申し立てができる">
+      </svg><svg data-pc-sha="5e8fdb8ed3aa4a30b2351006a69d26acbc89f7756fbea3c87c7799ebb7073f32" class="fig-sp" viewBox="0 0 340 575" role="img" aria-label="返品リクエストの流れ図：購入者が配達後30日以内にリクエスト、セラーが2営業日以内に対応、承認なら返送・検品・返金へ、拒否なら購入者は再申請または異議申し立てができる">
 <rect x="12" y="12" width="316" height="87" rx="12" fill="#17181C"/>
 <text x="170" y="40.28" text-anchor="middle" font-size="15.5" font-weight="800" fill="#fff">購入者が返品・返金をリクエスト</text>
 <text x="170" y="62.36" text-anchor="middle" font-size="13.3" font-weight="400" fill="#C9CBD4">原則：商品の配達後30日以内</text>
@@ -498,10 +499,10 @@ svg.fig-sp{display:none}
 <text x="87" y="304.74" text-anchor="middle" font-size="13.15" font-weight="400" fill="#454956">発行される</text>
 <rect x="177" y="233" width="152" height="132" rx="10" fill="#FDEEF1" stroke="#E8324A"/>
 <text x="253" y="262.28" text-anchor="middle" font-size="14.25" font-weight="800" fill="#C2203A">購入者側の対抗手段</text>
-<text x="253" y="283.82" text-anchor="middle" font-size="13.15" font-weight="400" fill="#454956">・リクエストを</text>
-<text x="253" y="305.03" text-anchor="middle" font-size="13.15" font-weight="400" fill="#454956">修正して再送信</text>
-<text x="253" y="326.24" text-anchor="middle" font-size="13.15" font-weight="400" fill="#454956">・プラットフォームへ</text>
-<text x="253" y="347.45" text-anchor="middle" font-size="13.15" font-weight="400" fill="#454956">異議申し立て</text>
+<text x="253" y="298" text-anchor="middle" font-size="13.15" font-weight="400" fill="#454956">・修正して再送信</text>
+
+<text x="253" y="327" text-anchor="middle" font-size="13.15" font-weight="400" fill="#454956">・異議申し立て</text>
+
 <line x1="87" y1="322" x2="87" y2="335" stroke="#0E8A5F" stroke-width="2"/>
 <path d="M83.1 335 L87 341 L90.9 335 Z" fill="#0E8A5F"/>
 <rect x="12" y="341" width="150" height="89" rx="10" fill="#fff" stroke="#17181C" stroke-width="1.5"/>
@@ -520,9 +521,9 @@ svg.fig-sp{display:none}
 <text x="253" y="500.865" text-anchor="middle" font-size="14.25" font-weight="800" fill="#454956">裁定</text>
 <text x="253" y="522.405" text-anchor="middle" font-size="13.15" font-weight="400" fill="#787D8A">証拠に基づき</text>
 <text x="253" y="543.615" text-anchor="middle" font-size="13.15" font-weight="400" fill="#787D8A">返金の要否を判断</text>
-<rect x="12" y="577" width="316" height="65" rx="10" fill="#FBF3E2" stroke="#EAD9A8"/>
-<text x="170" y="604.32" text-anchor="middle" font-size="13.3" font-weight="800" fill="#8A5A00">⚠ 期限は変更されうる仕様値</text>
-<text x="170" y="625.41" text-anchor="middle" font-size="13" font-weight="400" fill="#8A5A00">最新はセラーセンターの公式ポリシーで確認</text>
+
+
+
 </svg></div><p class="column-chart-takeaway">期限は変更されることがあります。最新はセラーセンターの公式ポリシーで確認してください。</p></div><figcaption>図1：返品リクエストの流れ。セラーの無応答は「自動承認」に倒れる（LEAM作成）</figcaption></figure>
   <h3>役割はセラー・購入者・プラットフォームの三者に分かれる</h3>
   <p>セラーの役割はリクエストへの期限内対応と検品・返金の起点づくり、購入者の役割は期限内の申請と返送、プラットフォームの役割は期限管理と、揉めた場合の裁定です。<strong>「当事者同士で解決できなければプラットフォームが証拠を見て決める」構造</strong>です。だからこそ、後述するとおり、セラー側は日頃から証拠（発送時の記録・商品写真）を残しておくことがそのまま防御力になります。</p>
@@ -610,7 +611,7 @@ svg.fig-sp{display:none}
       <path d="M30 154 V166 M587 154 V166" stroke="#E8324A" stroke-width="1.5"></path>
       <text x="291" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="#C2203A" data-chart-font="" style="--chart-font: 12.2687px;">売上ゼロに戻るのではなく、マイナスが積み上がる</text>
       <text x="291" y="212" text-anchor="middle" font-size="11" fill="#787D8A" data-chart-font="" style="--chart-font: 12.2687px;">→ 返品は「対応」より「予防」のほうが投資対効果が大きい</text>
-    </svg><svg class="column-chart-mobile fig-sp" viewBox="0 0 340 510" role="img" aria-label="返品1件のコスト構造図：売上の取り消しに加えて、往路送料・梱包資材・復路送料・検品工数・再販不能ロスが積み上がることを示す横棒図">
+    </svg><svg data-pc-sha="64385e712458ee94077333b33d6a1b04544cc517f9b748e99f6619556007393b" class="fig-sp" viewBox="0 0 340 510" role="img" aria-label="返品1件のコスト構造図：売上の取り消しに加えて、往路送料・梱包資材・復路送料・検品工数・再販不能ロスが積み上がることを示す横棒図">
 <text x="170" y="29.05" text-anchor="middle" font-size="15.5" font-weight="800" fill="#454956">返品1件で起きること</text>
 <text x="170" y="53.55" text-anchor="middle" font-size="15.5" font-weight="800" fill="#454956">（金額は商品により異なる・構造の例）</text>
 <rect x="34" y="70" width="294" height="102" rx="8" fill="#C9CBD4"/>
@@ -619,11 +620,11 @@ svg.fig-sp{display:none}
 <rect x="34" y="220" width="294" height="40.8" rx="7" fill="#8F94A3"/>
 <text x="181" y="245.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">往路送料・資材</text>
 <rect x="34" y="262.16" width="294" height="40.8" rx="7" fill="#787D8A"/>
-<text x="181" y="287.76" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">復路送料※理由次第</text>
+<text x="181" y="287.76" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">復路送料（理由別）</text>
 <rect x="34" y="304.32" width="294" height="40.8" rx="7" fill="#454956"/>
-<text x="181" y="329.92" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">検品・再梱包の工数</text>
+<text x="181" y="329.92" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">検品・再梱包</text>
 <rect x="34" y="346.48" width="294" height="51" rx="7" fill="#E8324A"/>
-<text x="181" y="377.18" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">再販不能なら原価も損失</text>
+<text x="181" y="377.18" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">再販不可なら原価も損失</text>
 <path d="M27 220 H18 V397.480 H27" fill="none" stroke="#E8324A" stroke-width="1.5"/>
 <text x="170" y="426.88" text-anchor="middle" font-size="14" font-weight="800" fill="#C2203A">売上ゼロに戻るのではなく、</text>
 <text x="170" y="449.28" text-anchor="middle" font-size="14" font-weight="800" fill="#C2203A">マイナスが積み上がる</text>
@@ -664,7 +665,7 @@ svg.fig-sp{display:none}
       <text x="620" y="115" text-anchor="middle" font-size="11" font-weight="800" fill="#0E8A5F" data-chart-font="" style="--chart-font: 12.2682px;">期待＝実物</text>
       <text x="620" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#0E8A5F" data-chart-font="" style="--chart-font: 12.2682px;">納得の購入</text>
       <text x="535" y="225" text-anchor="middle" font-size="11" fill="#787D8A" data-chart-font="" style="--chart-font: 12.2682px;">返品が減り、レビューが次の販売を助ける好循環</text>
-    </svg><svg class="column-chart-mobile fig-sp" viewBox="0 0 340 594" role="img" aria-label="期待値ギャップの対比図：誇張した動画は期待値が実物を上回り返品につながる。デメリットまで見せる動画は期待値と実物が一致し返品されにくい">
+    </svg><svg data-pc-sha="ed43f7d283dea996fda5fcb00d5f16410bc68d4dc3425a88cafcf40135c882c7" class="column-chart-mobile fig-sp" viewBox="0 0 340 594" role="img" aria-label="期待値ギャップの対比図：誇張した動画は期待値が実物を上回り返品につながる。デメリットまで見せる動画は期待値と実物が一致し返品されにくい">
 <rect x="12" y="12" width="316" height="266" rx="14" fill="#F6F6F8" stroke="#E6E7EB"/>
 <text x="170" y="41.05" text-anchor="middle" font-size="15.5" font-weight="800" fill="#454956">誇張で売る動画</text>
 <rect x="24" y="54" width="292" height="107" rx="10" fill="#fff" stroke="#E6E7EB"/>
@@ -730,7 +731,7 @@ svg.fig-sp{display:none}
       <text x="535.117" y="197" text-anchor="middle" font-size="11.5" font-weight="700" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">スピード返金（承認を待たず実行される）</text>
       <rect x="395" y="222" width="280" height="40" rx="8" fill="#fff" stroke="#E6E7EB"></rect>
       <text x="535.329" y="247" text-anchor="middle" font-size="11.5" font-weight="700" fill="#454956" data-chart-font="" style="--chart-font: 14.280px;">揉めた案件の裁定（証拠を出して委ねる）</text>
-    </svg><svg class="column-chart-mobile fig-sp" viewBox="0 0 340 504" role="img" aria-label="実務の切り分け図：セラーが判断すべき場面（グレー案件の承認可否、部分返金の提案、証拠を揃えた拒否の判断、返品理由の改善反映）と、仕組みに任せる場面（明白な承認の即時処理、返金処理の実行、スピード返金、裁定）の対比">
+    </svg><svg data-pc-sha="a501171e4a72240869f4842b8eb7d8a60bca8d3e2861c8eca7df17cc852cffc3" class="column-chart-mobile fig-sp" viewBox="0 0 340 504" role="img" aria-label="実務の切り分け図：セラーが判断すべき場面（グレー案件の承認可否、部分返金の提案、証拠を揃えた拒否の判断、返品理由の改善反映）と、仕組みに任せる場面（明白な承認の即時処理、返金処理の実行、スピード返金、裁定）の対比">
 <rect x="12" y="12" width="316" height="232" rx="14" fill="#fff" stroke="#E8324A" stroke-width="1.5"/>
 <text x="170" y="41.05" text-anchor="middle" font-size="15.5" font-weight="800" fill="#C2203A">セラーの判断で結果が変わる場面</text>
 <rect x="24" y="54" width="292" height="39" rx="8" fill="#FDEEF1"/>
