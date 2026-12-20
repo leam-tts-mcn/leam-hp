@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ボディクリームはTikTok Shopで売れる？塗る量と季節の見せ方</title>
+<meta name="description" content="ボディクリームの量と塗り広げ方を、容器と使う場面から実演。季節の伝え方、表示、梱包と見積もりを整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/body-cream-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ボディクリームはTikTok Shopで売れる？塗る量と季節の見せ方">
+<meta property="og:description" content="ボディクリームの量と塗り広げ方を、容器と使う場面から実演。季節の伝え方、表示、梱包と見積もりを整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/body-cream-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/body-cream-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ボディクリームはTikTok Shopで売れる？塗る量と季節の見せ方">
+<meta name="twitter:description" content="ボディクリームの量と塗り広げ方を、容器と使う場面から実演。季節の伝え方、表示、梱包と見積もりを整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/body-cream-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>
+article .e2-table table{width:100%;min-width:0;table-layout:fixed} article .source-list{overflow-wrap:anywhere} .shell{grid-template-columns:minmax(0,1fr)} @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}article .e2-table td,article .e2-table th{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:599px){article .e2-table td,article .e2-table th{font-size:13px;padding:7px 5px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ボディクリームはTikTok Shopで売れる？塗る量と季節の見せ方", "description": "ボディクリームの量と塗り広げ方を、容器と使う場面から実演。季節の伝え方、表示、梱包と見積もりを整理します。", "inLanguage": "ja", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/body-cream-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/body-cream-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1", "name": "厚生労働省 化粧品の効能の範囲の改正について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省 医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721296229222161", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2735097048762128", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop 不要になった商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ボディクリームはTikTok Shopで売れる？塗る量と季節の見せ方", "item": "https://leam.co.jp/column/body-cream-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=body-cream-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ボディクリームはTikTok Shopで売れる？塗る量と季節の見せ方</p><span class="cat">美容</span><h1>ボディクリームはTikTok Shopで売れる？塗る量と季節の見せ方</h1><div class="meta"><time class="upd" datetime="2026-12-20">更新日：2026年12月20日</time><time datetime="2026-12-20">公開日：2026年12月20日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>ボディクリームを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">ボディクリームはTikTok Shopで売れるのか。ボディクリームを含む美容・パーソナルケアの売上は、2026年11月30日時点の直近30日・当社集計で約27億円でしたが、この数字からボディクリームの売れ行きまでは分かりません。ボディクリームを売る前には、販売する容器からどう取り出し、どの程度をどこに塗り広げるかを動画で見せる準備をします。季節の使い方は衣服や生活場面で伝え、気候だけを理由に使用量や肌の変化を約束しません。容器と表示、発送時の状態を揃えるところから始めます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>季節と容器を一緒に考える</li><li>出した状態からふたを閉めるまでの台本</li><li>出品前に容器を動かすチェック</li></ul></div><nav aria-label="目次" class="toc-inline"><div class="tt">CONTENTS</div><ol><li><a href="#s1">同じクリームでも容器で使う動きが違う</a></li><li><a href="#s2">季節と容器を一緒に考える</a></li><li><a href="#s3">区分の売上は季節別の販売予測に使わない</a></li><li><a href="#s4">出した状態からふたを閉めるまでの台本</a></li><li><a href="#s5">容器と使う場面の言い方を合わせる</a></li><li><a href="#s6">販売の箱と画像で容器の版を合わせる</a></li><li><a href="#s7">手入れを実演とライブで言い分ける</a></li><li><a href="#s8">出品前に容器を動かすチェック</a></li><li><a href="#s9">容器ごとの見積もりに入れる費用</a></li><li><a href="#s10">量・季節・容器を同時に変えない</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>同じクリームでも容器で使う動きが違う</h2>
+<p>ふたが広いジャーは中身の表面を見せやすい一方、どれを使って取るのかが画だけでは分からないことがあります。スパチュラを使うなら、すくい取った量を画面に映し、その道具が付属するかをページに示します。スパチュラをふたに取り付ける構造の物は、実際の販売品を閉める動きまで撮っておくと、購入後の置き方を想像しやすくなります。</p>
+<p>ポンプ式は片手を下に添えて使う動きを見せやすい容器です。ただし最初に出るまでの操作や開け方は機構によって異なります。開封直後の状態とすでに使っている撮影用の状態を同じものとして見せず、容器の説明を確認します。出す量を感覚で増やすと画面では分かりやすくても、購入した人がその量を標準の使用量だと受け取るかもしれません。映した量は、見せたい部位と表示の使い方に照らして決めます。</p>
+<p>チューブなら、キャップを開け、手の上に出し、戻す動きを一度に撮れます。容器全体を握り込む方法が商品の使い方から離れていないか確認し、画面外から中身を足さず出てきた状態を残します。容器の形と現物を確かめたあとで、実演者が一人で同じ順に撮れるかを試します。中身を出す手元と塗る手元で別の商品が映らないよう、撮り分けた素材に識別情報を付けます。</p>
+<h2 id="s2"><span class="no en">02</span>季節と容器を一緒に考える</h2>
+<div class="tw e2-table"><table><thead><tr><th>使用場面</th><th>撮影する動き</th><th>商品ページの確認箇所</th></tr></thead><tbody><tr><td>着替えの前に使う</td><td>出す、腕など表示の範囲へ広げる</td><td>使える部位と使用方法</td></tr><tr><td>洗面所に置く</td><td>容器を手に取り、使った後に戻す</td><td>容器の形、キャップの閉め方、保管上の注意</td></tr><tr><td>持ち出す場面</td><td>閉じたチューブや容器を手に持つ</td><td>内容量と容器、ふたの構造</td></tr><tr><td>季節の切り替え時に使う</td><td>衣服と塗り広げる場面のつながり</td><td>使用量と季節の説明が表示に沿うこと</td></tr></tbody></table></div><p class="cap">衣服や生活場面の変化と、容器の操作を対応させる</p>
+<p>寒い時期の場面を選ぶなら、厚い袖を着る直前に手を伸ばす動作など、生活の中の使い方を映せます。暑い時期に紹介する場合は、使う場所や容器の持ち出し方を変えることはできますが、耐熱性や車内保管を保証する見せ方は避けます。商品ページの保管条件を越えた場所に置いて便利だと宣伝することはしません。</p>
+<p>使う量を見せるには、計量器で架空の基準を作るより、表示に沿って取り出した状態をカメラで見せます。ボディクリームを別の粘度の物と比較するときも、気温や、開封してから撮影するまでの時間で見え方が変わるため、温度が違う場面の差を性能差として扱いません。事前に場所と室内の状況を記録し、後で撮り直すときに同じ条件を用意します。</p>
+<p>ジャーを撮る際は、クリームを取る前にふたの内側を映し、どこに道具を置くかも確認します。量の見た目に気を取られて容器に道具を残したまま撮影する場合、保管の例として受け取られるかもしれません。手を拭くタイミングや容器の向きを示したいときは、表示に反しない使い方のうち、機能を理解するために必要な動作に絞ります。撮り方を決める資料には、どの容器を撮影台に置くところから始めるかも書きます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="容器で違う取り出し方。ポンプと押す動き、ジャーとふたを開ける" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">容器で違う取り出し方</text><rect x="42" y="124" width="267" height="356" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="176" y="171" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">ポンプ</text><g transform="translate(110 211) scale(1.81)"><path d="M27 23h19v9H27Z M33 23V13h23v6H45 M19 32h34v31H19Z M26 43h20v10H26Z" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="176" y="420" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">押す動き</text><rect x="329" y="124" width="267" height="356" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><text x="463" y="171" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">ジャー</text><g transform="translate(397 211) scale(1.81)"><path d="M14 19h44v13H14Z M17 32h38v26q0 6-6 6H23q-6 0-6-6Z M25 46h22" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="463" y="420" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">ふたを開ける</text></svg><figcaption>容器で違う取り出し方（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>区分の売上は季節別の販売予測に使わない</h2>
+<p>美容・パーソナルケアの売上は約27億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計、区分全体）。</p>
+<p>この集計からは、ボディクリームだけの売上や、容器別の内訳は分かりません。秋冬に売れるという結論や、どれだけ仕入れるべきかは、この値からは読み取れません。まず自社の在庫を見て、撮影用に開封できる商品、動画で容器の動作を見せやすい商品、配送の検品を回せる商品を整理します。</p>
+<p>季節の仕入れを考えるときは、過去の自社の注文でどの商品や包装が選ばれたかを、今出す商品の仕様と一緒に確認します。旧容器の売れ方が分かっても、現行品で同じ動作や使い終わりの様子を伝えられるかは別に確かめます。大きな区分の値を季節の品切れ予測へつなげるのではなく、動画を始めた後の質問と倉庫の補充状況を同じ商品について見るようにします。</p>
+<h2 id="s4"><span class="no en">04</span>出した状態からふたを閉めるまでの台本</h2>
+<p>最初の五秒ほどは容器を持つ手を映し、ポンプ、ジャー、チューブのどの形かを示します。次の十秒ほどで、製品の表示に沿った量を手の上に出し、手に取った状態を映します。後半の十秒ほどは、使う部位を特定して、手の動きと塗り広がる状態を長めに残します。最後にふたを閉め、使い方や保管の確認先を案内します。</p>
+<p>広い部位に塗り広げる画を撮る場合、背景から飛び出す手元を追うだけでは取った量と範囲の関係が分かりにくくなります。撮影開始前に肘や手を置く位置を決め、量の接写から実演へつなぐ引きの画も撮ります。ひじの近くに光が強く当たって見え方が変わる場合は、光源を動かして使用後に変化が起きたように見せることはせず、撮影の条件を揃えます。</p>
+<p>衣服を重ねて映す場面では、衣服への付き方が製品の主張に見えるかを見ます。映像を短くするために乾くまでの待ち時間を切った場合、すぐに衣服を着られる証明にはなりません。撮り方の意図が塗る量なら、着替えの動作を一部にとどめ、肌の見た目が変わることを意図した露出や色の変化を加えないようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="量から塗り広げまで。出した状態、塗り広げる、ふたを閉じる" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">量から塗り広げまで</text><path d="M41 375h558" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="225" width="174" height="149" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="123" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">出した状態</text><g transform="translate(68 246) scale(1.52)"><path d="M19 7h34l-5 44H24Z M25 51h22v13H25Z M24 15h24m-19 10h12" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="226" y="225" width="174" height="149" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><text x="313" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">塗り広げる</text><g transform="translate(258 246) scale(1.52)"><path d="M36 9q19 23 19 36a19 19 0 1 1-38 0q0-13 19-36Z M28 48q1 6 9 8" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="416" y="225" width="174" height="149" rx="16" fill="#FFE5EB" stroke="#0b0c10" stroke-width="2.5"/><text x="503" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">ふたを閉じる</text><g transform="translate(448 246) scale(1.52)"><path d="M14 19h44v13H14Z M17 32h38v26q0 6-6 6H23q-6 0-6-6Z M25 46h22" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><figcaption>量から塗り広げまで（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>容器と使う場面の言い方を合わせる</h2>
+<div class="tw e2-table"><table><thead><tr><th>伝える内容</th><th>言い方の例</th><th>避ける言い方</th></tr></thead><tbody><tr><td>手に取った量</td><td>「この場面ではこの量を使います」</td><td>誰にでも同じ量で足りるという保証</td></tr><tr><td>塗り広げた状態</td><td>「腕に広げたときの見え方です」</td><td>肌の状態が変わると断定</td></tr><tr><td>冬の着替え前</td><td>「長袖を着る前の使用例です」</td><td>季節や肌質を問わず同じ効果と断言</td></tr><tr><td>別売の道具</td><td>「この道具は別売です」</td><td>付属しないスパチュラやケースも届くように示す</td></tr></tbody></table></div><p class="cap">収録した動作や見え方の範囲で言葉にする</p>
+<p>製品が化粧品か医薬部外品かは見た目から決めず、製造販売元と当該品の表示を確認します。化粧品は厚生労働省が示す効能の範囲を確認し、医薬部外品は製品ごとの承認内容を参照します。特定の成分や撮影者の感想を、購入者の健康状態への効果の証明として字幕に載せません。</p>
+<p>撮影担当と承認担当で初めに見ておくのは、身体の一部のアップから商品の静止画に切り替わるときの印象です。言葉が穏当でも、強い色補正で比較画を作ると効果が強く感じられる可能性があります。消費者庁の優良誤認に関する説明を踏まえ、製造販売元が確認した説明の範囲で、どの場面を見せたかを区別して承認します。</p>
+<h2 id="s6"><span class="no en">06</span>販売の箱と画像で容器の版を合わせる</h2>
+<p>出品ポリシーに沿って詳細ページで販売する商品を一つ特定し、購入者が受け取る容器と付属する物を正確に表示します。ポンプの映像からチューブの注文画面へつなぐ場合、同じブランドの製品だから誤解されないとは考えません。動画が容器の使い方を売りにしているなら、その容器が注文されるページを選びます。</p>
+<p>撮影見本の外箱と出荷用の外箱は、同じ品でも包装の変更で見分けづらくなります。ラベルの版を変える際は、中身や使用方法も変更されたかを確認し、変更がないことを仮定して説明を残しません。使い終わりの状態を映した容器を後から別商品に再使用すると、ポンプの形や付属品が違う場面を掲載してしまうので、収録した動画には箱の控えと製品の情報を対応させます。</p>
+<p>TikTok Shopでは、美容とパーソナルケアの商品を「不要になった」理由で返品する場合、発送時のラベルとパッケージが未開封で、完全に未使用であることが条件です。破損・液の漏れ・説明違いの連絡は、公式の返品や返金の扱いに沿って別件として確認します。発送については公式の配送ポリシーを確認し、注文の後に梱包資材を探し始めて期限に間に合わない運用を避けます。</p>
+<p>TikTok Shopの制限付き商品の案内は、美容・パーソナルケア商品の出品要件に、法令で求められる情報を含む商品ラベルの画像を挙げています。化粧品や医薬部外品の製造・流通のライセンスも、該当する場合は必要です。制限付き商品は事前の承認が要る商品で、書類を出して承認の手続きに合格しなければならない場合があります。撮影用の容器に表示がない場合は、実際の販売品を手元に戻し、ラベルの画像を確かめます。</p>
+<h2 id="s7"><span class="no en">07</span>手入れを実演とライブで言い分ける</h2>
+<p>ポンプやチューブを使った後に容器の口を拭くことを紹介したい場合は、当該品が案内する取り扱いから外れないようにします。容器の内側まで拭き取ると清潔に使えると推測したり、中身を違う容器へ移すと便利だと説明したりせず、表示の注意と対応できる範囲を確かめます。撮影台には使った道具と販売する容器を並べ、どちらに注意の説明が関係するか分かるようにします。</p>
+<p>ライブの質問で「塗った後にすぐ何をしてよいか」と聞かれた場合、個人差のある使い心地を断定する回答を用意しません。着替え前の使用例は、その場面を撮った映像として説明します。肌の状態や症状についての個別相談があれば販売資料の注意を案内し、必要に応じて製造販売元へつなぎます。短く返事をするために表示の条件を弱めないようにします。</p>
+<p>紹介者に渡す資料では、製造販売元から出た回答、販売ページに載せる仕様、本人が使って気づいたことを同じ欄に置きません。撮影者が好みの使い方をする場面で表示の条件を変えそうなら、手に取った量と容器の動きだけの企画に変更できます。商品の使用例を統一するために感想まで揃える必要はありません。</p>
+<p>ライブ中に別の容量や容器を尋ねられたときは、商品を手に取って品番を読み、似た容器の話と混ぜないようにします。服に付いたときの感想を求められても、その場で手元にある服だけの様子と、製品の表示上説明できることを分けます。感想を書いた紙を映す代わりに、どの容器からどの位置に出して塗ったかを手元で見せれば、確認した事実の範囲が伝わります。</p>
+<h2 id="s8"><span class="no en">08</span>出品前に容器を動かすチェック</h2>
+<ul><li>未開封の販売容器から、ポンプ・キャップ・ジャーの開け方を確認する。</li><li>撮影で手に取る量と部位が当該品の使用案内に沿っているか見る。</li><li>スパチュラや保管ケースを撮る場合は付属か別売かを明示する。</li><li>生活場面で示す置き場所が製品の保管条件と合うか見る。</li><li>ふたを閉じた販売品を試しに梱包し、箱を開けて容器に変形や漏れがないか確認する。</li><li>破損、漏れ、型違いの連絡を受けたら誰がどの注文情報を見るか決める。</li></ul>
+<p>倉庫では、容器を立てた状態で箱に入れたときに押されやすいところを確認します。ポンプ部分が箱の天面に触れる場合、移動中にロックが緩んだり、噴出口に力がかかったりすることがあります。どの容器にも同じ緩衝材を使用することを先に決めず、仕入れ元が指定した梱包やラベルの注意を確認し、出荷担当と現物を合わせます。</p>
+<p>販売ページを作る人は、容器の写真だけでなく、開けた後の注意を資料で読める場所が用意されているかも確認します。撮影用の容器のふたに傷がある場合、新品がそう見える画像を公開しないようにします。食い違いに気づいたら、どの写真と説明で容器の状態が異なったかを記録し、新旧のどちらが出荷されるかを倉庫へ確認します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="撮影と配送の照合。撮影品、表示と販売欄、梱包品" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">撮影と配送の照合</text><path d="M229 224l-73 60m9-12-9 12 16-2M270 405h100m-12-9 12 9-12 9M478 283l-69-63m3 14-3-14 14 3" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="203" y="105" width="234" height="118" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(296 117) scale(0.68)"><path d="M14 19h44v13H14Z M17 32h38v26q0 6-6 6H23q-6 0-6-6Z M25 46h22" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="320" y="202" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">撮影品</text><rect x="31" y="347" width="234" height="118" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(124 359) scale(0.68)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="148" y="444" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">表示と販売欄</text><rect x="375" y="347" width="234" height="118" rx="16" fill="#FFE5EB" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(468 359) scale(0.68)"><path d="M7 25 37 12l28 13v29L37 65 7 54Z M7 25l30 13 28-13m-28 13v27" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="492" y="444" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">梱包品</text></svg><figcaption>撮影と配送の照合（LEAM作成）</figcaption></figure>
+<h2 id="s9"><span class="no en">09</span>容器ごとの見積もりに入れる費用</h2>
+<p>原価にはクリームと容器、箱や封入資料を入れ、注文ごとに使う梱包、ピッキング、配送、手数料、紹介者の報酬を見ます。ジャーとポンプでは保護する箇所や梱包サイズが違い、同じ重さでも資材や作業時間が変わります。季節ごとに包装を替えるときは、古い箱の在庫をどう扱うか、撮り直す画像や本文の範囲も見積もります。</p>
+<p>制作の費用は、量を撮る未開封品、塗る部位を撮る人、同じ光を作る準備、手元の収録、表示を確認する人の時間に分けます。ジャーのふたを開けた場面の撮り直しで、開封した見本を連続で使うと最初の状態に戻せないことがあります。撮り直しに備えて未開封の見本を残しておき、追加の見本が要るときは販売在庫から抜かず、撮影用品として用意します。</p>
+<p>返品や破損では、回収した容器の状態とラベルを確認し、梱包材を見直す作業が発生します。交換用の在庫と費用に加え、届いた時点でどこが変形しているか確認する手順を入れます。動画の見せ方の改善に費用を足す際も、撮り直して解決する指摘と、容器や物流の変更で解決する指摘を区別して計算します。</p>
+<p>季節の撮影で新たに必要な衣服や小道具は、説明する動作に関係するかを確認して発注します。使う場面を変えるだけなら、すべての容器の素材を撮り直す必要はないことがあります。一方、屋内外で照明と温度条件が大きく違う場合は、質感が同じ物に見えるか、比較を続ける企画にしてよいかを見直します。容器を出す手順を映した古い素材を再利用するなら、最新の販売品の使い方と注文欄に合うことを制作費の確認段階で押さえます。</p>
+<h2 id="s10"><span class="no en">10</span>量・季節・容器を同時に変えない</h2>
+<p>「どのくらい使うか分からなかった」という相談が増えた場合、まず映っている手の位置と、出した量と塗る部位が同じ流れで見えるかを点検します。季節の小物を足すより、容器から出した量を近くで映し、表示の注意に沿った使用の説明を追加するほうが原因に対応できます。量に関係のない容器変更を同じ日に入れると、次に質問が減った理由が分かりづらくなります。</p>
+<p>「動画の容器と違う」という問い合わせが起きた場合は、公開素材の版、商品ページ、倉庫の出荷品を確認します。製造販売元から包装の変更が通知されていたら、説明と同梱物の照合もやり直します。季節の案内を替えるついでに素材を新しくする計画なら、いま残っている動画のうち、どの容器を使っているか先に一覧へ入れます。</p>
+<p>着替えの映像を出した後は、使った量と着用の間を省略した編集になっていないか再生します。商品のべたつきの少なさや乾く時間を宣伝するために撮った画でない場合は、視聴者からその問いが来ても、当該品の確認できる情報に沿って答えます。季節や気温について相談が来たら、寒暖差を操作して効果を見せる企画へ進むより、使う場面の選び方と表示の条件を見直します。</p>
+<p>新しい容器で同じ処方の商品を出すときも、使う前に何を外すか、手に出す場所、元に戻す動きが変わる場合があります。以前の動画の冒頭を使い回したい場合は、開封後の手順が新しい容器と一致するか確認します。撮影は新しい容器を使っても、ページに旧容器の購入欄が残っていれば注文時に迷わせるので、更新を予約する担当と倉庫を点検する担当をそろえます。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>動画に出す量はどこで決めますか？</summary><div class="a">当該商品の使用方法を確認し、撮影する部位と容器から出した状態が分かる量を映します。</div></details><details><summary>季節によって使い方を変えると説明できますか？</summary><div class="a">撮影する生活の場面は変えられます。実際の使用方法や量、保管の条件は商品の表示に従います。</div></details><details><summary>ジャーの道具を使ってよいですか？</summary><div class="a">スパチュラなどの道具を撮影に使う場合は、その道具が箱に入る物か、別に用意する物かを示します。</div></details><details><summary>同じ見た目でも医薬部外品の場合は？</summary><div class="a">当該商品の区分と承認内容を製造販売元に確認し、化粧品と同じ説明を自動で使いません。</div></details><details><summary>届いた容器から漏れていたときは？</summary><div class="a">容器と外装の状態、注文商品を確認し、公式の返品・返金の案内に従って窓口で対応します。</div></details><details><summary>動画に使ったクリームを販売品に戻せますか？</summary><div class="a">開封した撮影用は出荷棚と分けて管理し、未開封品として混ぜないようにします。</div></details></div>
+<div class="ctabox"><div class="ct">ボディクリームの撮影と商品ページを相談する</div><p>容器から出してふたを閉めるまでの台本をもとに、動画と商品ページの準備を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=body-cream-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&amp;dataType=1" rel="noopener noreferrer" target="_blank">厚生労働省 化粧品の効能の範囲の改正について</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" rel="noopener noreferrer" target="_blank">厚生労働省 医薬品等の広告規制について</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721296229222161" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2735097048762128" rel="noopener noreferrer" target="_blank">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 不要になった商品の返品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 注文品配送ポリシー</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図はLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">同じクリームでも容器で使う動きが違う</a></li><li><a href="#s2">季節と容器を一緒に考える</a></li><li><a href="#s3">区分の売上は季節別の販売予測に使わない</a></li><li><a href="#s4">出した状態からふたを閉めるまでの台本</a></li><li><a href="#s5">容器と使う場面の言い方を合わせる</a></li><li><a href="#s6">販売の箱と画像で容器の版を合わせる</a></li><li><a href="#s7">手入れを実演とライブで言い分ける</a></li><li><a href="#s8">出品前に容器を動かすチェック</a></li><li><a href="#s9">容器ごとの見積もりに入れる費用</a></li><li><a href="#s10">量・季節・容器を同時に変えない</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ボディクリームの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=body-cream-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "動画に出す量はどこで決めますか？", "acceptedAnswer": {"@type": "Answer", "text": "当該商品の使用方法を確認し、撮影する部位と容器から出した状態が分かる量を映します。"}}, {"@type": "Question", "name": "季節によって使い方を変えると説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "撮影する生活の場面は変えられます。実際の使用方法や量、保管の条件は商品の表示に従います。"}}, {"@type": "Question", "name": "ジャーの道具を使ってよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "スパチュラなどの道具を撮影に使う場合は、その道具が箱に入る物か、別に用意する物かを示します。"}}, {"@type": "Question", "name": "同じ見た目でも医薬部外品の場合は？", "acceptedAnswer": {"@type": "Answer", "text": "当該商品の区分と承認内容を製造販売元に確認し、化粧品と同じ説明を自動で使いません。"}}, {"@type": "Question", "name": "届いた容器から漏れていたときは？", "acceptedAnswer": {"@type": "Answer", "text": "容器と外装の状態、注文商品を確認し、公式の返品・返金の案内に従って窓口で対応します。"}}, {"@type": "Question", "name": "動画に使ったクリームを販売品に戻せますか？", "acceptedAnswer": {"@type": "Answer", "text": "開封した撮影用は出荷棚と分けて管理し、未開封品として混ぜないようにします。"}}]}</script>
+</body>
+</html>

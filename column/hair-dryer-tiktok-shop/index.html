@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ドライヤーはTikTok Shopで売れる？乾かし方と保証の説明</title>
+<meta name="description" content="ドライヤーの風と操作を撮影し、型式・PSE・付属品と保証を案内。実演、発売前の確認、交換対応の見積もりを整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/hair-dryer-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ドライヤーはTikTok Shopで売れる？乾かし方と保証の説明">
+<meta property="og:description" content="ドライヤーの風と操作を撮影し、型式・PSE・付属品と保証を案内。実演、発売前の確認、交換対応の見積もりを整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/hair-dryer-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/hair-dryer-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ドライヤーはTikTok Shopで売れる？乾かし方と保証の説明">
+<meta name="twitter:description" content="ドライヤーの風と操作を撮影し、型式・PSE・付属品と保証を案内。実演、発売前の確認、交換対応の見積もりを整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/hair-dryer-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>
+article .e2-table table{width:100%;min-width:0;table-layout:fixed} article .source-list{overflow-wrap:anywhere} .shell{grid-template-columns:minmax(0,1fr)} @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}article .e2-table td,article .e2-table th{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:599px){article .e2-table td,article .e2-table th{font-size:13px;padding:7px 5px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ドライヤーはTikTok Shopで売れる？乾かし方と保証の説明", "description": "ドライヤーの風と操作を撮影し、型式・PSE・付属品と保証を案内。実演、発売前の確認、交換対応の見積もりを整理します。", "inLanguage": "ja", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/hair-dryer-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/hair-dryer-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.meti.go.jp/policy/consumer/seian/denan/file/06_guide/denan_guide_ver50.pdf#page=85", "name": "経済産業省 電気用品安全法ガイドの対象品目一覧"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/policy/consumer/seian/denan/file/06_guide/denan_guide_ver50.pdf#page=6", "name": "経済産業省 電気用品安全法ガイド"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/policy/consumer/seian/denan/", "name": "経済産業省 電気用品安全法"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=3774052926097168&lang=ja-JP", "name": "TikTok Shop 製品安全規制の要件について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2735097048762128", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ドライヤーはTikTok Shopで売れる？乾かし方と保証の説明", "item": "https://leam.co.jp/column/hair-dryer-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=hair-dryer-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ドライヤーはTikTok Shopで売れる？乾かし方と保証の説明</p><span class="cat">美容</span><h1>ドライヤーはTikTok Shopで売れる？乾かし方と保証の説明</h1><div class="meta"><time class="upd" datetime="2026-12-20">更新日：2026年12月20日</time><time datetime="2026-12-20">公開日：2026年12月20日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>ドライヤーを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">ドライヤーはTikTok Shopで売れるのか。美容・パーソナルケアの売上は2026年11月30日時点の直近30日・当社集計で約27億円ですが、この数字からドライヤーの売れ行きまでは分かりません。売る前には、販売する型式にPSEマークなどの必要な表示があるかを確認し、髪を乾かす順番、風や温度の操作、付属品、保証の受け口を購入前に確かめられるようにします。乾き方を見せる画と、型式や同梱品を示す画を使い分け、動画の演出を乾く時間や髪の変化の約束にしません。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>状況別に原因と撮影場面を分ける</li><li>濡れた髪の準備から見せる台本</li><li>実演から発送まで、担当者が読む一覧</li></ul></div><nav aria-label="目次" class="toc-inline"><div class="tt">CONTENTS</div><ol><li><a href="#s1">洗髪後から片付けまでの疑問を拾う</a></li><li><a href="#s2">状況別に原因と撮影場面を分ける</a></li><li><a href="#s3">市場の値とドライヤー単体の見込み</a></li><li><a href="#s4">濡れた髪の準備から見せる台本</a></li><li><a href="#s5">PSEと保証の読み方を混ぜない</a></li><li><a href="#s6">販売ページ・箱・倉庫の品番をそろえる</a></li><li><a href="#s7">故障の相談を動画のコメントだけで扱わない</a></li><li><a href="#s8">実演から発送まで、担当者が読む一覧</a></li><li><a href="#s9">制作・販売・交換の費用を分ける</a></li><li><a href="#s10">誤解の原因に合わせて撮り直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>洗髪後から片付けまでの疑問を拾う</h2>
+<p>ドライヤーを選ぶ画面では、風の強さや見た目を先に見せがちです。買う人が使い始めるのは、濡れた髪のそばで電源を入れ、持つ向きを決めるところです。スイッチと吹き出し口が同時に見える角度を選べば、片手で握ったままどこを切り替えるかを示せます。髪が顔に掛かってスイッチが隠れる場合は、乾かす場面と手元の操作を別に撮ります。</p>
+<p>普段と違う髪の量や濡れ具合でも同じ時間で乾くと受け取られないように、撮る場面を先に決めます。タオルでどれくらい水分を取ったか、撮影中に使用したモード、映している髪の箇所をメモに残します。省略した工程があれば、実演の連続映像であるかのように見せず、必要な場面を抜き出した動画として編集します。</p>
+<p>付属のノズルは、取り付けた姿を映すだけでなく、電源を切った状態で着脱するところと、その部品が届くことを確認できる箱を撮ります。フィルターや吸い込み口を説明するときは、掃除の方法が取扱説明書に沿っているか読み合わせ、はずせない部品まで外して掃除するように見せません。実演を片付けまで含めると、買う人が収納場所とコードの取り回しまで想像できます。</p>
+<h2 id="s2"><span class="no en">02</span>状況別に原因と撮影場面を分ける</h2>
+<div class="tw e2-table"><table><thead><tr><th>使う状況</th><th>撮る操作</th><th>判断のために補う情報</th></tr></thead><tbody><tr><td>洗髪直後</td><td>タオルを使ってから風を当てる</td><td>濡れ具合、使用モード、説明書の距離</td></tr><tr><td>根元と毛先を移る</td><td>握りと吹き出す向きの切り替え</td><td>映した操作とスイッチの表示の対応</td></tr><tr><td>ノズルを使う</td><td>電源を切って着脱する</td><td>付属する部品と別売品の区別</td></tr><tr><td>片付ける</td><td>使用後に所定の場所へ戻す</td><td>冷却と手入れの方法、コードの扱い</td></tr></tbody></table></div><p class="cap">乾かし方を映す前に、操作・条件・商品情報を組にする</p>
+<p>送風の様子は、髪の動きだけを撮る方法と、操作を説明するために機器の位置も入れて撮る方法があります。風の向きに札を置く場合も、吸い込み口へ物を近づける状態や、機器の周囲をふさいだ状態での収録はしません。視聴者に見せたいのがスイッチの場所なら、無理に運転しながらカメラを寄せず、先に電源を切った状態の静止画を用意します。</p>
+<p>音を気にする視聴者に説明できるよう、収録した環境と音量調整の有無を控えておきます。別機種の音を比べる場合、部屋やマイクの距離が変われば聞こえ方も変わります。撮った音だけから、一般的に静かだと結論づけるのは避けます。音を比較の中心に据えない場合は、通常の動作音と字幕が競わないよう、話す場面を分けて撮ります。</p>
+<p>ドライヤーの持ちやすさを見せるときは、本体だけでなくコードをどこへ逃がすかも入れます。箱から出した直後のコードと、収納する時の巻き方は説明書で扱いを確認します。説明がある箇所を一緒に撮ってから、機器の動作を紹介する画と片付けの画を編集します。撮影現場でケーブルが長いという印象を受けても、その印象をどの使用場所でも届くという意味に広げません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="風と手元を撮る場所。スイッチ、吸い込み口、アタッチメント" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">風と手元を撮る場所</text><rect x="49" y="142" width="234" height="324" rx="30" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><rect x="69" y="169" width="194" height="251" rx="12" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><path d="M95 254v-61h43m102 0h-44m44 0v57m0 96v45h-44m-58 0H95v-45" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(102 228) scale(1.72)"><path d="M8 19h38q14 0 14 14t-14 14H8Z M32 47l-3 19h11l7-19 M4 23v20m11-18v16" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M284 199h63" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="346" y="168" width="245" height="66" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="468" y="210" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">スイッチ</text><path d="M284 304h63" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="346" y="273" width="245" height="66" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><text x="468" y="315" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">吸い込み口</text><path d="M284 409h63" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="346" y="378" width="245" height="66" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="468" y="420" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">アタッチメント</text></svg><figcaption>風と手元を撮る場所（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>市場の値とドライヤー単体の見込み</h2>
+<p>TikTok Shopの美容・パーソナルケア区分全体の直近30日（11月1日〜11月30日）の売上は約27億円です（2026年11月30日時点・当社集計）。</p>
+<p>この値は美容・パーソナルケア区分をまとめた売上です。ドライヤーだけの市場規模、価格帯別の受け入れられ方、発売した機種の需要は示しません。自社で検討する場合は、国内向けに販売する型式と現物が照合できているか、必要な安全表示があるか、初期不良の交換品と窓口を確保できるかを先に見ます。</p>
+<p>動画企画の打合せに数字を使うときも、商品ごとの収支と一緒に表へ載せないようにします。動画で操作が説明しやすい機種でも、操作や付属品の説明が足りなければ購入前の疑問が残ります。既存の販売窓口で受けた質問があれば、風の切り替え、使う場所、付属品、保証のどこを聞かれたか分類し、撮影に先に入れる場面を選びます。市場データでその質問の多さまで説明しません。</p>
+<h2 id="s4"><span class="no en">04</span>濡れた髪の準備から見せる台本</h2>
+<p>出だしの五秒ほどで、乾かす前に説明書に沿って整えた髪と、実際に販売する機器を映します。次の十秒ほどで、スイッチと持つ位置を示し、吹き出し口をどちらへ向けたか分かる引き画を撮ります。その後の五秒ほどはモードの切り替えを手元で説明し、最後に電源を切った状態で、ノズルと付属品の一覧を見せます。髪に近づける距離や使える場所は、現物の説明に従います。</p>
+<p>実演者に、強い風や熱を示すための無理な使い方をお願いしないよう、収録前に商品担当が節ごとの操作を確認します。安全のための注意は動画の最後に小さく入れるだけでなく、注意が関係する操作の近くに置きます。操作中にコードが足元を横切ったり、吸い込み口が髪や布に向いていたりした場合は、字幕で補うより先にそのカットを撮り直します。</p>
+<p>編集版は、スタートから映像の最後までを通して確認します。風を当てる途中の場面を短縮したとき、実際に要した時間の証明に使いません。撮影用の条件と、比較として見せるために同じにした条件は別々に控えます。改めて乾く時間を比較したいなら、条件と測り方を決め直し、確認していない結果を字幕に載せないようにします。</p>
+<p>熱の印象を色や湯気で表す演出は、製品の温度表示や乾かす範囲と違う意味を持つことがあります。温度を示したい場合は仕様の確認先と、実演で使用した設定の表示を分けます。吹き出し口に近い空気の感じ方だけで安全性を説明せず、使用時に守る条件が見える順に撮影します。シリーズ内で似た設定名がある機種を比較する場合も、実機で同じ操作や設定なのかを確かめます。</p>
+<h2 id="s5"><span class="no en">05</span>PSEと保証の読み方を混ぜない</h2>
+<p>経済産業省は毛髪乾燥機を、特定電気用品以外の電気用品の一覧に載せています。国内販売に先立って、当該型式の電源と仕様に基づき適用を確認し、該当する製品では、PSEマークや事業者名などの必要な表示があるかを確認します。対象の電気用品は、PSEマークなどの表示が無いと、販売も販売目的の陳列もできません。自社で製造・輸入する場合は、事業の届出、技術基準への適合、検査と記録の保存、表示の義務を負います。箱の写真にマークが見えても、出荷される型式の本体表示とは限りません。仕入先の資料と現物の銘板、取扱説明書を照らして判断します。</p>
+<div class="tw e2-table"><table><thead><tr><th>動画で扱うこと</th><th>採用する言い方</th><th>避ける言い方</th></tr></thead><tbody><tr><td>風と持ち方</td><td>「この向きとモードで撮影しました」</td><td>どんな髪でも同じ時間で乾くと断定</td></tr><tr><td>付属ノズル</td><td>「箱に入るノズルはこちらです」</td><td>撮影用の別売品にも保証が付く印象を与える</td></tr><tr><td>製品表示</td><td>「この型式の表示を確認してください」</td><td>PSEの表示を長期保証や性能保証として説明</td></tr><tr><td>購入後の保証</td><td>「対象と受付先はこの案内にあります」</td><td>確認していない修理や交換を約束</td></tr></tbody></table></div><p class="cap">操作、製品の表示、購入後の保証を分けて話す</p>
+<p>保証書をページで説明する役割と、電気用品安全法への適合の確認は別です。購入者の質問を受けたとき、電源関連の不安を保証期間の説明だけで終わらせないよう、使う前に確認できる場所を案内します。TikTok Shopの製品安全の案内では、PSEの対象品について、届出や検査、表示などの義務を出品開始の前にすべて済ませておくよう定めています。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="本体と保証書の照合。本体の型式、同梱の資料、受付先" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">本体と保証書の照合</text><path d="M320 219v70m-10-12 10 12 10-12M320 354v68m-10-12 10 12 10-12" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="99" y="132" width="442" height="85" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(118 145) scale(0.79)"><path d="M8 19h38q14 0 14 14t-14 14H8Z M32 47l-3 19h11l7-19 M4 23v20m11-18v16" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="184" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">本体の型式</text><rect x="117" y="267" width="406" height="85" rx="16" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(136 280) scale(0.79)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="319" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">同梱の資料</text><rect x="135" y="402" width="370" height="85" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(154 415) scale(0.79)"><path d="M23 8v15m26-15v15M17 23h38v13q0 14-19 14t-19-14Z M36 50v14" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="454" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">受付先</text></svg><figcaption>本体と保証書の照合（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>販売ページ・箱・倉庫の品番をそろえる</h2>
+<p>出品ポリシーに沿い、詳細ページごとに掲載する商品を特定し、購入時に受け取る本体と付属品を正確に示します。色で外装が変わっても同梱品は同じと決めつけず、機種の違いでノズルの形や品数が変わらないかを照合します。撮影機の電源コードに別売の変換器がついているなら、販売品に含まれるように見える画を避けます。</p>
+<p>保管先を変えた場合は、似た型式の箱を同じラベルで出せないようにします。商品ページ側の品番、倉庫が使う識別情報、メーカーの型式が異なるときは、包装の違いが見える写真を合わせて渡します。販売する色が選べる場合、写真だけで在庫を判断せず、注文の色と倉庫で確保できる本体が一致しているかを確認します。</p>
+<p>発送の予定はTikTok Shopの注文品配送ポリシーと照合します。注文ステータスは、注文日の翌営業日から数えて3営業日目の23:59までに「発送済み」に更新されている必要があるため、集荷までの作業をこの期限に合わせて組みます。倉庫で本体とノズルの組み合わせを確認するために時間が掛かる場合は、遅れる前に棚の並べ方や出荷前の確認箇所を見直します。保証交換用に残しておく在庫を販売用の在庫表示に含めると、交換する機種がなくなる場合があるため、運用を分けます。</p>
+<h2 id="s7"><span class="no en">07</span>故障の相談を動画のコメントだけで扱わない</h2>
+<p>使い始めて電源が入らない場合と、異臭や異常な発熱がある場合では窓口で優先する対応が違います。安全上の異常を申し出た人に、映像を撮ってもらうための再通電や使い続ける操作を案内しません。確認したいのは機種と注文、異常が起きた状況などで、必要に応じて販売側から製造元へ伝えます。個別の安全性を動画コメントだけで判断しない仕組みにします。</p>
+<p>初期の不具合や箱の中身の相違は、プラットフォーム上の返品・返金の扱いを確認します。一般的な故障を製造元の保証窓口に案内する場合も、対象となる故障か、注文情報など何を準備すればよいか分かる説明を商品ページに載せます。自己都合返品の対象条件と保証は別に整理し、保証があるから売り場で相談できないと受け取られないようにします。</p>
+<p>保証書が別紙で届く商品は、同梱一覧にその資料が含まれるか、オンラインの案内に移った場合は手元でたどれるかを確認します。保証期間を読み上げる動画を作る場合は、商品ページや同梱資料が変わったときに更新が必要になる点も手順として残します。販売店名などを取り違えないよう、購入者が注文を開いて対象を確認できる窓口から案内します。</p>
+<p>保証窓口を見直すときは、窓口の名前だけでなく、購入者が注文番号と型式をどこで確認するかを見ます。電源の異常を聞いて慌てたときに同じページから参照できる資料があると、他の型式の使い方を案内する危険を抑えられます。窓口で修理対象か即答できない場合は、必要な確認手順を案内し、修理を約束する文章を先に送らないようにします。</p>
+<h2 id="s8"><span class="no en">08</span>実演から発送まで、担当者が読む一覧</h2>
+<ul><li>対象型式の銘板、同梱説明書、出荷箱を並べて一致を確認する。</li><li>国内向けの電源とPSEの該当性、必要な表示を製品資料と照合する。</li><li>使用するモード、吹き出し口の方向、周囲の安全を実演前に確認する。</li><li>ノズルの着脱は説明書を開き、撮影の手順と適合するか見る。</li><li>画面と商品ページで付属品と別売品が区別できる状態をつくる。</li><li>保証窓口と売り場の返品案内を、購入後に開ける場所に用意する。</li></ul>
+<p>担当者が撮影に立ち会う際は、本体の一部が光で反射して型式が見えないときの撮り置きを用意します。動画内で細かい文字を読み切ってもらう必要はありませんが、販売ページに載せる資料の画像と実機が同じか点検できる画が必要です。運転の撮影が終わった後は、片付けに使う付属品を確認し、別機種のノズルが撮影現場に残ったまま倉庫に混ざらないようにします。</p>
+<p>問い合わせ対応を練習する際には、「送風の強さを変えられない」とだけ書かれた例を使い、情報の聞き方を確認します。型式が違うと操作の案内が異なるため、スイッチが壊れているかを推測する前に型式と資料を照らします。安全上の異常が疑われる連絡では停止と窓口を優先し、操作を勧めるための想定問答をそのまま使いません。</p>
+<h2 id="s9"><span class="no en">09</span>制作・販売・交換の費用を分ける</h2>
+<p>見積もりに入れるのは仕入れ、本体を守る梱包、ノズルの識別と同梱、発送、プラットフォームの手数料、紹介報酬です。保証の対応として、対象品の受付、製造元への確認、返送や交換品の確保にかかる作業も含めます。重さや外箱が違う機種を比べるなら、販売価格だけでなく、配送区分と箱の形の違いを確かめます。</p>
+<p>動画を作る費用には、見本機、撮影で使う場所と電源、濡れ具合をそろえる準備、運転音の収録、使用方法の確認、修正時の再収録を含めます。演出を作り直す際に同じ実演者の髪型を再現するには、撮影素材だけでなく、事前に使ったモードや操作を残しているかも効いてきます。操作のアップだけ撮り直す場合と、濡れた状態からの流れを再度収録する場合を同じ修正項目にまとめません。</p>
+<p>保証へ回った注文は、販売注文よりも処理の長さが変わりやすく、最初の見積もりで一律に扱いません。どの型式を交換したか、返送品を誰が受け取るかを決め、倉庫と窓口の作業を確認します。返品と故障の記録が増えた時点で、梱包や案内に改善の余地があれば、次に用意する説明の費用へ反映します。</p>
+<h2 id="s10"><span class="no en">10</span>誤解の原因に合わせて撮り直す</h2>
+<p>乾かし方の動画を公開して、髪がどれくらい濡れていたか質問が続いたら、撮影時の状態を省いていなかったか確認します。映像の尺を長くするだけでは分からない場合は、タオル使用と風を当てた場面の間をつなげ、使ったモードを表示します。別の機種を見たときも同じ時間で乾くと思われる説明があれば、結果ではなく撮った場面を案内します。</p>
+<p>ノズルが入っていないという相談に対しては、公開動画、商品ページの同梱品、注文した型式、開いた箱を順に照合します。誤出荷を見つけたらページを補足するだけでなく、倉庫で類似箱を探して棚の表示を見直します。販売ページで付属品の説明が十分でも、動画の導入が付属する印象を作っていた場合は、映す順番を変えます。</p>
+<p>販売を続けるかを判断する際は、操作について寄せられた質問と、発送の間違い、安全や保証の個別相談を分けて記録します。撮影の見せ方で改善できる質問と、製品仕様や表示を調べないと答えられない質問を分類すると、動画だけに費用をかけ続ける判断を避けられます。次の版の公開前に旧案内の使用が残っていないかを確認します。</p>
+<p>旧機種を使った動画が販促に残っている場合は、パッケージ変更のタイミングで一緒に点検します。外見が似ているからといって、付属品の構成や保証が同じかは分かりません。商品ページは新機種に替わっていても、動画の導入だけが旧機種を指す場合があります。どの段階の素材が差し替わったかを記録して、機種の特定と発送品の確認をもう一度通します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="異常がある場合の連絡。異常に気づく、使用を中止、窓口へ案内" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">異常がある場合の連絡</text><path d="M320 219v70m-10-12 10 12 10-12M320 354v68m-10-12 10 12 10-12" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="99" y="132" width="442" height="85" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(118 145) scale(0.79)"><path d="M8 19h38q14 0 14 14t-14 14H8Z M32 47l-3 19h11l7-19 M4 23v20m11-18v16" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="184" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">異常に気づく</text><rect x="117" y="267" width="406" height="85" rx="16" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(136 280) scale(0.79)"><path d="M10 24h16l31-10v44L26 48H10Z M26 24v24m34-20 6-4m-6 13h8m-8 9 6 4" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="319" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">使用を中止</text><rect x="135" y="402" width="370" height="85" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(154 415) scale(0.79)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="454" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">窓口へ案内</text></svg><figcaption>異常がある場合の連絡（LEAM作成）</figcaption></figure>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>ドライヤーを撮る際に最初に確認するのは？</summary><div class="a">販売型式の説明書と実機です。使用モードと実演時の髪の状態も確認し、製品の指定から外れない場面を選びます。</div></details><details><summary>風の強さは動画だけで比べられますか？</summary><div class="a">見えるのは撮影時の向きや動きです。条件を揃えず、強さや乾く時間の優劣を決めません。</div></details><details><summary>PSE表示はどこを確認しますか？</summary><div class="a">毛髪乾燥機としての対象を確認し、本体の銘板と型式、PSEマークや事業者名などの表示、仕入先の資料を照合します。</div></details><details><summary>動画のノズルがいつも付属しますか？</summary><div class="a">販売する型式の箱に入る物を確認し、別売のノズルが映る場合は区別します。</div></details><details><summary>故障と初期不良の相談先は同じですか？</summary><div class="a">不具合の内容と注文を確認したうえで、売り場の返品・返金と製造元の保証の案内を分けて伝えます。</div></details><details><summary>交換の見積もりには何を入れますか？</summary><div class="a">交換在庫、返送や再発送の費用、型式と付属品を確認して製造元へ引き継ぐ担当の時間を入れます。</div></details></div>
+<div class="ctabox"><div class="ct">ドライヤーの撮影と商品ページを相談する</div><p>濡れた髪の準備から見せる台本をもとに、動画と商品ページの準備を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=hair-dryer-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.meti.go.jp/policy/consumer/seian/denan/file/06_guide/denan_guide_ver50.pdf#page=85" rel="noopener noreferrer" target="_blank">経済産業省 電気用品安全法ガイドの対象品目一覧</a></li><li><a href="https://www.meti.go.jp/policy/consumer/seian/denan/file/06_guide/denan_guide_ver50.pdf#page=6" rel="noopener noreferrer" target="_blank">経済産業省 電気用品安全法ガイド</a></li><li><a href="https://www.meti.go.jp/policy/consumer/seian/denan/" rel="noopener noreferrer" target="_blank">経済産業省 電気用品安全法</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=3774052926097168&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 製品安全規制の要件について</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2735097048762128" rel="noopener noreferrer" target="_blank">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 注文品配送ポリシー</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図はLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">洗髪後から片付けまでの疑問を拾う</a></li><li><a href="#s2">状況別に原因と撮影場面を分ける</a></li><li><a href="#s3">市場の値とドライヤー単体の見込み</a></li><li><a href="#s4">濡れた髪の準備から見せる台本</a></li><li><a href="#s5">PSEと保証の読み方を混ぜない</a></li><li><a href="#s6">販売ページ・箱・倉庫の品番をそろえる</a></li><li><a href="#s7">故障の相談を動画のコメントだけで扱わない</a></li><li><a href="#s8">実演から発送まで、担当者が読む一覧</a></li><li><a href="#s9">制作・販売・交換の費用を分ける</a></li><li><a href="#s10">誤解の原因に合わせて撮り直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ドライヤーの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=hair-dryer-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ドライヤーを撮る際に最初に確認するのは？", "acceptedAnswer": {"@type": "Answer", "text": "販売型式の説明書と実機です。使用モードと実演時の髪の状態も確認し、製品の指定から外れない場面を選びます。"}}, {"@type": "Question", "name": "風の強さは動画だけで比べられますか？", "acceptedAnswer": {"@type": "Answer", "text": "見えるのは撮影時の向きや動きです。条件を揃えず、強さや乾く時間の優劣を決めません。"}}, {"@type": "Question", "name": "PSE表示はどこを確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "毛髪乾燥機としての対象を確認し、本体の銘板と型式、PSEマークや事業者名などの表示、仕入先の資料を照合します。"}}, {"@type": "Question", "name": "動画のノズルがいつも付属しますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する型式の箱に入る物を確認し、別売のノズルが映る場合は区別します。"}}, {"@type": "Question", "name": "故障と初期不良の相談先は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "不具合の内容と注文を確認したうえで、売り場の返品・返金と製造元の保証の案内を分けて伝えます。"}}, {"@type": "Question", "name": "交換の見積もりには何を入れますか？", "acceptedAnswer": {"@type": "Answer", "text": "交換在庫、返送や再発送の費用、型式と付属品を確認して製造元へ引き継ぐ担当の時間を入れます。"}}]}</script>
+</body>
+</html>

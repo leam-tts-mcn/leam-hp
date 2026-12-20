@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>香水はTikTok Shopで売れる？香りが届かない動画で伝えること</title>
+<meta name="description" content="香水の香りは言葉と使う場面から説明。香りの表現、ボトル、出品可否と配送、破損時の連絡の準備を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/perfume-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="香水はTikTok Shopで売れる？香りが届かない動画で伝えること">
+<meta property="og:description" content="香水の香りは言葉と使う場面から説明。香りの表現、ボトル、出品可否と配送、破損時の連絡の準備を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/perfume-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/perfume-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="香水はTikTok Shopで売れる？香りが届かない動画で伝えること">
+<meta name="twitter:description" content="香水の香りは言葉と使う場面から説明。香りの表現、ボトル、出品可否と配送、破損時の連絡の準備を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/perfume-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>
+article .e2-table table{width:100%;min-width:0;table-layout:fixed} article .source-list{overflow-wrap:anywhere} .shell{grid-template-columns:minmax(0,1fr)} @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}article .e2-table td,article .e2-table th{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:599px){article .e2-table td,article .e2-table th{font-size:13px;padding:7px 5px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "香水はTikTok Shopで売れる？香りが届かない動画で伝えること", "description": "香水の香りは言葉と使う場面から説明。香りの表現、ボトル、出品可否と配送、破損時の連絡の準備を整理します。", "inLanguage": "ja", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/perfume-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/perfume-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1", "name": "厚生労働省 化粧品の効能の範囲の改正について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省 医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721296229222161", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721296229418769", "name": "TikTok Shop 禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://www.post.japanpost.jp/service/send/domestic/attention/syousai.html", "name": "郵便物として差し出せない危険物の案内"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2735097048762128", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2987512164255504&lang=ja-JP", "name": "TikTok Shop 販売者利用規約"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "香水はTikTok Shopで売れる？香りが届かない動画で伝えること", "item": "https://leam.co.jp/column/perfume-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=perfume-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 香水はTikTok Shopで売れる？香りが届かない動画で伝えること</p><span class="cat">美容</span><h1>香水はTikTok Shopで売れる？香りが届かない動画で伝えること</h1><div class="meta"><time class="upd" datetime="2026-12-20">更新日：2026年12月20日</time><time datetime="2026-12-20">公開日：2026年12月20日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>香水を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">香水はTikTok Shopで売れるのか。香水を含む美容・パーソナルケアの売上は、2026年11月30日時点の直近30日・当社集計で約27億円ですが、この数字から香水の売れ行きまでは分かりません。売る前に押さえたいのは、香りが動画から直接届かないことです。香りの系統や使う場面は、製造販売元の資料と撮影者の感想を分けて伝えます。動画で確かめられるのは、ボトル、噴霧する動き、箱に入る物です。香りの説明と、出品・配送できるかの確認は別々に進めます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>香りの選び方と、画面で確かめるもの</li><li>紙に吹く様子からボトルに戻る台本</li><li>試香に使った商品を出荷品から分ける</li></ul></div><nav aria-label="目次" class="toc-inline"><div class="tt">CONTENTS</div><ol><li><a href="#s1">香りが届かないことを前提に絵を選ぶ</a></li><li><a href="#s2">香りの選び方と、画面で確かめるもの</a></li><li><a href="#s3">売上の区分は、香調別の需要を示さない</a></li><li><a href="#s4">紙に吹く様子からボトルに戻る台本</a></li><li><a href="#s5">資料・感想・演出を区別する</a></li><li><a href="#s6">出品の判断と配送の判断を別に記録する</a></li><li><a href="#s7">包装、在庫、送り先の同時確認</a></li><li><a href="#s8">試香に使った商品を出荷品から分ける</a></li><li><a href="#s9">運賃と破損時の手間まで見積もる</a></li><li><a href="#s10">コメントの質問から見せる物を変える</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>香りが届かないことを前提に絵を選ぶ</h2>
+<p>香水を紹介する動画では、花や果物の映像を入れると香りの印象を想像しやすくなります。一方、映像の素材がそのまま成分、原料の産地、配合量を表すと見えることがあります。製造販売元の資料にある香りの系統と、撮影で使う風景や小物の意味を一度分け、写真だけで新しい成分の事実を伝えない構成にします。</p>
+<p>香りを知らない人へは、好みの診断をするのではなく、香調を選ぶ足掛かりを示します。例えば軽さや甘さについて話す際は、撮影者が紙に吹きかけて感じた印象か、製品の説明で分類された系統かを分けて伝えます。印象には個人差があり、同じボトルでも使う場所や方法で感じ方が変わります。具体の事実として映せるボトルの形やふたの外し方を入れると、映像だけで香りの違いを証明する構成になりません。</p>
+<p>売り場の最初の画像は、香りのイメージより現物の識別を優先します。似たボトルを並べるときは香りを指す欄と容量を指す欄が混ざりがちです。説明資料の香調名と箱に印刷された名称を一緒に確認し、どの映像の切り替えがどの商品に当たるかを編集者に渡します。受け取る箱の正面が視聴者から見えることで、商品ページで同じ物を探しやすくなります。</p>
+<h2 id="s2"><span class="no en">02</span>香りの選び方と、画面で確かめるもの</h2>
+<div class="tw e2-table"><table><thead><tr><th>選ぶ場面</th><th>映せる物</th><th>言葉または購入欄で伝えること</th></tr></thead><tbody><tr><td>香りの系統から選ぶ</td><td>対応するボトルと箱</td><td>製造販売元が示す香調。イメージ写真の意味</td></tr><tr><td>持ち出し用を探す</td><td>ふたやボトルの形とサイズ感</td><td>容量、転倒を防ぐ扱い、ケースが付くか</td></tr><tr><td>紙で試す様子を知る</td><td>噴霧する向きと紙の位置</td><td>その場での感想と製品の説明を分ける</td></tr><tr><td>贈答に使う</td><td>届く外装と緩衝材</td><td>包装や袋が注文に含まれるか</td></tr></tbody></table></div><p class="cap">香りの説明、購入条件、画面で確かめられる物を分ける</p>
+<p>香調の説明に「朝」「室内」「外出」などの場面を使う場合は、使用上の注意と矛盾しない設定にします。香りが長く残ると思わせる編集は、時間そのものや他の商品との比較を断定できる材料になりません。時間を切り替える演出を入れるなら、いつ香りを嗅いだかという記録の範囲で紹介し、持続時間の根拠なしに数字や保証を添えません。</p>
+<p>容器の持ち歩きやすさは、小さなボトルを手で持つだけでは伝わらない場合があります。ふたがどのように固定されるか、ボトルが箱にどう収まるかを出荷する物で示します。実演用のケースを使うと購入に付くように見えるときは、使い方の画から外すか、撮影小物であることを確かめられる構成にします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="香りを考える手がかり。香りの系統、噴霧の様子、容器の形" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">香りを考える手がかり</text><circle cx="128" cy="185" r="42" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(100 157) scale(0.78)"><path d="M29 5h14v13H29Z M19 18h34q10 0 10 10v27q0 10-10 10H19Q9 65 9 55V28q0-10 10-10Z M23 33h26v18H23Z" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M176 185h83" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="253" y="151" width="318" height="68" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="410" y="194" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">香りの系統</text><circle cx="128" cy="313" r="42" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(100 285) scale(0.78)"><path d="M9 31h23v11H9Z M32 37l10-7m1 9h9m1 8 10 5m-7-28 9-5m-7 17h7" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M176 313h83" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="253" y="279" width="318" height="68" rx="16" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><text x="410" y="322" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">噴霧の様子</text><circle cx="128" cy="441" r="42" fill="#FFE5EB" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(100 413) scale(0.78)"><path d="M14 32h44v28H14Z M9 22h54v12H9Z M36 22v38 M36 22Q15 21 19 12q4-11 17 10 13-21 17-10 4 9-17 10" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M176 441h83" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="253" y="407" width="318" height="68" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="410" y="450" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">容器の形</text></svg><figcaption>香りを考える手がかり（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>売上の区分は、香調別の需要を示さない</h2>
+<p>TikTok Shopの美容・パーソナルケア区分全体の、直近30日（11月1日〜11月30日）の売上は約27億円です（2026年11月30日時点・当社集計）。</p>
+<p>この集計は香水だけでなく美容・パーソナルケアの区分全体です。香調への需要、香りを比較した人の注文、配送にかかる追加費用は数字に含まれる形で確認できません。どの香水から収録するかは、資料が揃う商品、撮影に使える未開封の販売品、発送を引き受ける配送条件が分かっている商品を優先します。</p>
+<p>同じ値段帯が並んでいても、箱の大きさや梱包の費用で受注後の運用は変わります。動画の反応を企画会議で見る際には、どの香りを説明したか、噴霧と包装のどちらに質問が集まったか、購入欄で確認できる内容だったかを分けて読みます。市場区分の値を香水の受注予測として見積書に入れず、配送先と商品を確かめた後で注文に掛かる費用を計算します。</p>
+<h2 id="s4"><span class="no en">04</span>紙に吹く様子からボトルに戻る台本</h2>
+<p>冒頭の五秒ほどで箱と本体を映し、香りの系統を簡潔に紹介します。次の十秒ほどはふたを外したところと、試香紙に向けて吹く手元を映します。香りの印象はナレーションで補い、紙を嗅いだ人がその場で感じた範囲だと分かるようにします。最後の五秒ほどでふたを戻し、香水の量と注文に付属する物は販売ページで確認できるよう案内します。</p>
+<p>実演は、当該商品の表示と注意に沿う場所を選びます。アルコール等を含む商品の扱いは、製品の使用上の注意を撮影担当が先に読み、火や熱源のそばで雰囲気を作る収録を避けます。吹きかけるシーンは人の顔へ噴霧する配置にしません。撮影の噴霧で部屋の空気や他の商品に香りが移る場合もあるので、違うボトルを続けて使うときに試香紙が混ざらない作業台をつくります。</p>
+<p>スマホの確認画面では香りの説明が字幕で見えても、ボトルのラベルの一部が反射して読めないことがあります。試香のカットとは別に、ラベルが読める素材を撮っておきます。香りを感じる反応の強さを演出で指示する必要はありません。どのボトルの香りをどんな方法で確かめた印象か、映像の流れの中で分かるように編集します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="香水を見せる撮影順。ふたを取る、紙に吹く、購入品を映す" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">香水を見せる撮影順</text><rect x="47" y="120" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="138" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 146) scale(0.78)"><path d="M29 5h14v13H29Z M19 18h34q10 0 10 10v27q0 10-10 10H19Q9 65 9 55V28q0-10 10-10Z M23 33h26v18H23Z" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="185" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">ふたを取る</text><rect x="47" y="252" width="546" height="112" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="270" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 278) scale(0.78)"><path d="M9 31h23v11H9Z M32 37l10-7m1 9h9m1 8 10 5m-7-28 9-5m-7 17h7" fill="#FFE5EB" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="317" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">紙に吹く</text><rect x="47" y="384" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="402" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 410) scale(0.78)"><path d="M14 32h44v28H14Z M9 22h54v12H9Z M36 22v38 M36 22Q15 21 19 12q4-11 17 10 13-21 17-10 4 9-17 10" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="449" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">購入品を映す</text></svg><figcaption>香水を見せる撮影順（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>資料・感想・演出を区別する</h2>
+<div class="tw e2-table"><table><thead><tr><th>話す内容</th><th>使える言い方の例</th><th>避ける言い方</th></tr></thead><tbody><tr><td>香りの系統</td><td>「製品資料ではこの系統と案内されています」</td><td>演出に使った果実の成分を配合したと断定</td></tr><tr><td>試香したとき</td><td>「紙で試したときに私は甘い印象を受けました」</td><td>全員に同じ香り方が続くと保証</td></tr><tr><td>外装と量</td><td>「注文すると届く箱はこちらです」</td><td>映したギフト袋が付くように説明</td></tr><tr><td>配送</td><td>「この商品で利用できる方法を案内します」</td><td>アルコールを含む全商品がどこへでも送れると断言</td></tr></tbody></table></div><p class="cap">映像の印象を配合や持続、配送条件の事実と混ぜない</p>
+<p>香りについて本人の言葉を使うときは、製品資料に書かれた香りの系統と、試した人自身の感想を分けて伝えます。化粧品として広告する場合は効能の範囲や当該品の表示を確認し、気分や身体の状態が変わると思わせる演出を避けます。消費者庁の優良誤認に関する説明も踏まえ、持続時間や強さを比べるなら、その説明を裏づける根拠があるかを確かめます。</p>
+<p>香りの系統だけでなく瓶の色を印象づける演出も、商品によっては液の色の事実のように見えます。例えば強い色の照明を使う場合には、それを現物の販売写真に流用せず、通常の光で撮った本体と商品ページの写真を用意します。販売仕様が変わると、ボトルの写真は合っていても吹き出し口の実演が古い場合があります。資料を確かめる人には動画と商品欄を揃えて見てもらいます。</p>
+<h2 id="s6"><span class="no en">06</span>出品の判断と配送の判断を別に記録する</h2>
+<p>TikTok Shopの禁止商品・対象外商品や制限付き商品の公式案内に照らし、香水を名称だけから一律に出品できると決めません。制限付き商品の案内では、美容・パーソナルケアの商品の出品要件として、法令で求める情報を載せたラベルの画像と、該当する場合は化粧品の製造・流通の許可を挙げています。販売者利用規約で定める危険物に当たる商品は、TikTok Shopの書面による明示の許可が無ければ販売できません。出品できるかが判断できても、配送事業者がその商品と送り先を扱えるかどうかは別に確認します。引火性のある液体など、配送に制限される物があるためです。</p>
+<p>配送事業者の案内を読むときは、国内輸送と国際輸送、引受そのものと航空搭載の可否を区別します。アルコールを含むという情報だけで、すべての香水が同じ条件になるわけではありません。引受の問い合わせには、商品を特定できる情報と成分・性状を確認できる資料を用意し、予定する配送サービスと送り先を示します。確認していない商品に、「陸送にすれば送れる」などと断定した説明を載せません。</p>
+<p>小さな容器に詰め替えて売る計画がある場合は、元のボトルと同じ表示を貼るだけでは済みません。香水などの化粧品を販売用に別の容器へ詰め替える（小分けする）ことは製造に当たり、化粧品製造業の許可などが要ります。詳しくは、所管の都道府県の薬務担当に確認します。撮影のために一時的に用意した物を販売単位のように撮ると、商品ページの説明と違ってしまうので、販売品とは分けます。</p>
+<p>配送事業者の説明を社内で参照できる場所には、問い合わせ時に提示した商品の資料と、実際に使えるサービスの条件を添えます。商品ページの文だけを控えると、担当が替わった際に、どの性状や包装で受け付けられると確認したかが分かりません。香りの名前だけが変わった版でも、容量や成分が変更された場合は引受の条件が変わるかを先に調べます。確認結果は、受注と集荷の担当が使う場所に置きます。</p>
+<h2 id="s7"><span class="no en">07</span>包装、在庫、送り先の同時確認</h2>
+<p>出品のポリシーに従い、商品ページは注文する商品を特定できるようにして、本体や付属品が分かるよう正確に表示します。撮影時に並べた贈答用の袋は、注文に入らないならボトルの開封画に混ぜません。香りを複数紹介するときは、動画で一緒に映った物がすべて届くように見えない配置にします。</p>
+<p>配送条件が決まったら、出荷担当へ使えるサービスと判定した条件を共有します。予定した経路で受け付けられない場合に、注文を受けてから発送手段を決める運用は、売り場の発送期限にも影響します。公式の注文品配送ポリシーに従い、発送済みを確認するまでの手順を用意します。同じ外箱でも仕様が変わる場合は、引受の確認をした商品の資料と今回出す物の一致を取り直します。</p>
+<p>破損やにじみがあった場合は、注文と届いた箱、瓶やふたの状態を窓口で照合します。中身を改めて吹きかけたり、割れた場合に触ったりするよう求めません。自己都合返品の期限や条件、破損の扱いはTikTok Shopの公式ポリシーで確認し、同じ返品の理由にまとめないようにします。香りが好みに合わないという連絡でも、開封の状態や注文した商品を押さえてから案内します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="出品と配送の確認順。商品の資料、出品の判断、配送の条件" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">出品と配送の確認順</text><path d="M320 219v70m-10-12 10 12 10-12M320 354v68m-10-12 10 12 10-12" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="99" y="132" width="442" height="85" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(118 145) scale(0.79)"><path d="M29 5h14v13H29Z M19 18h34q10 0 10 10v27q0 10-10 10H19Q9 65 9 55V28q0-10 10-10Z M23 33h26v18H23Z" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="184" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">商品の資料</text><rect x="117" y="267" width="406" height="85" rx="16" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(136 280) scale(0.79)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="319" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">出品の判断</text><rect x="135" y="402" width="370" height="85" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(154 415) scale(0.79)"><path d="M7 25 37 12l28 13v29L37 65 7 54Z M7 25l30 13 28-13m-28 13v27" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="454" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">配送の条件</text></svg><figcaption>出品と配送の確認順（LEAM作成）</figcaption></figure>
+<h2 id="s8"><span class="no en">08</span>試香に使った商品を出荷品から分ける</h2>
+<ul><li>撮影するボトルと箱を見て、香調の資料が当該品のものか確かめる。</li><li>試香紙と使用済みの見本を別に置き、未開封の出荷品と混ぜない。</li><li>香りの印象を言った人と試した条件が分かる素材を残す。</li><li>ふたや噴霧口の仕様、贈答用の袋の有無を商品欄と照合する。</li><li>商品の出品可否と、配送方法・送り先ごとの引受条件を別々に確認する。</li><li>破損や液漏れ時の連絡で、購入者へ何を確認するか決める。</li></ul>
+<p>試し梱包では、ふたの上から圧力が掛からないことと、箱の中でボトルが動かないことを点検します。瓶の外にこぼれがないかは、出荷前の見本で確認し、開封した撮影用のボトルから出た物を倉庫で扱い続けないよう記録します。撮影が午前中に終わっていても、配送依頼に使う品名や条件が揃わなければ発送の準備は完了しません。倉庫で持つ資料を、商品ページから分かる程度の言葉にそろえておきます。</p>
+<p>贈答用の包装が別の条件で提供される場合は、撮影する前に何が通常注文に含まれるかを確認します。受け取る物が見えないほど外装を飾ると、瓶の容量や色の識別ができないことがあります。開封の画とは別に、ご自身で注文を確認するための正面写真を置きます。届いた箱を見て違うと思われる要因が、商品と包装のどちらにあるかを後で特定できます。</p>
+<p>試香した紙とボトルを一緒に撮ったあと、別のボトルに替えるときは紙を置く場所を空けてから作業します。箱の写真が同じように見えても、試香の順に机で並べた状態と、出荷時の注文の選択欄が一致しているとは限りません。収録の控えには、どの紙をどの商品で使ったかと、何を香調の資料に基づく説明として話したかを書きます。配信者がその場で個人の感想を話した場合に、後から商品共通の文へ移さないようにします。</p>
+<p>外装で破損を抑えることは、配送の引受自体の確認に代わりません。商品が液体であることを隠す荷姿や、通常品として送り出す運用は避けます。箱に入れる向きや緩衝材は、確認済みの配送サービスの要件と製品の指示に沿って、倉庫で確かめます。異常が出た場合に備え、出荷時の写真と購入者の連絡でどこを見比べるか、担当者間で決めておきます。</p>
+<h2 id="s9"><span class="no en">09</span>運賃と破損時の手間まで見積もる</h2>
+<p>販売費用は瓶と外箱の原価、緩衝材、封の点検、梱包、利用できる配送サービス、売り場の手数料、紹介報酬に分けます。香りの種類が増えると、試香担当の準備、未開封見本の費用、香りの案内を確かめる手間、別の品が混ざっていないかを見る時間が変わります。見積書の別欄に入れれば、配送手段の条件だけ見直す場合と区別できます。</p>
+<p>制作費には試香紙、香調を確認する資料、香りを言葉にする場面の監修、動画と商品写真の撮影、光による色や容器の反射の確認が入ります。使い切った撮影用の瓶は販売在庫に戻さず、次の撮影に使えるかも別に確認します。香調名が置き換わる場合は、字幕を直せば済む場面と、商品ラベルから撮り直す必要がある場面を確認します。</p>
+<p>配送で割れたりにじんだりした場合の費用は、購入者から写真を受け取る対応だけでは終わりません。代替品の在庫、別の配送条件や包装の確認、返品商品を引き受けられるかの確認が必要です。返送方法を指定できるかを事前に配送事業者の案内で確かめ、危険な状態の瓶を通常品と同じように送るよう求めません。実際の処理を確かめてから、破損対応の負担を見積もりへ戻します。</p>
+<h2 id="s10"><span class="no en">10</span>コメントの質問から見せる物を変える</h2>
+<p>香りが想像しづらいと繰り返し言われたら、比喩を増やす前に、香調と個人の印象が分けて伝わっているかを見ます。誰がどの方法で試香したかが見えないなら、反応だけの場面を外し、試香紙とボトルが同時に見える画を加えます。思っていた外装と異なるという問い合わせが続くなら、香りの映像より注文画面と箱の照合を優先します。</p>
+<p>配送先によって扱いが違う可能性がある場合は、動画のコメント一つで配送可否を決めず、利用条件を確認した結果を販売ページと担当者間で共有します。表示する選択肢と実際に引受ができる条件がずれていないか、注文が入る前に確認します。未確認の送り先へ販促を広げる代わりに、確認できた手段と商品を準備してから公開します。</p>
+<p>紙に吹いたところを視聴者が見ても、香りが強いかどうかを液体の広がりから判断できません。霧の細かさやボトルの使い方を説明したいときは、どの動きを示しているか字幕を変え、香りの強さと同じ点として説明しません。ふたを閉めた後の持ち運びを映す場合にも、温度や扱いの条件が商品によって違うため、撮影した置き方を一般的な保管法として案内しないようにします。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>香水の香りを動画でどう説明しますか？</summary><div class="a">製品資料の香りの系統と、試香紙で試した人の感想を区別し、画面ではボトルや噴霧の動きを見せます。</div></details><details><summary>同じ香りが長時間残ると伝えられますか？</summary><div class="a">実演時の印象を、誰でも同じ条件で同じように感じるという保証には使いません。</div></details><details><summary>香水なら同じ配送方法で送れますか？</summary><div class="a">商品の性状と配送事業者の引受条件、送り先で判断します。出品の可否の確認とは別に行います。</div></details><details><summary>成分が分からない場合は？</summary><div class="a">販売する商品の製造販売元の資料を取り、確認できるまで発送方法や香調の根拠として書きません。</div></details><details><summary>配送で瓶が割れた場合の対応は？</summary><div class="a">触れたり再度使ったりするよう求めず、注文と状態を窓口で確認し、公式の返品・返金の扱いに沿います。</div></details><details><summary>ギフト袋を映す際に気をつけることは？</summary><div class="a">通常の注文に含まれるか確認し、撮影の小物なら販売品を並べた画面と区別します。</div></details></div>
+<div class="ctabox"><div class="ct">香水の撮影と商品ページを相談する</div><p>試香の撮り方と、商品ページに載せる情報を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=perfume-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&amp;dataType=1" rel="noopener noreferrer" target="_blank">厚生労働省 化粧品の効能の範囲の改正について</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" rel="noopener noreferrer" target="_blank">厚生労働省 医薬品等の広告規制について</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721296229222161" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721296229418769" rel="noopener noreferrer" target="_blank">TikTok Shop 禁止商品と対象外商品</a></li><li><a href="https://www.post.japanpost.jp/service/send/domestic/attention/syousai.html" rel="noopener noreferrer" target="_blank">郵便物として差し出せない危険物の案内</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2735097048762128" rel="noopener noreferrer" target="_blank">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2987512164255504&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 販売者利用規約</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図はLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">香りが届かないことを前提に絵を選ぶ</a></li><li><a href="#s2">香りの選び方と、画面で確かめるもの</a></li><li><a href="#s3">売上の区分は、香調別の需要を示さない</a></li><li><a href="#s4">紙に吹く様子からボトルに戻る台本</a></li><li><a href="#s5">資料・感想・演出を区別する</a></li><li><a href="#s6">出品の判断と配送の判断を別に記録する</a></li><li><a href="#s7">包装、在庫、送り先の同時確認</a></li><li><a href="#s8">試香に使った商品を出荷品から分ける</a></li><li><a href="#s9">運賃と破損時の手間まで見積もる</a></li><li><a href="#s10">コメントの質問から見せる物を変える</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>香水の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=perfume-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "香水の香りを動画でどう説明しますか？", "acceptedAnswer": {"@type": "Answer", "text": "製品資料の香りの系統と、試香紙で試した人の感想を区別し、画面ではボトルや噴霧の動きを見せます。"}}, {"@type": "Question", "name": "同じ香りが長時間残ると伝えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "実演時の印象を、誰でも同じ条件で同じように感じるという保証には使いません。"}}, {"@type": "Question", "name": "香水なら同じ配送方法で送れますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品の性状と配送事業者の引受条件、送り先で判断します。出品の可否の確認とは別に行います。"}}, {"@type": "Question", "name": "成分が分からない場合は？", "acceptedAnswer": {"@type": "Answer", "text": "販売する商品の製造販売元の資料を取り、確認できるまで発送方法や香調の根拠として書きません。"}}, {"@type": "Question", "name": "配送で瓶が割れた場合の対応は？", "acceptedAnswer": {"@type": "Answer", "text": "触れたり再度使ったりするよう求めず、注文と状態を窓口で確認し、公式の返品・返金の扱いに沿います。"}}, {"@type": "Question", "name": "ギフト袋を映す際に気をつけることは？", "acceptedAnswer": {"@type": "Answer", "text": "通常の注文に含まれるか確認し、撮影の小物なら販売品を並べた画面と区別します。"}}]}</script>
+</body>
+</html>

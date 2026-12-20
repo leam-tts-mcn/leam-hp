@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ファンデーションはTikTok Shopで売れる？色と質感の伝え方</title>
+<meta name="description" content="ファンデーションの色と質感を同じ光と条件で撮影。色番選び、映像の確認、開封後の相談と撮り直し費用を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/foundation-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ファンデーションはTikTok Shopで売れる？色と質感の伝え方">
+<meta property="og:description" content="ファンデーションの色と質感を同じ光と条件で撮影。色番選び、映像の確認、開封後の相談と撮り直し費用を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/foundation-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/foundation-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ファンデーションはTikTok Shopで売れる？色と質感の伝え方">
+<meta name="twitter:description" content="ファンデーションの色と質感を同じ光と条件で撮影。色番選び、映像の確認、開封後の相談と撮り直し費用を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/foundation-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>
+article .e2-table table{width:100%;min-width:0;table-layout:fixed} article .source-list{overflow-wrap:anywhere} .shell{grid-template-columns:minmax(0,1fr)} @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}article .e2-table td,article .e2-table th{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:599px){article .e2-table td,article .e2-table th{font-size:13px;padding:7px 5px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ファンデーションはTikTok Shopで売れる？色と質感の伝え方", "description": "ファンデーションの色と質感を同じ光と条件で撮影。色番選び、映像の確認、開封後の相談と撮り直し費用を整理します。", "inLanguage": "ja", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/foundation-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/foundation-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1", "name": "厚生労働省 化粧品の効能の範囲の改正について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省 医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721296229222161", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2735097048762128", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop 「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ファンデーションはTikTok Shopで売れる？色と質感の伝え方", "item": "https://leam.co.jp/column/foundation-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=foundation-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ファンデーションはTikTok Shopで売れる？色と質感の伝え方</p><span class="cat">美容</span><h1>ファンデーションはTikTok Shopで売れる？色と質感の伝え方</h1><div class="meta"><time class="upd" datetime="2026-12-20">更新日：2026年12月20日</time><time datetime="2026-12-20">公開日：2026年12月20日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>ファンデーションを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">ファンデーションはTikTok Shopで売れるのか。ファンデーションを含む美容・パーソナルケアの売上は、2026年11月30日時点の直近30日・当社集計で約27億円ですが、この数字からファンデーションの売れ行きまでは分かりません。ファンデーションを売る前には、色番の違いと塗ったときの見え方を、同じ光のもとで確かめられる映像を用意します。表示している色が何番の現物か、使う道具が付くか、別の色を選ぶと何が届くかを購入前に追えるページにします。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>剤形で、動画の見どころを変える</li><li>光を変えない手元の台本</li><li>出品前に同じ色を見ているか確かめる</li></ul></div><nav aria-label="目次" class="toc-inline"><div class="tt">CONTENTS</div><ol><li><a href="#s1">色番から撮影台を組む</a></li><li><a href="#s2">剤形で、動画の見どころを変える</a></li><li><a href="#s3">区分の集計から色の需要は読まない</a></li><li><a href="#s4">光を変えない手元の台本</a></li><li><a href="#s5">言葉と映像で誤認を作らない</a></li><li><a href="#s6">本体と詰め替えを注文欄で見分ける</a></li><li><a href="#s7">配信で答えられる色の質問</a></li><li><a href="#s8">出品前に同じ色を見ているか確かめる</a></li><li><a href="#s9">色番が増えたときの見積もり</a></li><li><a href="#s10">つまずいたときは参照先を直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>色番から撮影台を組む</h2>
+<p>ファンデーションは製品名だけでは、購入する物が分かりません。同じ名前でも色、内容量、剤形、詰め替えの区別があります。撮影で使用する容器を選んだら、底や側面の色番を読み、撮影素材名にも同じ色番を入れます。口頭で「明るめ」という呼び方をする場面でも、購入者が選ぶ欄では箱に印刷された識別情報を照合できるようにします。</p>
+<p>実物の色を撮ったつもりでも、背景と露出で映りは変わります。まず色番が読める容器と外箱を撮り、塗った後の写真だけでどの商品かを判断させない作りにします。容器が似ていて色番ラベルを別の箱から撮りそうなときは、外箱と中身を台の上で組み合わせた状態から撮影を始めます。見本の中身を別の容器に移して撮影すると、出る量や使い方が販売品と変わります。素材を使い回すより、実際の販売単位をその場で開け直したほうが取り違えを防げます。</p>
+<p>撮影チームが外箱の管理を終えた後も、編集担当には色番と販売欄の対応を渡します。字幕を作る側が形容だけで色を呼ぶと、ページを作る段階で類似の色名を選んでしまうためです。品名や色名を短くしても、販売する物とつながる印は映像のどこかに残します。</p>
+<h2 id="s2"><span class="no en">02</span>剤形で、動画の見どころを変える</h2>
+<div class="tw e2-table"><table><thead><tr><th>剤形</th><th>現物で比較する項目</th><th>動画と商品ページの役割</th></tr></thead><tbody><tr><td>リキッド</td><td>容器から出る状態・使う道具</td><td>出した量と伸ばす動作を動画で示し、付属物はページへ</td></tr><tr><td>クッション</td><td>中のふた・パフ・ケース</td><td>取り出しと押さえ方を映し、ケース入りと詰め替えの違いを明記</td></tr><tr><td>パウダー</td><td>粉の形・ブラシかパフか</td><td>触れる面と粉が付く様子を撮り、容器に収まる道具を照合</td></tr><tr><td>スティック</td><td>繰り出す形と戻し方</td><td>出す・置く・閉じるを映し、容量と仕様は箱の表示から記載</td></tr></tbody></table></div><p class="cap">剤形と容器に合わせて撮影する箇所を決める</p>
+<p>リキッドの口金をアップにすると色味は見えても、実際に使う場面では容器を押す力や置く方向が伝わらないことがあります。口金だけで終わらせず、容器を持つ手の位置も撮っておきます。クッションでは外ケースの厚みや内ぶたの開き方を短い別カットにし、パフが別売のときは同梱されるように見える並べ方を避けます。</p>
+<p>剤形が違う製品の比較動画を作るなら、同じ顔の仕上がりを見せることより、視聴者が選ぶ根拠を明示します。道具が異なると、塗り広げ方の差が製品だけの差に見えます。比較に使った道具と工程を字幕で補い、販売ページで確認できる仕様は映像に詰め込みすぎないようにします。商品をひとつに絞って実演する場合には、背景に別の色や別の剤形を開いたまま置きません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="色と光の撮影条件。現物の色番、光源を固定、色補正を確認" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">色と光の撮影条件</text><circle cx="128" cy="185" r="42" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(100 157) scale(0.78)"><path d="M8 32h56v15q0 14-14 14H22Q8 61 8 47Z M8 32q4-17 28-17t28 17 M23 33q13-8 26 0" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M176 185h83" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="253" y="151" width="318" height="68" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="410" y="194" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">現物の色番</text><circle cx="128" cy="313" r="42" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(100 285) scale(0.78)"><path d="M7 21h24l12 9v16l-12 8H7Z M47 32l15-9m-15 15h18m-18 7 15 9" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M176 313h83" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="253" y="279" width="318" height="68" rx="16" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><text x="410" y="322" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">光源を固定</text><circle cx="128" cy="441" r="42" fill="#FFE5EB" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(100 413) scale(0.78)"><path d="M36 9q19 23 19 36a19 19 0 1 1-38 0q0-13 19-36Z M28 48q1 6 9 8" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M176 441h83" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="253" y="407" width="318" height="68" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="410" y="450" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">色補正を確認</text></svg><figcaption>色と光の撮影条件（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>区分の集計から色の需要は読まない</h2>
+<p>TikTok Shopの美容・パーソナルケア区分の直近30日（11月1日〜11月30日）の売上は約27億円です（2026年11月30日時点・当社集計）。</p>
+<p>この数字にファンデーションだけの売上や色番別の内訳はありません。販売候補を絞るには、撮影見本を出せる色、倉庫から出せる色、ページに載せられる色見本、使い方まで説明できる道具を先に洗い出します。売り場全体の規模を、自社の色ごとの注文や返品の見込みに置き換えないようにします。</p>
+<p>候補の色が多いと、最初の動画にすべてを出したくなります。しかし、色番号が十分な長さで見えず、紹介された色を購入者が選べない動画になりやすくなります。社内に届いている色選びの問い合わせを読み、よく聞かれる色の違いを取り上げて撮影します。購入者の肌色や使いたい仕上がりについて一律の答えを作らず、聞く順番を決めておくことが運用上の準備になります。</p>
+<h2 id="s4"><span class="no en">04</span>光を変えない手元の台本</h2>
+<p>最初の五秒ほどで容器の色番と撮影に使う道具を映します。続く十秒ほどで、同じ画角の中に出した直後と薄く広げた部分を入れます。後半の五秒ほどは手をゆっくり傾け、同じ光源のままツヤや粉の見え方が変わるところまで撮ります。最後の短いカットで商品ページの色を選ぶ欄へ案内します。</p>
+<p>撮影する手に化粧下地を使っている場合は、その状態を控えておきます。別のカットで下地がない条件に切り替えたまま並べると、色や付け心地の見え方が同じ条件だと誤認されます。カメラを動かす演出を入れるなら、照明の位置とカメラの露出の設定を記録し、後から同じ条件を作り直せるようにします。背景紙を途中で変える場合は、色見本用の画と雰囲気を伝える画を混ぜません。</p>
+<p>素材を仕上げるときは、自動で照明による色の違いを整える機能が掛かっていないか確認します。映像の上段だけ明るく補正して、見本の色に差が出る場合があります。スマホで再生して色の違いが確かめにくければ、字幕の形容を増やすより、映像を見直し、色見本を容器の色番と同じ画面に収まる位置へ置き直します。色見本と比較素材には、納品時に使用した照明、道具、色番を備考として残します。</p>
+<p>色の比較を事前に見てもらう相手には、選びたい色と近い色を販売画面で探すところから試してもらいます。撮影者の説明を聞いている間は理解できても、後から画像だけ見た場面で番号が読めないことがあるからです。候補の色を横に置く場合は、並べる順番を先に決め、容器を開けるところから色の記録までを同じ順で保ちます。手の甲で並べた比較は顔全体の仕上がりを示す資料ではないので、動画の説明欄にも撮った場所を残します。</p>
+<p>ツヤを写真に収めたい場合は、カットごとに照明を寄せるより、手を傾けながら反射が移動する様子を映します。比較する両方で反射が違うときは、撮影の角度で差が出たか確認できる引きの画を残しておきます。編集担当が納品した画を確認する際は色補正が掛かった範囲を見て、ラベルの白や背景の紙まで変わっている場合は素材の段階に戻ります。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="仕上がりの撮影順。色番、塗り広げ、手の傾き" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">仕上がりの撮影順</text><rect x="47" y="120" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="138" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 146) scale(0.78)"><path d="M8 32h56v15q0 14-14 14H22Q8 61 8 47Z M8 32q4-17 28-17t28 17 M23 33q13-8 26 0" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="185" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">色番</text><rect x="47" y="252" width="546" height="112" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="270" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 278) scale(0.78)"><path d="M36 9q19 23 19 36a19 19 0 1 1-38 0q0-13 19-36Z M28 48q1 6 9 8" fill="#FFE5EB" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="317" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">塗り広げ</text><rect x="47" y="384" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="402" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 410) scale(0.78)"><path d="M7 21h24l12 9v16l-12 8H7Z M47 32l15-9m-15 15h18m-18 7 15 9" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="449" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">手の傾き</text></svg><figcaption>仕上がりの撮影順（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>言葉と映像で誤認を作らない</h2>
+<div class="tw e2-table"><table><thead><tr><th>扱うこと</th><th>条件を添えた言い方</th><th>避ける言い方</th></tr></thead><tbody><tr><td>映った色</td><td>「この光で撮ったこの色番の見本です」</td><td>すべての照明下で同じ色に見えると断言</td></tr><tr><td>質感の印象</td><td>「手の甲に薄く広げた撮影例です」</td><td>どの肌にも同じ仕上がりを保証</td></tr><tr><td>使う道具</td><td>「撮影ではブラシを使用しています」</td><td>別売のブラシも届くように説明</td></tr><tr><td>見え方の比較</td><td>「同じ位置と光で撮影しました」</td><td>画面補正した差を商品だけによる結果として紹介</td></tr></tbody></table></div><p class="cap">色味と仕上がりの範囲を確かめる言葉の選び方</p>
+<p>色や塗った状態を説明するときは、化粧品の効能の範囲と当該商品の表示を参照し、メイクによる見え方を肌自体の変化に置き換えないようにします。比較の根拠を示せないまま、他の商品よりきれいに仕上がると宣伝するのは避けます。消費者庁の優良誤認の考え方に照らし、画像にも字幕と同じ基準を当てます。動画の途中に自然な説明があっても、カバー画像だけに強い印象がある場合は、カバー画像も含めて承認を取り直します。</p>
+<p>参考にするのは販売品に付いた表示と、製造販売元が当該商品向けに用意した資料です。説明を短くする必要があるときは、条件を切るより、商品名や導入場面から削る候補を探します。ライブで質問に答える人へは、例えば画面の色が環境で違って見える可能性を伝え、その場で肌色診断をする仕組みにしないよう事前に共有します。</p>
+<h2 id="s6"><span class="no en">06</span>本体と詰め替えを注文欄で見分ける</h2>
+<p>TikTok Shopの出品ポリシーでは、同じ商品の色違いは1つの詳細ページで選べるようにします。セットや同梱品がある場合は、中に入る商品をSKUごとに明確に書きます。ケース入りを使った撮影を詰め替えの宣伝に用いるときは、詰め替えとして実際に届く物を映し、ケースとパフが入るかを言葉と画像で区別します。動画を見た直後の注文欄で、販売者の呼び方と購入者が押す選択欄を照合できるようにします。</p>
+<p>色番が多いと、注文一覧の文字だけで荷造りする担当が見落とす場合があります。棚には色番を正面から見せ、似た外箱は隣に置き続けない方法を試します。入庫時と撮影時で包装の色が変わったら、色まで変わったのか、色番号の表記だけが変わったのかを、仕入れ元の資料と現物で確かめます。理由が説明できなければ、動画と販売欄の差し替えを先延ばしにしません。</p>
+<p>色が想像と異なる相談と、注文した番号と異なる商品が届いた相談は、最初に照合する情報が違います。前者では注文欄・色見本の確認、後者では注文記録と外箱の番号の照合から入ります。「不要になった」ことを理由とする返品の期限や対象条件は公式ポリシーで確認し、誤出荷や説明違いまで同じ案内で扱わないようにします。美容・パーソナルケア商品のこの返品は、発送時のラベルと包装が未開封で、商品が完全に未使用であることが条件です。売り場の発送期限を守れるよう、色番確定から出荷完了までの確認を倉庫の作業に入れます。</p>
+<p>色番ごとにパフの種類や使用する面が変わる場合は、購入者に同じ演出で使えると思わせないようにします。ケースの販売ページに載せる同梱物の写真には、実演で別に用意した物を置かず、ふたを開けた状態と詰め替えの見分け方を併記します。購入者が受け取った後に本体と別の物が必要だと気づかないよう、買う前に確認する項目としてページの上のほうに置きます。</p>
+<p>化粧品の販売ページに掲載する色見本は、必要な法定表示の代わりにはなりません。TikTok Shopの制限付き商品（事前承認が必要な商品）の案内には、美容・パーソナルケア商品の出品要件が載っています。法令で求められる情報を含む商品ラベルの画像と、該当する場合は化粧品製造および流通ライセンスを用意し、必要な承認の手続きを済ませてから出品します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="色選びの確認先。迷う色味、ページの色見本、窓口の確認" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">色選びの確認先</text><path d="M320 222v70H168v57m152-57H472v57" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="133" y="126" width="374" height="96" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(154 139) scale(1.0)"><path d="M7 13H65V59H7Z M16 23H56V47H16Z M29 23v24m14-24v24" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="359" y="182" text-anchor="middle" font-size="28" font-weight="700" fill="#0b0c10">迷う色味</text><rect x="42" y="349" width="252" height="140" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(137 365) scale(0.86)"><path d="M7 21h24l12 9v16l-12 8H7Z M47 32l15-9m-15 15h18m-18 7 15 9" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="168" y="464" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">ページの色見本</text><rect x="346" y="349" width="252" height="140" rx="16" fill="#FFE5EB" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(441 365) scale(0.86)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="472" y="464" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">窓口の確認</text></svg><figcaption>色選びの確認先（LEAM作成）</figcaption></figure>
+<h2 id="s7"><span class="no en">07</span>配信で答えられる色の質問</h2>
+<p>配信者の手元には、使う色番号が全て読めるように商品を置き、色見本を出す順に並べます。「今日は明るい方です」と答える前に、本人が持っている容器のラベルと購入ページの選択を確かめます。確認できない番号について、画面やコメントの見た目だけから選ぶ答えは避けます。ライブ管理側が選択欄の表記を把握し、別の色が映り込んだときにも案内を直せるようにします。</p>
+<p>使う人の肌や下地、光源が違うと、同じ色でも見え方は変わります。相談された色を即決で提示するより、明るさの印象、黄みや赤みの印象、普段使う付け方といった購入者が気にする点を聞き、販売ページから比較できる見本に案内します。条件が揃わない場合は、配信の勢いで断定せず、購入者が自分で確認できる情報を示します。</p>
+<p>配信後はコメントを色選び、付属品、詰め替え、使う場面に振り分けます。同じ質問が多く出た箇所を振り返ると、動画に色番号が写っているのに商品ページで呼び方が違うなど、撮影以外で直せるズレも見つかります。その場で声をかけた人だけが分かる状態を避けるため、公開する回答を担当者間で共有し、次の配信の台本に確認先を添えます。</p>
+<h2 id="s8"><span class="no en">08</span>出品前に同じ色を見ているか確かめる</h2>
+<ul><li>撮影に使った容器、外箱、在庫棚のラベルで色番を照合する。</li><li>ケース入りと詰め替えで、同梱のパフやケースが違う箇所を確認する。</li><li>色見本用のカットの光と露出を控え、途中の補正による色のずれを見直す。</li><li>商品へのリンクから撮影品に対応する選択欄まで開く。</li><li>ライブの机に販売品以外を出す場合、付属して見えない配置にする。</li><li>誤出荷と色味の相談を受けたとき、注文記録と現物を誰が照合するか決める。</li><li>制限付き商品の案内で必要な書類と承認の手続きを確かめ、済ませてから出品する。</li></ul>
+<p>確認の際は台本を熟知している人だけで机を囲まないようにします。注文を取る予定のスマホ画面を、別の人に説明なしで開いてもらい、動画に映った容器と同じ色を選べるか見ます。名前が似た色を選んだ場合、案内役が即座に修正を指示するのではなく、迷ったところを聞きます。色の選択ボタンを探しにくいのか、ボタンにたどり着く前に別の商品を開いてしまったのかで、直す場所が違います。</p>
+<p>箱を一度引き出す作業も試すと、出荷指示のかすれや照明の反射で、色番を目で判別しにくいことがあります。梱包の前に読み合わせを入れられる場所を作り、ピッキングに使う画面と棚の識別を合わせます。色番違いが見つかった場合は倉庫側だけで差し替えず、販売欄と同じ番号の物が出るかをページ担当と確認します。</p>
+<h2 id="s9"><span class="no en">09</span>色番が増えたときの見積もり</h2>
+<p>販売品の原価と手数料のほか、色別に用意する開封見本、パフやブラシ、撮影時に使う下地や背景、ラベルの撮影、確認を担当する人の時間を入れます。撮り直す理由が照明の変更なら、色見本の画像だけ替えれば済むとは限りません。動画、ライブの資料、商品画像に同じ条件を使う場合は、それぞれへの反映作業を費用の項目にします。</p>
+<p>色を追加するときは、先に新しい色の在庫を通販用に分ける費用と、同じ棚で運用するための識別や確認作業を見ます。返品・交換は送料だけでなく、受け付けた品の状態を確認し、注文の色と照らし、必要なら出荷棚を点検する時間もかかります。ケースと詰め替えを取り違えた場合の包材と送料も、色違い返品とは別の原因で記録します。</p>
+<p>見積もりを後から更新する条件は、制作費を確認する人へも共有します。例えば色番は増えず、販売用の画像だけ撮り直す場合、全色の手元映像の撮り直しまで含めるかは自動で決まりません。何を現物で撮る必要があり、どの素材は照明と色番を照合したうえで残せるかを見て、発注内容を決めます。</p>
+<h2 id="s10"><span class="no en">10</span>つまずいたときは参照先を直す</h2>
+<p>色味の質問が減らない場合は、肌に広げた部分のアップを増やす前に、容器と色番がどこで読めるかを見ます。冒頭で別の色をにぎったまま、途中の塗布で別の色へ変えていた場合は、容器から出すところを残して差し替えます。色の比較で片方だけ背景が変わっていたら、形容を弱めるだけで済まさず、同じ条件に戻して撮ります。</p>
+<p>詰め替えを選択した人にケースが付くと思われたら、動画と商品ページの最初の画像の両方を見直します。注記が説明の最後にだけあれば、購入前の判断に届いていない可能性があります。箱を開け、受け取る物を並べたカットへ入れ替えます。出荷後の問い合わせは購入者が見た時点の説明の控えと合わせ、公開素材がすでに差し替わった後でも対応できるようにします。</p>
+<p>動画の編集だけで色番の取り違えが減るかは、出荷の点検と分けて考えます。迷った質問は撮影の不足、商品欄の識別、倉庫の誤り、見え方の違いのどれに当たるかを分類しておくと、撮影・商品ページ・倉庫のどこを直すかを、担当者の間でそろえられます。対応が終わったら、変えた色番の記録と素材の最新版を残し、別の色に案内が流用されていないか一度読み返します。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>ファンデーションの動画で最初に見せる物は？</summary><div class="a">販売する容器と識別できる色番です。その後で、使った道具と塗り広げた状態を見せます。</div></details><details><summary>光源は途中で変えてもよいですか？</summary><div class="a">色を比べるカットでは照明や露出をそろえます。雰囲気を見せる別カットを用意しても、色見本としては混ぜません。</div></details><details><summary>詰め替えを紹介するときにケースを映せますか？</summary><div class="a">使い方の説明では映せます。ケースが別売なら、映る場面で別売だと伝え、届く物を別の画と販売欄で明確に区別します。</div></details><details><summary>肌色に合うかはライブで断定できますか？</summary><div class="a">照明や使い方で見え方が変わるため、画面だけで適合を断定せず、確認できる色見本と表示へ案内します。</div></details><details><summary>制作費に含めたい項目は？</summary><div class="a">色番別の開封見本と撮影、同じ光の条件を再現する準備、色が分かる掲載画像、色番を確認する作業です。</div></details><details><summary>受け取った色が違うとの相談が来たら？</summary><div class="a">注文時に選んだ番号と外箱の番号を確認し、印象の違いか誤出荷かで、確認手順を分けます。</div></details></div>
+<div class="ctabox"><div class="ct">ファンデーションの撮影と商品ページを相談する</div><p>色番と光をそろえた撮影台本から、動画と商品ページの準備を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=foundation-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&amp;dataType=1" rel="noopener noreferrer" target="_blank">厚生労働省 化粧品の効能の範囲の改正について</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" rel="noopener noreferrer" target="_blank">厚生労働省 医薬品等の広告規制について</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721296229222161" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2735097048762128" rel="noopener noreferrer" target="_blank">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 「不要になった」商品の返品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 注文品配送ポリシー</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図はLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">色番から撮影台を組む</a></li><li><a href="#s2">剤形で、動画の見どころを変える</a></li><li><a href="#s3">区分の集計から色の需要は読まない</a></li><li><a href="#s4">光を変えない手元の台本</a></li><li><a href="#s5">言葉と映像で誤認を作らない</a></li><li><a href="#s6">本体と詰め替えを注文欄で見分ける</a></li><li><a href="#s7">配信で答えられる色の質問</a></li><li><a href="#s8">出品前に同じ色を見ているか確かめる</a></li><li><a href="#s9">色番が増えたときの見積もり</a></li><li><a href="#s10">つまずいたときは参照先を直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ファンデーションの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=foundation-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ファンデーションの動画で最初に見せる物は？", "acceptedAnswer": {"@type": "Answer", "text": "販売する容器と識別できる色番です。その後で、使った道具と塗り広げた状態を見せます。"}}, {"@type": "Question", "name": "光源は途中で変えてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "色を比べるカットでは照明や露出をそろえます。雰囲気を見せる別カットを用意しても、色見本としては混ぜません。"}}, {"@type": "Question", "name": "詰め替えを紹介するときにケースを映せますか？", "acceptedAnswer": {"@type": "Answer", "text": "使い方の説明では映せます。ケースが別売なら、映る場面で別売だと伝え、届く物を別の画と販売欄で明確に区別します。"}}, {"@type": "Question", "name": "肌色に合うかはライブで断定できますか？", "acceptedAnswer": {"@type": "Answer", "text": "照明や使い方で見え方が変わるため、画面だけで適合を断定せず、確認できる色見本と表示へ案内します。"}}, {"@type": "Question", "name": "制作費に含めたい項目は？", "acceptedAnswer": {"@type": "Answer", "text": "色番別の開封見本と撮影、同じ光の条件を再現する準備、色が分かる掲載画像、色番を確認する作業です。"}}, {"@type": "Question", "name": "受け取った色が違うとの相談が来たら？", "acceptedAnswer": {"@type": "Answer", "text": "注文時に選んだ番号と外箱の番号を確認し、印象の違いか誤出荷かで、確認手順を分けます。"}}]}</script>
+</body>
+</html>

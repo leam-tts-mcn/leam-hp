@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>美顔器のTikTok Shop販売｜使用手順と質問対応の組み方</title>
+<meta name="description" content="美顔器は使用手順と注意を中心に、実機と説明書を照合。PSEの該当性、撮影、ライブの質問、交換費用の準備を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/facial-device-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="美顔器のTikTok Shop販売｜使用手順と質問対応の組み方">
+<meta property="og:description" content="美顔器は使用手順と注意を中心に、実機と説明書を照合。PSEの該当性、撮影、ライブの質問、交換費用の準備を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/facial-device-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/facial-device-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="美顔器のTikTok Shop販売｜使用手順と質問対応の組み方">
+<meta name="twitter:description" content="美顔器は使用手順と注意を中心に、実機と説明書を照合。PSEの該当性、撮影、ライブの質問、交換費用の準備を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/facial-device-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>
+article .e2-table table{width:100%;min-width:0;table-layout:fixed} article .source-list{overflow-wrap:anywhere} .shell{grid-template-columns:minmax(0,1fr)} @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}article .e2-table td,article .e2-table th{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:599px){article .e2-table td,article .e2-table th{font-size:13px;padding:7px 5px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "美顔器のTikTok Shop販売｜使用手順と質問対応の組み方", "description": "美顔器は使用手順と注意を中心に、実機と説明書を照合。PSEの該当性、撮影、ライブの質問、交換費用の準備を整理します。", "inLanguage": "ja", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/facial-device-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/facial-device-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.meti.go.jp/policy/consumer/seian/denan/file/06_guide/denan_guide_ver50.pdf#page=6", "name": "経済産業省 電気用品安全法ガイド"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省 医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2735097048762128", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/policy/consumer/seian/denan/", "name": "経済産業省 電気用品安全法"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "美顔器のTikTok Shop販売｜使用手順と質問対応の組み方", "item": "https://leam.co.jp/column/facial-device-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=facial-device-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 美顔器のTikTok Shop販売｜使用手順と質問対応の組み方</p><span class="cat">美容</span><h1>美顔器のTikTok Shop販売｜使用手順と質問対応の組み方</h1><div class="meta"><time class="upd" datetime="2026-12-20">更新日：2026年12月20日</time><time datetime="2026-12-20">公開日：2026年12月20日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>美顔器を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">美顔器のTikTok Shop販売では、実機を手に取ってから使い終わるまでの手順と、購入者が自分で確認する注意事項を見せます。商品名や外見が似ていても、使用部位、電源の方式、付属のジェルや充電器は機種で違います。実演を作る前に、販売品と説明書を確定します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>機種ごとに変わる手順を把握する</li><li>使う前、使用中、片付けの順に撮影する</li><li>出品前チェックは実機を動かす人と行う</li></ul></div><nav aria-label="目次" class="toc-inline"><div class="tt">CONTENTS</div><ol><li><a href="#s1">担当者が机の上で確かめる範囲</a></li><li><a href="#s2">機種ごとに変わる手順を把握する</a></li><li><a href="#s3">売り場全体の値から実機を選ばない</a></li><li><a href="#s4">使う前、使用中、片付けの順に撮影する</a></li><li><a href="#s5">使える言葉を操作の説明に寄せる</a></li><li><a href="#s6">PSEは本体と付属電源を分けて判断する</a></li><li><a href="#s7">ライブの質問を手元で仕分ける</a></li><li><a href="#s8">出品前チェックは実機を動かす人と行う</a></li><li><a href="#s9">費用を実演の前後に分ける</a></li><li><a href="#s10">不足した説明を症状別に直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>担当者が机の上で確かめる範囲</h2>
+<p>美顔器には、電源を入れてから動かす方向や、使用前に肌や本体の準備を案内する機種があります。説明を受けた人だけができる進め方を動画にするのではなく、購入者が同梱の資料を開き、参考にできる順を映します。まず本体の識別表示、付属のアダプターやケーブル、使い方の説明書を並べ、どれが箱に入るかを撮影担当と確認します。</p>
+<p>機器の先端だけを大きく撮ると、電源を入れずに触れている画と、動作を始めた画が混同されます。視聴者が実演を真似する可能性を考え、電源の状態と機器を持つ位置が同時に分かる画を用意します。特定の肌の状態に対する使用可否を、実演者の体験だけで判断しません。撮影は、当該製品の説明どおりに扱える条件で、危険な箇所に使っているように見えない角度を選びます。</p>
+<p>商品を買う前の質問は、付属品と給電の確認、使う位置、動作モード、使い終わった後の片付けに分けられます。購入前に扱える疑問が何かを整理し、製品ごとの注意に該当する質問を受けたときは、用意した説明書の場所へ案内します。撮る前に仕様が判別できない場合は、類似した見本で代用せず、実機の情報を揃えるところまでを準備とします。</p>
+<h2 id="s2"><span class="no en">02</span>機種ごとに変わる手順を把握する</h2>
+<div class="tw e2-table"><table><thead><tr><th>販売する形</th><th>撮影前の確認</th><th>ページと窓口で伝える項目</th></tr></thead><tbody><tr><td>充電式</td><td>本体の充電口と説明書の表示</td><td>充電器の有無、接続の手順</td></tr><tr><td>外部電源で使う機種</td><td>本体と電源装置それぞれの型式</td><td>電源の条件、同梱の範囲</td></tr><tr><td>別の用品を併用する機種</td><td>併用が説明されている物</td><td>別売か付属か、代替品の扱い</td></tr><tr><td>アタッチメントのある機種</td><td>固定と取り外しの手順</td><td>付属する種類と商品別の手入れ</td></tr></tbody></table></div><p class="cap">電源をつなぐ前に、本体と部品を商品別に確かめる</p>
+<p>本体を使って撮るときは、使う箇所の説明に加え、使わない部位や条件がどこに書かれているかを把握します。スイッチが同じ位置の機種でも、設定を切り替える順や表示の見方が同一とは限りません。動画で特定の設定だけを見せた場合は、商品ページでも同じ表示を案内し、出荷される機種の説明から外れないようにします。</p>
+<p>撮影してから別売品を採用すると、元の動画に映った物が注文に入っているという誤解が生まれます。併用する物のうち、箱に入る物と撮影で用意した物を最初に選別し、使う様子を紹介する前に届く内容が分かる画を残します。類似品について個別に適合を答えられない場合、同じ形の端子や同じように見える付属品が使用できると断定しません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="動かす前の確認。本体を確認、電源を照合、説明書を開く" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">動かす前の確認</text><path d="M229 224l-73 60m9-12-9 12 16-2M270 405h100m-12-9 12 9-12 9M478 283l-69-63m3 14-3-14 14 3" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="203" y="105" width="234" height="118" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(296 117) scale(0.68)"><path d="M29 31Q16 31 16 17Q16 6 36 6Q56 6 56 17Q56 31 43 31v29q-7 8-14 0Z M29 23h14m-7 21v5" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="320" y="202" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">本体を確認</text><rect x="31" y="347" width="234" height="118" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(124 359) scale(0.68)"><path d="M23 8v15m26-15v15M17 23h38v13q0 14-19 14t-19-14Z M36 50v14" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="148" y="444" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">電源を照合</text><rect x="375" y="347" width="234" height="118" rx="16" fill="#FFE5EB" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(468 359) scale(0.68)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="492" y="444" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">説明書を開く</text></svg><figcaption>動かす前の確認（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>売り場全体の値から実機を選ばない</h2>
+<p>TikTok Shopの美容・パーソナルケア区分全体の、直近30日（11月1日〜11月30日）の売上は約27億円です（2026年11月30日時点・当社集計）。</p>
+<p>この金額には美顔器以外の美容・身の回りのケア商品が含まれます。機種ごとの売上、どの使い方に需要があるか、修理の発生状況は示しません。自社で選ぶ候補は、型式の資料を揃えられているか、撮影・出荷・質問対応に同じ機種を使えるか、説明にない機能を案内せずに商品の特徴を伝えられるかから絞ります。</p>
+<p>製品ページに購入前の確認事項を増やすときは、問い合わせの内容を読んで何が分からないかを見ます。スイッチの切り替えが知りたい人と、肌の状態に応じた判断が必要な人では、返す情報が異なります。市場の数字はこの違いを推し量る根拠にしないよう、会議で扱う検討項目を分けます。販売品を選ぶ時点で確認が要ることは、受注後に質問が来るまで持ち越さないことが大切です。</p>
+<h2 id="s4"><span class="no en">04</span>使う前、使用中、片付けの順に撮影する</h2>
+<p>最初の五秒ほどは本体と箱を映し、どの機種の説明かを表示します。次の十秒ほどで、取扱説明書の該当箇所、スイッチの位置、設定の表示を見せます。その後の十秒ほどは、説明書の範囲で使う部位と本体の動きを撮ります。最後に電源を切り、商品ごとの片付けの方法を案内します。準備の長い機種では、使う直前までに何を済ませたかを映像の冒頭で補います。</p>
+<p>肌に当てる動作を映す場合は、接写で本体の向きが反転しないようにします。撮影を繰り返す段階で、同じ箇所への使用を何度も求めない進行を考えます。型式、使用部位、設定、撮影に用いた用品の情報を撮影メモに入れます。完成映像を本人が使えるかの診断に使わず、使用時の詳細は当該機種の説明書を案内します。</p>
+<p>商品の説明を目立たせるために使用前後を並べる必要はありません。動かす向きや表示の読めるアップを入れると、操作で何をするかが直接分かります。併用品のパッケージが映る場合は、自社が販売できる物であっても今回の同梱品かを確認します。組み合わせの確認が済んでいない物は、背景に置かずに片付けます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="説明書から実演へ。電源を確認、使う位置、片付け" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">説明書から実演へ</text><rect x="47" y="120" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="138" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 146) scale(0.78)"><path d="M23 8v15m26-15v15M17 23h38v13q0 14-19 14t-19-14Z M36 50v14" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="185" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">電源を確認</text><rect x="47" y="252" width="546" height="112" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="270" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 278) scale(0.78)"><path d="M29 31Q16 31 16 17Q16 6 36 6Q56 6 56 17Q56 31 43 31v29q-7 8-14 0Z M29 23h14m-7 21v5" fill="#FFE5EB" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="317" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">使う位置</text><rect x="47" y="384" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="402" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 410) scale(0.78)"><path d="M17 51h38l8 11H9Z M31 11h10v40H31z M23 11V6h26v5" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="449" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">片付け</text></svg><figcaption>説明書から実演へ（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>使える言葉を操作の説明に寄せる</h2>
+<div class="tw e2-table"><table><thead><tr><th>話すこと</th><th>確認できる言い方の例</th><th>避ける言い方</th></tr></thead><tbody><tr><td>電源と設定</td><td>「ここで設定の表示を確認します」</td><td>強い設定ほど良い結果になると約束</td></tr><tr><td>動かす向き</td><td>「この機種の説明に沿って手を動かします」</td><td>説明書にない部位や回数をすすめる</td></tr><tr><td>撮影の場面</td><td>「本体の置き方と手元を映しています」</td><td>身体の変化や治療を思わせる表現</td></tr><tr><td>肌への相談</td><td>「説明書の注意と問い合わせ先をご案内します」</td><td>症状ごとに使用や安全性をその場で保証</td></tr></tbody></table></div><p class="cap">本体の操作を説明し、個別の使用判断は指定の資料へつなぐ</p>
+<p>美顔器は通称です。販売する型式が医療機器に当たるかどうかと、説明できる範囲は、販売前に製造元の資料などで確かめます。厚生労働省の広告規制の説明も確認し、承認を要する医療機器のような印象を与える広告や、結果を保証する表現を、日用品や美容機器の実演に足さないようにします。短い字幕を選ぶときも、見れば同様の変化が起こると思わせる比較画像を使わないようにします。</p>
+<p>宣伝で言う範囲を決める担当者は、同じ商品の説明書とページの見出しを横に並べ、ライブで使う質問表も確認します。説明された操作の順を切り取る場合は、映像の直前にどの準備が要るか忘れないようにします。販売担当が独自に身体の状態や効果を考えて答えるのではなく、条件が分からない質問を持ち帰れる形を用意します。</p>
+<h2 id="s6"><span class="no en">06</span>PSEは本体と付属電源を分けて判断する</h2>
+<p>電気用品安全法の対象となる電気用品は、PSEマークなどの表示が無いと、販売や販売目的の陳列ができません。対象品を自社で製造・輸入する場合は、事業の届出、技術基準への適合、検査と記録の保存、表示の義務もあります。美顔器という売り場での名前だけで、すべての本体が同じ規制の対象になると判断しません。付属する電源装置がある場合は、本体の給電方式と併せて、装置の電気用品としての区分と該当する表示を確認します。充電式であることだけを理由に、付属の電源や電池についての確認を省きません。</p>
+<p>納入される実物の型式が読める状態で、銘板と適合の確認に使う資料、説明書を揃えます。製造元が同じシリーズ向けに作った書類を見ても、販売型式が対象かは別に確かめます。接続できそうな形のケーブルを見せただけで、別売の電源まで使えるとは説明しません。分からない場合は、型式と電源仕様を記録し、仕入れ元や所管の案内で確認できるまで、その仕様を前提に出品判断を進めません。</p>
+<p>出品の前に、TikTok Shopの制限付き商品の案内を確かめます。美容・パーソナルケアの商品は、事前の承認や、法令で求める情報を載せた商品ラベルの画像の提出を求められる場合があります。医療機器に当たる物で出品できるのは、血圧計など一部の品目に限られます。商品ページではTikTok Shopの出品ポリシーに従い、掲載する一つの商品と購入者が受け取る物を正確に示します。実演には付属しない電源を使う準備が必要な場合、別途用意が必要かを販売ページでも明示します。倉庫でも本体と電源の組み合わせが再現できるように、実演で使った物の写真と、発送する箱の中身を分けて記録します。</p>
+<p>出品資料を準備していると、国内向けと海外向けの付属品が同じ画像の中で紹介される場合があります。取扱説明書で電源や充電の指定を確認し、買い手に届く物について、自社で開けた箱から撮り直します。充電器が付属しない商品では、対応する電源の条件を説明書から確認します。購入前に、別に用意する物とその条件が分かるよう、商品ページに書いておきます。</p>
+<p>交換用として別の電源が手元にある場合も、本体の型式が近いことだけでは、対応するとは言えません。販売部門が交換を受けたときは、対応の目安と、分からない時にメーカーへ返す手順を確認します。製品の給電方法が合わない状態で通電して確認するのではなく、出荷台で品番と表示を照らすところまでを通常の手順にします。交換や予備品がセットに入るかは、故障時に渡す案内と平常の販売ページで別に明示します。</p>
+<p>PSEや箱の情報を説明する資料には、照合した対象が本体なのか付属機器なのかを記録します。ページの更新時に型式を入れ替える場合は、同じ商品を扱う配信の資料とリンクも読み返し、現在も同じ説明が使えるか確かめます。既存の写真をそのまま掲載してよいかを判断する際は、見た目の違いだけでなく、注意や同梱に関する差を確認します。</p>
+<h2 id="s7"><span class="no en">07</span>ライブの質問を手元で仕分ける</h2>
+<p>配信でよく起きるのは、使用する部位、併用する物、どの設定で使うかという質問が、一度に届く場面です。表示で案内できることは説明書を画面の横に置いて答え、商品ごとの使用条件に当たる質問は案内の確認先につなげます。説明書にない使い方を頼まれても、その場で試して見せません。使用できるか分からない質問は、機種と質問の前提を確かめて返せる担当へ渡します。</p>
+<p>配信中の使用デモでは、購入者が読み上げる設定名と本体のボタンの表示が一致するかを確認します。配信の台本にある機能名と、箱に書いてある呼び方が異なることがあります。呼び方だけ直す必要があるのか、機能自体が別かを後から見分けられるよう、実際の手元の映像を残します。質問の内容が充電口の位置に集まったなら、ライブの説明を伸ばす前に、ページに端子の写真があるかを見ます。</p>
+<p>安全上の異常が起きたとの連絡に対しては、利用を続ける案内や動作の再現を求めず、販売品の窓口と必要な確認に進みます。合うか分からない肌の状態についても、個別の判断を断定しません。公開コメントで回答した内容が別の機種へ流用されることを避けるため、機種と相談した箇所が分かる控えを残します。</p>
+<h2 id="s8"><span class="no en">08</span>出品前チェックは実機を動かす人と行う</h2>
+<ul><li>販売する本体と付属電源、ケーブルの型式と同梱の範囲を定める。</li><li>PSE対象かどうかをそれぞれ確かめ、該当する機器は現物の表示を確認する。</li><li>型式が医療機器に当たるか、TikTok Shopの事前の承認と書類が要るかを確かめる。</li><li>説明書で使用前の準備、使う場所、片付けの方法を読み合わせる。</li><li>手元の実演と字幕に、説明にない操作や結果の約束がないか見る。</li><li>併用する製品を含むか、別に用意するかを購入する画面で確認する。</li><li>製造元への確認と売り場の返品・返金の窓口を振り分ける。</li></ul>
+<p>この一覧を机の上で順に確認する際は、アダプターが装置に物理的に差さるかだけでは確認が終わりません。対応する型式か説明書を読み、撮影以外の電源が出荷箱に紛れていないかを確かめます。ラベルに変更があった商品の場合は旧版の箱写真が販売ページに残っていることもあるので、出荷直前に同梱の説明書の絵とページの画像を照らします。</p>
+<p>返品の案内は購入後の破損や説明違いと、自己都合返品の対象条件・例外を公式ポリシーに沿って確認します。発送の作業は販売する本体と付属電源の組を確定し、注文品配送ポリシーの期限までに発送済みの状態を確認できる手順とします。個別に案内する内容で判断が難しい場合は、公開コメントで可否を言い切らず、注文画面の情報と窓口を案内します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="質問の回答先。質問を受ける、表示を案内、担当へ確認" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">質問の回答先</text><path d="M320 222v70H168v57m152-57H472v57" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="133" y="126" width="374" height="96" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(154 139) scale(1.0)"><path d="M29 31Q16 31 16 17Q16 6 36 6Q56 6 56 17Q56 31 43 31v29q-7 8-14 0Z M29 23h14m-7 21v5" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="359" y="182" text-anchor="middle" font-size="28" font-weight="700" fill="#0b0c10">質問を受ける</text><rect x="42" y="349" width="252" height="140" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(137 365) scale(0.86)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="168" y="464" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">表示を案内</text><rect x="346" y="349" width="252" height="140" rx="16" fill="#FFE5EB" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(441 365) scale(0.86)"><path d="M17 51h38l8 11H9Z M31 11h10v40H31z M23 11V6h26v5" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="472" y="464" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">担当へ確認</text></svg><figcaption>質問の回答先（LEAM作成）</figcaption></figure>
+<h2 id="s9"><span class="no en">09</span>費用を実演の前後に分ける</h2>
+<p>実演に使う見本機と付属品、説明書との照合、配信の手元撮影、利用上の注意を確認する人、収録の編集費を見積もります。別途用意する用品が必要な場合は、撮影用の準備と購入者の同梱物の説明を分け、販売品に付かない物まで価格に含まれていると受け取られる案内をしません。撮影見本が販売用と別である場合、交換部品や返却先も決めます。</p>
+<p>受注の費用は、梱包する本体と電源、保護材、表示の照合、発送、販売手数料、紹介報酬から見ます。保証や交換の負担は、受付で型式を特定する時間、製造元への連絡、交換機の確保、送付を分けて見積もります。箱から出した商品をもう一度販売できると決めつけず、状態確認の工程を予算に置きます。</p>
+<p>仕様が変わった場合、商品ページを直す制作費だけでは済まないことがあります。同じ機種名でも充電の仕方や同梱品が変更されると、実演台本・FAQ・販売画像の更新が必要です。取り扱う機種を増やすときは、いまある素材を使い回せる箇所と、新しい現物で照合が必要な箇所を別々に見積もります。</p>
+<h2 id="s10"><span class="no en">10</span>不足した説明を症状別に直す</h2>
+<p>使用準備が分かりにくいと問い合わせが続いたら、動作の接写を足す前に、本体と付属品を並べた画があるかを確かめます。付属しないジェルや電源について質問が来た場合は、ページの付属品欄と動画の実演で同じ説明を入れます。購入直前に誤解が残るなら、商品ページの冒頭で同梱物と別に用意する物を分けて示します。</p>
+<p>「動画では別の場所に使っていた」と指摘されたときは、撮影した部位と取扱説明を照合します。提供された素材の中で編集者が別機種の補助映像をつないだ可能性もあります。アップで製品が見分けにくいカットは、撮影時の識別メモを確認し、対応する実機資料へ戻ります。誤解が再発する可能性がある映像は、説明を足すだけで済ませず差し替えます。</p>
+<p>ライブで効能の相談が増える場合は、冒頭や見出しが効果を期待させる構成になっていないか、操作を説明する映像を含めて見直します。判断が必要な質問を現場だけで処理せず、製品担当に確認できる欄を作って、回答を製品ごとの資料に残します。次回の配信では、回答と使用の画をどちらも見直してから同じ説明を使います。</p>
+<p>実演に映した設定を文字でも示すときは、型式が後に変わる場合にどの場面を撮り直すか記録します。明るい光で目立つよう画面を書き換えると、製品の表示と違う点灯や数字が見えることがあります。撮った表示が確認しにくいなら、本体を止めた状態で撮り直せる箇所、動作と一緒に確認する箇所に分けます。台本全体を撮り直す前に編集で補う箇所を確かめます。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>美顔器の動画はどこから始めますか？</summary><div class="a">本体と付属品を特定し、使用前の準備と操作を当該機種の説明書に沿って撮るところから始めます。</div></details><details><summary>美顔器ならPSE確認は同じですか？</summary><div class="a">同じとは限りません。機種ごとに、本体と付属する電源装置などが対象かを仕様で調べ、対象となる物の表示を確認します。</div></details><details><summary>電源装置やジェルは付属しますか？</summary><div class="a">商品の構成によります。実演に使う物と、購入時に届く物の違いを商品ページで示します。</div></details><details><summary>使える部位の質問にはどう答えますか？</summary><div class="a">当該機種の説明書に記載されている範囲で案内します。条件が不明なら確認先を伝えます。</div></details><details><summary>使用後の変化を見せる必要はありますか？</summary><div class="a">使用手順と注意が分かる映像を優先します。医療的な変化を示したり、結果を保証したりする広告は避けます。</div></details><details><summary>故障した場合の対応は？</summary><div class="a">安全上の異常がある場合は使用を続ける案内をせず、注文と機種を確認し、問い合わせ窓口へつなぎます。</div></details></div>
+<div class="ctabox"><div class="ct">美顔器の撮影と商品ページを相談する</div><p>使う前から片付けまでの撮影の順番と、商品ページに載せる注意事項を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=facial-device-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.meti.go.jp/policy/consumer/seian/denan/file/06_guide/denan_guide_ver50.pdf#page=6" rel="noopener noreferrer" target="_blank">経済産業省 電気用品安全法ガイド</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" rel="noopener noreferrer" target="_blank">厚生労働省 医薬品等の広告規制について</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2735097048762128" rel="noopener noreferrer" target="_blank">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://www.meti.go.jp/policy/consumer/seian/denan/" rel="noopener noreferrer" target="_blank">経済産業省 電気用品安全法</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図はLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">担当者が机の上で確かめる範囲</a></li><li><a href="#s2">機種ごとに変わる手順を把握する</a></li><li><a href="#s3">売り場全体の値から実機を選ばない</a></li><li><a href="#s4">使う前、使用中、片付けの順に撮影する</a></li><li><a href="#s5">使える言葉を操作の説明に寄せる</a></li><li><a href="#s6">PSEは本体と付属電源を分けて判断する</a></li><li><a href="#s7">ライブの質問を手元で仕分ける</a></li><li><a href="#s8">出品前チェックは実機を動かす人と行う</a></li><li><a href="#s9">費用を実演の前後に分ける</a></li><li><a href="#s10">不足した説明を症状別に直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>美顔器の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=facial-device-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "美顔器の動画はどこから始めますか？", "acceptedAnswer": {"@type": "Answer", "text": "本体と付属品を特定し、使用前の準備と操作を当該機種の説明書に沿って撮るところから始めます。"}}, {"@type": "Question", "name": "美顔器ならPSE確認は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じとは限りません。機種ごとに、本体と付属する電源装置などが対象かを仕様で調べ、対象となる物の表示を確認します。"}}, {"@type": "Question", "name": "電源装置やジェルは付属しますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品の構成によります。実演に使う物と、購入時に届く物の違いを商品ページで示します。"}}, {"@type": "Question", "name": "使える部位の質問にはどう答えますか？", "acceptedAnswer": {"@type": "Answer", "text": "当該機種の説明書に記載されている範囲で案内します。条件が不明なら確認先を伝えます。"}}, {"@type": "Question", "name": "使用後の変化を見せる必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "使用手順と注意が分かる映像を優先します。医療的な変化を示したり、結果を保証したりする広告は避けます。"}}, {"@type": "Question", "name": "故障した場合の対応は？", "acceptedAnswer": {"@type": "Answer", "text": "安全上の異常がある場合は使用を続ける案内をせず、注文と機種を確認し、問い合わせ窓口へつなぎます。"}}]}</script>
+</body>
+</html>

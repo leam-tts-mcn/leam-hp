@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>メイクブラシ・パフはTikTok Shopで売れる？実演とセット設計</title>
+<meta name="description" content="メイクブラシとパフは用途、洗い方、届くセットを実演で説明。商品ページと撮影、同梱、交換対応の準備を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/makeup-brushes-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="メイクブラシ・パフはTikTok Shopで売れる？実演とセット設計">
+<meta property="og:description" content="メイクブラシとパフは用途、洗い方、届くセットを実演で説明。商品ページと撮影、同梱、交換対応の準備を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/makeup-brushes-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/makeup-brushes-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="メイクブラシ・パフはTikTok Shopで売れる？実演とセット設計">
+<meta name="twitter:description" content="メイクブラシとパフは用途、洗い方、届くセットを実演で説明。商品ページと撮影、同梱、交換対応の準備を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/makeup-brushes-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>
+article .e2-table table{width:100%;min-width:0;table-layout:fixed} article .source-list{overflow-wrap:anywhere} .shell{grid-template-columns:minmax(0,1fr)} @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}article .e2-table td,article .e2-table th{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:599px){article .e2-table td,article .e2-table th{font-size:13px;padding:7px 5px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "メイクブラシ・パフはTikTok Shopで売れる？実演とセット設計", "description": "メイクブラシとパフは用途、洗い方、届くセットを実演で説明。商品ページと撮影、同梱、交換対応の準備を整理します。", "inLanguage": "ja", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/makeup-brushes-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/makeup-brushes-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2735097048762128", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "メイクブラシ・パフはTikTok Shopで売れる？実演とセット設計", "item": "https://leam.co.jp/column/makeup-brushes-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=makeup-brushes-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › メイクブラシ・パフはTikTok Shopで売れる？実演とセット設計</p><span class="cat">美容</span><h1>メイクブラシ・パフはTikTok Shopで売れる？実演とセット設計</h1><div class="meta"><time class="upd" datetime="2026-12-20">更新日：2026年12月20日</time><time datetime="2026-12-20">公開日：2026年12月20日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>メイクブラシとパフを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">メイクブラシ・パフはTikTok Shopで売れるのか。美容・パーソナルケアの売上は2026年11月30日時点の直近30日・当社集計で約27億円ですが、この数字からブラシやパフの売れ行きまでは分かりません。売る前には、何に使う道具か、どの面が化粧料に触れるか、手入れに何が要るかを動画で見せ、視聴者が手持ちの道具と比べられるようにします。セットで出品する場合は、箱を開けて届く物を並べ、撮影だけに使う化粧品やスタンドを区別します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>毛と素材が違えば実演も変える</li><li>箱を開け、使う面を映す台本</li><li>出品前に作業台を見直す</li></ul></div><nav aria-label="目次" class="toc-inline"><div class="tt">CONTENTS</div><ol><li><a href="#s1">見た目が似た道具を使う動きで分ける</a></li><li><a href="#s2">毛と素材が違えば実演も変える</a></li><li><a href="#s3">区分の値をセット販売へ読み替えない</a></li><li><a href="#s4">箱を開け、使う面を映す台本</a></li><li><a href="#s5">付属物と使い方の説明を並べる</a></li><li><a href="#s6">箱の商品とページを照合する</a></li><li><a href="#s7">洗い方と保管をライブで答える準備</a></li><li><a href="#s8">出品前に作業台を見直す</a></li><li><a href="#s9">単体とセットで費用の項目を分ける</a></li><li><a href="#s10">伝わらなかった点ごとに直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>見た目が似た道具を使う動きで分ける</h2>
+<p>並んだブラシを見て、使う場所や形の違いが分かるのは、すでに道具に慣れている人です。幅のある毛先なら粉を含ませてから面を動かすところ、細い毛先なら狙う箇所に当てるところを映します。用途名を字幕に付けるだけでは、人によって「細い」の基準が違います。先端の幅と毛の開き具合を持つ手と同じ画面に入れ、動かす範囲を示します。</p>
+<p>パフは平面と角で役割を分けやすい道具です。角が曲がる様子を撮る際は、素材がどこまで曲げられるかを推測せず、説明にある使い方の範囲で動かします。ケースと組み合わせる場面では、ケースが届く商品か、あらかじめ持っていた物かを明示します。膨らむ素材で水を使って撮影するなら、乾いた状態で使うパフと区別し、実際の取扱いを確認します。</p>
+<p>商品を決める会議では、外見が気に入った順より、手持ちの道具との違いや、買い足す理由を説明しやすい順に撮影候補を並べます。セットの各道具の役割が言い分けられない場合、開封シーンを盛る前に構成を見直します。似た用途のブラシを揃える理由が明確なら、使う範囲の違いや持つ位置を映し、数だけを商品の魅力として説明しません。</p>
+<h2 id="s2"><span class="no en">02</span>毛と素材が違えば実演も変える</h2>
+<div class="tw e2-table"><table><thead><tr><th>道具</th><th>見て選ぶ点</th><th>ライブや販売欄で補う点</th></tr></thead><tbody><tr><td>面に使うブラシ</td><td>粉を取る面と毛の広がり</td><td>柄の長さ、使用場所、収納ケースの有無</td></tr><tr><td>細部のブラシ</td><td>穂先と軸をどの位置で持つか</td><td>先端の形と手入れの方法</td></tr><tr><td>角のあるパフ</td><td>平面を押す場合と角を使う場合</td><td>素材と対応する使い方</td></tr><tr><td>ケース付きのセット</td><td>どの物がどこへ収まるか</td><td>箱の中身と別売の物を商品画像で明示</td></tr></tbody></table></div><p class="cap">道具を使う動きと、視聴者が購入前に読む場所の対応</p>
+<p>毛のしなりを見せる映像では、押しつける力を極端に変えないようにします。片方だけ強く広げたり、別の表面で試したりすると、製品の違いを説明するために撮った画でも条件が揃いません。粉や液を使わず用途だけを示す場合は、毛先がどの面に触れているか伝わる照明を選び、置き方が実際の使用から離れないようにします。</p>
+<p>素材を説明するときは、現物の表示と仕入れ用の仕様書で呼び方が一致するかを確かめます。触り心地を言葉で補うなら「この見本を机の上で押したときの戻り方」のように具体に寄せると、肌への性能を保証する紹介を避けられます。価格の比較に使う表でも、単体とセットで届く物が違うところは同じ選択肢として扱わず、収納や手入れの負担を列に分けます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="道具と使い分け。ブラシと毛の開き、パフと折った角" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">道具と使い分け</text><rect x="42" y="124" width="267" height="356" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="176" y="171" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">ブラシ</text><g transform="translate(110 211) scale(1.81)"><path d="M33 34q-16 0-16-11 0-8 19-17 19 9 19 17 0 11-16 11 M30 34v9h12v-9m-9 9v20q3 5 6 0V43" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="176" y="420" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">毛の開き</text><rect x="329" y="124" width="267" height="356" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><text x="463" y="171" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">パフ</text><g transform="translate(397 211) scale(1.81)"><path d="M36 10q13 0 24 18 16 22-8 31-16 6-32 0Q-4 50 12 28 23 10 36 10Z M15 44q20-15 42 0" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="463" y="420" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">折った角</text></svg><figcaption>道具と使い分け（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>区分の値をセット販売へ読み替えない</h2>
+<p>TikTok Shopの美容・パーソナルケア区分全体の直近30日（11月1日〜11月30日）の売上は約27億円です（2026年11月30日時点・当社集計）。</p>
+<p>区分にはブラシやパフのほかにもさまざまな商品が含まれます。セットで出品すれば注文が集まるという根拠は、この数字からは得られません。自社で判断するときは、道具の用途を映像で説明できること、同梱品の識別ができること、衛生上の扱いや交換の案内が決まっていることを先に見ます。</p>
+<p>似た道具が複数本並ぶ構成では、単体を買う人と、ケースを含めてまとめて使う人で比較したい点が違います。はじめに道具の本数が多い構成を決めてしまうと、どの形が求められたかをコメントから追いにくくなります。箱を開ける画で一式の関係が分かるか、購入前の説明で迷う箇所がどれかを確認してから、見積もりの単位を決めます。</p>
+<h2 id="s4"><span class="no en">04</span>箱を開け、使う面を映す台本</h2>
+<p>開始の五秒ほどは未開封の箱を置き、届く物を広げて並べます。次の十秒ほどで持つ位置を示し、粉を取る面やパフの角の使い方を手元で見せます。続く五秒ほどで、ケースに戻すか、洗浄や乾燥の案内を読む箇所を映します。商品によって手入れに使う方法が違うので、公開前に表示を読み、撮影のためだけに洗い方を変えません。</p>
+<p>小物が多いと、背景の置き方によって、化粧品や鏡もセットに見えます。開封画ではまず届く物だけを並べ、使用画に移ってから撮影小物を出します。撮影の記録写真を残し、編集者には何が販売品かを知らせます。編集で開封画に戻る際に、背景に写った付属しない物が大きく表示されないかを確かめます。</p>
+<p>ブラシを立てて並べる画は毛先がよく見えますが、持ったときの長さや柄の太さを想像しにくいことがあります。横から手に持ち替え、収納口に差し込むところまでを連続で撮ります。ケースがない場合も、撮影用の箱に入れて終わらせるより、販売欄の付属品の情報へつなぐほうが、視聴者は受け取る物を理解できます。</p>
+<p>道具を複数人で触って撮影すると、パフに付いた粉で柔らかさが分かりにくくなったり、洗浄したブラシが乾いていなかったりします。使用前の形を見せる見本と、使用中の動きを見る見本を分け、収録の最初にラベルを付けます。使用した物を別の用途の撮影に回すときは、何を含ませたかと手入れをしたかを控えに残します。素材感を見せるカットがどれか不明な場合は、印象を補う字幕を足すより、新しい見本で撮り直します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="台に並べてから使う。同梱品、持つ位置、洗う面" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">台に並べてから使う</text><path d="M41 375h558" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="225" width="174" height="149" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><text x="123" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">同梱品</text><g transform="translate(68 246) scale(1.52)"><path d="M7 25 37 12l28 13v29L37 65 7 54Z M7 25l30 13 28-13m-28 13v27" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="226" y="225" width="174" height="149" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><text x="313" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">持つ位置</text><g transform="translate(258 246) scale(1.52)"><path d="M33 34q-16 0-16-11 0-8 19-17 19 9 19 17 0 11-16 11 M30 34v9h12v-9m-9 9v20q3 5 6 0V43" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="416" y="225" width="174" height="149" rx="16" fill="#FFE5EB" stroke="#0b0c10" stroke-width="2.5"/><text x="503" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">洗う面</text><g transform="translate(448 246) scale(1.52)"><path d="M36 10q13 0 24 18 16 22-8 31-16 6-32 0Q-4 50 12 28 23 10 36 10Z M15 44q20-15 42 0" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><figcaption>台に並べてから使う（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>付属物と使い方の説明を並べる</h2>
+<div class="tw e2-table"><table><thead><tr><th>伝える場面</th><th>使える言い方</th><th>避ける言い方</th></tr></thead><tbody><tr><td>セットを並べる</td><td>「こちらが箱に入る道具です」</td><td>映した鏡や化粧品がすべて付くように紹介</td></tr><tr><td>パフで押さえる</td><td>「平らな面を当てた撮影例です」</td><td>どの製品にも適合するとの保証</td></tr><tr><td>毛先を見せる</td><td>「撮影用の粉をこの面に取りました」</td><td>根拠なく仕上がりの差を証明する言い方</td></tr><tr><td>手入れの案内</td><td>「洗い方は同梱の説明を確認します」</td><td>確認していない素材にも同じ方法をすすめる</td></tr></tbody></table></div><p class="cap">届く道具と使い方を一緒に伝える言葉</p>
+<p>質感を強調する映像では、照明による色の演出が素材の色の表示と食い違うことがあります。商品の性質についての広告は、消費者庁の優良誤認に関する説明を踏まえ、販売現物と比較条件を照合します。撮影者の「使いやすかった」という感想を字幕に入れるときも、すべての人に同じ結果が出るような文に言い換えず、本人がどの道具をどう使ったかを伝えます。</p>
+<p>セットの商品欄には、道具ごとの名称と形が購入者に分かるように入れます。同じ名前を使うブラシが複数ある場合は、用途や先端の形が区別できる写真を用意します。どれが付属するか分かる開封画像を載せたあと、説明の後半の静止画の中に別売品だけの写真を紛れ込ませないようにします。</p>
+<h2 id="s6"><span class="no en">06</span>箱の商品とページを照合する</h2>
+<p>出品ポリシーでは、詳細ページ1ページに載せられる商品は1つです。色やサイズの違いは1つの詳細ページで選べるようにする決まりで、ブランドやシリーズが違うなど関連性のない商品を1つの商品リストにまとめることは禁止されています。セットで売る場合は、入っている全商品の詳細をSKUごとにはっきり書き、倉庫でもその構成を用意できるようにします。撮影に使う化粧品までセットに入れる場合は、美容・パーソナルケア商品として商品ラベルの画像などの提出を求められることがあるので、出品前に要件を確かめます。ページで単体のブラシを選ぶ案内をしながら、動画ではセット全体が届くように示す運用を避けます。</p>
+<p>仕入れの都合で先端や袋、色の一部が変更される場合は、出荷する前に販売ページと照合します。形の違いがあっても用途が同じなら自由に入れ替えてよいという考え方では、注文時に説明した物と届く物がずれます。製造元から構成の変更を受け取ったら、箱を組み立てる工程、商品画像、動画の付属品の順に更新箇所を探し、倉庫の担当者にも現物で見てもらいます。</p>
+<p>返品を案内する際は、自己都合の対象条件と、別の物が届いた場合や破損の扱いを公式ポリシーで確認します。ブラシの先端の変形や道具の欠品などは、開封後に初めて分かることがあります。注文履歴、受け取った箱、内容物を照合してから案内します。発送期限までに箱が完成するよう、単体の在庫とセットとして組める数量の管理を切り分けます。</p>
+<p>商品の色が異なるセットを並行して売るなら、撮影台で外箱のラベルと内側をまとめて撮ります。製造元から外装が変わったと連絡を受けた場合は、まず道具の構成や付属する説明書に差があるか問い合わせます。商品ページの画像を差し替えれば済む場合と、倉庫で仕切りや説明書を変える場合では、開始日と確認事項が違うため、両者を同じ更新作業として管理しません。</p>
+<h2 id="s7"><span class="no en">07</span>洗い方と保管をライブで答える準備</h2>
+<p>洗い方を尋ねられたときは、毛やパフの素材だけで判断せず、販売品の案内を読みます。毛の根元を濡らす場合や、洗浄後にどの向きで置くかは製品ごとの説明を確認します。乾燥させる場面を紹介するなら、洗った直後の状態など作業前の条件も短く説明し、濡れたままケースへ入れるところを収納の例として使いません。</p>
+<p>撮影者には、出荷品と同じ構成で、柄や毛先に補正をしていない見本を渡します。動画が戻ってきたら、撮影者が普段使うブラシで代替しているカットがないか確認します。手入れの説明が表示と合わない場合は、無理に本編に残さず、同梱の説明を映したカットへ差し替えます。洗い方の回答を短くする範囲と、担当者が追加確認して返す範囲を同じ資料に置きます。</p>
+<p>視聴者から「同じケースに手持ちのブラシを収納できるか」と質問が来たら、入ると断定せず、ケースの内側と留め具、道具を置く向きの表示を案内します。撮影台には販売品のセットが収まる様子を作っておき、別の物でも同じ条件になると広げないようにします。購入前に見られる画像が足りなければ、ケースの開いた状態をページへ足します。</p>
+<p>配信前の手元の配置は、準備の段階で写真にしておきます。演者がライブの途中で使った道具を元の位置に置けなくなった場合、箱に入っていない物が混じっていないかを別の担当が確認できます。洗っている場面を紹介した後は、洗浄済みの見本を開封直後の道具と一緒に置かないよう、台の一角を乾燥用に分けます。</p>
+<h2 id="s8"><span class="no en">08</span>出品前に作業台を見直す</h2>
+<ul><li>セットひと箱の内容を並べ、商品欄の同梱一覧との一致を確かめる。</li><li>ケースへ戻すとき、毛を挟まない向きか現物で見る。</li><li>使った粉・鏡・スタンドのうち別売や撮影専用の物を分ける。</li><li>ブラシの根元、パフの角、持った状態の画を確認する。</li><li>洗い方と乾燥の案内が当該商品の説明と合っているか確認する。</li><li>ふたを閉めたあと、袋や毛先が押されない箱を選ぶ。</li></ul>
+<p>出荷担当が箱に道具を入れる前に、どの物をどこに置くかを写真で見る工程を設けます。ケースに入る順番が決まっているのに、梱包時に無理に押し込むと毛先が曲がる場合があります。先にケースを閉めるところまで試し、輸送後に購入者が開いたときの向きも考えます。開封の演出で透明な留め具を外した場合は、出荷品に付いた状態との差をページ画像で説明できるようにします。</p>
+<p>箱の欠品は何が足りないかを購入者が言葉で説明しにくいことがあります。問い合わせ窓口には、受け取る道具の画像と目印の位置をまとめて置きます。似たブラシは色だけで識別するより、先端の輪郭と向きでも区別してください。手入れの質問に対しても、商品を特定できたときだけ資料を開く運用にすると、別素材の洗い方を案内する誤りを抑えられます。</p>
+<p>セットに収納ケースがある場合は、閉じた箱に入ることと、取り出したときに使える状態であることを分けて確認します。ふたが押されていても表から分かりにくいので、梱包の直前に内側の高さと毛先の当たりを見ます。移動中に道具が動くと、箱の中で金具や先端が互いに触れることがあります。仕切りを付ける際は購入者が取り出しやすい向きかどうかも確認し、傷を抑えるためだけに過度に固定しないようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="セット内容の点検。現物を並べる、箱を閉じる、販売欄と照合" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">セット内容の点検</text><path d="M320 219v70m-10-12 10 12 10-12M320 354v68m-10-12 10 12 10-12" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="99" y="132" width="442" height="85" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(118 145) scale(0.79)"><path d="M33 34q-16 0-16-11 0-8 19-17 19 9 19 17 0 11-16 11 M30 34v9h12v-9m-9 9v20q3 5 6 0V43" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="184" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">現物を並べる</text><rect x="117" y="267" width="406" height="85" rx="16" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(136 280) scale(0.79)"><path d="M7 25 37 12l28 13v29L37 65 7 54Z M7 25l30 13 28-13m-28 13v27" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="319" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">箱を閉じる</text><rect x="135" y="402" width="370" height="85" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(154 415) scale(0.79)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="454" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">販売欄と照合</text></svg><figcaption>セット内容の点検（LEAM作成）</figcaption></figure>
+<h2 id="s9"><span class="no en">09</span>単体とセットで費用の項目を分ける</h2>
+<p>道具の仕入れ、ケース、仕切り、包装、検品、同梱、配送、販売手数料と紹介報酬に分けて見積もります。セットの作業には、道具の本数の確認だけでなく、よく似た毛先の識別、ケースへの収納、箱の封まで含めます。道具単体の材料費を合計しただけでは、ケースの入庫や交換在庫に必要な手間が見えません。</p>
+<p>制作費では、洗う前後の見本、使う化粧品、粉が飛び散らない撮影台の整備、使い方のチェック、編集後の同梱品確認を分けます。一度濡らしたパフや使ったブラシは収録用の見本として管理し、未開封の販売在庫に戻す前提で予算を立てません。手入れを撮った後、乾いた状態の追加素材が必要になることも考え、撮影順を最初に決めます。</p>
+<p>返送時には、送料だけでなく、返ってきた物が何か、どの箱の一部かを確かめる人の時間も入れます。ケースだけの破損と、中身の不足で対応が違う場合は、発送品を用意するための倉庫作業も分けて記録します。販売を続けて費用を見直すときは、原価の変化とセットを作る手数の変化を別の欄に残します。</p>
+<p>梱包の見積もりには、外箱に入れる前に毛先が折れていないかを目視する作業も含めます。異常のある道具は出荷品と分け、同じ箱へ入れ直さないようにします。</p>
+<h2 id="s10"><span class="no en">10</span>伝わらなかった点ごとに直す</h2>
+<p>動画でブラシの形と用途が伝わっていても、商品ページで届く物の一覧が読み取りにくい場合があります。これを撮影本数で補うより、箱を開けた状態をページの分かりやすい位置に出します。「使っているパフと同じ物か」と聞かれる場合は、動画の間に出した小物を見直し、販売品との写し分けを明確にします。</p>
+<p>毛のしなりを見せたいのに毛先が平らに押しつぶされて見える場合は、説明文で「柔らかい」と繰り返す代わりに、手を戻す動きを撮り直します。洗った後の映像で湿っているか判断しづらいときは、写真を補正するのではなく、洗った直後の画と取扱いの説明を分けます。映像を切り替えたら、投稿の入り口から商品ページを開き、古い同梱一覧を見て注文しないかも一緒に確認します。</p>
+<p>レビューで使い方が難しいという声を見つけたら、まず実演に使った道具の角度も含めて記録します。届いたセットの使い方の説明が不十分なのか、製品の形が想定と違うのかは、レビューだけから判断できません。関連する注文の内容と動画を照らし、収納しづらいのか、顔の細部へ当てにくいのかを見てから、案内や撮影の変更を決めます。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>何を買うか分かる動画にするには？</summary><div class="a">箱の内容を先に並べ、後から撮影に使う物を出します。格納する順やケースが付くかも照合します。</div></details><details><summary>パフを濡らした実演はできますか？</summary><div class="a">販売品がその使い方を案内している場合に、表示の条件で実演します。別素材にも同じ方法が使えるとは説明しません。</div></details><details><summary>洗った後はどの向きで乾かすと伝えますか？</summary><div class="a">同梱の説明から当該商品の洗い方と置き方を確認して案内します。</div></details><details><summary>単品とセットでは何を見積もりますか？</summary><div class="a">道具の原価に加え、ケースや仕切り、構成を照合する手間、検品後の交換対応を分けます。</div></details><details><summary>配信の鏡が商品に入っていない場合は？</summary><div class="a">開封で届く物を先に見せ、使い方のカットでは鏡は撮影小物だと分かるようにします。</div></details><details><summary>届いたセットに道具が足りなかったら？</summary><div class="a">注文したセットと届いた中身を照合し、公式の返品や返金の扱いに沿って窓口で対応します。</div></details></div>
+<div class="ctabox"><div class="ct">メイクブラシ・パフの撮影と商品ページを相談する</div><p>箱を開けて使う面を映す台本をもとに、動画と商品ページの準備を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=makeup-brushes-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2735097048762128" rel="noopener noreferrer" target="_blank">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 注文品配送ポリシー</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図はLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">見た目が似た道具を使う動きで分ける</a></li><li><a href="#s2">毛と素材が違えば実演も変える</a></li><li><a href="#s3">区分の値をセット販売へ読み替えない</a></li><li><a href="#s4">箱を開け、使う面を映す台本</a></li><li><a href="#s5">付属物と使い方の説明を並べる</a></li><li><a href="#s6">箱の商品とページを照合する</a></li><li><a href="#s7">洗い方と保管をライブで答える準備</a></li><li><a href="#s8">出品前に作業台を見直す</a></li><li><a href="#s9">単体とセットで費用の項目を分ける</a></li><li><a href="#s10">伝わらなかった点ごとに直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>メイクブラシとパフの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=makeup-brushes-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "何を買うか分かる動画にするには？", "acceptedAnswer": {"@type": "Answer", "text": "箱の内容を先に並べ、後から撮影に使う物を出します。格納する順やケースが付くかも照合します。"}}, {"@type": "Question", "name": "パフを濡らした実演はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売品がその使い方を案内している場合に、表示の条件で実演します。別素材にも同じ方法が使えるとは説明しません。"}}, {"@type": "Question", "name": "洗った後はどの向きで乾かすと伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "同梱の説明から当該商品の洗い方と置き方を確認して案内します。"}}, {"@type": "Question", "name": "単品とセットでは何を見積もりますか？", "acceptedAnswer": {"@type": "Answer", "text": "道具の原価に加え、ケースや仕切り、構成を照合する手間、検品後の交換対応を分けます。"}}, {"@type": "Question", "name": "配信の鏡が商品に入っていない場合は？", "acceptedAnswer": {"@type": "Answer", "text": "開封で届く物を先に見せ、使い方のカットでは鏡は撮影小物だと分かるようにします。"}}, {"@type": "Question", "name": "届いたセットに道具が足りなかったら？", "acceptedAnswer": {"@type": "Answer", "text": "注文したセットと届いた中身を照合し、公式の返品や返金の扱いに沿って窓口で対応します。"}}]}</script>
+</body>
+</html>

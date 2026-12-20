@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>歯磨き粉のTikTok Shop販売｜実演とホワイトニング表現の確認</title>
+<meta name="description" content="歯磨き粉の形状と表示を見ながら撮影。化粧品と医薬部外品のホワイトニング表現、出品前の点検、対応費を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/toothpaste-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="歯磨き粉のTikTok Shop販売｜実演とホワイトニング表現の確認">
+<meta property="og:description" content="歯磨き粉の形状と表示を見ながら撮影。化粧品と医薬部外品のホワイトニング表現、出品前の点検、対応費を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/toothpaste-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/toothpaste-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="歯磨き粉のTikTok Shop販売｜実演とホワイトニング表現の確認">
+<meta name="twitter:description" content="歯磨き粉の形状と表示を見ながら撮影。化粧品と医薬部外品のホワイトニング表現、出品前の点検、対応費を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/toothpaste-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>
+article .e2-table table{width:100%;min-width:0;table-layout:fixed} article .source-list{overflow-wrap:anywhere} .shell{grid-template-columns:minmax(0,1fr)} @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}article .e2-table td,article .e2-table th{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:599px){article .e2-table td,article .e2-table th{font-size:13px;padding:7px 5px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "歯磨き粉のTikTok Shop販売｜実演とホワイトニング表現の確認", "description": "歯磨き粉の形状と表示を見ながら撮影。化粧品と医薬部外品のホワイトニング表現、出品前の点検、対応費を整理します。", "inLanguage": "ja", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/toothpaste-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/toothpaste-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1", "name": "厚生労働省 化粧品の効能の範囲の改正について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc6011&dataType=1&pageNo=1", "name": "厚生労働省 薬用歯みがき類製造販売承認基準について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省 医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/", "name": "消費者庁 優良誤認とは"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721827428976385", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2721296229222161", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&knowledge_id=2735097048762128", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop 不要になった商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "歯磨き粉のTikTok Shop販売｜実演とホワイトニング表現の確認", "item": "https://leam.co.jp/column/toothpaste-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=toothpaste-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 歯磨き粉のTikTok Shop販売｜実演とホワイトニング表現の確認</p><span class="cat">美容</span><h1>歯磨き粉のTikTok Shop販売｜実演とホワイトニング表現の確認</h1><div class="meta"><time class="upd" datetime="2026-12-20">更新日：2026年12月20日</time><time datetime="2026-12-20">公開日：2026年12月20日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="判断書、確認欄、開設準備の箱のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="535" rx="510" ry="40" fill="#ECEEF1"/><rect x="151" y="130" width="283" height="370" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="185" y="107" width="214" height="56" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="184" y="213" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 228H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="276" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 291H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="339" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 354H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="402" width="28" height="28" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M230 417H391" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="531" y="167" width="230" height="155" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M582 237L615 271L708 201" fill="none" stroke="#FE2C55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M541 421H758M730 398L758 421L730 444" fill="none" stroke="#5E6064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L955 309L1067 351V501L958 537L852 494Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 345L958 386L1067 351M958 386V537" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="885" y="426" width="51" height="38" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M186 226L193 234L208 216" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 289L193 297L208 279" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 352L193 360L208 342" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="565" r="3" fill="#D8DADE"/><circle cx="230" cy="565" r="3" fill="#D8DADE"/><circle cx="352" cy="565" r="3" fill="#D8DADE"/><circle cx="474" cy="565" r="3" fill="#D8DADE"/><circle cx="596" cy="565" r="3" fill="#D8DADE"/><circle cx="718" cy="565" r="3" fill="#D8DADE"/><circle cx="840" cy="565" r="3" fill="#D8DADE"/><circle cx="962" cy="565" r="3" fill="#D8DADE"/><circle cx="1084" cy="565" r="3" fill="#D8DADE"/><circle cx="108" cy="582" r="3" fill="#D8DADE"/><circle cx="230" cy="582" r="3" fill="#D8DADE"/><circle cx="352" cy="582" r="3" fill="#D8DADE"/><circle cx="474" cy="582" r="3" fill="#D8DADE"/><circle cx="596" cy="582" r="3" fill="#D8DADE"/><circle cx="718" cy="582" r="3" fill="#D8DADE"/><circle cx="840" cy="582" r="3" fill="#D8DADE"/><circle cx="962" cy="582" r="3" fill="#D8DADE"/><circle cx="1084" cy="582" r="3" fill="#D8DADE"/><path d="M456 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M487 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M518 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M549 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M580 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M611 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M642 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M673 85V97" fill="none" stroke="#C9CBD0" stroke-width="3"/><path d="M704 85V106" fill="none" stroke="#C9CBD0" stroke-width="3"/></svg><figcaption>歯磨き粉を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">歯磨き粉のTikTok Shop動画では、歯ブラシを使う製品なら、ブラシに出すところと、使用方法が書かれた箇所を先に見せます。「ホワイトニング」を広告で扱うなら、化粧品か医薬部外品か、どの用法の製品かを確かめます。歯を白くする表現は化粧品と医薬部外品で確認する根拠が異なり、映像だけで白さの変化を約束する構成は避けます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>ホワイトニングの言葉を使う前に確認する資料</li><li>外箱から手元へつなぐ撮影台本</li><li>公開前に区分と動きを確認する</li></ul></div><nav aria-label="目次" class="toc-inline"><div class="tt">CONTENTS</div><ol><li><a href="#s1">容器が似ていても区分と使い方を分ける</a></li><li><a href="#s2">ホワイトニングの言葉を使う前に確認する資料</a></li><li><a href="#s3">市場の数字と歯磨き粉の販売判断</a></li><li><a href="#s4">外箱から手元へつなぐ撮影台本</a></li><li><a href="#s5">表現の確認と代わりの言い方</a></li><li><a href="#s6">注文する単位と開封の扱いを揃える</a></li><li><a href="#s7">ライブに入れる質問と、問い合わせに回す質問</a></li><li><a href="#s8">公開前に区分と動きを確認する</a></li><li><a href="#s9">見積もりは確認の作業と発送を分ける</a></li><li><a href="#s10">誤解された言葉を映像から見直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>容器が似ていても区分と使い方を分ける</h2>
+<p>ペーストやジェルのチューブは見た目が似ています。歯磨き粉という呼び方から、すべてを医薬部外品と考えたり、口に含む製品も必ず歯ブラシにつけると思ったりしないようにします。担当者は販売する外箱と容器から商品を特定し、製造販売元の資料を開きます。箱に書かれた区分、表示された使い方、注意事項を動画で説明する範囲と照らします。</p>
+<p>シリーズ中に区分が異なる物があると、原稿の一部だけが別商品から流用されることがあります。広告の確認に使う資料には、販売品の識別情報と容器の写真を添え、字幕で言う予定の文と接写の画を一緒に渡します。説明が合っていても、写真だけ別の商品に置き換われば、その違いが視聴者には分かりません。商品の選択欄に載せる箱の画像も、撮影機材の横に置いて照合します。</p>
+<p>売り方を考えるときは、先に日常の歯磨きで使う物なのか、表示上の手順が異なる物なのかを分けます。購入者が最初に知りたいことは、箱にどう説明されているか、手持ちの歯ブラシにどのように出すか、ほかに使う物が同梱されるかなどです。歯の色の変化だけを目立たせる企画では、こうした質問に答えられず、広告の表現の確認も後回しになりやすくなります。</p>
+<h2 id="s2"><span class="no en">02</span>ホワイトニングの言葉を使う前に確認する資料</h2>
+<p>厚生労働省の通知の化粧品の効能の範囲には、使用時にブラッシングする歯みがき類を対象とした「歯を白くする」の項目があります。使用形態の限定まで確認し、ブラッシングを行わない商品や、成分が似ただけの別の商品にその説明を移しません。この項目があることを、歯そのものの色の変化や、歯科で行う処置と同じ結果の保証に使わないようにします。</p>
+<p>薬用歯みがき類の製造販売承認基準にも、用法に応じて設定できる効能・効果が示されています。ブラッシングを行う区分の基準には「歯を白くする」が含まれますが、基準にあることは、手元の医薬部外品の承認内容に含まれることを意味しません。医薬部外品では当該商品の承認内容と用法を確認します。成分名を見ただけで効能の広告ができると判断しないようにします。</p>
+<p>「ホワイトニング」という言葉は、短い見出しでも、映像や前後の言葉によって実際に受け取られる意味が変わります。強く白く加工した前後画像や、歯科での処置と同じ結果を想像させる歯のアップを一緒に出すと、文章だけを確認していては、その印象を見落とします。販売品の区分と表現の資料を揃え、サムネイル、動画、商品ページ、ライブの想定問答の順に確認します。</p>
+<p>同じ表現をブランド全体の紹介に入れる場合、販売ページへ移動した人がどの商品に当てはまると思うかも確認します。区分や承認内容が異なる商品を一緒に撮ったら、どの商品について述べたかを字幕や手元の箱で区別します。複数の製品の説明を一文にまとめてよいか分からなければ、製造販売元に実際の画と文を渡し、個別商品の資料に戻って確認します。短い広告で条件が入り切らないときは、無理にホワイトニングの言葉を入れず、使用する道具や開封の場面を主題に変えます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="区分による確認先。容器と外箱、化粧品の範囲、個別の承認" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">区分による確認先</text><path d="M320 222v70H168v57m152-57H472v57" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="133" y="126" width="374" height="96" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(154 139) scale(1.0)"><path d="M19 8h35v56H19Z M19 19h35m-28 8h21m-21 9h21m-21 9h21" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="359" y="182" text-anchor="middle" font-size="28" font-weight="700" fill="#0b0c10">容器と外箱</text><rect x="42" y="349" width="252" height="140" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(137 365) scale(0.86)"><path d="M19 7h34l-5 44H24Z M25 51h22v13H25Z M24 15h24m-19 10h12" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="168" y="464" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">化粧品の範囲</text><rect x="346" y="349" width="252" height="140" rx="16" fill="#FFE5EB" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(441 365) scale(0.86)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="472" y="464" text-anchor="middle" font-size="25" font-weight="700" fill="#0b0c10">個別の承認</text></svg><figcaption>区分による確認先（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>市場の数字と歯磨き粉の販売判断</h2>
+<p>美容・パーソナルケアの売上は約27億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計、区分全体）。</p>
+<p>この値は歯磨き粉だけを切り出したものではありません。化粧品と医薬部外品の売れ方や、特定の表現が注文に与える影響は、この区分の金額から分かりません。販売候補を決める際は、商品の区分と表示を確認でき、発売中の包装のまま撮影から出荷まで進められるかを先に確かめます。</p>
+<p>既存の販売先で相談があった内容を振り返るときも、効能の説明が足りなかったのか、味や剤形、容器の形、同梱品の確認が求められたのかを分けます。はじめて商品を見る人に説明の足がかりを作る場合は、法律の名前だけを並べるより、外箱に案内されている使い方から購入欄へつなぎます。どの用途の疑問を撮影で解消するか決まってから、広い市場区分の情報を企画の背景として扱います。</p>
+<h2 id="s4"><span class="no en">04</span>外箱から手元へつなぐ撮影台本</h2>
+<p>冒頭の五秒ほどは外箱とチューブを並べ、何を使う場面か示します。次の十秒ほどは、キャップを開け、表示の使い方を確認しながら、歯ブラシを用いるタイプであれば、実際にブラシに出した状態を手元で撮ります。最後の五秒ほどで、使用方法を読める箇所と同梱品を示します。ブラッシングが前提でない製品を扱う際は、同じ台本を使わず、その製品の手順を選びます。</p>
+<div class="tw e2-table"><table><thead><tr><th>場面</th><th>実物で撮る内容</th><th>説明の補い方</th></tr></thead><tbody><tr><td>ペーストを出す</td><td>チューブの口から出した形</td><td>使う道具と使用方法は表示を案内</td></tr><tr><td>ジェルの状態</td><td>透明感や垂れ方の見え方</td><td>強い補正を加えず、撮影条件を把握</td></tr><tr><td>キャップと外箱</td><td>開けた状態と付属品</td><td>歯ブラシなどが付くかを販売欄へ</td></tr><tr><td>区分の資料</td><td>当該商品の箱と製造販売元の情報</td><td>使い方や表現の根拠を別欄で確認</td></tr></tbody></table></div><p class="cap">使う場面と、資料を読んで答える内容を分けた撮影表</p>
+<p>手元を撮る段階で、口元や歯の色を比較する必要はありません。ペーストの量や形を見せるなら、ブラシ全体を画面に入れ、同じ商品で取り出したことが分かるカットを残します。味や香りは画面では届かないので、製造販売元の説明と本人が使った感想を分けます。強い印象が必要だからといって、使用後の歯の白さを演出するための色補正を使いません。</p>
+<p>洗面台の撮影では、別の商品を置いたままだと、その道具や付属品も今回の箱に入ると受け取られる可能性があります。販売品の撮影カットを先に撮り、使用例で手持ちの歯ブラシを使う場合は画面の中で区別します。箱の表示を読める素材を撮り終えたら、実演で使った容器が箱と同じ品番かを、撮影を終える前に一度確認します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="歯ブラシに載せる撮影。外箱を見せる、手元で出す、使い方の表示" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">歯ブラシに載せる撮影</text><rect x="47" y="120" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="138" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 146) scale(0.78)"><path d="M19 8h35v56H19Z M19 19h35m-28 8h21m-21 9h21m-21 9h21" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="185" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">外箱を見せる</text><rect x="47" y="252" width="546" height="112" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="270" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 278) scale(0.78)"><path d="M19 7h34l-5 44H24Z M25 51h22v13H25Z M24 15h24m-19 10h12" fill="#FFE5EB" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="317" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">手元で出す</text><rect x="47" y="384" width="546" height="112" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><rect x="76" y="402" width="102" height="75" rx="8" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(99 410) scale(0.78)"><path d="M10 42h51q7 0 7 7t-7 7H10Z M10 42V25m6 17V22m6 20V21m6 21V21m6 21V25" fill="#25F4EE" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="379" y="449" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">使い方の表示</text></svg><figcaption>歯ブラシに載せる撮影（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>表現の確認と代わりの言い方</h2>
+<div class="tw e2-table"><table><thead><tr><th>視聴者が知りたいこと</th><th>撮影に使える言い方</th><th>避ける言い方</th></tr></thead><tbody><tr><td>実物の形状</td><td>「チューブから出したときはこの形です」</td><td>成分名だけから白さや結果を約束</td></tr><tr><td>ブラシに載せる量</td><td>「使い方は販売品の表示を確認してください」</td><td>別商品の用法や量を流用してすすめる</td></tr><tr><td>ホワイトニングを説明できるか</td><td>「区分と使用方法、当該商品の資料で確認します」</td><td>歯科で行う処置と同様の結果だと伝える</td></tr><tr><td>歯ブラシの付属</td><td>「注文品は外箱とこちらの容器です」</td><td>実演に使った歯ブラシも届くように見せる</td></tr></tbody></table></div><p class="cap">台本を作るうえで使える製品の事実と、避ける表現</p>
+<p>使える言葉は、表示の範囲と販売する商品の資料の両方を見ます。「薬用」と書いてあることで、薬用歯みがき類の基準に載っている効能をすべて説明できるわけではありません。また、化粧品の当該項目を説明できる場合でも、効果が確実だと意味づける広告は避けます。厚生労働省の広告規制の説明に沿い、承認等の範囲を越える言い方や、効能を保証する語の確認を台本と動画の両方に入れます。</p>
+<p>字幕を直すときは、ホワイトニングの単語だけを削って、白く変えた画像をそのまま置く方法では印象が残ります。何を映したい企画だったかに戻り、例えば容器から出した状態や歯ブラシの持ち方の説明へ映像を差し替えます。消費者庁の優良誤認に関する説明も踏まえ、個人の使用感を商品全体の効き方として要約する字幕は使いません。</p>
+<h2 id="s6"><span class="no en">06</span>注文する単位と開封の扱いを揃える</h2>
+<p>TikTok Shopの出品ポリシーに従い、詳細ページで一つの商品を掲載し、注文に含まれる物を正確に示します。チューブを並べて使い方を説明しても、箱の中に同じ数が入るとは限りません。容量の異なる物や、歯ブラシと組み合わせた販売品は、現物の同梱条件と注文欄を照合します。写真の撮り方で、使い方の違う商品が一緒に届くような印象を作らないようにします。</p>
+<p>倉庫にある箱の表示が古い場合は、内容と注意の説明が変更されていないか確認します。箱の色だけ変わった場合と、成分や法令上の区分の変更があった場合は、動画の差し替え範囲が違います。箱が似ていることを理由にコードの照合を省かず、撮影に使う品を棚から採る時点で、公開する動画と販売品が同じか見ます。</p>
+<p>TikTok Shopでは、美容とパーソナルケアの商品を「不要になった」理由で返品する場合、発送時のラベルとパッケージが未開封で、完全に未使用であることが条件です。開封済みの商品を、未開封の物と同じ扱いで案内しないようにします。破損や説明違いで届いた商品は、注文履歴と箱の状態を押さえたうえで公式の返品・返金ポリシーに沿います。出荷は注文品配送ポリシーの期限を確かめ、製品の版や付属品を直前まで確認し続けて発送が遅れないよう、入庫時から照合します。</p>
+<p>TikTok Shopの制限付き商品の案内は、美容・パーソナルケア商品の出品要件に、法令で求められる情報を含む商品ラベルの画像を挙げています。化粧品や医薬部外品の製造・流通のライセンスも、該当する場合は必要です。制限付き商品は事前の承認が要る商品で、書類を出して承認の手続きに合格しなければならない場合があります。化粧品の広告に使える言葉を確認できたことと、その商品が売り場に掲載できることは別の判定です。</p>
+<h2 id="s7"><span class="no en">07</span>ライブに入れる質問と、問い合わせに回す質問</h2>
+<p>ライブで「自分の歯はどれくらい白くなるか」と聞かれても、配信者が画面上で歯の状態を判断したり、結果を保証したりしません。販売資料で確認できる使用方法や表示の内容を案内し、歯科での判断など商品の紹介の範囲を超える相談は、その場の広告表現に持ち込まないようにします。配信者が製造販売元に確認すべき内容を相談できる連絡先を用意します。</p>
+<p>撮影者へは、配信で使う製品と区分の控え、触れてよい言葉、避ける画、視聴者の質問が来たときの判断先を渡します。台本を文字で読むと穏当でも、一緒に映す歯や色紙が白さを保証する構成になっていないか確認します。製品の外箱を映すだけなら、そこから使い方や成分の欄を読めるようにカメラを動かし、似た箱を急いで持ち替えないようにします。</p>
+<p>感想を語る場合は、例えば出した形状や味の印象を、本人が実際に使った範囲で伝えます。味の感じ方や使用後の印象について、別の人にも同じ実感が出るように言い換えません。姿勢や照明で変わった見え方を比較して効果を伝えるよう依頼するのではなく、外箱と使う場面をそろえ、購入時に確認できる情報が残るようにします。</p>
+<h2 id="s8"><span class="no en">08</span>公開前に区分と動きを確認する</h2>
+<ul><li>販売する外箱と容器を手元に置き、区分と製造販売元の資料を照合する。</li><li>ブラッシングの有無を含む用法・使用方法を読み、台本の操作と合わせる。</li><li>医薬部外品の広告は当該商品の承認内容を確認し、他の効能を足さない。</li><li>化粧品で扱う表現が通知の効能の範囲に入るか、使用時にブラッシングする製品かという条件も含めて確認する。</li><li>映像のサムネイルと字幕、販売欄の中身に矛盾がないか通して見る。</li><li>返品の質問と使用上の個別相談の窓口を決め、購入後に読める場所へ案内する。</li></ul>
+<p>確認は公開前の一度だけで終えず、別の色の外箱や改訂版を入庫したときにも行えるようにします。箱を撮影するときに区分表示まで記録しておくと、差し替えた外箱が別商品か、同一商品の包装変更か確認しやすくなります。広告素材を作った人以外に、実際に動画から注文欄まで開いてもらい、歯ブラシの付属と使用方法の読み違いがないかを見ます。</p>
+<p>撮影に使ったチューブは開封済みの見本として識別し、未開封の在庫と別に置きます。開封した物を口元に近づけて使う場面を撮る場合は、撮影者間の使い回しで誤解が生じないよう、使った道具と見本を管理します。ブラシに出した見本を使い切らなくても、販売用に戻したり、違う商品に詰め替えて撮り足したりしません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="表現を確定する資料。製品の区分、使える表現、公開する画面" font-family="sans-serif"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="65" rx="14" fill="#0b0c10"/><text x="320" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">表現を確定する資料</text><path d="M320 219v70m-10-12 10 12 10-12M320 354v68m-10-12 10 12 10-12" fill="none" stroke="#0b0c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="99" y="132" width="442" height="85" rx="16" fill="#EFF1F4" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(118 145) scale(0.79)"><path d="M19 8h35v56H19Z M19 19h35m-28 8h21m-21 9h21m-21 9h21" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="184" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">製品の区分</text><rect x="117" y="267" width="406" height="85" rx="16" fill="#FFFFFF" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(136 280) scale(0.79)"><path d="M17 7h32l10 11v46H17Z M49 7v11h10 M25 28h25m-25 11h25m-25 11h17" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="319" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">使える表現</text><rect x="135" y="402" width="370" height="85" rx="16" fill="#25F4EE" stroke="#0b0c10" stroke-width="2.5"/><g transform="translate(154 415) scale(0.79)"><path d="M10 42h51q7 0 7 7t-7 7H10Z M10 42V25m6 17V22m6 20V21m6 21V21m6 21V25" fill="#FFFFFF" fill-rule="evenodd" stroke="#0b0c10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="358" y="454" text-anchor="middle" font-size="27" font-weight="700" fill="#0b0c10">公開する画面</text></svg><figcaption>表現を確定する資料（LEAM作成）</figcaption></figure>
+<h2 id="s9"><span class="no en">09</span>見積もりは確認の作業と発送を分ける</h2>
+<p>制作に掛かる費用として、開封する見本、ブラシや洗面台の撮影準備、区分と表示を確かめる人の時間、台本や画像の確認、公開後の修正を見積もります。新しい言い方を試すたびに製造販売元へ確認が必要なら、返事を待つ工程と編集の修正を仕事に含めます。商品ページ、ライブで見せる案内、動画の説明文を別々に発注している場合も、表現の更新でそれぞれの修正が必要かを決めます。</p>
+<p>販売費はチューブや箱、保護材、ピッキング、発送、売り場の手数料、紹介報酬を見ます。色や味が異なる品を近くの棚で保管すると、注文の品を識別する作業が増えます。返品や説明違いが起きたときは、注文時の説明と届いた箱を確かめるための対応、再出荷、開封品を管理する作業も見積もります。</p>
+<p>見本の数を決める際は、口を開ける画と箱を映す画で何を使えるかを分けます。使用前の状態を撮り直す場合、開けたチューブだけを使っても元の状態を再現できないことがあります。撮り直しの原因が言い方なのか販売品の変更なのか、費用の受け持ちに関わるため記録に残します。</p>
+<h2 id="s10"><span class="no en">10</span>誤解された言葉を映像から見直す</h2>
+<p>白さについて動画のコメントが集中する場合は、質問に答える字幕を増やす前に、冒頭の画像や見出しが何を期待させたかを読み返します。資料で確認していない意味が伝わっていたら、言葉と画像の両方を直してから使います。広告の確認が済んでいても、公開画面が別の表現を与えていた場合は、次回のレビューに利用した素材を添えます。</p>
+<p>「箱が思っていた物と違う」という連絡では、まず注文した品と届いた箱、実演のチューブを照会します。外箱の表示が映っていなかったなら、動画の最初に販売品の外箱の正面を映し、別の箱との識別を助けます。歯ブラシも届くと思っていたという相談が出た場合は、販売ページの記載と、実演時に小物を並べた順を両方確認します。</p>
+<p>使用方法についての質問に回答した場合、どの商品とどの用法のことかを控えに残します。似た言葉の質問でも、購入者の選んだ商品によって参照する説明が違います。過去の回答を自動で復唱する前に、該当品の表示を確認する手順を押さえておくと、新旧の包装や別の剤形が入庫した後でも案内を使い分けられます。</p>
+<p>案内をまとめ直す際は、質問をした人に合わせて短くした説明が、動画カードや販売ページへそのまま転載されていないかも見ます。個別の連絡では使っている製品が特定されていても、公開の説明を読む人にはそこが分からない場合があります。公開素材に条件を反映してから、問い合わせ用の案内と揃えます。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>化粧品の歯磨き粉で白さを説明できますか？</summary><div class="a">厚生労働省の通知では、使用時にブラッシングする歯みがき類に限定された範囲が示されています。当該商品と表現の条件を照合します。</div></details><details><summary>医薬部外品ならホワイトニングを広告できますか？</summary><div class="a">薬用歯みがき類の承認基準にある項目でも、個別製品の承認内容と用法に含まれるかを確認します。</div></details><details><summary>歯の前後写真を使わず実演するには？</summary><div class="a">チューブから出したペーストやジェルの形と、表示に沿った使用の動作を手元で見せます。</div></details><details><summary>チューブだけを映せば内容は伝わりますか？</summary><div class="a">容器と外箱の情報を照合できる画像を用意し、歯ブラシなどの付属の有無も分けて示します。</div></details><details><summary>ライブで歯の症状を聞かれたら？</summary><div class="a">配信で個別の変化や使用結果を判断せず、商品の使用上の注意と適切な相談先を案内します。</div></details><details><summary>見積もりに忘れやすい仕事は？</summary><div class="a">動画の言葉と画像を製造販売元の資料で確認する時間、開封品の管理、箱の変更に伴う撮影やページの更新です。</div></details></div>
+<div class="ctabox"><div class="ct">歯磨き粉の撮影と商品ページを相談する</div><p>外箱から手元へつなぐ撮影台本をもとに、動画と商品ページの準備を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=toothpaste-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&amp;dataType=1" rel="noopener noreferrer" target="_blank">厚生労働省 化粧品の効能の範囲の改正について</a></li><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tc6011&amp;dataType=1&amp;pageNo=1" rel="noopener noreferrer" target="_blank">厚生労働省 薬用歯みがき類製造販売承認基準について</a></li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" rel="noopener noreferrer" target="_blank">厚生労働省 医薬品等の広告規制について</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/" rel="noopener noreferrer" target="_blank">消費者庁 優良誤認とは</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721827428976385" rel="noopener noreferrer" target="_blank">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2721296229222161" rel="noopener noreferrer" target="_blank">TikTok Shop 制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?default_language=ja-JP&amp;knowledge_id=2735097048762128" rel="noopener noreferrer" target="_blank">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 不要になった商品の返品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop 注文品配送ポリシー</a></li></ul><p class="src">市場の集計範囲は本文に記載。各図はLEAMが作成しました。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/cosmetics/">化粧品のTikTok Shop｜見せ方と表現の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">容器が似ていても区分と使い方を分ける</a></li><li><a href="#s2">ホワイトニングの言葉を使う前に確認する資料</a></li><li><a href="#s3">市場の数字と歯磨き粉の販売判断</a></li><li><a href="#s4">外箱から手元へつなぐ撮影台本</a></li><li><a href="#s5">表現の確認と代わりの言い方</a></li><li><a href="#s6">注文する単位と開封の扱いを揃える</a></li><li><a href="#s7">ライブに入れる質問と、問い合わせに回す質問</a></li><li><a href="#s8">公開前に区分と動きを確認する</a></li><li><a href="#s9">見積もりは確認の作業と発送を分ける</a></li><li><a href="#s10">誤解された言葉を映像から見直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>歯磨き粉の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=toothpaste-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "化粧品の歯磨き粉で白さを説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "厚生労働省の通知では、使用時にブラッシングする歯みがき類に限定された範囲が示されています。当該商品と表現の条件を照合します。"}}, {"@type": "Question", "name": "医薬部外品ならホワイトニングを広告できますか？", "acceptedAnswer": {"@type": "Answer", "text": "薬用歯みがき類の承認基準にある項目でも、個別製品の承認内容と用法に含まれるかを確認します。"}}, {"@type": "Question", "name": "歯の前後写真を使わず実演するには？", "acceptedAnswer": {"@type": "Answer", "text": "チューブから出したペーストやジェルの形と、表示に沿った使用の動作を手元で見せます。"}}, {"@type": "Question", "name": "チューブだけを映せば内容は伝わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "容器と外箱の情報を照合できる画像を用意し、歯ブラシなどの付属の有無も分けて示します。"}}, {"@type": "Question", "name": "ライブで歯の症状を聞かれたら？", "acceptedAnswer": {"@type": "Answer", "text": "配信で個別の変化や使用結果を判断せず、商品の使用上の注意と適切な相談先を案内します。"}}, {"@type": "Question", "name": "見積もりに忘れやすい仕事は？", "acceptedAnswer": {"@type": "Answer", "text": "動画の言葉と画像を製造販売元の資料で確認する時間、開封品の管理、箱の変更に伴う撮影やページの更新です。"}}]}</script>
+</body>
+</html>
