@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>保護フィルムのTikTok Shop動画｜貼り方と対応機種の伝え方</title>
+<meta name="description" content="TikTok Shopで保護フィルムの動画を作るときの機種照合、貼り付けの撮影台本、ケース干渉の伝え方と返品対応を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/screen-protectors-video/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="保護フィルムのTikTok Shop動画｜貼り方と対応機種の伝え方">
+<meta property="og:description" content="TikTok Shopで保護フィルムの動画を作るときの機種照合、貼り付けの撮影台本、ケース干渉の伝え方と返品対応を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/screen-protectors-video/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/screen-protectors-video.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="保護フィルムのTikTok Shop動画｜貼り方と対応機種の伝え方">
+<meta name="twitter:description" content="TikTok Shopで保護フィルムの動画を作るときの機種照合、貼り付けの撮影台本、ケース干渉の伝え方と返品対応を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/screen-protectors-video.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e3-table table{width:100%;min-width:0;table-layout:fixed}.e3-table th,.e3-table td{overflow-wrap:anywhere}.e3-table caption{text-align:left;font-weight:700;padding:.35em .15em}.e3-table :is(th,td){font-size:clamp(12px,2.1vw,14px);padding:8px}@media(max-width:430px){.e3-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "保護フィルムのTikTok Shop動画｜貼り方と対応機種の伝え方", "description": "TikTok Shopで保護フィルムの動画を作るときの機種照合、貼り付けの撮影台本、ケース干渉の伝え方と返品対応を解説します。", "inLanguage": "ja", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/screen-protectors-video/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/screen-protectors-video.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad", "name": "消費者庁：不実証広告規制"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "保護フィルムのTikTok Shop動画｜貼り方と対応機種の伝え方", "item": "https://leam.co.jp/column/screen-protectors-video/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=screen-protectors-video">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 保護フィルムのTikTok Shop動画｜貼り方と対応機種の伝え方</p><span class="cat">スマホ</span><h1>保護フィルムのTikTok Shop動画｜貼り方と対応機種の伝え方</h1><div class="meta"><time class="upd" datetime="2026-12-21">更新日：2026年12月21日</time><time datetime="2026-12-21">公開日：2026年12月21日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="スマートフォンに位置を合わせた保護フィルムと、剥がす端のタブ、拭き取りクロスのイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v248q-179 39-335 17-181-28-336 6-256 55-529 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M195 285l285-181q23-15 52 2l309 161q30 16 6 36L551 516q-26 20-53 4L194 343q-36-20 1-58z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M193 285l289-178q23-15 49 0l307 161q25 13 3 29L549 502q-24 17-49 3L195 335q-37-20-2-50z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M230 292l274-169 302 154-276 198z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M265 287l257-155 284 145-275 197-254-149" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M522 132l284 145-94 68-51-14q-28-10-29-43l1-30z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M633 258q-8-37 17-65 25-28 70-19l117 23q31 7 23 39-7 36-52 42l-65 9" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M666 207l104 20m-116 5 83 19m-78 28 54 10" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M732 279l78-28 40 15-45 31z" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 253l50-30m237 214 66-47" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M819 392l130-53 104 60-126 79z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M819 392l5 52 103 62 126-79v-28l-126 79z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M853 393l72 42 84-47m-144 55 41 25m55-16 56-34" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>保護フィルムを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">保護フィルムの動画は、貼り方を映す前に、対応機種と届くキットを示します。位置合わせから貼り終わりまでを等速のカットでつなぎ、端に浮きがないかまで見せると、視聴者が自分で作業できるか判断できます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>機種の照合と貼り付けの撮影順</li><li>反射・浮き・ケース干渉の伝え方</li><li>購入前の確認と問合せ対応</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">貼れるかどうかは、画面を拭く前に決まる</a></li><li><a href="#s2">種類ごとに、失敗が出やすい箇所を撮る</a></li><li><a href="#s3">貼り付け動画は、途中を飛ばす場面と残す場面を決める</a></li><li><a href="#s4">対応機種の表示を商品ページから出荷までそろえる</a></li><li><a href="#s5">見積もりは、フィルムの仕様より撮影条件の違いで組む</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>貼れるかどうかは、画面を拭く前に決まる</h2>
+<p>保護フィルムには、見た目が似ていても、スピーカー、カメラ、端の曲面などの寸法が違う機種向けの商品があります。動画で貼りやすさを見せたい場合でも、最初に「何の機種で試したか」を提示します。別の機種に使えるかは画面サイズや外観で決めず、製造側の対応表と出荷するフィルムを照合します。型番と機種名の照合方法は端末の案内に従い、個別の識別番号が画面に出る場合は映しません。</p>
+<p>商品情報の準備では、フィルム、貼り付け枠、拭き取り用の布、ほこり取りなど、買ったときに届くものを机に並べます。大きな照明や撮影用の滑り止めを併用しても、キットの付属品に見える並べ方は避けます。固い位置合わせ枠が同梱される仕様と、離型シートを手で引く仕様があるなら、購入欄に対応した現物で別々に撮ります。販売時に選べない組み合わせを動画に出すと、商品の違いが説明できなくなります。</p>
+<p>寸法の資料は、フィルムの外形と端末の表示面を混同しないように管理します。たとえば同じ機種に画面全体を覆う仕様と、ケースと離すために周辺を開ける仕様があれば、購入者が確認したいのは貼った時の位置です。貼り終わりの写真を真正面だけで済ませず、ケースの縁や穴の位置を斜めから撮ります。対応の確認が済んだケースの範囲と、検証していない組み合わせを区別します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="機種照合から選ぶ順" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-068-scene" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">機種照合から選ぶ順</text><path d="M320 205 L320 214" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M285 377 L222 416" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M386 354 L451 416" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M268 217h95q12 0 12 12v138q0 12-12 12h-95q-12 0-12-12V229q0-12 12-12zM275 239h81v112h-81zM291 226h42m-22 139h16M383 222l50 44v84l-49-44m49 44 17-12v-86l-48-39-19 9" stroke="#0B0C10" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="154" y="123" width="332" height="80" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="320" y="172.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">端末の機種を確認</text><rect x="40" y="424" width="252" height="102" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="166" y="464.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">対応表と</text><text x="166" y="503.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">購入欄を照合</text><rect x="347" y="424" width="252" height="102" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="464.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">不明なら</text><text x="473" y="503.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">購入を保留</text></svg><figcaption>機種照合から選ぶ順</figcaption></figure>
+<p>スマホ・デジタル機器の区分全体の売上は約7億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p>
+<p>スマホ・デジタル機器の売上には、保護フィルム以外の商品も含まれます。仕様を一気に増やす判断には使いません。機種向けの在庫を追加するときは、そのサイズの端末と同梱治具を揃えて撮影できるか、出荷現場で似たフィルムを取り違えないかを確かめます。実機を用意できない機種の映像を、形が似た機種の実演で代用しないようにします。</p>
+<h2 id="s2"><span class="no en">02</span>種類ごとに、失敗が出やすい箇所を撮る</h2>
+<div class="tw e3-table"><table><caption>フィルムとキット別の実演計画</caption><thead><tr><th scope="col">仕様</th><th scope="col">撮影前に確認すること</th><th scope="col">映像と購入欄に残す情報</th></tr></thead><tbody><tr><td>位置合わせ枠付き</td><td>枠が端末にどうはまり、外すときにどこを持つか</td><td>枠をかぶせて外すまでの映像。同梱の有無は仕様ごとに表示</td></tr><tr><td>柔らかいタイプ</td><td>どちらから保護シートを剥がし、柄や印をどこに合わせるか</td><td>指を当てる位置と離型シートの順。施工後の角とカメラ周辺</td></tr><tr><td>表面を加工したタイプ</td><td>反射や画面の見え方を、何の照明と角度で比較したか</td><td>同じ画面・明るさで撮った違い。画像加工で反射だけを消さない</td></tr><tr><td>周辺に余白を設けたタイプ</td><td>想定するケースが、フィルムの縁に触れないか</td><td>装着する前後の縁。実演した組み合わせと未確認の範囲</td></tr><tr><td>カメラ周辺の保護材</td><td>レンズの開口やケースとの位置関係、画面側とのセット有無</td><td>届く部品を別々に写し、撮影用の端末は付かないことが分かる構成</td></tr></tbody></table></div>
+<p>映像では、シートを剥がす前の裏表を判断できるようにします。離型シートの印やつまみが小さい場合は、カメラを寄せた状態で、持つ箇所に指を止めます。ガラスなど硬いタイプを説明するときも、押す場所は商品に付く説明書と合わせます。ほこりを取る順や端の浮きを直す方法が仕様で異なる場合、別仕様の説明を転用しないよう、動画に商品と端末の組み合わせを記録します。</p>
+<p>画面に光を当てて端を写すと、肉眼では見つけやすい浮きが撮影では白飛びして見えなくなることがあります。貼る前後で照明の場所と端末の角度をそろえ、ケースを外して撮った画と装着して撮った画を見比べます。画面の反射やのぞき見防止の見え方を撮る場合は、カメラの露出や端末の表示を片方だけ変えないようにします。実演条件を残すと、どの環境でも同じように見えると早合点されにくくなります。</p>
+<p>ガラス面をこする音や強い圧力を加える映像は、商品がどの程度耐えるかを断定する根拠にしません。耐衝撃の試験結果に触れる必要がある場合は、対象品と試験方法、試験時の条件を確認してから説明します。根拠資料がない場合は、硬い物を当てる企画より、貼った状態で普段の操作やケースの付け外しができるかを実演します。実際に使った端末の指紋認証やペン操作の結果を、すべての対応機種へ広げません。</p>
+<h2 id="s3"><span class="no en">03</span>貼り付け動画は、途中を飛ばす場面と残す場面を決める</h2>
+<p>冒頭の約四秒で端末、フィルム、付属品を並べ、実演機種を字幕で出します。次の約六秒は画面を拭く場面です。明るい背景では布とほこり取りの色が近く、手元で何を持ち替えたか分かりにくくなる場合があります。付属品を置く位置を決め、拭き終わったあと画面に斜めから光を当てると、貼る直前にほこりが残っていないかを目視しやすくなります。</p>
+<p>続く約十秒は位置合わせから接着を始める手元です。この場面は、離型シートを引いたあとで急に完成品に切り替えないようにします。中央寄りに置いてから外側に広がる構造と、端から順番に押し当てる構造では手元の動きが違います。全工程が収録尺に入らない場合は、同梱の説明書に従ったことと省略した場面が分かるように編集し、実際は続いていた作業が一瞬で終わったようには見せません。</p>
+<p>締めの約八秒で、角、カメラ穴、ケースを付けたときの縁を映します。端に白い線が見える場合は、照明の映り込みなのか、接着面が浮いているのかを画面の角度を変えながら確かめます。仕上がりを見るために必要な時間が商品によって違う場合は、撮影後に状態を見返します。時間を空けたカットは字幕で場面の切り替わりを知らせ、撮影直後の画だと誤認されないようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="貼る前後を残す絵コンテ" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-068-steps" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">貼る前後を残す絵コンテ</text><path d="M201 234 L285 267" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-068-steps)" /><path d="M285 372 L377 409" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-068-steps)" /><rect x="34" y="136" width="330" height="97" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="199" y="173.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">同梱物と</text><text x="199" y="212.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">拭き取り</text><rect x="118" y="274" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="283" y="311.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">位置合わせを</text><text x="283" y="350.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">手元で実演</text><rect x="210" y="416" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="375" y="453.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">角とケースの</text><text x="375" y="492.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">縁を点検</text></svg><figcaption>貼る前後を残す絵コンテ</figcaption></figure>
+<div class="tw e3-table"><table><caption>実演と字幕の線引き</caption><thead><tr><th scope="col">場面</th><th scope="col">使える言い方</th><th scope="col">避ける言い方</th></tr></thead><tbody><tr><td>治具を外す</td><td>この型番向けのキットに入っている枠です</td><td>同じシリーズの機種ならこの枠で貼れます</td></tr><tr><td>反射を比べる</td><td>この照明の角度で、貼る前後を映しています</td><td>どの場所でも反射が消えます</td></tr><tr><td>角を点検する</td><td>この端末とケースで付けた状態です</td><td>ケースを選ばず縁が浮きません</td></tr><tr><td>機種を選ぶ</td><td>端末の機種名を購入欄と照らしてください</td><td>空きが同じぐらいなので使えます</td></tr><tr><td>操作を見せる</td><td>この実演機で画面を操作した様子です</td><td>貼る前と同じ反応を保証します</td></tr></tbody></table></div>
+<p>貼り付けの動画を編集する時は、色の違う机に切り替わっても製品の表裏や向きが逆になっていないかを確かめます。寄りの画でカメラが反転すると、つまみを引く向きが逆に見えます。手元を撮るカメラと字幕を付ける担当の間で、フィルム上側の目印や端末の向きをそろえます。左手で作業する実演でも、引く箇所と順番をまねできる位置に案内を出せます。</p>
+<h2 id="s4"><span class="no en">04</span>対応機種の表示を商品ページから出荷までそろえる</h2>
+<p>公式の出品ポリシーを参照し、購入者が選んだ対応機種と同梱物が届くよう、商品ページを作ります。機種が似ているだけの別商品を同じページへまとめず、同一商品のサイズ違いなど、出品ポリシーで認められる仕様を選択肢にします。選択肢ごとに対応機種と同梱物を明記します。商品の名前だけでは違いが読みにくいため、表示の途中で切れても機種の識別部分が先に読めるよう、購入画面で実際に確認します。撮影・商品登録・発送で使う品番は書き方をそろえます。</p>
+<p>機種違いの相談は、注文時に選んだ仕様、届いたパッケージの表記、購入者が使う機種の情報を順に見て、発送違いか、購入時の選択の違いかを確認します。貼り付け後に角が浮いたという相談も、商品違いと貼る際の状況、ケースとの干渉では必要な対応が違います。注文どおりの商品が届いた場合と、注文と異なる商品が届いた場合を分け、申請理由に応じた返品・返金の手続きを注文画面から案内します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="機種違いの問合せで見る資料" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-068-pair" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">機種違いの問合せで見る資料</text><path d="M169 295 L169 345" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-068-pair)" /><path d="M472 295 L472 345" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-068-pair)" /><rect x="37" y="145" width="260" height="118" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="167" y="213.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">注文した仕様</text><rect x="343" y="145" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="213.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">端末の機種</text><rect x="37" y="390" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="167" y="438.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">パッケージ</text><text x="167" y="477.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">の表示</text><rect x="343" y="390" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="438.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">貼る前後</text><text x="473" y="477.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">の状態</text></svg><figcaption>機種違いの問合せで見る資料</figcaption></figure>
+<h3>撮影・登録・出荷の照合</h3><ul><li>実演で使う端末は注文できる機種と一致し、対応表が廃止済みの品番に結び付いていないか。</li><li>届くフィルムの枚数と付属品の有無を現物で見て、撮影機材や別売品がセットに見えないか。</li><li>ケースや認証機能の実演に、確認した機種と仕様の範囲を添えたか。</li><li>説明書の貼り付け順と動画の手が逆になっていないか、消音にしても読めるかを確認したか。</li><li>同じ色の外箱で機種違いがある場合、商品を出荷する前に品番と注文の選択を照合できるか。</li><li>出荷期限に間に合わない在庫や入荷待ちを購入可能な状態にせず、配送予定を管理できるか。</li><li>問合せに対して、必要な写真と公式の返品手続きの案内を用意し、端末の個人情報を求めすぎないか。</li></ul>
+<p>よくある失敗は、スマホの動画だけを差し替え、商品リンクは既存の別機種のままにすることです。公開後にリンク先を直せば済むと扱わず、動画を公開する前に、スマホで購入欄を開いて自分が撮った機種とキットが表示されるか確認します。購入画面の最初に出る仕様が別であれば、動画で選択する場所を案内し、在庫切れの実演品と別商品を取り違えないようにします。</p>
+<p>ケースを付けない状態で問題なく貼れているのに、装着すると端が押されて浮く例もあります。撮影ではケースを付ける前と後の写真を残し、購入後に問い合わせがあったら実演した組み合わせかを確認します。担当者が実物で分かっている場合でも、商品ページで確認範囲が読めないと、購入者は自分の組み合わせを判断できません。最初は実機の揃った仕様を扱うと、確認から素材差し替えまで進めやすくなります。</p>
+<p>検品でシートや治具を取り出す場合、開封した包装をそのまま通常出荷用の棚に戻さないようにします。ほこりや傷の点検に使った品を販売用の品と区別し、未開封のまま確認できる品番や封の位置を決めます。ピッキング時に似た商品が隣り合うなら棚札へ型番を大きく出し、商品画像だけで判別しない手順にします。配送中に角が曲がらないよう、梱包材もフィルムの寸法と照らします。</p>
+<h2 id="s5"><span class="no en">05</span>見積もりは、フィルムの仕様より撮影条件の違いで組む</h2>
+<p>制作側では、実機の調達や借用、撮影で使う商品、作業台と照明、手元の撮影、字幕、機種ごとの素材の管理を見積もります。貼り直しでフィルムを消費する場合、撮影に開けるキットと未開封で置く見本を分けます。共通の手順を使う場合も、商品を紹介するカットでは、リンク先で選べるフィルムとその対応機種を使います。カメラ穴や貼り付け枠が異なる部分は、差し替える映像と確認の工数を見ます。</p>
+<p>販売側の費用は、仕入れ、保護台紙や外箱、品番のラベル、配送、販売手数料、質問への対応、返品の判定、回収と再検品です。仕入れ値が安くても、似た端末の仕様を一括で並べると、商品の登録や説明の更新に時間がかかります。送料だけの比較で薄い封筒に変えると、折れやすいタイプにかかる再配送や回収の負担が増える場合があります。箱の変更前に実物を入れ、角の強さを確かめてから費用を見直します。</p>
+<p>運用でよく出る機種違いの質問は、映像の再生時間より、誤って選びやすい箇所を見つけるきっかけにします。実演を見たあと商品ページを開くと、対応表が下部にあって、その前に似た機種の選択が並ぶことがあります。再撮影に着手する前に、型番の文字の揺れ、商品写真の表示、倉庫の棚までの品番を点検します。動画で直せる問題と商品管理で直す問題を分けると、どこへ予算を回すか判断できます。</p>
+<p>貼ったあとの画面を黒いままと、普段の表示を出した状態の両方で残す方法もあります。表示を消すとフィルムの端を見つけやすく、点けると開口部が表示やカメラと干渉していないか見やすくなります。素材の説明に必要なカットを選び、どちらか片方に都合のよい明るさだけを使わないようにします。端に残った気泡が時間で変化する仕様の場合は、説明書で確認できる条件のもとで、作業直後と点検時を分けて示します。</p>
+<p>端末に前の保護材が残っている場合の扱いも、商品説明書と機器の案内で先に確認します。古い保護材の上から貼ってよいかを憶測で答えると、厚みが増し、治具がはまらなかったり、端がケースに触れたりします。保護材を外す実演が必要なら、どのような端末で試したかと、製造元が取り外しを案内しているかを確認します。端末に最初から付く部材まで、動画の手順だけで剥がすよう促しません。</p>
+<p>端に小さな異物が見えても、すぐに硬い物でフィルムを持ち上げる映像は出しません。補修の案内がある仕様ならその手順を確認し、実演はその範囲にとどめます。問合せを受ける担当は、発送時の包装の曲がり、開封時の傷、貼る途中に入ったほこりを切り分けられるよう、何が写っていれば役立つかを把握します。確認を頼む画像には背景として映り込む通知や利用者の氏名などが不要なことも案内します。</p>
+<p>店で有償施工をしている商品の動画を載せると、専門の作業台と施工作業まで買えるように見えることがあります。商品だけの出品では、自宅で使う道具と、施工者が撮影用に使った道具を分けて説明します。実演の結果を商品の作業時間の保証にしないよう、指の持ち替えや位置の微調整が続く場面を省き過ぎないでください。手元を映す出演者が変わったときは、経験差を製品の違いとして比較しないよう、同じ手順を確認します。</p>
+<p>発売後に新しい端末が出たら、旧機種のページへ流れた人がそのまま購入できるという前提で運用しません。販売担当は問い合わせの名称を対応表の型番へ戻し、確認担当が新機種に合うことを現物で確かめてから説明を更新します。仕入れ元の写真が旧仕様のままの場合も、同梱物と商品ページが合うように写真を撮り直します。倉庫に旧品と新品が混在している時は、どの品番にどの図と説明書が入るかを商品登録と照合します。</p>
+<p class="cap">参照資料　<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></p>
+<h2 id="faq"><span class="no en">06</span>よくある質問</h2><div class="faq"><details><summary>画面寸法が同じなら流用できますか？</summary><div class="a">外形、穴の位置、端の曲面などが違う場合があります。製造元の対応表と購入時の機種の選択を確認します。</div></details><details><summary>治具は付けた方が撮りやすいですか？</summary><div class="a">届くキットに付く場合は、はめ方と外し方を実演します。撮影用の台を用いたときは付属品と見間違えないようにします。</div></details><details><summary>接着の部分は早送りしてもよいですか？</summary><div class="a">位置合わせや離型シートを引く箇所は動きが分かる速度で残します。省略する場面は実演後の画と区別します。</div></details><details><summary>手持ちのケースも使えると言えますか？</summary><div class="a">撮影で確認した組み合わせを説明します。実物で確認していないケースまで使えるとは言い切りません。</div></details><details><summary>購入者が対応機種を選び間違えた場合、どう案内しますか？</summary><div class="a">注文時に選んだ仕様と届いた商品の品番を照合します。選び間違いか誤出荷かを確認し、申請理由に応じて注文画面から返品・返金の手続きを案内します。</div></details><details><summary>傷防止の実演はどこまでできますか？</summary><div class="a">試験根拠を用意できる範囲で説明します。根拠がない場合は貼り付けや通常操作の様子を撮り、耐久性の保証に見える演出を避けます。</div></details><details><summary>仕様を増やすには、どこから費用を見ますか？</summary><div class="a">商品と実機が揃うかを確かめ、映像差し替え、撮影サンプル、品番別の検品、在庫や返品の管理を見積もります。</div></details></div>
+<div class="ctabox"><div class="ct">保護フィルムの撮影と商品ページを相談する</div><p>LEAMのTikTok Shop運用支援では、商品と資料を見ながら、初回に撮る場面や商品ページの準備を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=screen-protectors-video">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">07</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad" target="_blank" rel="noopener noreferrer">消費者庁：不実証広告規制</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年11月26日確認）</li></ul><p class="src">出品・配送・返品の条件は、参照資料にある公式の最新案内をご確認ください。撮影手順は本文で扱う商材の制作例です。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/digital-gadgets/">スマホ・デジタル機器のTikTok Shop｜動画で売る準備とPSE・技適</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">貼れるかどうかは、画面を拭く前に決まる</a></li><li><a href="#s2">種類ごとに、失敗が出やすい箇所を撮る</a></li><li><a href="#s3">貼り付け動画は、途中を飛ばす場面と残す場面を決める</a></li><li><a href="#s4">対応機種の表示を商品ページから出荷までそろえる</a></li><li><a href="#s5">見積もりは、フィルムの仕様より撮影条件の違いで組む</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>保護フィルムの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=screen-protectors-video">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "画面寸法が同じなら流用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "外形、穴の位置、端の曲面などが違う場合があります。製造元の対応表と購入時の機種の選択を確認します。"}}, {"@type": "Question", "name": "治具は付けた方が撮りやすいですか？", "acceptedAnswer": {"@type": "Answer", "text": "届くキットに付く場合は、はめ方と外し方を実演します。撮影用の台を用いたときは付属品と見間違えないようにします。"}}, {"@type": "Question", "name": "接着の部分は早送りしてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "位置合わせや離型シートを引く箇所は動きが分かる速度で残します。省略する場面は実演後の画と区別します。"}}, {"@type": "Question", "name": "手持ちのケースも使えると言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "撮影で確認した組み合わせを説明します。実物で確認していないケースまで使えるとは言い切りません。"}}, {"@type": "Question", "name": "購入者が対応機種を選び間違えた場合、どう案内しますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文時に選んだ仕様と届いた商品の品番を照合します。選び間違いか誤出荷かを確認し、申請理由に応じて注文画面から返品・返金の手続きを案内します。"}}, {"@type": "Question", "name": "傷防止の実演はどこまでできますか？", "acceptedAnswer": {"@type": "Answer", "text": "試験根拠を用意できる範囲で説明します。根拠がない場合は貼り付けや通常操作の様子を撮り、耐久性の保証に見える演出を避けます。"}}, {"@type": "Question", "name": "仕様を増やすには、どこから費用を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品と実機が揃うかを確かめ、映像差し替え、撮影サンプル、品番別の検品、在庫や返品の管理を見積もります。"}}]}</script>
+</body>
+</html>

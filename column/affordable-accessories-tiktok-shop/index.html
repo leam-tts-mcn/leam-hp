@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>プチプラアクセサリーのTikTok Shop販売｜着用とセット設計</title>
+<meta name="description" content="TikTok Shopのプチプラアクセサリーで、大きさ・留め具・素材を伝える着用動画と、単品・固定セットの出品、検品費を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/affordable-accessories-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="プチプラアクセサリーのTikTok Shop販売｜着用とセット設計">
+<meta property="og:description" content="TikTok Shopのプチプラアクセサリーで、大きさ・留め具・素材を伝える着用動画と、単品・固定セットの出品、検品費を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/affordable-accessories-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/affordable-accessories-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="プチプラアクセサリーのTikTok Shop販売｜着用とセット設計">
+<meta name="twitter:description" content="TikTok Shopのプチプラアクセサリーで、大きさ・留め具・素材を伝える着用動画と、単品・固定セットの出品、検品費を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/affordable-accessories-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e3-table table{width:100%;min-width:0;table-layout:fixed}.e3-table th,.e3-table td{overflow-wrap:anywhere}.e3-table caption{text-align:left;font-weight:700;padding:.35em .15em}.e3-table :is(th,td){font-size:clamp(12px,2.1vw,14px);padding:8px}@media(max-width:430px){.e3-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "プチプラアクセサリーのTikTok Shop販売｜着用とセット設計", "description": "TikTok Shopのプチプラアクセサリーで、大きさ・留め具・素材を伝える着用動画と、単品・固定セットの出品、検品費を解説します。", "inLanguage": "ja", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/affordable-accessories-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/affordable-accessories-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html", "name": "消費者庁 製品別品質表示の手引き"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/outline/outline_04.html", "name": "消費者庁：家庭用品品質表示法の対象範囲"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "プチプラアクセサリーのTikTok Shop販売｜着用とセット設計", "item": "https://leam.co.jp/column/affordable-accessories-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=affordable-accessories-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › プチプラアクセサリーのTikTok Shop販売｜着用とセット設計</p><span class="cat">ファッション小物</span><h1>プチプラアクセサリーのTikTok Shop販売｜着用とセット設計</h1><div class="meta"><time class="upd" datetime="2026-12-21">更新日：2026年12月21日</time><time datetime="2026-12-21">公開日：2026年12月21日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="トレーに並べたペンダントと、一対のピアスのイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v248q-179 39-335 17-181-28-336 6-256 55-529 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M190 274l247-163 459 84 121 151-253 143-453-66z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M190 274v49l121 160 452 69 254-155v-51L764 489l-453-66z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M237 274l204-137 435 77 97 120-215 125-427-63z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M381 204q101-54 213 15 54 33 55 88-2 45-74 89-94-38-183-84-59-36-11-108z" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M416 189q-37 18-50 49m99-58q38-4 65 7m33 12 23 13m-11 183v14" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M566 399l32-4 28 23-27 32-37-23z" fill="#25F4EE" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M566 427l30-7 30-2m-30 2 3 30" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M698 266q8-54 46-33 21 15 8 44-11 23-40 15-17-6-14-26z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M724 293v29m-24 17 24-18 23 14-17 29z" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M791 273q-2-46 27-43 27 0 23 34-3 24-24 23-19 0-26-14z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M815 288v33m-23 18 23-18 24 14-17 29z" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M795 478l114-63m-114 86 114-68m-545 47 103 17" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>手頃なアクセサリーを選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">手に取りやすい価格帯のアクセサリーは、着けた大きさと留め具を先に見せ、単品とセットで届く物を明確にします。低価格だけを理由に品数を増やさず、金具の説明と開封時の状態まで確認できる構成から始めます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>着用前に知りたい大きさと留め具</li><li>単品・対・固定セットの撮り分け</li><li>小さな部品の検品と梱包</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">着けたときの大きさと位置を見せる</a></li><li><a href="#s2">左右や付属品を、買うときの選択に合わせる</a></li><li><a href="#s3">台本では金具を先に出して、着用の画につなぐ</a></li><li><a href="#s4">留め具の資料と小さな部品を検品する</a></li><li><a href="#s5">小物でも、撮影後にかかる手間を見積もる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>着けたときの大きさと位置を見せる</h2>
+<p>アクセサリーは単体を拡大すると仕上げが見えますが、耳や首、手元に着けた時の大きさは比べづらくなります。企画では、服装や髪型になじむか、外すときに手が届くか、留め具が目立つかなど、購入前に知りたい箇所を決めます。飾りをアップで映した後、着用した全体像を同じ商品のまま出します。別の色や一回り大きい撮影見本で寄りを撮ると、質感の比較や形の判断がずれます。</p>
+<p>光を反射する品を撮る際は、強い照明で反射を作った画と、位置や大きさの分かる明るさの画の役割を分けます。暗い背景で輝きを見せるカットだけでは、耳の後ろや留め具が黒くつぶれます。着用時の画は顔全体を強調しなくても、耳の周りや首元を入れると大きさを読みやすくなります。台紙の上で形が分かる画も用意すると、動画内の服や髪飾りをセットの品と混同されにくくなります。</p>
+<p>同じ見た目でも、挟む物、通して留める物、長さを調節する物は使い方が違います。撮影前に開け閉めする向き、付属の留め具、別に準備する部品があるかを現物で見ます。小さくて手元でよく見えない箇所は、止めた状態と操作する短い映像を組み合わせます。規格が同じように見えても、別の品の部品が使えるかはメーカー情報などで確認できる範囲にします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="着用前に見る金具と大きさ" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-084-scene" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">着用前に見る金具と大きさ</text><path d="M177 391 L182 357" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M318 427 L318 341" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M508 385 L502 313" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M278 174q43 22 81 0m-82 0q-18 80 40 101 57-23 42-101M317 274l-29 29 29 33 29-33zM182 242q-34 4-34 41 0 26 30 24 26-2 24-28-3-19-21-19M178 307l-13 26 19 22 19-23-16-25M449 240q31-21 57 3 23 25-5 48l-41 20m-11-71-18 22 24 15m46 14-14 25-23-6" stroke="#0B0C10" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="24" y="392" width="208" height="80" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="128" y="441.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">単体の形</text><rect x="207" y="427" width="224" height="81" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="319" y="476.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">着用時の寸法</text><rect x="425" y="387" width="192" height="80" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="521" y="436.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">金具の操作</text></svg><figcaption>着用前に見る金具と大きさ</figcaption></figure>
+<p>ファッション小物の区分全体の売上は約6億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p>
+<p>この売上はファッション小物の区分全体で、アクセサリーの価格帯別の売れ行きを示すものではありません。品を選ぶ際は、納品されたアクセサリーの素材と金具を説明できるか、出荷前の点検を続けられるか、単品とセットの買い方が見分けられるかを見ます。見た目が近い商品を多く並べる前に、着用映像で違いを説明できる商品を揃えます。</p>
+<h2 id="s2"><span class="no en">02</span>左右や付属品を、買うときの選択に合わせる</h2>
+<div class="tw e3-table"><table><caption>売り方別に見せる構成</caption><thead><tr><th scope="col">注文する品</th><th scope="col">迷いやすい点</th><th scope="col">撮影と出品時に行うこと</th></tr></thead><tbody><tr><td>片側だけの耳飾り</td><td>両耳に付けた演出だと対で届くように見える</td><td>販売する片耳分を着けて撮り、動画と商品ページに「片耳分」と表示</td></tr><tr><td>対になった耳飾り</td><td>左右の意匠や留め具が違う場合がある</td><td>左右と裏側を並べ、組み合わせて届く状態を撮る</td></tr><tr><td>首飾り</td><td>着用例で重ねた別の品も届くように見える</td><td>対象の品を単独で撮り、接続部と長さの測り方を示す</td></tr><tr><td>固定セット</td><td>着回しの例と販売品の範囲が違う</td><td>確定した構成を一度すべて並べ、同梱品と着用例を紐付ける</td></tr><tr><td>包装に選択がある品</td><td>着用時の写真の台紙が含まれるか読めない</td><td>実際に届く包装を撮り、飾りや背景と区別する</td></tr></tbody></table></div>
+<p>単品とセットを用意する時は、商品ページの画像と購入欄を、選択ごとに確認します。商品詳細ページには一つの商品を掲載し、同じ商品の色違いなどは同じページの選択肢にまとめます。固定セットでは、選択肢（SKU）ごとに同梱するすべての品の詳細を記載します。どの品が届くかを動画で選ばせ、注文後に違う組み合わせへ変えるような手順にしません。商品リンクの確認では試着動画で見せた片側と対、単品とセットが混ざっていないかを見ます。</p>
+<p>セットの見せ方には、すべて着けた着用例だけでなく、箱を開けた時の状態も要ります。左右が違う耳飾りなら、届く形の違いを机に置いた状態で映します。試着で同じ色の飾りを衣服にも付けている場合、注文したアクセサリーと衣装の飾りが混ざらないようにします。セットの品が欠けた時は、別の品で穴埋めできるという運用にせず、在庫と販売ページを変更します。</p>
+<p>輪やチェーンの寸法を示す場合は、商品の全長、使える範囲、着用した人の位置を分けて説明します。長さを変えられるチェーンは、いちばん外の輪で留めた画だけを標準にしません。体格や服装で見え方が変わるため、別の人に同じ位置になるとは説明せず、机の上に置いた状態と測った箇所を選べる材料にします。輪が小さい品は、留め具が開いたときの幅まで確認できると、着脱のイメージが伝わります。</p>
+<h2 id="s3"><span class="no en">03</span>台本では金具を先に出して、着用の画につなぐ</h2>
+<p>最初の約四秒でアクセサリーを台紙から外し、注文に入る物を机に並べます。対で届く場合は左右を同じ明るさで示し、別々の向きになっている場合も、飾りが見やすい向きに回します。続く約七秒は、指で金具をつまみ、開閉の順を見せます。金具が小さい場合は、指で隠れない角度から接写し、どこを押すと開き、どこで留まるかを見せます。</p>
+<p>次の約九秒で、服装の一部まで映る着用の画と、金具の周辺がアップで見える画をつなぎます。耳飾りなら髪を耳にかけた状態と、普段の髪の位置での見え方を撮ります。片耳用は販売する片耳分を着けて撮り、開封カットでも実際に届く内容を見せます。動画と商品ページには「片耳分」と表示します。首飾りは襟の端に重なる時と、肌から離れて布にのる時の違いが分かる角度を選びます。布地を噛む留め具を使う商品では、布の厚さが違うと留まり方が変わることがあるので、実演した服地も分かるようにします。</p>
+<p>締めの約五秒は、同梱物と着用後の手入れの確認先を案内します。アレルギーについて質問された時に安心を言い切る台詞を用意するのでなく、どの部位の材質が分かるかを確認します。動作だけでは素材を判別できないため、商品ページに確認済みの材質を載せます。詳細を確認できない部位を、表側の材質と同じと決めないようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="着用を見せる映像の順" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-084-steps" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">着用を見せる映像の順</text><path d="M201 234 L285 267" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-084-steps)" /><path d="M285 372 L377 409" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-084-steps)" /><rect x="34" y="136" width="330" height="97" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="199" y="193.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">箱から中身を出す</text><rect x="118" y="274" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="283" y="331.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">指で金具を開閉</text><rect x="210" y="416" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="375" y="473.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">着用して距離を取る</text></svg><figcaption>着用を見せる映像の順</figcaption></figure>
+<div class="tw e3-table"><table><caption>実演に使う言葉</caption><thead><tr><th scope="col">動画の場面</th><th scope="col">使える言い方</th><th scope="col">避ける言い方</th></tr></thead><tbody><tr><td>耳飾りを着ける</td><td>この留め具はこの向きで止めています</td><td>どんな耳でも痛くなりません</td></tr><tr><td>チェーンを合わせる</td><td>この留め位置で着けた長さを写しています</td><td>体格に関係なく同じ位置に来ます</td></tr><tr><td>金具を映す</td><td>肌に触れる部位の材質は商品情報でご確認ください</td><td>アレルギーは起きません</td></tr><tr><td>包装を開ける</td><td>このセットで届く品をすべて並べています</td><td>着用例の飾りはどれも一緒に届きます</td></tr><tr><td>輝きを見せる</td><td>照明を当てて表面の反射を映しています</td><td>外でもこの動画と同じ光り方をします</td></tr></tbody></table></div>
+<p>配信で小さな品を入れ替える時は、置いた台紙に対応する販売品がどれか、出演者からも画面外の担当からも分かるようにします。音声だけで「こちら」と指すと、次の品へ切り替わってから買い物ボタンを押した人が迷います。似た品を机に並べる場合は、買える選択名を呼んでから手に取ります。セットで箱に入る物は、試着で見せた順にすべてを机へ戻して確認します。</p>
+<h2 id="s4"><span class="no en">04</span>留め具の資料と小さな部品を検品する</h2>
+<p>外観の色だけで金具の材質は特定できません。皮膚に当たるポストやチェーンの裏、調整金具について、仕入れ元の資料と現物を照合します。同じ商品名で加工や部品が違う場合は、どの仕様の情報かを商品ページに明示します。家庭用品品質表示法について触れる場合も、服飾小物という販売上の区分でまとめず、消費者庁の手引きで該当する品目と定義を確認します。</p>
+<p>検品では、飾りの欠け、留め具の動き、送り出すセットの内訳を見ます。開封して無理に広げると留め金が変形しやすい品は、検品時に許容される操作を仕入れ資料で確認します。微細な傷をどの明るさで見るか、飾りが回る設計か固定か、左右に素材の個体差があるかを先に決めます。写真で拡大したときだけ見える差を許容するかは、商品情報と配送時の検品で一致させます。</p>
+<h3>出品前の着用・材質・数量の点検</h3><ul><li>使ったアクセサリーは現物の出荷品で、着用画の倍率や照明で大きさを誤解させていないか。</li><li>片方・対・セットの内容が、動画の冒頭、購入の選択、倉庫の品番で一致しているか。</li><li>金具の素材や仕上げが色によって違う場合、対応する資料と表示を用意したか。</li><li>着用者の感想を理由に、アレルギーが起きないことや一律の着け心地を約束していないか。</li><li>留め具、台紙、保護袋の入れ方を決め、箱を振って部品が外れていないかを確認したか。</li><li>発注サイトで供給可能な構成と発送できる在庫を突き合わせ、返品の理由に応じた受付を準備したか。</li></ul>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="届いた構成がずれない照合" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-084-sort" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">届いた構成がずれない照合</text><path d="M169 268 L169 377" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-084-sort)" /><path d="M470 268 L470 377" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-084-sort)" /><rect x="37" y="145" width="260" height="118" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="167" y="213.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">販売欄の内容</text><rect x="343" y="145" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="213.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">台紙に載る品</text><rect x="37" y="390" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="167" y="458.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">動画の着用例</text><rect x="343" y="390" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="458.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">封をする前の箱</text></svg><figcaption>届いた構成がずれない照合</figcaption></figure>
+<p>よくある失敗は、撮影では左右一対で使い、商品ページでは片側だけ販売することです。片側販売の品は、着用のカットだけに字幕を足すより、開封で届くところを撮り直し、購入時の選択と合わせます。対の片方が箱の裏へ回った場合も、購入者には不足に見えます。台紙の付け方と保護材の配置を直し、封をする前に中身が明確に見える状態で検品します。</p>
+<p>留め具が固いという問い合わせの場合、不良と構造による硬さをすぐに判断せず、商品の向きや届いた時の状態を確認します。衛生上の返品制限があるイヤリングなどは、出荷後に商品の包装を開けた場合や衛生用の封を破った場合、購入者都合では返品できません。破損、欠陥、誤配送、説明との相違の申し出は、理由に応じて公式の返品・返金手続きを確認します。</p>
+<p>出荷用の耳飾りを輪ゴムや紙で留めると、包装を開けて外す時に負荷がかかる場合があります。箱に入る状態を再現し、初めて開ける担当が本体と梱包材を見分けられるかを確認します。複数のパーツが入る場合は、ラベルを上から貼って封の開け口や素材注意が隠れないかも見ます。注文への発送期限を意識しながら、点検が済んだ品をすぐ出荷できる場所へ分けておきます。</p>
+<h2 id="s5"><span class="no en">05</span>小物でも、撮影後にかかる手間を見積もる</h2>
+<p>商品の仕入れに加え、留め具の点検、台紙と保護袋、セットを揃える作業、外箱、送り状、出荷後の受付を項目にします。固定セットを試す場合は、組み合わせる品の入荷日がそろわず販売できない期間も考えます。売り場で一部だけ入荷しても、足りない品を勝手に置き換える前提にせず、販売を止めるか単品として出せる品を別に管理します。</p>
+<p>撮影の費用は、着用者の手配、衣服や背景、手元の撮影、照明の反射を整える時間、着用と開封の撮り分け、素材と金具の説明の確認です。小さい金具の方向が分からない動画を直すには、字幕だけで済むことと、撮り直しが必要なことがあります。動画の初稿を見る時は、スマホで金具を留める動きが分かるか、着用後に場面が急に違う商品へ切り替わっていないかを見ます。</p>
+<p>安価な単品にすると、点検や配送で行う仕事が販売価格の割に大きくなる場合があります。セット化すると同梱作業は増え、欠けた時に全体が販売できなくなることもあります。単品とセットの費用を比べる際は、中身の原価だけでなく、台紙や包装、倉庫の確認、返品時に送ってもらう品の判定を含めます。試した後に、選び方の質問と配送の破損を分けて、包装または説明をどちらから変えるか決めます。</p>
+<p>チェーンが絡まったという連絡を減らすために、台紙へ固定する方法を見直すこともあります。販売時に輪の形を崩さない固定ができても、開封時に固定を外しにくく、人が引っ張ってしまう場合は意味がありません。どちらの端から外すかを実際に試し、発送の準備、箱の中、到着して開封するまでの手間を比較します。変更した台紙を動画に出す時は、以前の包装が届く期間があるかも確認します。</p>
+<p>アクセサリーをギフトとして提案する場合は、外箱を開けたときに値札や倉庫の管理札が入っていないかを見ます。素材や手入れの情報まで一緒に見えなくならないようにし、無料で付ける包装、選べる包装、撮影だけで使う小道具を区別します。倉庫に包装のある品とない品が並ぶなら、受注欄で区別できる表示と検品時間も必要です。料金を別途設けるかは販売条件に従い、動画の物をそのまま同梱できる構成だけを紹介します。</p>
+<p>同じデザインの再入荷で飾りの留め方が変わった時は、撮影素材と入荷品の入れ替わり時期を調べます。石や飾りの接合が変わったために留め具の扱いが違えば、動画が以前の手順を示すことがあります。一部の色にだけ変更が入るなら、色を選択した際に見える画像と材質欄を照合します。以前の動画の保存や閲覧が続く場合も、実際に注文できる仕様とリンクを確認し、必要な素材を直します。</p>
+<p>色や種類を手元で見分けにくい商品では、箱の裏にある管理品番を見せた方が確実な場面があります。撮影素材にメーカーの管理ラベルを直接出せない場合でも、収録の控えに商品登録と対応する情報を残します。管理番号がなく見た目で検品する品なら、物の向きと、違いが出る金具や輪の位置を倉庫へ伝えます。色の似た品を差し替える場合は、購入者へ案内した仕様のままで作業できるかを見ます。</p>
+<p>着用後の手入れを撮るなら、石や飾りの付いた側と、金具の可動部の扱いは同じかを確認します。光沢を出すために撮影者が使った液や布を、一般的に使える手入れ方法として流用しません。仕入れ元が水との接触を避けるよう案内している場合、入浴や運動をする場面の演出がその注意と食い違うことがあります。使わない時の置き方や保管も、現物の仕様から説明できることを撮ります。</p>
+<p>揺れるアクセサリーを撮る時は、歩いた時の変化を見る画と、静止した状態で寸法を確かめる画を分けます。速度を落とす編集で揺れを強調すると、普段の重さや動きが判断しづらくなります。正面で見えない金具が、横や後ろからどの位置にくるかも撮っておきます。髪や衣服に引っかからないことを試着の映像だけから約束せず、着用者が動いた場面と使った服装を示します。</p>
+<p>試着品をいくつも机に並べる現場では、留め具を落とすと外観が近い別型の部品が混ざることがあります。小さい品は同梱物まで一つずつ仕切りのあるトレイに戻し、撮影で開けた箱を通常の販売用在庫に戻さないようにします。後日、交換の問い合わせがあったときも、動画で使った物と倉庫の出荷品を混ぜず、販売しているセットの中身を確かめます。扱うサイズを増やした時に必要な検品の手順も見積もります。</p>
+<p class="cap">参照資料　<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a> ・ <a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html" target="_blank" rel="noopener noreferrer">消費者庁 製品別品質表示の手引き</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></p>
+<h2 id="faq"><span class="no en">06</span>よくある質問</h2><div class="faq"><details><summary>片耳用は動画でどう見せますか？</summary><div class="a">販売する片耳分を装着し、動画と商品ページの両方に「片耳分」と表示します。開封カットでも、実際に届く内容を見せます。</div></details><details><summary>肌に触れる金具の素材はどう案内しますか？</summary><div class="a">仕様書で部位別に確認し、表示できる材質を載せます。アレルギーが起きないと保証しません。</div></details><details><summary>セットの一部が在庫切れの時は置き換えられますか？</summary><div class="a">案内した構成で出荷できなければ販売の状態を見直します。注文後に別の品へ独断で替えないようにします。</div></details><details><summary>小物も梱包の試験が要りますか？</summary><div class="a">台紙から外れたり留め具に負荷がかかったりしないか、実際に送り出す包装で開封まで試します。</div></details><details><summary>留め具が操作しにくいという連絡にはどう答えますか？</summary><div class="a">実演した構造と届いた品の状態を確認します。返品や返金の案内は注文の理由と状態に対応する公式の手続きで行います。</div></details><details><summary>制作後に材料が変わったらどこを更新しますか？</summary><div class="a">販売する仕様に対応する商品ページ、画像、動画の説明、台紙や検品の指示を照合します。</div></details></div>
+<div class="ctabox"><div class="ct">プチプラアクセサリーの撮影と商品ページを相談する</div><p>LEAMのTikTok Shop運用支援では、商品と資料を見ながら、初回に撮る場面や商品ページの準備を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=affordable-accessories-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">07</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/outline/outline_04.html" target="_blank" rel="noopener noreferrer">消費者庁：家庭用品品質表示法の対象範囲</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年11月26日確認）</li></ul><p class="src">出品・配送・返品の条件は、参照資料にある公式の最新案内をご確認ください。撮影手順は本文で扱う商材の制作例です。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/fashion-accessories/">アクセサリー・ファッション小物のTikTok Shop｜小さく始める売り方</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">着けたときの大きさと位置を見せる</a></li><li><a href="#s2">左右や付属品を、買うときの選択に合わせる</a></li><li><a href="#s3">台本では金具を先に出して、着用の画につなぐ</a></li><li><a href="#s4">留め具の資料と小さな部品を検品する</a></li><li><a href="#s5">小物でも、撮影後にかかる手間を見積もる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>手頃なアクセサリーの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=affordable-accessories-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "片耳用は動画でどう見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する片耳分を装着し、動画と商品ページの両方に「片耳分」と表示します。開封カットでも、実際に届く内容を見せます。"}}, {"@type": "Question", "name": "肌に触れる金具の素材はどう案内しますか？", "acceptedAnswer": {"@type": "Answer", "text": "仕様書で部位別に確認し、表示できる材質を載せます。アレルギーが起きないと保証しません。"}}, {"@type": "Question", "name": "セットの一部が在庫切れの時は置き換えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "案内した構成で出荷できなければ販売の状態を見直します。注文後に別の品へ独断で替えないようにします。"}}, {"@type": "Question", "name": "小物も梱包の試験が要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "台紙から外れたり留め具に負荷がかかったりしないか、実際に送り出す包装で開封まで試します。"}}, {"@type": "Question", "name": "留め具が操作しにくいという連絡にはどう答えますか？", "acceptedAnswer": {"@type": "Answer", "text": "実演した構造と届いた品の状態を確認します。返品や返金の案内は注文の理由と状態に対応する公式の手続きで行います。"}}, {"@type": "Question", "name": "制作後に材料が変わったらどこを更新しますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する仕様に対応する商品ページ、画像、動画の説明、台紙や検品の指示を照合します。"}}]}</script>
+</body>
+</html>

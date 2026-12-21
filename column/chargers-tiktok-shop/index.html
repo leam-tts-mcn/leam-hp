@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>充電器のTikTok Shop販売｜対応機器と安全確認の見せ方</title>
+<meta name="description" content="TikTok Shopで充電器を販売する前に確かめるPSE表示、対応端末とケーブル、同時給電の条件、実演と発送の準備を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/chargers-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="充電器のTikTok Shop販売｜対応機器と安全確認の見せ方">
+<meta property="og:description" content="TikTok Shopで充電器を販売する前に確かめるPSE表示、対応端末とケーブル、同時給電の条件、実演と発送の準備を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/chargers-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/chargers-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="充電器のTikTok Shop販売｜対応機器と安全確認の見せ方">
+<meta name="twitter:description" content="TikTok Shopで充電器を販売する前に確かめるPSE表示、対応端末とケーブル、同時給電の条件、実演と発送の準備を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/chargers-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e3-table table{width:100%;min-width:0;table-layout:fixed}.e3-table th,.e3-table td{overflow-wrap:anywhere}.e3-table caption{text-align:left;font-weight:700;padding:.35em .15em}.e3-table :is(th,td){font-size:clamp(12px,2.1vw,14px);padding:8px}@media(max-width:430px){.e3-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "充電器のTikTok Shop販売｜対応機器と安全確認の見せ方", "description": "TikTok Shopで充電器を販売する前に確かめるPSE表示、対応端末とケーブル、同時給電の条件、実演と発送の準備を解説します。", "inLanguage": "ja", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/chargers-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/chargers-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.meti.go.jp/policy/consumer/seian/denan/file/06_guide/denan_guide_ver600.pdf#page=9", "name": "経済産業省 電気用品安全法 法令業務実施手引書"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=3774052926097168&lang=ja-JP", "name": "TikTok Shop 製品安全規制の要件"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/product_safety/index.html", "name": "経済産業省：製品安全ガイド"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/product_safety/consumer/lithium_ion_battery.html", "name": "経済産業省：リチウムイオン蓄電池搭載製品の事故に気をつけましょう"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "充電器のTikTok Shop販売｜対応機器と安全確認の見せ方", "item": "https://leam.co.jp/column/chargers-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=chargers-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 充電器のTikTok Shop販売｜対応機器と安全確認の見せ方</p><span class="cat">スマホ</span><h1>充電器のTikTok Shop販売｜対応機器と安全確認の見せ方</h1><div class="meta"><time class="upd" datetime="2026-12-21">更新日：2026年12月21日</time><time datetime="2026-12-21">公開日：2026年12月21日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="コンセント用の充電器、ケーブル、充電中のスマートフォンのイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v248q-179 39-335 17-181-28-336 6-256 55-529 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M188 266l71-70h208l-67 70z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M188 266H400V465H221q-33 0-33-33z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M400 266l67-70v193q0 23-23 45l-44 31z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M259 197v-54m62 53v-54" fill="none" stroke="#0B0C10" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/><rect x="220" y="303" width="134" height="46" rx="15" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8"/><rect x="240" y="316" width="72" height="20" rx="9" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M250 326h50m112 63 21-18m-21 39 21-18" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M287 326q151 0 181 87t128 105h268q27 0 27-18" fill="none" stroke="#0B0C10" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><rect x="273" y="316" width="31" height="21" rx="7" fill="#F6F7F9" stroke="#0B0C10" stroke-width="5"/><rect x="791" y="112" width="204" height="387" rx="42" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8"/><rect x="810" y="138" width="166" height="315" rx="23" fill="#F6F7F9" stroke="#0B0C10" stroke-width="5"/><path d="M871 125h40m-40 351h40" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="873" y="497" width="37" height="20" rx="7" fill="#FE2C55" stroke="#0B0C10" stroke-width="8"/><rect x="837" y="256" width="104" height="65" rx="13" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M941 276h11v26h-11" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="848" y="267" width="47" height="43" rx="5" fill="#25F4EE" stroke="none" stroke-width="0"/><path d="M895 264l-15 26h15l-8 24" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>充電器を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">充電器をTikTok Shopで売るなら、つなげられる端子と、実際にどんな条件で給電できるかを分けて伝えます。出品前にPSEの対象品目と現物表示を確認し、動画は販売する型式・組み合わせを使って撮ります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>端子が合っても確認が要る給電条件</li><li>充電器本体と撮影用の小物の分け方</li><li>給電の相談と温度異常を受ける手順</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">端子を見るだけで充電器を選ばせない</a></li><li><a href="#s2">用途別の組み合わせを設計する</a></li><li><a href="#s3">充電の速さを約束しない短い台本</a></li><li><a href="#s4">法令表示を型式と結びつける</a></li><li><a href="#s5">給電しない場合の対応を、発送より先に決める</a></li><li><a href="#s6">出荷と試験の費用を見積もりに残す</a></li><li><a href="#s7">買い替え案件で起こるつまずきを先に潰す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>端子を見るだけで充電器を選ばせない</h2>
+<p>充電器を探す人の目的には、出張へ持ち歩く、机の複数の機器をつなぐ、紛失した電源を買い替えることがあります。商品ページの最初に必要なのは、どの機器のどの端子へ、何を使ってつなげる商品かです。写真の端子が似ていても、機器が受け取れる給電条件やケーブルの仕様によって、利用できる機能が異なることがあります。</p>
+<p>販売担当者は箱を開け、壁の差込口に接続する本体、コンセントと本体間の部品、機器へ接続するケーブルのどこまでを購入者が受け取るかを並べます。表示する記号は端子横の刻印と対応させ、図に書いた端子の位置を左右反転した写真で解説しないようにしてください。側面ごとの写真を撮ると、端子が画面の奥に隠れて見誤ることを防げます。</p>
+<p>スマホを撮影の題材にしても、どのスマホでも同じ性能を出せると案内しません。購入前に機器側の説明書を見ても確認できない場合、自社で適合を確かめた機種の情報や、メーカーが示した条件を案内します。対応表を作る担当者は、対応した機種と資料だけで確認した機種を区分し、動作を確認していないものを検証済みの欄に入れません。</p>
+<p>スマホ・デジタル機器の区分全体の売上は約7億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p>
+<p>この金額は充電器の販売だけを集計したものではありません。充電器を取り扱うかは、実際に販売する型式で適合情報を提示できるか、電源・ケーブルの組み合わせを説明できるか、同じ品を再注文した際にも同じ表示を用意できるかで判断します。仕入先から外観のみの写真が届いた場合は、色や形の選定を先に済ませず、品名、型式、定格、現物表示の確認が終わるまで案件を保留します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="充電の組み合わせ" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-066-scene" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">充電の組み合わせ</text><path d="M140 352 L140 377" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M319 204 L319 238" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M548 378 L548 395" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M88 240h98v109H88zM113 240v-36m42 36v-36M188 290h29c22 0 28-37 52-37h43m-7-10h33v20h-33zM339 253h19c45 0 42 58 89 58h38m-7-10h32v20h-32zM514 212h54q13 0 13 13v137q0 13-13 13h-54q-13 0-13-13V225q0-13 13-13zM545 247l-15 27h13l-2 25 15-25h-13z" stroke="#0B0C10" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="29" y="380" width="226" height="80" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="142" y="429.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">本体の出力</text><rect x="206" y="122" width="227" height="81" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="319" y="171.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">ケーブル仕様</text><rect x="365" y="398" width="247" height="80" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="488" y="447.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">機器の入力</text></svg><figcaption>充電の組み合わせ</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>用途別の組み合わせを設計する</h2>
+<p>スマホ向けの小型充電器なら、掲載した仕様に合わせて持ち運びの使い方を映し、必要なコードが別途あればセットだと見えない画角にします。ノートPCに給電する企画では、対象機種の仕様と、撮影で選んだ端子やコードを確かめます。端子形状が同じシリーズでも給電に使えるポートが限られる製品があるので、差す場所を字幕だけで示さず、手元と端子の位置を大きく映します。</p>
+<p>接続先の使用中と休止中を同じものとして扱わず、給電を始めたとき画面が何を表示するかを説明します。実演では、接続時に点灯したランプや端末に出た充電表示を見せます。実際の給電量や充電速度を伝える場合は、接続条件と測定結果を示します。カタログの出力は条件別に照合し、撮影で単発に読んだ測定値を保証値として使わないようにします。</p>
+<div class="tw e3-table"><table><caption>買う前の確認を用途別に整理</caption><thead><tr><th scope="col">利用場面</th><th scope="col">撮影で残す情報</th><th scope="col">購入欄に書くこと</th></tr></thead><tbody><tr><td>出張のスマホ充電</td><td>持ち運ぶ電源とつなぐケーブルを並べる</td><td>充電する機器の条件とケーブルの付属有無</td></tr><tr><td>机で端末を入れ替える</td><td>使う端子に近づいて差す向きを映す</td><td>接続端子と、機器側の対応条件</td></tr><tr><td>複数端末を同時につなぐ</td><td>追加接続の前後で表示の確認箇所を示す</td><td>端子を組み合わせた場合の仕様を資料どおり記載</td></tr><tr><td>純正品の買い替えを検討</td><td>代替可否の判断先として本体の説明書を示す</td><td>互換を確認した範囲と確認できていない機器の区別</td></tr><tr><td>買ってすぐ使用</td><td>梱包内の電源・部品を分けて見せる</td><td>同梱する物、別に用意する物、保証の案内</td></tr></tbody></table></div>
+<p>複数端子を持つ商品では、広告素材で端子が並んでいる姿だけを映すと、全部に同じ条件で給電できるように思われます。複数同時使用時の仕様を知りたい人には、どの組み合わせかを販売ページの対応表で見せます。空き端子へ次の機器をつないだら一時的に表示が変わる設計もあり得るので、現物の挙動と資料が異なる場合は、資料を更新できる担当に戻してから収録します。</p>
+<h2 id="s3"><span class="no en">03</span>充電の速さを約束しない短い台本</h2>
+<p>冒頭の約五秒では、購入できる充電器と撮影用ケーブルを机の別の位置に置きます。「商品は左の充電器。右のケーブルは撮影に使用」と字幕で分け、同梱なら商品の箱から順に取り出します。登場する機器のブランドロゴは隠しても、端子の形や向きは指で隠さず、閲覧者が必要な条件を確かめられるようにします。</p>
+<p>続く約九秒でコンセント側と端末側の接続を、説明書どおりに見せます。購入者が家庭で置く環境と異なる電源設備を使うと、見た目が同じでも挙動が違うことがあります。スタジオ内で端末をつないだ映像を使うなら、確認した端子、接続に使ったケーブルの仕様、端末側の対応条件を制作メモに残します。差す操作は、つなぐ側と受け取る側が同時に分かる引きのカットも入れます。</p>
+<p>最後の約七秒は接続マークが出た画面と、商品ページのどこで条件を確認するかを映します。「撮影の組み合わせで給電表示を確認しました」は使えますが、「差すだけで最速充電」のような断定は避けます。電源を入れ直して撮り直した際に、表示の出る瞬間だけつないで発熱や警告の表示を切り落とすことも行いません。確認中に異常が出たら、その品の撮影と使用を中断し、通常の用途の映像に見せないでください。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="給電を伝える撮影順" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-066-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">給電を伝える撮影順</text><path d="M436 234 L316 267" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-066-reverse)" /><path d="M316 372 L201 409" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-066-reverse)" /><rect x="269" y="136" width="330" height="97" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="434" y="193.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">同梱品を分ける</text><rect x="149" y="274" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="314" y="331.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">端子へ接続</text><rect x="34" y="416" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="199" y="473.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">給電表示を見る</text></svg><figcaption>給電を伝える撮影順</figcaption></figure>
+<div class="tw e3-table"><table><caption>字幕で使う表現と避ける表現</caption><thead><tr><th scope="col">説明したい項目</th><th scope="col">確認が取れた場合の例</th><th scope="col">避ける言い方</th></tr></thead><tbody><tr><td>同時給電</td><td>複数使用時の出力条件は商品ページの表に記載</td><td>どの端子を使っても同じ速さ</td></tr><tr><td>持ち歩き用途</td><td>折りたたんだ状態と端子の位置を映しています</td><td>どこの国でもそのまま使える</td></tr><tr><td>ケーブル</td><td>この映像では別売りケーブルを使っています</td><td>箱を開ければ映像と同じ状態から使える</td></tr><tr><td>安全表示</td><td>販売する型式の銘板を確認しています</td><td>マークがあるので絶対に発熱しない</td></tr></tbody></table></div>
+<h2 id="s4"><span class="no en">04</span>法令表示を型式と結びつける</h2>
+<p>家庭の交流電源に接続して直流を供給するACアダプターは、経済産業省の電気用品安全法ガイドで「直流電源装置」の例に示されています。電源に見える品を一括で同じ扱いにせず、型式や定格、用途と構造を照らします。表示の写真は実機の銘板から取り、カタログのイラストや去年まで販売した品の写真を流用しません。販売するACアダプターや付属品が電気用品安全法の対象かを品目ごとに確認します。対象品は、法令所定のPSE表示がなければ原則として販売できず、販売目的で陳列することもできません。出品前にセラーセンターの最新案内を確認し、対象品に必要な書類とPSE表示が分かる写真を用意します。カテゴリーの事前承認が必要な場合は、承認を受けてから出品します。</p>
+<p>電源コードや別の変換部品を同梱する形に変更したら、変更前の出品資料をそのまま使わないでください。付属品が対象品目に当たるかは品目ごとに確認します。表示がない状態で販売可能と判断せず、輸入経路や表示の責任者が不明であれば仕入先に照会します。回答が出るまではページに海外向けのマークを代わりに載せて「国内対応」と読ませることも避けます。</p>
+<p>出品ポリシー上、ページと動画は購入者が受け取るものを正確に伝える必要があります。スマホ用かPC用かで型式・付属品が違う製品を同じページの無関係な選択肢に詰め込むと、誤購入を引き起こします。同じ商品の色などを選べるようにする場合も、写真と注文欄に対応が取れているかを点検し、撮影用の小道具が全部入っていると読める見せ方は避けます。</p>
+<h3>受注を開ける前の確認</h3><ul><li>家庭の電源から機器までを並べ、販売者が送る型式と機器側で用意するものが見分けられるか。</li><li>対象品目の判定資料と販売する製品の銘板を見比べ、別型式の書類や写真が紛れていないか。</li><li>給電を試した端子とケーブル、端末の環境が担当の記録に残っているか。</li><li>単独で使った結果と、複数端子へ同時に機器をつないだ結果を混ぜていないか。</li><li>出荷棚から取り出した箱の中身が、紹介素材の同梱表示と注文欄に一致するか。</li><li>給電されない相談と、異臭や変形など使用を止める相談を分ける受付表があるか。</li></ul>
+<h2 id="s5"><span class="no en">05</span>給電しない場合の対応を、発送より先に決める</h2>
+<p>接続できない相談では、購入者の機器、つないだ端子、使ったケーブルの条件を聞きます。給電の条件が合わない疑いがあっても、購入者に何度も無理な抜き差しを求めないようにします。説明書の確認で条件が一致し、届いた本体の不具合が疑われるなら注文を特定し、取り扱いと返品・交換の手続きを公式の範囲で案内します。使っているうちに異臭、変形、異常な熱さなどがある場合は試験のやり直しへ誘導せず、使用を中止して問い合わせるよう案内します。</p>
+<p>返品時は、機器に合わなかった購入者の申請と、不具合・誤配送の申請を注文画面で確認し、手順を一律に書きません。保証付きの商品なら、何を修理・交換の対象とするか、予備品があるかも購入前に示します。返品処理をメーカー共有のメールへ回すだけだと注文画面の手続きが進まない場合があるため、モール上の受付役と機器情報を確認する役の両方を決めます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="相談を受けたときの確認先" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-066-branch" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">相談を受けたときの確認先</text><path d="M320 239 L167 371" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-066-branch)" /><path d="M320 239 L473 371" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-066-branch)" /><rect x="152" y="139" width="330" height="97" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="317" y="196.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">どんな症状か</text><rect x="24" y="382" width="286" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="167" y="439.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">仕様と組み合わせ</text><rect x="330" y="382" width="286" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="439.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">使用中止と受付</text></svg><figcaption>相談を受けたときの確認先</figcaption></figure>
+<p>箱の誤りを減らすため仕入単位で銘板を照合し、荷札の発行時に型式と同梱品を確認します。発送期限の計算は配送ポリシーの営業日に従い、倉庫の棚にあるだけで売ってよい数とせず、検品、ラベル作成、配送業者への引き渡しまでできる分を登録します。複数の商品箱を重ねて撮影済みの棚へ戻すと品種を取り違えやすいので、撮影サンプルと販売可能在庫を別の場所で管理します。</p>
+<h2 id="s6"><span class="no en">06</span>出荷と試験の費用を見積もりに残す</h2>
+<p>型式をそろえるための仕入れ費、製品資料の確認、銘板撮影、包装、通常の配送と販売の手数料を挙げます。広告用の使用映像を買う場合は、無償サンプルの分と、販売利用の責任範囲が契約に入っているかも確認します。端子についてのコメント返し、動作を説明する追加の静止画、取扱資料の見直しは、撮影料金に含まれていると思わずに依頼範囲を確認します。</p>
+<p>出品後にケーブルの不適合が疑われ、別のコードを送って試す対応を想定しているなら、発送費だけでなく、対応可能と判断した人の作業時間と手順の説明費も考えます。返品が届いたら、別の機種のコードが混入していないか、再販売できる状態かを点検します。現物の確認待ちの品を発送可能な在庫に入れると、追加の出荷予定を誤ります。見積もりと実際の工数を比べるため、状況の記録を「給電条件の照合」「商品の不具合」「同梱品の差」に分けます。</p>
+<p>送料の見積もりは商品の外箱寸法が同じでも、コンセント側の突起を保護して発送する包材を含めて行います。緩衝材を削って一回だけ発送費を低く抑えても、外箱の角が傷みやすいなら、到着確認や交換の負担が増える可能性があります。台本制作が売上に影響したかを確認する際は、購入前の質問がどの画面に集中したかを見て、端子の選択条件を探せるか、同梱品の誤認が起きていないかも同時に確認します。</p>
+<h2 id="s7"><span class="no en">07</span>買い替え案件で起こるつまずきを先に潰す</h2>
+<p>メーカーの資料では端子の名前が同じでも、ケーブルの表示が付いていない古い端末の相談が来ることがあります。商品担当は写真だけで互換と判断せず、充電したい機器の説明書が求める条件を聞き、調べられなければ適合不明と返します。使っていた電源が故障して急いでいる人に対しても、返品できることを前提に試すよう勧めません。購入前の確認方法を商品ページにまとめ、動画ではその掲載箇所を案内します。</p>
+<p>担当者二人で仕様の読み合わせをする際は、一人がメーカー資料と現物から確認し、もう一人が購入画面と発送伝票の両方を読みます。想定したケーブルが付いていないと片方が気づいた場合は、警告文を動画の末尾に足すだけで済ませず、画面に登場する箱の構成と選択欄の写真を修正します。販売の開始前に、ページ、動画、注文確認、梱包を順に一度通してみると、付属しない品の演出や、倉庫に伝わっていない型式名を発見できます。</p>
+<p>メーカーの表示と販売画面の対応を確認する際は、先に実機の向きを決めます。商品ページの横向き写真だけで上下を判断すると、壁の差込口へ取り付けた場合に隣の差込口がふさがるかが伝わりません。設置方向と本体の位置関係は、実際に販売する型式で確認した例を映します。壁の形状や周りに差し込む電源で結果が変わるなら、その違いを含めて検討するよう記載します。</p>
+<p>机の裏に電源を取り付ける動画では、コードが引っ張られた状態で重い機器が宙に浮かないかも見ます。短いコードしか手元にない場合は、製品の説明を飛ばして無理に接続せず、購入前にどういう長さが必要かを示す場面へ変えます。外からは見えにくいプラグの根元を見せて、つながった姿よりも設置に必要な空間を把握できる素材にします。</p>
+<p>端末メーカーとの資料の突き合わせは、充電器の最大出力だけで行いません。機器の受電条件や、購入者が利用する接続の仕方を照らし、端末に見える表示が切り替わる場所を記録します。商品ページの仕様欄では、出力の注記を別画面の画像の中だけに置かず、どの端子の条件かが本文から分かるようにします。</p>
+<p>外部に撮影を頼む場合、アダプターの外観とコンセントをつなぐ動きだけを指示すると、制作側は手持ちの類似品で映像を補うことがあります。現物の商品コードと外観の裏表の写真を発注書に付け、充電器の銘板が映るカットで確認します。撮影室の電源を借りた場合は付属品と混ざらないよう離して保管し、返却後のサンプルは販売用の在庫に入れていないか確認します。</p>
+<p>購入前の質問が集中する場合、チャットで規格を説明した件数だけを手元の表に入れても改善点が分かりません。専用コードが必要か、機器を同時に使えるか、端子が合うかで問い合わせを区別し、どの回答を商品ページへ移すか決めます。同じ製品でもライブ配信の質問と注文後の相談は発生する原因が違うため、売上の集計と別欄で記録します。</p>
+<p>仕入れ先に色違いを発注して、外箱の写真は同じでも付属コードの種類が変わった場合を考えます。まず出荷棚のラベルに記載される識別子と受け取る構成を把握し、新旧を同じ在庫として加算できるか判定します。古い版の動画で伝えた内容と違う品を発送するおそれがあれば、在庫を分けて表示を見直します。商品の位置が分からない段階でまとめて販売数を更新しないのが、問い合わせと返品を増やさないための手順です。</p>
+<p>返送された本体の外観が正常でも、受け取った人が使用時の異臭を伝えている場合は通常の再販可否と切り離して確認します。どの注文のどの型式かを記録し、製品の担当者に渡しやすくするため、注文の受付記録と返送品の識別情報を結び付けます。同じ現象を撮るために別の端末を接続する演出は不要です。現物と入荷経路を照合し、必要な判断は担当を決めて扱います。</p>
+<p class="cap">参照資料　<a href="https://www.meti.go.jp/policy/consumer/seian/denan/file/06_guide/denan_guide_ver600.pdf#page=9" target="_blank" rel="noopener noreferrer">経済産業省 電気用品安全法 法令業務実施手引書</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=3774052926097168&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 製品安全規制の要件</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></p>
+<h2 id="faq"><span class="no en">08</span>よくある質問</h2><div class="faq"><details><summary>端子の形が同じなら使えますか？</summary><div class="a">形だけで適合は判断できません。端末の入力条件、充電器の出力条件、使用するケーブルの仕様を照合します。確認していない組み合わせを対応表へ入れません。</div></details><details><summary>充電が速いことを動画で伝えてよいですか？</summary><div class="a">確認した組み合わせと条件に沿って説明します。接続マークが出た映像だけで、充電時間や他の商品との速さの差を判断できません。</div></details><details><summary>複数の端子は同じ能力ですか？</summary><div class="a">製品の仕様を確認します。端子の場所や組み合わせによって条件が違う場合は、選ぶ端子と同時使用時の条件を示します。</div></details><details><summary>PSEはどこから確認しますか？</summary><div class="a">販売する型式の現物表示と仕入先の資料を確認します。対象となるACアダプターや、対象品目に該当する付属品は個別に見ます。</div></details><details><summary>ケーブルが映るときに必要な説明は？</summary><div class="a">同梱されるか、実演用の別売り品かを画面と購入欄の両方で確認します。使ったケーブルの仕様も撮影記録に残します。</div></details><details><summary>異臭について連絡が来た場合はどうしますか？</summary><div class="a">繰り返し試すよう促さず、使用を中止して問い合わせるよう案内します。注文と現物の情報を揃え、販売者側の安全対応と注文の手続きを進めます。</div></details></div>
+<div class="ctabox"><div class="ct">充電器の撮影と商品ページを相談する</div><p>LEAMのTikTok Shop運用支援では、商品と資料を見ながら、初回に撮る場面や商品ページの準備を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=chargers-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">09</span>参考情報</h2><ul class="source-list"><li><a href="https://www.meti.go.jp/product_safety/index.html" target="_blank" rel="noopener noreferrer">経済産業省：製品安全ガイド</a>（2026年11月26日確認）</li><li><a href="https://www.meti.go.jp/product_safety/consumer/lithium_ion_battery.html" target="_blank" rel="noopener noreferrer">経済産業省：リチウムイオン蓄電池搭載製品の事故に気をつけましょう</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年11月26日確認）</li></ul><p class="src">出品・配送・返品の条件は、参照資料にある公式の最新案内をご確認ください。撮影手順は本文で扱う商材の制作例です。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/digital-gadgets/">スマホ・デジタル機器のTikTok Shop｜動画で売る準備とPSE・技適</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">端子を見るだけで充電器を選ばせない</a></li><li><a href="#s2">用途別の組み合わせを設計する</a></li><li><a href="#s3">充電の速さを約束しない短い台本</a></li><li><a href="#s4">法令表示を型式と結びつける</a></li><li><a href="#s5">給電しない場合の対応を、発送より先に決める</a></li><li><a href="#s6">出荷と試験の費用を見積もりに残す</a></li><li><a href="#s7">買い替え案件で起こるつまずきを先に潰す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>充電器の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=chargers-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "端子の形が同じなら使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "形だけで適合は判断できません。端末の入力条件、充電器の出力条件、使用するケーブルの仕様を照合します。確認していない組み合わせを対応表へ入れません。"}}, {"@type": "Question", "name": "充電が速いことを動画で伝えてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "確認した組み合わせと条件に沿って説明します。接続マークが出た映像だけで、充電時間や他の商品との速さの差を判断できません。"}}, {"@type": "Question", "name": "複数の端子は同じ能力ですか？", "acceptedAnswer": {"@type": "Answer", "text": "製品の仕様を確認します。端子の場所や組み合わせによって条件が違う場合は、選ぶ端子と同時使用時の条件を示します。"}}, {"@type": "Question", "name": "PSEはどこから確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する型式の現物表示と仕入先の資料を確認します。対象となるACアダプターや、対象品目に該当する付属品は個別に見ます。"}}, {"@type": "Question", "name": "ケーブルが映るときに必要な説明は？", "acceptedAnswer": {"@type": "Answer", "text": "同梱されるか、実演用の別売り品かを画面と購入欄の両方で確認します。使ったケーブルの仕様も撮影記録に残します。"}}, {"@type": "Question", "name": "異臭について連絡が来た場合はどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "繰り返し試すよう促さず、使用を中止して問い合わせるよう案内します。注文と現物の情報を揃え、販売者側の安全対応と注文の手続きを進めます。"}}]}</script>
+</body>
+</html>

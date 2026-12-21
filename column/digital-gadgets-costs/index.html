@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>デジタル機器のTikTok Shop費用｜不良交換と保証を含む採算</title>
+<meta name="description" content="デジタル機器をTikTok Shopで販売する際の費用を、接続相談、誤配送、初期不良、保証に分け、交換や配送の見積もりを解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/digital-gadgets-costs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="デジタル機器のTikTok Shop費用｜不良交換と保証を含む採算">
+<meta property="og:description" content="デジタル機器をTikTok Shopで販売する際の費用を、接続相談、誤配送、初期不良、保証に分け、交換や配送の見積もりを解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/digital-gadgets-costs/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/digital-gadgets-costs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="デジタル機器のTikTok Shop費用｜不良交換と保証を含む採算">
+<meta name="twitter:description" content="デジタル機器をTikTok Shopで販売する際の費用を、接続相談、誤配送、初期不良、保証に分け、交換や配送の見積もりを解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/digital-gadgets-costs.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e3-table table{width:100%;min-width:0;table-layout:fixed}.e3-table th,.e3-table td{overflow-wrap:anywhere}.e3-table caption{text-align:left;font-weight:700;padding:.35em .15em}.e3-table :is(th,td){font-size:clamp(12px,2.1vw,14px);padding:8px}@media(max-width:430px){.e3-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "デジタル機器のTikTok Shop費用｜不良交換と保証を含む採算", "description": "デジタル機器をTikTok Shopで販売する際の費用を、接続相談、誤配送、初期不良、保証に分け、交換や配送の見積もりを解説します。", "inLanguage": "ja", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/digital-gadgets-costs/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/digital-gadgets-costs.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/qa/advertising.html", "name": "消費者庁 通信販売広告Q＆A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.kanto.meti.go.jp/seisaku/seihin_anzen/data/denanho_faq.pdf#page=4", "name": "関東経済産業局 電気用品安全法 よくあるお問い合わせ"}, {"@type": "WebPage", "url": "https://www.nite.go.jp/jiko/chuikanki/mailmagazin/2026fy/vol506_260807.html", "name": "NITE：リチウムイオン電池搭載製品の事故"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "デジタル機器のTikTok Shop費用｜不良交換と保証を含む採算", "item": "https://leam.co.jp/column/digital-gadgets-costs/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=digital-gadgets-costs">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › デジタル機器のTikTok Shop費用｜不良交換と保証を含む採算</p><span class="cat">スマホ</span><h1>デジタル機器のTikTok Shop費用｜不良交換と保証を含む採算</h1><div class="meta"><time class="upd" datetime="2026-12-21">更新日：2026年12月21日</time><time datetime="2026-12-21">公開日：2026年12月21日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="デジタル機器の確認画面と、交換時に使う返送箱のイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v248q-179 39-335 17-181-28-336 6-256 55-529 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M223 245l451-60 62 311-449 62z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M223 245l14-21 445-63 61 312-456 85-16-22z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M249 244l411-57 48 262-407 66z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M274 263l366-52 39 214-367 61z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M345 299l97-14 13 67-95 13z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M372 318l22 23 37-42m44-4 118-18m-110 43 93-14m-86 84 113-18m-237 64 88-14" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M752 275l153-91 143 68-156 91z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M752 275v145l140 70V343zm140 68v147l156-87V252z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M827 230l143 69v49l37-21v-50l-143-66z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M780 361l79 41m-79-20 46 25m94 8 92-53m-91 73 60-34" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M697 124q87-76 190-21 32 14 49 36m-43-4 43 4-8-37" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>デジタル機器を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">デジタル機器のTikTok Shop販売は、仕入れや販売手数料に加え、不良の切り分け、交換品の確保、保証窓口の稼働まで費用に入れて判断します。どのケースを誰が受け持つか決めると、利益と出荷後の負担を同じ見積もりで確認できます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>販売後に発生する作業と費用</li><li>初期不良と保証の受付の違い</li><li>返送品と交換用在庫の管理</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">仕入れ価格の横に、販売後に行う仕事を書く</a></li><li><a href="#s2">問い合わせの種類ごとに対応費用を見積もる</a></li><li><a href="#s3">保証の対象と返品・返金の受付を分ける</a></li><li><a href="#s4">撮影で、どう使い始め、どこで案内を見つけるか示す</a></li><li><a href="#s5">調整中の品を販売用在庫と混ぜない</a></li><li><a href="#s6">費用が発生する場面と負担者を見積書に書く</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>仕入れ価格の横に、販売後に行う仕事を書く</h2>
+<p>デジタル機器は、届いたあとすぐに使える場合と、端末との接続、更新、追加の電源が要る場合で、購入後の問い合わせが違います。販売計画を立てる時は、商品を送り出すまでに必要な仕事と、到着後に連絡が入った時に行う仕事を分けます。仕入れ価格と売値を引き算するだけでは、返ってきた機器をどこで点検し、交換用の機器をどう確保するかが見えません。</p>
+<p>費用の項目には、商品代、付属品の検品、外箱、配送、プラットフォーム上の手数料、動画やライブの制作、値引きの負担、問い合わせ、返品・返金の処理を入れます。商品に保証があるなら、製造元の窓口へ取り次ぐ場合と、販売側が実物を預かる場合で工数が変わります。返送や代替品の配送を誰が負担するかは、理由と適用される条件に照らして調べます。</p>
+<p>別の売り場にも出している商品では、通常販売の在庫と、返品の調査に使う見本、交換に回せる品を同じ棚に置かないようにします。交換の用意をする場合は、色や型番が欠けると同じ仕様で対応できないことがあります。後継品を送れば済むと決める前に、使える構成や購入者の選択を確認します。仕入れロットが異なる品を近くに置くなら、保証の受付番号や購入記録と出荷品を結び付けられるようにします。</p>
+<p>スマホ・デジタル機器の区分全体の売上は約7億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p>
+<p>この売上はスマホ・デジタル機器全体の値で、手元の商品にかかる保証費用や返送件数を見積もる材料にはできません。問い合わせの種類と工数は、自社の扱う型番や説明、配送方法、運用の記録から見ます。初めて出す商品で実績がない場合は、聞かれた質問とその対応時間が分かる記録を作り、供給条件を確認した範囲から見積もります。注文が増えた時に保管や受付が持たない場合は、商品の点数や稼働できる時間を前提から見直します。</p>
+<h2 id="s2"><span class="no en">02</span>問い合わせの種類ごとに対応費用を見積もる</h2>
+<div class="tw e3-table"><table><caption>申し出と処理の流れ</caption><thead><tr><th scope="col">連絡の例</th><th scope="col">まず確認すること</th><th scope="col">見積もっておく作業</th></tr></thead><tbody><tr><td>画面が映らない</td><td>接続先、端子の機能、ケーブルと電源の条件</td><td>確認の案内と動作記録の閲覧、再現できる機材の用意</td></tr><tr><td>選んだ仕様が届いていない</td><td>注文の選択肢と到着品の型番、同梱物</td><td>誤出荷の確認、正しい品の確保、返送や案内</td></tr><tr><td>開けた時から破損している</td><td>届いた時の状態、箱、本体の状態</td><td>販売・配送側の連絡、返金や交換の受付と検品</td></tr><tr><td>使い始めてから不調が出た</td><td>購入の時期、対象品、保証の条件と連絡先</td><td>対象を照合する人、修理や調査への取次、利用者への連絡</td></tr><tr><td>購入者の選択を変えたい</td><td>開封や使用の状態、理由、適用される手続き</td><td>公式の返品・返金条件の確認、返送を受けた後の管理</td></tr></tbody></table></div>
+<p>「届いたが使えない」という連絡は、動作不良、対応機器の違い、必要品が入っていない、設定が完了していないなど複数の状況を含みます。記録に同じ文が並んでも返送の要否や調べる時間は違います。受け付ける時点で、注文した型番、現物の型番、試した接続と電源を調べ、追加の説明ですむ相談か、現物を調べる申し出かを切り分けます。</p>
+<p>互換性の質問が続いた商品は、返品対応の費用だけを積み増す前に、商品ページの選択を見直します。機種名が省略されている、撮影中の別売電源が付属に見える、購入欄の最初に別仕様が出るなど、購入前に直せる原因があります。問合せ記録にある「どの説明を見て購入したか」が分かると、在庫や保証の調整を先にするべきか、動画や商品情報を直すべきかを判断できます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="申し出を確認先で分ける" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-069-scene" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">申し出を確認先で分ける</text><path d="M222 356 L156 405" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M413 356 L470 405" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M246 238h145v118H246zM259 238l19-31h85l15 31M272 257h44v35h-44zM328 260h40m-40 16h31m-31 16h40M274 325h90m-46-130v-32M284 164h69" stroke="#0B0C10" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="151" y="115" width="338" height="82" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="320" y="165.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">注文と現物を照合</text><rect x="35" y="415" width="268" height="104" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="169" y="456.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">接続条件と</text><text x="169" y="495.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">商品情報</text><rect x="337" y="415" width="267" height="104" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="470" y="456.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">破損と</text><text x="470" y="495.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">返品・保証</text></svg><figcaption>申し出を確認先で分ける</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>保証の対象と返品・返金の受付を分ける</h2>
+<p>初期の不具合があった場合の販売側の対応、TikTok Shopの返品・返金の手続き、製造元や販売者が別途設けた保証は、案内する相手や確認事項が違います。購入者の申し出をすべて製造元へ回すような説明をせず、注文時の情報と届いた品の状態から対応を整理します。保証が付いていても、保証書に書いてある手順を見せれば公式の返品手続きを置き換えられる、とは扱いません。</p>
+<p>消費者庁の通信販売広告に関する案内と、TikTok Shopの公式ポリシーを参照します。返品特約を設ける場合は、返品の可否、期間や条件、返送料の負担を、通信販売の広告と注文の最終確認画面で分かりやすく表示します。初期不良や誤出荷の申し出は、購入者都合の返品と分け、法令とTikTok Shopの返品・返金ポリシーに沿って扱います。商品ページに「開けたらすべて返品不可」と入れて、理由の違う申し出すべてへ同じ回答をしないようにします。</p>
+<p>保証の説明に含める範囲は、対象項目、適用条件、必要な証明、確認する期間、受付先、自社の役割です。付属品に保証が適用されるかは、本体についての保証と分けて確認します。製造元の対応が本体修理のみの場合、動画で付属品も無償交換のように言わないよう、台本の表現を先に照合します。条件を確かめられない保証を目立つ札で訴求せず、購入前に確認できる案内だけを載せます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="購入後に参照する案内の区分" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-069-pair" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">購入後に参照する案内の区分</text><path d="M169 295 L169 345" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-069-pair)" /><path d="M472 295 L472 345" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-069-pair)" /><rect x="37" y="145" width="260" height="118" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="167" y="213.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">注文の返品条件</text><rect x="343" y="145" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="213.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">商品の保証条件</text><rect x="37" y="390" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="167" y="458.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">注文の手続き</text><rect x="343" y="390" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="458.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">修理・調査の窓口</text></svg><figcaption>購入後に参照する案内の区分</figcaption></figure>
+<p>返品・返金の期限と独自保証の期間を、動画で同じ言葉に置き換えないようにします。「受付できる期限」と言う場合は、どの受け口の話かを付けます。プラットフォームの案内に沿って扱う必要のある返品については、注文の画面と現行の公式ポリシーで判断します。購入者が画像を送る時は、商品や配送の状況が確認できる範囲にし、端末の中身や個人情報が写り込んでいないか案内します。</p>
+<p>異常な発熱や電池の膨らみがある場合は、使用や充電を中止するよう案内し、販売店や製造元の窓口につなぎます。製品に付随する安全上の注意と対応窓口を調べ、再現実験が要る場合は、購入者ではなく適切な担当が行えるか確認します。保証条件と安全の案内は扱う人が違うことがあるため、問い合わせを受けた時に誰へ回すかを決めます。</p>
+<h2 id="s4"><span class="no en">04</span>撮影で、どう使い始め、どこで案内を見つけるか示す</h2>
+<p>冒頭の約五秒で、箱を開ける前の型番と、取り出した本体、付属品を映します。購入する品の種類が複数ある場合は、動画で開けた物がどの選択かを示します。次の約八秒で電源や接続を実演し、撮影で使った付属しない物を区別します。撮影中に手元の電源を取り替えた場合は、その電源が推奨条件を満たすことを照合してから素材を使います。</p>
+<p>続く約八秒は、動作した状態と、うまくいかない時に確認する箇所の説明です。撮影品で起こしていない故障を作って動作させる必要はありません。ケーブルを挿す口や初期設定の場所を映し、手順に沿って試す範囲を案内します。最後の約五秒で、商品ページにある対応条件と保証案内の場所の違いを示し、購入後の返品・返金の問合せについては注文から公式案内を参照する動線を説明します。</p>
+<div class="tw e3-table"><table><caption>動画で約束する範囲</caption><thead><tr><th scope="col">説明したいこと</th><th scope="col">使える言い方</th><th scope="col">避ける言い方</th></tr></thead><tbody><tr><td>同梱品</td><td>今回開けた仕様の付属品はこちらです</td><td>どの仕様にも机の上の物が全部付きます</td></tr><tr><td>取引の相談</td><td>注文から、理由に合った公式の手続きを確認してください</td><td>すべて製造元とやり取りしてください</td></tr><tr><td>接続</td><td>実演した条件は商品ページで確認できます</td><td>どの端末でも設定なしで使えます</td></tr><tr><td>保証</td><td>対象と条件は保証案内をご覧ください</td><td>何があっても無償で交換します</td></tr><tr><td>到着後の使用</td><td>同梱の案内を確認してからセットします</td><td>取扱説明と違う方法でも問題ありません</td></tr></tbody></table></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="開封動画で見せる確認先" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-069-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">開封動画で見せる確認先</text><path d="M436 234 L316 267" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-069-reverse)" /><path d="M316 372 L201 409" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-069-reverse)" /><rect x="269" y="136" width="330" height="97" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="434" y="193.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">型番と付属品</text><rect x="149" y="274" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="314" y="331.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">接続から動作</text><rect x="34" y="416" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="199" y="473.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">条件と受付先</text></svg><figcaption>開封動画で見せる確認先</figcaption></figure>
+<p>機器が届く前に、展示品を使った動画を作ることもあります。このとき展示品には手元にあるケーブルが付いていても、販売用の包装にそのケーブルが入るとは限りません。企画の段階で、収録で見せる情報と発売時の同梱物を照合する人を決めます。返品や保証の案内を変えた時は、動画の中に同じ条件を読み上げていないかを探し、更新が必要なら動画の差し替えも費用に含めます。</p>
+<h2 id="s5"><span class="no en">05</span>調整中の品を販売用在庫と混ぜない</h2>
+<h3>採算と受付を止めないための事前確認</h3><ul><li>販売価格と仕入れの差に、手数料、配送料、返品・返金対応と保証の取次を含めて見たか。</li><li>対応先が違う相談の例を用意し、担当者が注文の状態と連絡理由の両方を確認できるか。</li><li>保証が付く仕様に対象や受付先があり、出品や撮影に古い条件が残っていないか。</li><li>同じ型番に見える別色や容量を注文条件どおりに出荷し、交換に使う品と区別できるか。</li><li>返ってきた品が販売用の棚へ戻る前に、破損、付属品、通電やデータの扱いを確認できるか。</li><li>集荷と発送の期限に間に合う在庫で運用し、受付が重なった時に誰が見るか決めたか。</li><li>本体と同梱する電源をそれぞれ調べ、電気用品安全法の対象品は、販売前にPSEマークなどの法定表示と出荷品を照合したか。対象品を自社で製造・輸入する場合は、必要な届出、技術基準への適合確認、検査などを済ませたか。</li></ul>
+<p>よくある失敗は、返送品を検品する前に、見た目に傷がないので販売用の棚に戻してしまうことです。付属品が抜かれていたり、端末の設定や使用者のデータが残っていたりする場合があります。返品後の調査で実物を開ける担当と、販売に回せる状態を判定する担当を確認します。返品品は販売用在庫から外して保管します。中古のデジタル機器を出品する場合は、対象品目に該当するかを調べ、有効な古物商許可とTikTok Shopの招待を確認します。対象機器は出品前にデータを消去し、欠品や修理歴などを商品ページに明記します。</p>
+<p>別の失敗は、受付時に交換する品を確保できるかを見ず、いつでも同じ仕様に交換できるような説明をすることです。販売用の在庫が残っていても、すでに別注文にひも付いていることがあります。再出荷を案内する前に倉庫の引当を確認します。手続きが違う場合は購入者に一方的な仕様変更を案内せず、公式の手順を確認して対応します。元の交換品の在庫と、売り場で公開する在庫がずれないようにします。</p>
+<p>充電や記憶を行う機器は、購入者の品を送り返す前の扱いを問い合わせ担当と決めます。データが入る製品なら、戻ってきた側が不用意に利用者の情報へ触れずに扱える手順を用意します。破損や異常のある電池を含む場合は、通常の配送へそのまま出す案内をせず、製品の窓口、運送事業者と公式の手続きで扱いを確認します。開封、検査、保管、移動の段取りまで見積もりに入れます。</p>
+<h2 id="s6"><span class="no en">06</span>費用が発生する場面と負担者を見積書に書く</h2>
+<p>最初に、普段の注文でも毎回かかる仕入れ・検品・発送と、申し出があった時だけかかる受付・返送・再検品を分けます。誰が負担するかが注文の事情で変わるものは、運用上の条件と一緒に控えます。商品別に追える見積書にすると、返品の費用をどこまで価格で吸収できるか、先に修正したい説明は何かが検討しやすくなります。保証条件の確認や受け口の設定は、販売する前の作業として見込みます。</p>
+<p>広告・動画・ライブは、出演や収録の費用のほか、資料の照合、制作後に型番が変わった場合の更新を見ます。機器の発熱や給電を撮影で示す場合は、実演の環境を準備し、公開に使える根拠の範囲を先に確認します。説明が必要な機種を大量に並べる計画では、出荷後に対応できるスタッフや、違う端末との接続を再現する機材を用意します。</p>
+<p>販売後に見積書を更新する際は、不良扱いの記録だけを見ず、連絡から解決までに発生した仕事を照合します。誤出荷が原因なら倉庫の検品を見直し、購入条件が見つけにくいなら商品ページを見直します。問い合わせが減った場合も、手続きの入口が見つかりにくくなっていないかを画面で確認します。商品資料と受付の運用が追い付く範囲から、販売の対象を増やす判断をします。</p>
+<p>仕入れ値の低い機器に切り替える場合は、本体の保証と付属品の調達経路も変わるかを見ます。製造元の案内にすぐ届かない商品では、販売者が回答を組み立てる時間が増えることがあります。問い合わせを受けてから外国語の説明書を調べる前提にせず、販売前に対応する説明と窓口を揃えます。保証の対象を増やしたり縮めたりする提案を費用比較に含める時は、契約や案内を一方的に変更できると扱わず、商品ごとの条件を確認します。</p>
+<p>サポートにかかる時間には、最初の返答以外の作業も入れます。受け付けた人が倉庫へ状況を伝え、現物を見た人が画像や品番を照合し、別の担当が購入者へ伝える場合は、引き継ぎそのものに時間がかかります。購入時の情報が足りず何度も聞き直したなら、その連絡も記録します。見積書では受け付けの費用をまとめて載せるとしても、改善を考える時はどの箇所が繰り返されたかを調べます。</p>
+<p>同梱品の不足を調査する時は、その品が標準の付属品か、購入時の追加選択かを確認します。撮影用の例だけで部品を追加した場合、倉庫から送れる在庫がないことがあります。販売する表示と出荷の一覧を見比べ、追加の手配が必要なら誰が受けるかを決めます。包装が変わって小さい部品の場所が分かりづらくなっている場合は、部品の不足と、見つけにくさを分けて直せます。</p>
+<p>返品品を預かって結果を返す仕事では、時期が重なると確認の途中の案件が棚に溜まります。出荷の担当が空いた時間で調べる計画なら、注文が増えるほど調査に使える時間が減ることを考えます。販売量を決める前に、調査中の品を保管する場所、受付履歴の読み方、連絡の担当を確保します。発送が優先されて調査が遅れた時に、購入者にどの窓口が進捗を知らせるかも見積もりに組み込みます。</p>
+<p>接続問い合わせを減らす修正に予算を使う場合は、発売時に想定した役割にない費用が増えないかを見ます。たとえば商品ページへ対応表を追加した後、機器の更新ごとに表を読む担当が必要です。チャットの定型文を用意するなら、どの質問に答えられるかを実物で確かめ、保証条件が変わったときに更新できる場所へ置きます。その費用を含めて、撮影とサポートを別個の見積もりで持つかを決めます。</p>
+<p class="cap">参照資料　<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a> ・ <a href="https://www.no-trouble.caa.go.jp/qa/advertising.html" target="_blank" rel="noopener noreferrer">消費者庁 通信販売広告Q＆A</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a> ・ <a href="https://www.kanto.meti.go.jp/seisaku/seihin_anzen/data/denanho_faq.pdf#page=4" target="_blank" rel="noopener noreferrer">関東経済産業局 電気用品安全法 よくあるお問い合わせ</a></p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>機器の費用は仕入れと配送だけで見られますか？</summary><div class="a">販売手数料、制作、到着後の問い合わせ、返送、調査と保証の取次まで見積もります。</div></details><details><summary>動かなかった場合はすぐ交換を案内しますか？</summary><div class="a">注文と届いた物の状態を確認し、接続条件と不具合の申し出を整理します。理由に合った公式の手続きを参照します。</div></details><details><summary>製造元の保証があれば返品は扱わなくてよいですか？</summary><div class="a">保証の受付と取引の返品・返金は異なるため、どちらの案内が必要か確認します。購入者を一律に製造元へ案内しません。</div></details><details><summary>交換用の品は販売用と同じ棚で管理できますか？</summary><div class="a">品番を照合できるようにし、どの在庫が注文に引き当てられているかが分かる管理をします。</div></details><details><summary>出荷した機器に電源を同梱します。何を照合しますか？</summary><div class="a">本体と同梱する電源をそれぞれ確認し、対象品のPSEマークなどの法定表示を出荷品と照合します。対象品を自社で製造・輸入する場合は、必要な届出、技術基準への適合確認、検査などを行います。</div></details><details><summary>購入者の都合と出荷間違いの返送費は同じですか？</summary><div class="a">理由や適用される条件により違います。出品時の案内と注文に対する公式の返品・返金手続きを確認します。</div></details><details><summary>内容を見直すとき、どこから費用を調べますか？</summary><div class="a">返送、再検品、接続案内など実際に行った作業を記録します。購入前の説明で直る原因がないかも見ます。</div></details></div>
+<div class="ctabox"><div class="ct">デジタル機器の撮影と商品ページを相談する</div><p>LEAMのTikTok Shop運用支援では、商品と資料を見ながら、初回に撮る場面や商品ページの準備を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=digital-gadgets-costs">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://www.nite.go.jp/jiko/chuikanki/mailmagazin/2026fy/vol506_260807.html" target="_blank" rel="noopener noreferrer">NITE：リチウムイオン電池搭載製品の事故</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年11月26日確認）</li></ul><p class="src">出品・配送・返品の条件は、参照資料にある公式の最新案内をご確認ください。撮影手順は本文で扱う商材の制作例です。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/digital-gadgets/">スマホ・デジタル機器のTikTok Shop｜動画で売る準備とPSE・技適</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">仕入れ価格の横に、販売後に行う仕事を書く</a></li><li><a href="#s2">問い合わせの種類ごとに対応費用を見積もる</a></li><li><a href="#s3">保証の対象と返品・返金の受付を分ける</a></li><li><a href="#s4">撮影で、どう使い始め、どこで案内を見つけるか示す</a></li><li><a href="#s5">調整中の品を販売用在庫と混ぜない</a></li><li><a href="#s6">費用が発生する場面と負担者を見積書に書く</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>デジタル機器の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=digital-gadgets-costs">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "機器の費用は仕入れと配送だけで見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売手数料、制作、到着後の問い合わせ、返送、調査と保証の取次まで見積もります。"}}, {"@type": "Question", "name": "動かなかった場合はすぐ交換を案内しますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文と届いた物の状態を確認し、接続条件と不具合の申し出を整理します。理由に合った公式の手続きを参照します。"}}, {"@type": "Question", "name": "製造元の保証があれば返品は扱わなくてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "保証の受付と取引の返品・返金は異なるため、どちらの案内が必要か確認します。購入者を一律に製造元へ案内しません。"}}, {"@type": "Question", "name": "交換用の品は販売用と同じ棚で管理できますか？", "acceptedAnswer": {"@type": "Answer", "text": "品番を照合できるようにし、どの在庫が注文に引き当てられているかが分かる管理をします。"}}, {"@type": "Question", "name": "出荷した機器に電源を同梱します。何を照合しますか？", "acceptedAnswer": {"@type": "Answer", "text": "本体と同梱する電源をそれぞれ確認し、対象品のPSEマークなどの法定表示を出荷品と照合します。対象品を自社で製造・輸入する場合は、必要な届出、技術基準への適合確認、検査などを行います。"}}, {"@type": "Question", "name": "購入者の都合と出荷間違いの返送費は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "理由や適用される条件により違います。出品時の案内と注文に対する公式の返品・返金手続きを確認します。"}}, {"@type": "Question", "name": "内容を見直すとき、どこから費用を調べますか？", "acceptedAnswer": {"@type": "Answer", "text": "返送、再検品、接続案内など実際に行った作業を記録します。購入前の説明で直る原因がないかも見ます。"}}]}</script>
+</body>
+</html>

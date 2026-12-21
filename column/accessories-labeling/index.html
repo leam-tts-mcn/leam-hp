@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>服飾小物のTikTok Shop表示｜素材・金属・手入れの確認</title>
+<meta name="description" content="TikTok Shopの服飾小物で、表地・裏地・金具の素材、家庭用品品質表示法の対象、アレルギーに配慮した表現と手入れを確認します。">
+<link rel="canonical" href="https://leam.co.jp/column/accessories-labeling/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="服飾小物のTikTok Shop表示｜素材・金属・手入れの確認">
+<meta property="og:description" content="TikTok Shopの服飾小物で、表地・裏地・金具の素材、家庭用品品質表示法の対象、アレルギーに配慮した表現と手入れを確認します。">
+<meta property="og:url" content="https://leam.co.jp/column/accessories-labeling/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/accessories-labeling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="服飾小物のTikTok Shop表示｜素材・金属・手入れの確認">
+<meta name="twitter:description" content="TikTok Shopの服飾小物で、表地・裏地・金具の素材、家庭用品品質表示法の対象、アレルギーに配慮した表現と手入れを確認します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/accessories-labeling.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e3-table table{width:100%;min-width:0;table-layout:fixed}.e3-table th,.e3-table td{overflow-wrap:anywhere}.e3-table caption{text-align:left;font-weight:700;padding:.35em .15em}.e3-table :is(th,td){font-size:clamp(12px,2.1vw,14px);padding:8px}@media(max-width:430px){.e3-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "服飾小物のTikTok Shop表示｜素材・金属・手入れの確認", "description": "TikTok Shopの服飾小物で、表地・裏地・金具の素材、家庭用品品質表示法の対象、アレルギーに配慮した表現と手入れを確認します。", "inLanguage": "ja", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/accessories-labeling/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/accessories-labeling.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html", "name": "消費者庁 製品別品質表示の手引き"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/pamphlet/assets/representation_cms219_240820_02.pdf#page=26", "name": "消費者庁 帽子の品質表示（手引き）"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/outline/outline_04.html", "name": "消費者庁：家庭用品品質表示法の対象範囲"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "服飾小物のTikTok Shop表示｜素材・金属・手入れの確認", "item": "https://leam.co.jp/column/accessories-labeling/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=accessories-labeling">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 服飾小物のTikTok Shop表示｜素材・金属・手入れの確認</p><span class="cat">ファッション小物</span><h1>服飾小物のTikTok Shop表示｜素材・金属・手入れの確認</h1><div class="meta"><time class="upd" datetime="2026-12-21">更新日：2026年12月21日</time><time datetime="2026-12-21">公開日：2026年12月21日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="生地の縫い目が見える布製ポーチと、素材や手入れを案内するタグのイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v248q-179 39-335 17-181-28-336 6-256 55-529 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M172 340l42-114q11-30 53-34l365-53q64-8 92 24l63 85-61 199-478 65z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M171 343l42-119 474-56q29-3 44 27l34 68-67 197-434 56q-37 3-54-28z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M171 343l51-69 476-67 43 49-43 204-432 55q-38 6-49-31z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M205 349l38-48 469-67m-478 240q6 18 25 17l416-53m-381 26 125-16m161-21 82-11" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M248 316l435-60m-422 69 57-8m10-1 54-8m11-2 53-7m11-2 55-8m11-1 53-9m11-1 56-8" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M631 265l29-4-21 73q-5 19-29 22-22 3-15-17z" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M766 233q0-31 32-31h107l76 85v172q0 25-25 25H796q-30 0-30-31z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M905 202v67q0 18 18 18h58" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="808" cy="244" rx="14" ry="14" fill="#FE2C55" stroke="#0B0C10" stroke-width="5"/><path d="M805 241q-81-125-159-56-27 24-20 73" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M805 335h125m-125 29h97m-97 30h123m-123 30h63" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>服飾小物を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">服飾小物の素材・金属・手入れは、製造元の仕様と現物を部位ごとに突き合わせてから表示します。法定表示の対象は品目別に確認し、動画には見た目と使い方、商品ページには注文の前に読みたい情報を残します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>服飾小物の法定表示と自主案内</li><li>金具や表面加工の根拠の残し方</li><li>仕様が変わった後の差し替え</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">仕様書だけで済ませず、どの部位の素材か確かめる</a></li><li><a href="#s2">家庭用品品質表示法の範囲は品目と定義で確認する</a></li><li><a href="#s3">金具とアレルギーについて、確認した範囲を伝える</a></li><li><a href="#s4">台本では、ひっくり返して裏面まで見せる</a></li><li><a href="#s5">素材の違いを、出荷後に初めて発見しない</a></li><li><a href="#s6">見積もりに試験資料と表示の更新を入れる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>仕様書だけで済ませず、どの部位の素材か確かめる</h2>
+<p>服飾小物は、表側の素材だけを取り上げると、実際に肌や衣服に触れる部位の情報が足りなくなります。帽子では表生地と汗止め、マフラーでは本体と房、ベルトでは帯と留め金、耳飾りでは飾りとポストが別に作られることがあります。現物を手にし、どの部位が別の材料でできているかを調べます。仕入れ担当が受け取った仕様に部位が書いていなければ、撮影者へ渡す前に仕入れ元へ確認します。</p>
+<p>色違いは、色以外の作りまで同じとは限りません。たとえば同じ意匠でも、留め具の色を変えるために下地と表面の仕上げが変わる場合があります。見積もり書に共通の素材名しかない品は、色ごとの仕様が載った資料を依頼します。袋や下げ札の表記が資料と食い違う場合は、どちらかを都合よく選ばず、今届ける商品について製造または輸入を担当する事業者に照合します。</p>
+<p>登録時に使う語と、梱包する担当が見る品番も結び付けます。購入欄に色名だけを入れて、倉庫では違う色の呼び名を使うと、保証や手入れの案内に別仕様の資料が付くおそれがあります。登録する人は、注文の名称、現物の表示、倉庫で選ぶ品番を並べて確認します。セットにする場合は、各部品や小物の表示が箱の内側に隠れて読めなくなる箇所も把握します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="素材を表面と接触部で分ける" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-087-scene" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">素材を表面と接触部で分ける</text><path d="M120 194 L149 211" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M198 416 L224 374" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M446 208 L444 245" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M92 222l148-34 159 54-147 39zM92 253l148-34m13 62 146-39M92 286l148-29 159 56-147 38zM92 321l160 62 147-39v-31M249 282v65M367 358l62 49m-5-146q27-21 54 3l38 63v81h-95v-55l-22-40q-13-25 25-52zM430 289h36m-36 18h47m-47 18h29" stroke="#0B0C10" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="25" y="111" width="233" height="81" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="141" y="160.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">表側の生地</text><rect x="35" y="421" width="251" height="80" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="160" y="470.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">裏側と縫い目</text><rect x="346" y="119" width="263" height="85" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="477" y="170.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">肌に触れる金具</text></svg><figcaption>素材を表面と接触部で分ける</figcaption></figure>
+<p>ファッション小物の区分全体の売上は約6億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p>
+<p>ファッション小物の区分には、扱う品目と異なる商品も含まれ、素材別の需要をこの数字から見極めることはできません。品数を増やす判断では、仕入れ元から表示に使える資料を得られるか、倉庫で仕様を維持して発送できるかを先に見ます。商品登録や制作に使う情報を事前に揃えておくと、販売を始めた後に金具や手入れという購入者の質問に戻って調べる手間を減らせます。</p>
+<h2 id="s2"><span class="no en">02</span>家庭用品品質表示法の範囲は品目と定義で確認する</h2>
+<p>消費者庁は、家庭用品品質表示法に基づく対象品目と品目別の表示事項を示しています。帽子やマフラーなどは該当する定義を調べ、実物の素材や製品の形が対象条件に当てはまるかを見ます。着用する小物をまとめて扱う企画でも、アクセサリーや金具に同じ表示事項が課されると説明しません。分類の境にあり判断できないものは、関連する品目の定義と行政の問い合わせ先を確認します。</p>
+<p>対象となる帽子やマフラーでは、繊維の組成、家庭洗濯などの取扱方法、表示者名と住所または電話番号を確認します。表示方法は品目ごとの手引きに沿って確認します。商品ページの見やすい場所に素材を載せることは購入前の案内として役立ちますが、それだけで現物に求められる表示が済むとは扱いません。下げ札、縫い付け、外袋などの方法を自己判断で互換にせず、取り扱う品目のルールを見ます。法令の対象かとは別に、使う人から聞かれやすい材質や手入れも、根拠を確認して案内します。</p>
+<p>洗濯の表示が適用される品目では、表示を読んで、動画や同梱紙で別の手順を勧めていないか見ます。洗えるように見える布地でも、裏面が貼り合わせになっている、輪の金具が外れない、染料が他の品に付くなど、理由によって扱いが異なります。法定の取扱表示は、所定の試験や同等の試験の結果、蓄積された技術情報から予測できる結果などを根拠に選びます。商品ページや動画で紹介する手入れ方法は、現物の表示に合わせます。</p>
+<div class="tw e3-table"><table><caption>品目を横断する表示の確認</caption><thead><tr><th scope="col">品目の例</th><th scope="col">先に見たい資料と部位</th><th scope="col">ページに控える情報</th></tr></thead><tbody><tr><td>帽子</td><td>表生地の素材と手引きの定義。芯や裏地も確認</td><td>購入者が見ている部位と組成・ケアの案内</td></tr><tr><td>マフラーやスカーフ</td><td>本体と房の仕様、品目ごとの表示事項</td><td>本体と房の素材、手入れ方法の確認先</td></tr><tr><td>金具のある小物</td><td>金具の下地と表面処理、布や帯の素材</td><td>接触する部分と飾りの素材を部位別に表示</td></tr><tr><td>耳に付けるアクセサリー</td><td>ポストや留め具の仕様、仕入れ元が示す根拠</td><td>分かった素材と、使用上の注意</td></tr><tr><td>箱に詰める組み合わせ</td><td>箱に入る各構成品と、その包装で読める情報</td><td>外箱の説明だけに集約せず、選択時に中身を明記</td></tr></tbody></table></div>
+<p>法定表示では、仕入れ元の資料で繊維の種類を確認したうえで、品目の手引きに従って指定用語を使います。表面が革に見える合成素材や、金色の仕上げで金属が特定できない部品では、写真だけで判別できません。用途の説明で質感を言い表す場合も、素材の欄と誤解される書き方を避けます。肌に触れる部分だけ色や素材が異なる品は、断面や部品単体の写真も社内資料として置きます。</p>
+<h2 id="s3"><span class="no en">03</span>金具とアレルギーについて、確認した範囲を伝える</h2>
+<p>金属アレルギーへの配慮は、ポストや留め具がどの金属か、どこに表面加工を施しているかを伝えるところから始めます。「アレルギーが起きない」と保証せず、分かっている材質や使用上の注意を具体的に知らせます。販売担当に記録がない場合は、外観や仕入れ時の呼び名から素材を断定しません。動画では金具をアップで見せ、素材欄を開く位置を案内します。</p>
+<p>「肌にやさしい」という表現でも、アレルギーに触れた直後に置くと、着けても反応が出ないと受け取られる可能性があります。材質が分かるならその部位と内容を説明し、着用感を話す場合は、撮影者が留め具を手で扱った感想や、商品に付く注意を区別します。検査情報を載せる時は、対象になった部位、仕入れロットと製品の対応、検査した内容を調べます。検査結果を別仕様にも当てはめない手順を決めます。</p>
+<p>問い合わせで、金具が何かを尋ねられた時は「同じ色なので同じ金属」と返さないようにします。どの注文、どの色、どの部位の質問かを確かめます。商品の注意書きを参照し、素材の違いを調べるために必要な情報を取り、購入者の個人情報や症状の詳細を不用意に求めないようにします。肌への異変についての相談に対し、販売者が症状を判断したり使用を続けるよう勧めたりしません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="素材案内までに確かめる資料" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-087-pair" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">素材案内までに確かめる資料</text><path d="M169 295 L169 345" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-087-pair)" /><path d="M472 295 L472 345" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-087-pair)" /><rect x="37" y="145" width="260" height="118" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="167" y="213.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">注文の仕様</text><rect x="343" y="145" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="213.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">材質の資料</text><rect x="37" y="390" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="167" y="458.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">肌に触れる部位</text><rect x="343" y="390" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="438.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">商品ページ</text><text x="473" y="477.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">の素材欄</text></svg><figcaption>素材案内までに確かめる資料</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>台本では、ひっくり返して裏面まで見せる</h2>
+<p>冒頭の約四秒で、商品全体と比較したい部位を映します。「留め具を選ぶ」「生地を確かめる」など、見る箇所を先に示します。次の約八秒では裏返してタグや金具を撮ります。接写で素材がすべて分かるようには説明せず、布の重なり、留め具の向き、触れる面など、映像から読めることを説明します。表示タグの文字は照明で消えない角度を選びます。</p>
+<p>続く約八秒は使用場面です。ベルトなら通す位置、スカーフなら折り返した時の厚み、アクセサリーなら留め具を手で操作する画を撮ります。撮影技法で大きく引き伸ばしたり艶を付けたりすると、商品の選び方に響くため、仕上がりの画とディテールの大きさが混同されないようにします。着用者の皮膚の感想を材質の根拠にしない台本にします。</p>
+<p>最後の約五秒で、選択欄の仕様、素材・手入れの説明がある位置を見せます。長い組成表や例外を全部読み上げるより、購入したい仕様に対して、どこで読めるかを示します。金具の素材が変わる色を取り上げる場合は、どの選択を開いた画面か分かるようにします。QRコードや現物の下げ札だけに誘導して、購入前は情報に触れられない構成を避けます。</p>
+<div class="tw e3-table"><table><caption>一文で伝える仕様の範囲</caption><thead><tr><th scope="col">伝えたい箇所</th><th scope="col">使える言い方</th><th scope="col">避ける言い方</th></tr></thead><tbody><tr><td>金具と本体</td><td>本体と金具の素材は別々に確認できます</td><td>全体が同じ素材です</td></tr><tr><td>金具の注意</td><td>留め具の材質と注意事項をご覧ください</td><td>アレルギーの心配はありません</td></tr><tr><td>手入れ</td><td>現物の取り扱い表示に従ってください</td><td>小物類はまとめて同じ洗い方で構いません</td></tr><tr><td>色とつや</td><td>この光で表側と裏側を撮っています</td><td>どの場所でも同じ色に見えます</td></tr><tr><td>セット</td><td>この選択では、ここに並べた品が届きます</td><td>写真に出ている物が全部付きます</td></tr></tbody></table></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="撮影時の情報の出し分け" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-087-fan" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">撮影時の情報の出し分け</text><path d="M320 234 L310 202" stroke="#0B0C10" stroke-width="4" fill="none" /><rect x="190" y="132" width="250" height="76" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="315" y="179.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">買う前に確認</text><path d="M320 326 L160 435" stroke="#0B0C10" stroke-width="4" fill="none" /><rect x="40" y="435" width="250" height="76" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="165" y="482.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">動画で形を実演</text><path d="M320 326 L480 435" stroke="#0B0C10" stroke-width="4" fill="none" /><rect x="360" y="435" width="250" height="76" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="485" y="462.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">ページに</text><text x="485" y="501.5" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">素材とケア</text><rect x="235" y="221" width="170" height="141" rx="45" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M23 34l31-21 43 25-2 37-39 17-36-21zM39 48h24m-19 12h35m-35 12h25M49 29l7-5" transform="translate(260 238)" stroke="#0B0C10" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>撮影時の情報の出し分け</figcaption></figure>
+<p>配信で初めて出る商品をその場で説明すると、同名の旧仕様と手元を混同することがあります。開始前にまとめて照合し、読み上げ用には素材名、どこの部位か、手入れ方法の確認先だけを書いておきます。口頭で説明した事柄に根拠がないと気付いた場合、その説明を切り抜きや商品画像に残しません。販売担当から質問を受けた時も、戻れば根拠の資料を開けるよう、品番ごとに保管します。</p>
+<h2 id="s5"><span class="no en">05</span>素材の違いを、出荷後に初めて発見しない</h2>
+<h3>販売前に実物へ戻って確認する</h3><ul><li>分類が近い別品目から表示方法を流用せず、対象品の定義と必要な表示事項を調べたか。</li><li>表側と裏側、留め具や接触部の材質について、仕入れ元の資料と今出荷する商品が対応しているか。</li><li>色ごとに仕上げが違う場合に、購入欄と画像、個々の品番を揃えたか。</li><li>手入れの実演は現物の注意に沿っており、別の品の洗い方を勧めていないか。</li><li>セットにした品の材質を読めるか、到着する品が販売欄の選択と一致するか。</li><li>返品・返金の問い合わせを受ける担当が、注文情報に加え現物の仕様を調べられるか。</li></ul>
+<p>表示に関する失敗は、素材という欄に見た目からの判断を書き、後から製造元資料が見つかって掲載内容が違ったと分かるケースです。直す時は商品ページだけでなく、画像の字幕、過去の販売素材、倉庫で参照する資料を見ます。別仕様の映像を残している場合は、どの版なら販売品に対応するかを調べます。商品情報の変更が出荷時のロットに合うまで販売の扱いを見直し、計画どおり公開することを優先して誤った表示を続けません。</p>
+<p>別の失敗は、問い合わせ対応で「金属全般が苦手な人にも大丈夫」と説明してしまうことです。案内文に幅のある安心表現があれば、分かっている材質と対象部位、確認の必要がある点に直します。同じ質問が複数の仕様から来ている場合は、返答のテンプレートを増やす前に、素材の情報が顧客の画面で見つけやすいか、注文前に区別できるかを調べます。</p>
+<p>発送時は、タグを取って見栄えを整える案にも注意します。法定表示や取扱注意をどこに残すかを確認し、見せるためのサンプルからタグを外したことで発送品まで外す手順にならないようにします。出荷期限と入荷物の表示の照合に無理が出るなら、仕入れ検品が済んだ分のみ在庫に反映します。材質違いと使用後の状態は同列に扱わず、注文と理由に応じて公式の返品・返金ポリシーを見ます。</p>
+<h2 id="s6"><span class="no en">06</span>見積もりに試験資料と表示の更新を入れる</h2>
+<p>材料確認の費用は、仕様書の入手、実物の確認、表示に必要な資料、仕入れ元との照合、タグや同梱紙の制作・差し替えなどです。材質に関する表現を追加する案なら、使える根拠があるかを先に調べ、資料の内容に合う原稿をつくります。撮影後に原稿を直すより、撮影前に接写する部位と置き方まで確認した方が、差し替えの作業を見積もりやすくなります。</p>
+<p>販売後の費用には、金具で生地を傷めない梱包、商品の顔となる表面の検品、材質に関する問い合わせ、受け取った品の状態確認、返品後の倉庫管理を入れます。金具を覆う保護材と台紙の手触りが似ていると、購入者が捨ててはいけない部品と一緒に剥がす場合があります。包材を変更する時は、開ける手順と表示の残り方を初見の担当者が確認し、梱包や説明のやり直しの費用も含めて比較します。</p>
+<p>現物の表示を見る担当には、何も書いていない時にも記録する欄を用意します。たとえば袋に付いた札が開封と一緒に取れるなら、表示方法としてその品目ではどう扱うのかを手引きへ戻って確認します。裏地の札が本体の表地の組成を示していることもあるため、札の物理的な位置だけで素材がどこを指すか判断しません。表示対象を決める人とタグを作る人で、扱う部位や表示の対象を照合します。</p>
+<p>別売の飾りや替えの留め具を動画で組み合わせる場合は、使い方と届く物の区別が必要です。購入画面で一つの品を選んだ人に写真の物が全部入るように見える配置を避けます。固定セットは、選択肢（SKU）ごとに、各品の素材や取扱いを含め、すべての構成品の詳細を記載します。画像や動画では実際に届く品を示し、別売品を映す場合はその旨を明示します。</p>
+<p>少量を仕入れる場合は、仕様資料が揃わないからと映像から材料名を判断しないようにします。根拠の取れた品から販売を始め、その資料がない品については、分からない項目と法令上の表示が必要な項目の両方を確認します。法定表示に必要な情報を確認できないまま販売する判断は避けます。販促素材の案を先行して作るなら、材質名や安全性の文言を台本へ入れる前に、どの部位かを再確認できる仮の撮影だけに留めます。</p>
+<p>留め具のサンプルを袋から出し、指で広げて実演する際に、仕入れ時に付いていた保護膜を外すと光沢の見え方が変わることがあります。映像に保護膜が付いた状態と外した状態を両方使うなら、商品そのものの加工の差に見えない説明を添えます。簡単な接写では傷か繊維の跡か判別しづらい場合もあり、撮影担当が「初期傷あり」などと決める前に、出荷時の検品基準を確認します。</p>
+<p>小規模に公開した後の点検は、素材を尋ねる質問だけでなく、どの部分に触れるか、どれくらい手入れが必要かを確認します。「布の部分を水洗いしてよいか」という問いに、金具の注意だけを答えても手入れの判断はできません。布と金具を外せる構造か、その形で洗う根拠があるかを見て、商品ページの説明を必要な箇所へ足します。確認した根拠が現物表示の変更を伴う時は、ウェブと出荷側を同じ日に切り替えます。</p>
+<p>出品を継続する中で色を入れ替える担当と素材を確認する担当が別なら、販売終了扱いの旧仕様が検索や販売リンクに残ることがあります。注文画面でどの仕様が購入できるかと、作成済みの試着動画が指している仕様を確認します。旧仕様が欠品し、商品ページが新仕様へ変わった時に古い表記の動画が流れるなら、リンクを付け替える前に視聴者の理解が保てるか内容を読み直します。</p>
+<p class="cap">参照資料　<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html" target="_blank" rel="noopener noreferrer">消費者庁 製品別品質表示の手引き</a> ・ <a href="https://www.caa.go.jp/policies/policy/representation/household_goods/pamphlet/assets/representation_cms219_240820_02.pdf#page=26" target="_blank" rel="noopener noreferrer">消費者庁 帽子の品質表示（手引き）</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>服飾小物なら家庭用品品質表示法で同じ表示が必要ですか？</summary><div class="a">消費者庁の品目別の手引きで、対象の定義と表示事項を確認します。見た目が近い商品にも同じ表示が必要と決めません。</div></details><details><summary>裏地や留め具の材質も知りたいです。</summary><div class="a">表地だけでなく、接触する部位の仕様を確認し、案内できる材質を部位ごとに知らせます。</div></details><details><summary>検査資料があればアレルギーが起きないと言えますか？</summary><div class="a">起きないという保証には使いません。何を調べた資料か、どの部位に対応するかを見て、根拠と合う説明にします。</div></details><details><summary>タグの写真だけで手入れを案内できますか？</summary><div class="a">写真に加えて、取り扱いを読める情報を商品ページに載せます。現物に必要な表示と混同しないようにします。</div></details><details><summary>別の色でも同じ素材情報を使えますか？</summary><div class="a">仕上げや金具の材質が異なる場合があるため、色ごとに仕入れ元の資料と現物を照合します。</div></details><details><summary>仕入れ途中で部品が変わったらどうしますか？</summary><div class="a">変更時の在庫と表示を品番に結び付け、注文欄、商品画像、案内、タグを出荷品に合わせて更新します。</div></details></div>
+<div class="ctabox"><div class="ct">服飾小物の撮影と商品ページを相談する</div><p>LEAMのTikTok Shop運用支援では、商品と資料を見ながら、初回に撮る場面や商品ページの準備を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=accessories-labeling">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/outline/outline_04.html" target="_blank" rel="noopener noreferrer">消費者庁：家庭用品品質表示法の対象範囲</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年11月26日確認）</li></ul><p class="src">出品・配送・返品の条件は、参照資料にある公式の最新案内をご確認ください。撮影手順は本文で扱う商材の制作例です。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/fashion-accessories/">アクセサリー・ファッション小物のTikTok Shop｜小さく始める売り方</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">仕様書だけで済ませず、どの部位の素材か確かめる</a></li><li><a href="#s2">家庭用品品質表示法の範囲は品目と定義で確認する</a></li><li><a href="#s3">金具とアレルギーについて、確認した範囲を伝える</a></li><li><a href="#s4">台本では、ひっくり返して裏面まで見せる</a></li><li><a href="#s5">素材の違いを、出荷後に初めて発見しない</a></li><li><a href="#s6">見積もりに試験資料と表示の更新を入れる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>服飾小物の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=accessories-labeling">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "服飾小物なら家庭用品品質表示法で同じ表示が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "消費者庁の品目別の手引きで、対象の定義と表示事項を確認します。見た目が近い商品にも同じ表示が必要と決めません。"}}, {"@type": "Question", "name": "裏地や留め具の材質も知りたいです。", "acceptedAnswer": {"@type": "Answer", "text": "表地だけでなく、接触する部位の仕様を確認し、案内できる材質を部位ごとに知らせます。"}}, {"@type": "Question", "name": "検査資料があればアレルギーが起きないと言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "起きないという保証には使いません。何を調べた資料か、どの部位に対応するかを見て、根拠と合う説明にします。"}}, {"@type": "Question", "name": "タグの写真だけで手入れを案内できますか？", "acceptedAnswer": {"@type": "Answer", "text": "写真に加えて、取り扱いを読める情報を商品ページに載せます。現物に必要な表示と混同しないようにします。"}}, {"@type": "Question", "name": "別の色でも同じ素材情報を使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "仕上げや金具の材質が異なる場合があるため、色ごとに仕入れ元の資料と現物を照合します。"}}, {"@type": "Question", "name": "仕入れ途中で部品が変わったらどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "変更時の在庫と表示を品番に結び付け、注文欄、商品画像、案内、タグを出荷品に合わせて更新します。"}}]}</script>
+</body>
+</html>

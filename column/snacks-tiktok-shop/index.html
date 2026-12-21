@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>スナック菓子のTikTok Shop販売｜食感と量を伝える試食動画</title>
+<meta name="description" content="TikTok Shopでスナック菓子を売るための量・断面・食感の試食台本と、食品表示、事前承認、割れ対策の費用を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/snacks-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="スナック菓子のTikTok Shop販売｜食感と量を伝える試食動画">
+<meta property="og:description" content="TikTok Shopでスナック菓子を売るための量・断面・食感の試食台本と、食品表示、事前承認、割れ対策の費用を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/snacks-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/snacks-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="スナック菓子のTikTok Shop販売｜食感と量を伝える試食動画">
+<meta name="twitter:description" content="TikTok Shopでスナック菓子を売るための量・断面・食感の試食台本と、食品表示、事前承認、割れ対策の費用を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/snacks-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e3-table table{width:100%;min-width:0;table-layout:fixed}.e3-table th,.e3-table td{overflow-wrap:anywhere}.e3-table caption{text-align:left;font-weight:700;padding:.35em .15em}.e3-table :is(th,td){font-size:clamp(12px,2.1vw,14px);padding:8px}@media(max-width:430px){.e3-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "スナック菓子のTikTok Shop販売｜食感と量を伝える試食動画", "description": "TikTok Shopでスナック菓子を売るための量・断面・食感の試食台本と、食品表示、事前承認、割れ対策の費用を解説します。", "inLanguage": "ja", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/snacks-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/snacks-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/information/pamphlets/assets/food_labeling_cms201_261030_01.pdf", "name": "消費者庁「知っておきたい食品の表示」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html", "name": "消費者庁 食物アレルギー表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf", "name": "消費者庁 ネット販売の食品表示ガイドブック"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&lang=ja-JP", "name": "TikTok Shop カテゴリーの許可の申請"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/", "name": "消費者庁：食品表示法等"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/", "name": "消費者庁：健康増進法・誇大表示の禁止"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "スナック菓子のTikTok Shop販売｜食感と量を伝える試食動画", "item": "https://leam.co.jp/column/snacks-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=snacks-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › スナック菓子のTikTok Shop販売｜食感と量を伝える試食動画</p><span class="cat">食品</span><h1>スナック菓子のTikTok Shop販売｜食感と量を伝える試食動画</h1><div class="meta"><time class="upd" datetime="2026-12-21">更新日：2026年12月21日</time><time datetime="2026-12-21">公開日：2026年12月21日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="開けた袋から小皿へスナック菓子を取り分けるイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v248q-179 39-335 17-181-28-336 6-256 55-529 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M203 207l142-109 193 85 23 153-157 133-192-84z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M203 207l14-39 122-98 6 28zm201 262 150-131 46 27-148 135z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M213 238l134-105 154 75 11 100-124 101-160-73z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M294 256l43-47 81 21 35 53-54 56-84-21z" fill="#FE2C55" stroke="#0B0C10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M324 285l30-26 29 9 17 22-26 22-33-7z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M404 469l50 31 146-135q-21 42-59 81l-76 66z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M238 174l103-83m-98 268 117 53" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="808" cy="443" rx="207" ry="67" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8"/><path d="M601 443q29 122 209 122 169 0 205-122-48 55-206 56-157-1-208-56z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="808" cy="438" rx="170" ry="44" fill="#F6F7F9" stroke="#0B0C10" stroke-width="5"/><g transform="translate(588 360) rotate(-22)"><path d="M-26 0l13-18 33 4 13 16-12 17-36-5z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-11-6l20 4m-14 9 19 4" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(648 387) rotate(35)"><path d="M-26 0l13-18 33 4 13 16-12 17-36-5z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-11-6l20 4m-14 9 19 4" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(691 332) rotate(9)"><path d="M-26 0l13-18 33 4 13 16-12 17-36-5z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-11-6l20 4m-14 9 19 4" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(728 449) rotate(-20)"><path d="M-26 0l13-18 33 4 13 16-12 17-36-5z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-11-6l20 4m-14 9 19 4" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(789 435) rotate(13)"><path d="M-26 0l13-18 33 4 13 16-12 17-36-5z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-11-6l20 4m-14 9 19 4" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(843 448) rotate(-8)"><path d="M-26 0l13-18 33 4 13 16-12 17-36-5z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-11-6l20 4m-14 9 19 4" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(894 429) rotate(30)"><path d="M-26 0l13-18 33 4 13 16-12 17-36-5z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-11-6l20 4m-14 9 19 4" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg><figcaption>スナック菓子を選ぶ疑問から、実演・販売条件・注文後の対応をつなぐ（LEAM作成）</figcaption></figure><p class="lead">スナック菓子は、袋を開ける音だけでなく、袋から実際に出した量と、割った断面が分かる試食動画から始めます。食品表示と出品条件を確認し、映像に出した味と購入欄の味を一致させます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>量を誤解させない試食動画</li><li>味ごとの表示と包材の点検</li><li>賞味期限を含めた在庫と採算</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">食感と量を、同じ袋から撮る</a></li><li><a href="#s2">袋の形式で、手元の撮り方を変える</a></li><li><a href="#s3">開ける音だけに頼らない試食台本</a></li><li><a href="#s4">食品表示をつくる人と動画を出す人をつなぐ</a></li><li><a href="#s5">割れや欠品を減らす梱包と検品</a></li><li><a href="#s6">試食サンプルと販売在庫を別々に見積もる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>食感と量を、同じ袋から撮る</h2>
+<p>売り場で手に取れないスナック菓子は、大きさや硬さ、袋を開けてからの食べ方が伝われば選びやすくなります。撮影前に、その商品をどこで開ける人を想定するかを決めます。仕事の合間に個包装で食べたい人と、大皿に出して分けたい人に必要な情報は異なります。販促用の見栄えより、購入した袋を開けたときに実感とずれにくい映像を優先します。</p>
+<p>商品を袋ごと持つ引きの画と、中身を同じ器へ移す画を連続させます。空の器を映してから、同じ袋の中身を移すところまで続けて撮ります。手や皿はサイズの見当をつける補助になるものの、人によって手の大きさや食器の寸法は違います。商品を決める材料としては、袋に記載した内容量の確認先を案内します。</p>
+<p>割れや欠けが入りやすい商品を撮る際は、袋から出した粒をそのまま撮るカットと、断面を見せるために手で割るカットを分けます。左右にそろった形のものだけを撮って、全て同じ大きさで届くように見せないようにします。袋の中で起きるばらつきを見せるときも、配送で著しく破損した品を標準の状態と扱わず、検品で通す基準を確認します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="袋から出す量の見せ方" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-031-scene" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">袋から出す量の見せ方</text><path d="M182 202 L191 213" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M467 201 L457 292" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M320 446 L280 395" stroke="#0B0C10" stroke-width="4" fill="none" /><path d="M150 214h100l-10 25 12 110-13 21h-80l-15-23 14-109zM156 238h83m-93 107h103M166 289l19-20 28 11 2 24-25 20-24-17zM261 261q37 12 69 38m-44-32 16 6-8 15-16-8zM329 271l15 7-4 24-20-5zM323 338q84-64 170 0m-166 1h166q-15 62-82 62-66 0-84-62zM355 400h112" stroke="#0B0C10" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="120" width="237" height="80" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="149" y="169.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">封を切る</text><rect x="364" y="120" width="244" height="80" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="486" y="169.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">一袋を器へ</text><rect x="172" y="448" width="295" height="79" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="319" y="496.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">包装の内容量</text></svg><figcaption>袋から出す量の見せ方</figcaption></figure>
+<p>食品・ドリンクの区分全体の売上は約17億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p>
+<p>食品・ドリンクの区分全体にはスナック菓子以外も含まれます。小売の担当者はこの値を自社の想定販売数へ換算せず、袋を開ける理由、仕入れた商品の期限、輸送中に割れにくい箱の寸法を先に調べます。通常と違う味を並べる企画なら、味ごとの需要が読みづらいまままとめて仕入れず、販売対象を絞って表示と在庫を動かす準備から始めます。</p>
+<h2 id="s2"><span class="no en">02</span>袋の形式で、手元の撮り方を変える</h2>
+<div class="tw e3-table"><table><caption>包装別に残すカット</caption><thead><tr><th scope="col">袋の形</th><th scope="col">視聴者が判断したいこと</th><th scope="col">撮る素材と商品ページの情報</th></tr></thead><tbody><tr><td>小袋の個包装</td><td>一度に開ける量と持ち運び方</td><td>外袋と小袋を並べ、小袋だけ開ける。注文欄に外袋の構成を出す</td></tr><tr><td>開け口を閉じられる袋</td><td>取り出しやすさと開けた後の扱い</td><td>開閉する手元と、中身を出した状態。保存表示を確認する場所を示す</td></tr><tr><td>大袋</td><td>一人用か、食卓で分ける用途か</td><td>袋から器へ移す連続映像。皿の中身だけで量を判断させず内容量欄へ案内</td></tr><tr><td>味が分かれた詰め合わせ</td><td>どの袋が何味か、どの組み合わせが届くか</td><td>注文画面で選べる組み合わせごとに、届く袋を並べて撮り、味ごとの表示が確認できる画像を残す</td></tr><tr><td>粉やシーズニング付き</td><td>手でつまんだときの表面と断面</td><td>指先、断面、袋の内側の別カット。調味料やソースの別添有無を明示</td></tr></tbody></table></div>
+<p>チャック付きに見える袋でも、開封後に保存できる期間を動画の台詞で自社判断しません。包装と製造元の案内を照らし、開封後はどのように扱う商品かを説明します。「閉じれば長く持つ」といった表現は、未開封の賞味期限を開封後にも適用できるように聞こえるので外します。食べ切りを見せる企画では、撮影者の食事量の感想を商品の目安として断定しません。</p>
+<p>濃い味と淡い味の比較をするなら、同じ照明と皿で順に映します。日光と室内照明の色が変わると、粉の色や焼き色が違って見えます。違いを説明する際は、味の名称と外袋の識別、食べた人の感想を分けます。「香りが強い」は撮影時の感想として言えますが、中身の原材料や濃度まで画面から読み取れるようには説明しません。</p>
+<p>おつまみ、午後の間食、手土産のような食べる場面を選ぶ際も、映像に出す物と注文品は同じにします。別の味の袋を机に背景として置くと、詰め合わせで買えるように見える場合があるため、商品リンクに対応する袋を手前にそろえます。飲み物やつけるソースを演出に使う場合は、購入品の一部に見えない位置に置き、必要なら別途用意と字幕で伝えます。</p>
+<h2 id="s3"><span class="no en">03</span>開ける音だけに頼らない試食台本</h2>
+<p>冒頭の約四秒で袋の正面と器を並べ、取り出す商品を一つ決めます。次の約八秒で封を切り、器へ中身を移します。別の皿に盛り付ける例を載せる場合は、袋から出した量のカットを先に置きます。手元に切り替えたとき、開ける前の袋と違う味の袋が顔の近くに見える場合は、字幕の味名を確認して撮り直します。</p>
+<p>続く約十秒では、割りやすい商品を手で割り、音と断面を同じ素材で見せます。砕ける音を編集で差し替えると、実物と違う硬さを連想させます。袋の音で菓子を割る音が聞こえにくい場合は、同じ商品を近くで録音して、その試食部分に使います。環境音を消すための処理で別素材の音を重ねず、消音で見ても商品の形が分かるよう静止に近い画を残します。</p>
+<p>締めの約五秒で、原材料やアレルゲン、保存方法を確認する位置を案内します。裏面を一瞬だけ撮って、読み取りは視聴者の一時停止に任せる方法では、文字のサイズや照明で見落としが起きます。商品の裏面に賞味期限の記載箇所を示す表示があるなら、矢印で袋のどこを見ればよいかだけを説明し、撮影用サンプルの日付が出荷品にもそのまま当てはまると案内しません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="試食動画の撮影順" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-031-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">試食動画の撮影順</text><path d="M436 234 L316 267" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-031-reverse)" /><path d="M316 372 L201 409" stroke="#0B0C10" stroke-width="4" fill="none" marker-end="url(#arrow-031-reverse)" /><rect x="269" y="136" width="330" height="97" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="434" y="193.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">袋と器を映す</text><rect x="149" y="274" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="314" y="331.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">断面と音を撮る</text><rect x="34" y="416" width="330" height="97" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="199" y="473.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">表示の場所を案内</text></svg><figcaption>試食動画の撮影順</figcaption></figure>
+<div class="tw e3-table"><table><caption>試食コメントの言い方</caption><thead><tr><th scope="col">伝えたいこと</th><th scope="col">使える例</th><th scope="col">避ける例</th></tr></thead><tbody><tr><td>割った印象</td><td>この撮影品はこのような断面でした</td><td>どの袋も粒の形が一定</td></tr><tr><td>食感の感想</td><td>試食では噛んだ直後に軽い歯触りを感じました</td><td>どなたでも食べやすい硬さ</td></tr><tr><td>味の説明</td><td>こちらは購入欄で示している味です</td><td>名前にない材料も入っていそう</td></tr><tr><td>アレルゲン</td><td>味ごとの食品表示を確認してください</td><td>袋の見た目が同じなので全て同じ材料</td></tr><tr><td>賞味期限</td><td>届いた袋の期限と保存表示をご覧ください</td><td>撮影で使った袋と同じ期限のものが届く</td></tr></tbody></table></div>
+<p>試食配信では、口に入れながら質問を聞くと、商品名と味名を読み違えることがあります。出演者の手元に販売中の袋だけを置き、担当者が注文欄と照合してから次の味を開けます。原材料やアレルギーについて聞かれた際、味の印象で答えず、正しい包装表示を読む作業を先にします。確認できない質問に対しては、購入判断を急がせず、表示に当たって回答します。</p>
+<h2 id="s4"><span class="no en">04</span>食品表示をつくる人と動画を出す人をつなぐ</h2>
+<p>消費者庁の資料に沿い、容器包装の表示は原材料、アレルゲン、期限、保存方法などを現物の仕様で確認します。購入前の情報提供については同庁のネット販売ガイドブックも参照します。商品ページに包装の写真を置けば済むと扱わず、表示欄に読める情報を用意します。新しい包材を導入した場合は内容が同じか確認し、古い写真だけが残らないようにします。</p>
+<p>味の粉末だけを変えた商品でもアレルゲン表示が同じとは限りません。別の味のページから食品表示を貼り付ける前に、製造元の資料で対象品を確認します。原材料と添加物の区別、別添の粉末や調味料の扱い、セットで届く全ての味を照合します。食品表示を更新した人が動画担当に連絡できず、撮影稿で古い説明が公開される事態を防ぐため、資料の版と確認日を素材管理に残します。</p>
+<p>賞味期限は表示された保存方法で未開封の状態を前提にします。開けた袋の保存方法と未開封の期限を同じ文に並べて誤解を生まないよう、包装の記載を採用します。出品条件はTikTok Shopの制限付き商品ポリシーと管理画面で扱う商品区分を確認します。出品時は、法令で必要な表示項目が確認できる商品ラベルの画像を用意します。商品に応じて、安全性や法令への適合を示す書類の提出を求められる場合があります。事前承認が必要な商品は、承認を確認してから販売を始めます。出荷前に包装が適切か、賞味期限まで十分な期間が残っているかを確認します。</p>
+<h3>出品と試食を始める前の照合</h3><ul><li>味ごとの袋に対応する製造元資料を用意し、別添を含めて原材料・アレルゲンを確認したか。</li><li>内容量、保存方法、期限の表示箇所を商品袋で見て、商品ページには購入前に判断できる説明を置いたか。</li><li>購入欄の味と届く袋の構成が一致し、撮影用の器や飲み物を付属品に見せていないか。</li><li>ラベル画像と出荷する包装の版が一致しているか。追加の書類が必要なら提出し、事前承認が必要なら承認を受けているか。</li><li>賞味期限を確認した在庫だけが受注対象となり、売場を増やしても同じ袋を重ねて引き当てないか。</li><li>外箱と緩衝材で袋の中身がつぶれる可能性を試し、運送事故や誤配送の連絡経路を決めたか。</li></ul>
+<h2 id="s5"><span class="no en">05</span>割れや欠品を減らす梱包と検品</h2>
+<p>袋の膨らみは見映えで判断せず、実際に送り出す段ボールに納めて、圧迫や隙間がどこにできるかを確認します。袋同士を重ねるセットでは、重量が下にかかる形になることがあります。同じ箱へ固い商品と薄い袋菓子を一緒に入れる場合は、当たりやすい場所を点検します。本番の詰め方で事前に送って状態を確認し、見せる側でも実際に使う包材を把握します。</p>
+<p>よくある失敗は、広告の試食で多めに器へ盛り、購入欄の袋写真は小さく映して量の印象がずれてしまうことです。直す際は、字幕で「イメージ」と付けるだけでなく、撮り方を同じ袋の開封から取り出しへつなぎ直します。もう一つは、詰め合わせの在庫を増やした後に特定の味だけ早くなくなり、倉庫が別の味を差し替える失敗です。届く構成は出品情報と一致させ、欠けた味を独断で変更する運用は避けます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="出荷までにそろえる条件" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="24" y="24" width="592" height="76" rx="15" fill="#0B0C10"/><defs><marker id="arrow-031-grid" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 5L0 9" fill="none" stroke="#0B0C10" stroke-width="1.5"/></marker></defs><text x="320" y="74" text-anchor="middle" font-size="34" font-weight="900" font-family="sans-serif" fill="#FFFFFF">出荷までにそろえる条件</text><rect x="37" y="164" width="260" height="118" rx="16" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="167" y="232.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">味と袋の表示</text><rect x="343" y="164" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="232.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">賞味期限と保存</text><rect x="37" y="359" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="167" y="427.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">注文の構成</text><rect x="343" y="359" width="260" height="118" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><text x="473" y="427.0" text-anchor="middle" font-size="30" font-weight="700" font-family="sans-serif" fill="#0B0C10">箱での圧迫</text></svg><figcaption>出荷までにそろえる条件</figcaption></figure>
+<p>期限の異なる袋が揃っている場合、箱の呼び名だけで在庫をまとめないでください。どの袋を先に使うかと、いつまで販売可能な状態として扱うかを、製造元の表示および事業者の販売条件で照合します。荷物の発送準備、集荷、注文への反映を公式の履行期限内にできる分を販売します。注文が集中しても、複数の販路で同じ在庫を重複して引き当てないよう、受注担当と倉庫で引当の優先を決めます。</p>
+<p>開封してから中身が著しく割れていた、別の味が入っていたなどの連絡は、配送中の破損と内容違いを分けて受けます。食品だから全件受付不可と断定せず、注文の状態と理由に応じて公式の返品・返金案内を確認します。箱の凹み、袋の状態、味の表示は違う情報であり、受付時に何が分かれば判断が進むかを倉庫と共有します。開封済みの返品が戻ったら、未開封品の出荷棚へ回さず、廃棄や調査の扱いを決めます。</p>
+<h2 id="s6"><span class="no en">06</span>試食サンプルと販売在庫を別々に見積もる</h2>
+<p>ロットごとに仕入れ費、包材、組み合わせの検品費、配送費、販売手数料を積み上げます。動画に使用した袋は開封後に販売在庫へ戻せないので試食サンプルとして数えます。試食担当へ送る費用、収録に使う器類、表示確認のために用意する別袋、撮影で開けずに保管する予備袋の用途を分けます。撮影用に多く用意した味が販売にも使えるかは賞味期限と保存状態を照合します。</p>
+<p>送料と箱の単価を比べる時は、小さい箱に詰めたときの割れへの対応費も考えます。返品や返金の理由を記録すると、梱包が原因か、注文時の味の選択が分かりにくいかを調べられます。値引きや紹介条件を差し引いても、箱を改良する費用や配信で説明する人の手間を含めて続けられるか確認します。注文の件数が伸びた後に包材が足りなくならないよう、入荷のリードタイムを発注時点で確認します。</p>
+<p>初回の公開では試食者の感想を競わせず、購入前に質問が出た箇所を見ます。「動画より袋が小さい」という連絡が多かった場合は、再撮影の前に、器のサイズと内容量欄の位置を点検します。目新しい味を次々加えるより、既存の味の表示と詰め方を整えると、次に加えた味の比較も容易になります。</p>
+<p>材料の仕入れを変更したときは、倉庫に旧版と新版が並ぶ期間を想定します。包装の改版理由を記録して在庫に結び付け、表示が異なるのに商品ページで同じ説明をしていないかを確認します。製造元から回答を得るまでに時間がかかる場合は、答えられないまま販売するより、商品ページと試食稿を更新できる状態まで受注の開始を待ちます。</p>
+<p>開封からうまく撮れずに袋を何度も切り直すと、収録台で何の味を開けたのか分からなくなります。撮影では袋の正面と裏を開ける前に記録し、試食皿には画面の外で味を識別できる札を添えます。映像を見返す編集担当は、味の字幕を付ける前に袋の記録と照合できます。台詞を変えた時も、残した断面や音声が別の味のものにならないよう、撮影素材を袋単位で管理します。</p>
+<p>試食サンプルを、販売品とは形の違う容器で受け取った時は、販売包装が揃うまで袋の開封シーンを撮らず、中身の撮影だけに留めます。開け口に切り込みがあるか、手で開けたら粉が飛びやすいかは、包材が変わると変わります。包装を新しくする予定があるなら、今使う動画と切り替え後に撮るカットを分けて発注します。販売ページに旧包装と新包装が並ぶ場合は、購入者が届く品を取り違えない説明を用意します。</p>
+<p>売れ残りを値引きで調整する場合も、賞味期限を確認し、販売できる在庫数を数え直します。公開中の動画が以前の包装を映している、常温と指定したのに入庫場所は別条件で管理していたといった違いがないか、受注を再開する前に確認します。再撮影が間に合わないときは、撮影予定日を優先して売り続けず、商品と説明が揃っている味から販売します。</p>
+<p>贈答を想定するなら、贈答箱を開けた人が、各商品の食品表示を確認できるかを確かめます。外箱に詰めると袋の裏面が隠れる場合は、購入者がギフトに決める前に各味の情報へたどり着けるようにします。配信で包装済みの外観を撮る際、贈答箱が別料金の選択肢なら、通常の包装として写しません。のしや個別メッセージを受け付けられるかも、倉庫の出荷手順と同時に確認します。</p>
+<p>販売開始後の問合せでは、どの味について、袋のどの表示や注文画面のどの項目で説明が足りなかったかを記録します。味の名前が短く色も近い袋なら、試食では見分けられても、倉庫の棚で取り違えることがあります。案内の書き直しと、倉庫の棚札や梱包時の照合を別々に行い、直した後は購入画面と棚の両方を担当者が見ます。問い合わせで得た感想をそのまま商品の成分や安全性の説明に書き換えません。</p>
+<p class="cap">参照資料　<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a> ・ <a href="https://www.caa.go.jp/policies/policy/food_labeling/information/pamphlets/assets/food_labeling_cms201_261030_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁「知っておきたい食品の表示」</a> ・ <a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html" target="_blank" rel="noopener noreferrer">消費者庁 食物アレルギー表示</a> ・ <a href="https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁 ネット販売の食品表示ガイドブック</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a> ・ <a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop カテゴリーの許可の申請</a></p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>試食動画は音が主役でよいですか？</summary><div class="a">音に加えて、袋から出した中身と割った断面を映します。消音で視聴する場合でも大きさや形を判断できる画を残します。</div></details><details><summary>個包装の量はどのように見せますか？</summary><div class="a">外袋と中の小袋を先に並べ、小袋を開けた映像をつなぎます。販売単位の構成は商品ページに書きます。</div></details><details><summary>開封後の賞味期限は同じですか？</summary><div class="a">賞味期限は未開封で指定の保存方法に従った場合の表示です。開封した後は商品の表示や製造元の案内を確認してください。</div></details><details><summary>味違いのアレルゲンは同じですか？</summary><div class="a">味ごとの原材料資料と現物の食品表示を読みます。撮影者の感想や同じシリーズであることから共通だと判断しません。</div></details><details><summary>すぐに出品できますか？</summary><div class="a">商品の区分と必要書類をセラーセンターで確認してください。事前承認が必要な商品は、承認を確認してから販売を始めてください。</div></details><details><summary>破損や味違いはどう扱いますか？</summary><div class="a">注文と届いた袋の状態を確認し、理由に合った公式の返品・返金手続きへ進みます。確認前に返品不可と答えないようにします。</div></details></div>
+<div class="ctabox"><div class="ct">スナック菓子の撮影と商品ページを相談する</div><p>LEAMのTikTok Shop運用支援では、商品と資料を見ながら、初回に撮る場面や商品ページの準備を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=snacks-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/" target="_blank" rel="noopener noreferrer">消費者庁：食品表示法等</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/" target="_blank" rel="noopener noreferrer">消費者庁：健康増進法・誇大表示の禁止</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年11月26日確認）</li></ul><p class="src">出品・配送・返品の条件は、参照資料にある公式の最新案内をご確認ください。撮影手順は本文で扱う商材の制作例です。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/food/">食品・飲料のTikTok Shop｜試食・期限・温度帯の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">食感と量を、同じ袋から撮る</a></li><li><a href="#s2">袋の形式で、手元の撮り方を変える</a></li><li><a href="#s3">開ける音だけに頼らない試食台本</a></li><li><a href="#s4">食品表示をつくる人と動画を出す人をつなぐ</a></li><li><a href="#s5">割れや欠品を減らす梱包と検品</a></li><li><a href="#s6">試食サンプルと販売在庫を別々に見積もる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>スナック菓子の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=snacks-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "試食動画は音が主役でよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "音に加えて、袋から出した中身と割った断面を映します。消音で視聴する場合でも大きさや形を判断できる画を残します。"}}, {"@type": "Question", "name": "個包装の量はどのように見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "外袋と中の小袋を先に並べ、小袋を開けた映像をつなぎます。販売単位の構成は商品ページに書きます。"}}, {"@type": "Question", "name": "開封後の賞味期限は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "賞味期限は未開封で指定の保存方法に従った場合の表示です。開封した後は商品の表示や製造元の案内を確認してください。"}}, {"@type": "Question", "name": "味違いのアレルゲンは同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "味ごとの原材料資料と現物の食品表示を読みます。撮影者の感想や同じシリーズであることから共通だと判断しません。"}}, {"@type": "Question", "name": "すぐに出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品の区分と必要書類をセラーセンターで確認してください。事前承認が必要な商品は、承認を確認してから販売を始めてください。"}}, {"@type": "Question", "name": "破損や味違いはどう扱いますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文と届いた袋の状態を確認し、理由に合った公式の返品・返金手続きへ進みます。確認前に返品不可と答えないようにします。"}}]}</script>
+</body>
+</html>
