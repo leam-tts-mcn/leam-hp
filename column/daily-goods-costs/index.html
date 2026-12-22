@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>日用品のTikTok Shop費用｜単品とまとめ買いの見積もり方</title>
+<meta name="description" content="日用品のTikTok Shop販売費用を、原価・送料と梱包・撮影・返品対応に分けて確認。単品とまとめ買いの見積もりに使う資料を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/daily-goods-costs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="日用品のTikTok Shop費用｜単品とまとめ買いの見積もり方">
+<meta property="og:description" content="日用品のTikTok Shop販売費用を、原価・送料と梱包・撮影・返品対応に分けて確認。単品とまとめ買いの見積もりに使う資料を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/daily-goods-costs/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/daily-goods-costs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="日用品のTikTok Shop費用｜単品とまとめ買いの見積もり方">
+<meta name="twitter:description" content="日用品のTikTok Shop販売費用を、原価・送料と梱包・撮影・返品対応に分けて確認。単品とまとめ買いの見積もりに使う資料を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/daily-goods-costs.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e4-table table{width:100%;min-width:0;table-layout:fixed}.e4-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}.e4-table caption{text-align:left;font-weight:700;padding:.4em 0}@media(max-width:430px){.e4-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "日用品のTikTok Shop費用｜単品とまとめ買いの見積もり方", "description": "日用品のTikTok Shop販売費用を、原価・送料と梱包・撮影・返品対応に分けて確認。単品とまとめ買いの見積もりに使う資料を解説します。", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/daily-goods-costs/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/daily-goods-costs.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html", "name": "消費者庁 製品別品質表示の手引き"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "日用品のTikTok Shop費用｜単品とまとめ買いの見積もり方", "item": "https://leam.co.jp/column/daily-goods-costs/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=daily-goods-costs">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 日用品のTikTok Shop費用｜単品とまとめ買いの見積もり方</p><span class="cat">日用</span><h1>日用品のTikTok Shop費用｜単品とまとめ買いの見積もり方</h1><div class="meta"><time class="upd" datetime="2026-12-22">更新日：2026年12月22日</time><time datetime="2026-12-22">公開日：2026年12月22日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="箱にまとめる日用品、包材、出荷の伝票を並べたイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v259q-145 54-286 23-240-54-397 0-247 60-517 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 526h988" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M249 310l306-115 250 89-266 130z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M249 310l290 104v104L243 416z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M539 414l266-130-7 111-259 123z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M249 310l-85-35 312-120 79 40m250 89 116-59-264-85-102 55" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M299 293l145-53 151 50-155 68z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M460 217l82-31 139 47-74 37z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M620 305l62-30 89 27-63 36z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M796 410l148-56 88 116-144 57z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M831 414l97-36m-86 53 71-27m-57 47 87-33m-74 53 70-26m-55 47 27-10" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M271 365l244 87m61 14 177-75" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 559h154m624 0h166" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>箱にまとめる日用品、包材、出荷の伝票を並べたイラスト（LEAM作成）</figcaption></figure><p class="lead">日用品の販売費用は、現物を入れて封をした荷姿と、倉庫で実際に行う作業から見積もれます。単品とまとめ買いは配送や梱包が変わり、同じ動画を使えるかどうかにも差が出ます。倉庫、撮影、問い合わせ窓口が何をどこまで負担するかを、販売前に項目としてそろえましょう。日用雑貨区分全体の売上は約7億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>単品とまとめ買いの荷姿の差</li><li>撮影や受注対応を費用へ入れる方法</li><li>出荷後の問い合わせの見積もり</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">費用を集める前に、何を届けるか決める</a></li><li><a href="#s2">部署ごとにかかる費用の資料を取る</a></li><li><a href="#s3">開封から撮ると、撮り直す判断がしやすい</a></li><li><a href="#s4">保管、梱包、集荷の工数を受け渡しで確かめる</a></li><li><a href="#s5">配送と問い合わせの理由を分ける</a></li><li><a href="#s6">初回に出す単位と追加する単位を決める</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>費用を集める前に、何を届けるか決める</h2>
+<p>日用品の見積もりは、商品の仕入れ値が分かれば完成するものではありません。注文の単位によって、担当者が取り出す箱、袋を閉じる動作、倉庫の照合、運送契約で使う送り方が変わります。販売の候補を決めたら、単品の袋、同じ物をまとめた箱、付属品を含む注文など、実際に売る単位の現物を並べます。梱包を始める前の商品の寸法と、説明紙まで入れて封を閉めた荷物の寸法を分けて測ります。</p>
+<p>例えば、固い容器と柔らかい詰め替えでは、原価が近くても詰め方や壊れやすい場所が異なります。ノズルの押されやすい物は内袋や仕切りを使うかを見ます。たたんで届く物でも、折れや跡が付きやすい面があるなら、梱包方法を先に確かめます。容器の数が増える企画では、決められた数を並べる時間だけでなく、封が閉じているかの確認や横に動かないように分ける作業も費用に入ります。箱に入れる工程をまだ決めていない品は、見積もり時の前提にその旨を書きます。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a>に沿って、セットの選択肢ごとに、届く商品・数量・付属品を明記します。商品ページと動画の内容を、倉庫で実際に箱に入れる内容と照合します。単品の撮影で並べた実演用の道具が、まとめ買いの箱に入るように見えると、受け取った後の問い合わせが増えることがあります。見積もりを取る段階から、構成を変えるのか、同じ商品の注文単位を変えるのかを決めます。付属品、消耗品、撮影用の見本をまとめて予算に置く際も、注文の中身に含める物だけを費用上の販売単位に割り当てます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="注文単位と荷姿" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">注文単位と荷姿</text><path d="M320 255L166 390" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M172.665 374.848L166 390L181.894 385.376" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M320 255L475 390" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M459.091 385.427L475 390L468.286 374.87" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="138" width="404" height="98" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="320.0" y="196.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">届く物を確定</text><rect x="27" y="409" width="274" height="100" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="164.0" y="468.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">単品で封をする</text><rect x="339" y="409" width="274" height="100" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="476.0" y="468.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">まとめて箱を作る</text></svg><figcaption>注文単位と荷姿（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>部署ごとにかかる費用の資料を取る</h2>
+<p>見積もりは、仕入れと包材を発注する部署、倉庫で箱を詰める部署、動画と商品欄を作る人、注文後の窓口などへ依頼します。運賃だけを別の部署が扱う場合は、見積もりの中でどの場所から集荷し何を詰めた状態で運ぶかを揃えます。制作費が先に分かる場合も、単品の開封画に登場する物と、倉庫で入れる物を照合した上で素材を確定します。やり直しが起きやすい条件は、当初の見積もりに予想の金額を置かず、発生時にどの作業を見積もり直すか書いておきます。</p>
+<div class="tw e4-table"><table><caption>見積もり先に渡す資料</caption><thead><tr><th scope="col">費用の項目</th><th scope="col">持っていく現物や記録</th><th scope="col">金額を取り直すきっかけ</th></tr></thead><tbody><tr><td>商品・同梱品</td><td>販売する規格、付属品、封入物の一覧</td><td>選択肢やセットの中身を変えた</td></tr><tr><td>箱・包材・梱包</td><td>封をした荷姿、保護する箇所、倉庫での作業</td><td>箱の外寸や部材、同梱の照合が変わった</td></tr><tr><td>発送・保管</td><td>梱包後の重量と外寸、集荷場所、棚に置く形</td><td>運送契約での判定、倉庫や集荷の時間が変わった</td></tr><tr><td>撮影・編集・ページ</td><td>商品を映す場面、現物の表示、字幕用の資料</td><td>内容が変わって撮影や説明の差し替えが要る</td></tr><tr><td>購入後の対応</td><td>問い合わせの分類、返品や再送の手順、担当</td><td>倉庫側と窓口側で確認の担当が替わった</td></tr></tbody></table></div>
+<p>注文単位が違う候補を比べる時には、商品欄の見積もりと出荷の見積もりを分けてから見ます。まとめ買いを作ると、単品より配送の処理が減る場合もありますが、外箱が大きくなったり在庫の取り出し方が変わったりします。販売用の個包装は開けず、単品で送る場合と、複数個を一つの配送箱にまとめる場合の荷姿を比較します。開封動画では、どちらの注文で届く荷姿を撮ったか分かるようにします。</p>
+<p>手数料の最新情報はセラーセンターの案内と、関連記事の<a href="/column/tiktok-shop-fees/">TikTok Shopの手数料</a>を参照します。注文が増えた場合の見積もりを取る際は、手数料の種類や負担の項目を担当が確認し、運賃や返品時の処理と混ぜないようにします。商品欄や出荷指示に確認した条件を書き足すときは、公開本文の情報と内部で共有する条件の両方を更新し、単発のテスト時の条件を全注文に適用しません。</p>
+<h2 id="s3"><span class="no en">03</span>開封から撮ると、撮り直す判断がしやすい</h2>
+<p>冒頭の約五秒で、購入欄で選ぶ箱か袋を作業台に置きます。次の約七秒で封を開け、付属品と説明紙も並べます。続く約八秒で用意した場面をひとつ映し、別に準備した道具が必要なら手元で区別します。最後の約六秒は、購入欄で選ぶ単位と、届く物の一覧が見える場所を案内します。余った尺で使用する場面を増やす前に、組み合わせを選び、何が届き、何を自分で用意するかが初見で分かる状態か確認します。</p>
+<p>「この購入欄のセットには、ここに並べた物が入っています」「使った道具は撮影用に別に用意しました」は、画と注文内容が対応している場合に使えます。「画面にある物は全部付きます」「まとめると何を買っても送料が安い」という言い方では、撮影用の道具や異なる荷姿まで同じ扱いに見えます。撮影中に出演者が開けた箱から商品が出てこなかった場合は、途中で足した物を同梱として流さず、箱に入れる物を確かめて開封から撮り直します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="撮影素材を残す順番" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">撮影素材を残す順番</text><path d="M264.5 235L264.5 272" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.5 257L264.5 272L271.5 257" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M373.5 371L373.5 408" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M366.5 393L373.5 408L380.5 393" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="147" width="360" height="88" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="210.0" y="200.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">注文の荷姿を撮る</text><rect x="139" y="283" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="319.0" y="336.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">開封して並べる</text><rect x="248" y="419" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="428.0" y="472.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">付属品を区別する</text></svg><figcaption>撮影素材を残す順番（LEAM作成）</figcaption></figure>
+<p>同じ商品を扱う動画を何本も作るときは、開封カット、使う場面、商品欄への案内のうち、どこを共通に使えるかを確認します。商品を入れる袋の材質だけが変わった場合は、中身の動作を撮り直す必要がないこともあります。箱に入る数や付属の説明紙が変わった場合は、字幕の数字を変えるだけでは画に映る箱の中身と合いません。使い方を撮った映像を、現在販売する商品にも使えるか確認し、公開する前に撮り直す箇所と費用を見積もります。</p>
+<h2 id="s4"><span class="no en">04</span>保管、梱包、集荷の工数を受け渡しで確かめる</h2>
+<p>類似した容器や小物が同じ棚にある時は、どの表示で選び分けるかが梱包時間に関わります。同じ大きさの詰め替え袋が並ぶ場合でも、使用条件や色が違えば商品欄の識別が必要です。発送棚に商品名の短い札だけを置くと、同じ言葉が使われた選択肢で取り違えます。現物の裏側にしか識別がないなら、入荷時に棚の向きを決める、外から照合できる箱に変えるなど、棚から商品を取り出し、注文内容と照合するまでの手順を確かめます。</p>
+<p>梱包を見積もる時は、箱を作り、商品と付属物を入れ、説明と照合し、封を閉じて、渡すまでを通しで試します。箱に空間が残る場合、緩衝材を増やして対応するのか、外箱そのものを変えるのかで、使う材料と手順が分かれます。棚から取り出すまでが早くても、固定する間に商品を確認し直すなら、その工程を費用へ入れます。担当者が交代した日にも同じ荷姿になるか、別の担当と手順を合わせます。</p>
+<p>受注後は、集荷に渡す時間と注文画面の発送済みへの更新を別の作業として押さえます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a>では、注文日の翌営業日から数えて三営業日目の23:59までに発送済みへ更新する条件が示されています。「集荷待ち」には別の更新期限があります。最新の期限はセラーセンターと注文品配送ポリシーで確認してください。動画を出す曜日を決めるときは、倉庫の作業日や集荷時間を照らし、確認や更新の担当が決まっているかを先に見ます。梱包が済んだ注文を渡した後に画面で確かめる作業を費用見積もりから外すと、担当と負担が曖昧になります。</p>
+<h3>販売の開始前に順番に見ること</h3><ul><li>売る単位の現物を用意し、動画の箱と購入欄の構成を照合したか。</li><li>締めた状態の箱で重量・外寸を測り、保管棚、梱包台、集荷場所まで運んだか。</li><li>包材、点検、発送の更新、問い合わせの担当をそれぞれ見積もりに置いたか。</li><li>箱やセットの中身を変えるとき、画像、開封カット、在庫表示のどれが変わるか決まっているか。</li><li>返品や再送の条件は公式の案内と注文の状況で確認できるようにし、連絡先を担当が把握したか。</li><li>日用品の種類ごとに現物の注意と画像が揃い、<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html" target="_blank" rel="noopener noreferrer">消費者庁 製品別品質表示の手引き</a>で表示対象を確認したか。</li></ul>
+<h2 id="s5"><span class="no en">05</span>配送と問い合わせの理由を分ける</h2>
+<p>届いたときに箱がつぶれていたという連絡と、商品や個数が選んだ内容と違うという連絡は、社内で確認する場所が異なります。前者では外箱、緩衝材、製品を置いた向きなどを、後者では注文欄で選ばれた規格と出荷記録、現物の識別を見ます。箱の表面だけを見て中の物は問題ないと決めず、必要な状態が分かる情報を窓口から戻します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a>で該当する条件と手順を確認し、内袋が開いているかどうかだけで返品できるか決めません。</p>
+<p>同じ問い合わせが何度も来る場合は、追加の案内を作る費用と、現場で都度調べる時間を比較する材料になります。商品欄に届くセットの一覧はある一方、出演者が複数の使い方を紹介したため全部の商品が付くように見えることもあります。返品があった注文の情報をそのまま公開素材に使わず、どの選択肢が分かりにくかったかを切り出して、注文前に見る写真の順や字幕を変えます。窓口では質問が発生した理由を覚えておき、次回の企画で解消する箇所を制作担当とそろえます。</p>
+<p>撮影後に配送を見積もり、予定の箱で送れないと分かると、セットの中身や映像、出荷作業や問い合わせ案内の見直しが必要になることがあります。試作の段階で、同梱物をすべて入れて封をし、梱包前後を撮影し、誰が見ても注文の単位を識別できる写真を倉庫と共有します。箱を変えれば運びやすくなるとしても、開封時に中身が見えないほど用紙で覆われるなどの変化があれば、購入後に確認する順番まで撮り直します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="受け取った後の照合先" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">受け取った後の照合先</text><rect x="28" y="146" width="274" height="120" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="165.0" y="215.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">外箱の状態</text><rect x="338" y="146" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.0" y="215.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">現物の状態</text><rect x="28" y="374" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="165.0" y="443.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">注文欄の選択</text><rect x="338" y="374" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.0" y="443.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">倉庫の出荷記録</text><path d="M166 274L166 356" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M159 341L166 356L173 341" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M476 274L476 356" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M469 341L476 356L483 341" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>受け取った後の照合先（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>初回に出す単位と追加する単位を決める</h2>
+<p>最初の販売候補を並べる際は、原価が見える品からすぐに採用するより、撮影の現物、買える状態にする商品欄、必要な箱、届けた後の窓口を揃えられるかを確かめます。商品ごとに法令上の要件と、TikTok Shopで出品できるカテゴリーかを確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a>に該当する場合は、必要な書類を提出し、事前承認を受けてから販売します。対象区分と提出書類はセラーセンターの最新案内で確認してください。単品の撮影と梱包が済んでいても、まとめ売りの条件が決まっていない場合は、同じ公開日に注文できるようにする必要があるかを考えます。</p>
+<p>セット候補に使う現物がほかの注文でも動く場合、注文が入った後に箱を作るのか、あらかじめ在庫をまとめるのかで作業の見積もりが変わります。先に箱を作れば梱包の動作を終えられますが、注文が変わったときに開け直して在庫を戻す作業が発生します。注文後にセットを作る場合は、選ぶ物の照合に時間がかかり、同じ品を複数の棚から取ると違う規格を混ぜることがあります。候補ごとに担当の負担がどこで増えるかを確認し、販売条件が確定してから商品写真を決めます。</p>
+<p>担当が少ない場合でも、作業が手渡しになる地点は残ります。たとえば撮影担当が商品を受け取って袋を開け、倉庫が現物の規格を確認し、ページの担当が同梱欄を直す場合、誰が元の仕様書へ戻るかを決めます。動画を短い時間で仕上げられても、注文前の確認が足りなければ修正が重なります。見積もりの欄で、省いてよい動作と、現物が変わったら繰り返す照合を分けておきます。</p>
+<h3>発売後に費用を見直すための記録</h3>
+<p>問い合わせから倉庫の照合に時間がかかる注文では、写真の撮り方や商品欄の説明だけでなく、外箱に貼る識別や倉庫の記録も見直します。商品の規格と到着時の状態を確認する際、注文担当と倉庫担当が別の呼び方を使っていたら、同じ表示や関連づけを用意します。問い合わせごとに倉庫へ同じ依頼をしなくても済むよう、最初に必要な写真や情報を定めます。受け取る人が用意できない資料を一律に求めず、注文の状態を公式案内に沿って確認します。</p>
+<p>売る場所や発送する倉庫を変更した場合は、運賃の見積もりだけを取り直して済むとは限りません。セットを作る作業、送る箱、集荷時刻、発送済みへの更新を誰がするかが変わります。すでに公開した動画が同じ荷姿に見える場合も、受け取る内容と開け方が違うなら、案内を撮り直す箇所があります。倉庫側の新しい手順を一度通して確認し、再撮影の日程と公開前に必要な確認の担当を決めます。</p>
+<p>補充の度に同梱する案内が変わるなら、在庫箱の外から説明紙の版を判別できるかも見ます。古い説明紙を使う商品と更新後の商品が混じる期間は、注文欄に対応する説明の画像をどちらにするか、問い合わせ担当に共通の判断材料を渡します。先に撮った開封画が実際にその注文で届くものかを追えるようにします。包材の単価が下がっても、封入物を照合する工程が増えたときは、受注から集荷までの全体の手順を再確認します。</p>
+<h3>最初に作る見積書の条件を更新できる形にする</h3>
+<p>見積書を共有するときは、何を含めた単位で見たのか、封をした箱の写真、撮影用と販売用の現物の違いを一緒に残します。作業手順だけを書いて写真がなければ、他の担当が緩衝材や封入物を省いて追試することがあります。発注前に確認した荷姿が変わるなら、最初の見積書をそのまま原価の根拠にせず、実際の条件で取り直す項目を示します。商品欄の修正や再撮影についても、どの組み合わせが影響するかを部門をまたいで確認します。</p>
+<p>袋にテープを貼る作業など、小さな動作だけを抜き出すと費用の違いが見えにくくなります。注文を受けた後に使う資材を取り出し、製品を持ち替え、別の部署へ渡して照合し、送り状の位置を決めるまでの流れを試します。材料が足りない時に当日別の箱で発送できるかは、外寸や輸送上の注意を確かめてから判断します。予備の外箱を用意する場合も、商品が届く包装の変更が購入前の表示に影響しないか確認します。</p>
+<p>使い切り品と繰り返し使う道具を一緒に扱う場合、同じ使用場面を撮っていても補充の単位や待ち時間が異なります。必要な部分だけを注文できる構成にするなら、最初に買う本体と後で選べる消耗部分の購入欄を照合します。在庫を追う倉庫と、次の動画を作る担当の間で品番の対応が取れるようにし、いつの仕様を映したか振り返れる状態にします。再撮影の費用は、仕様と注文の結びつきを見直してから算出します。</p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>費用を見積もるとき、何を現物で用意しますか？</summary><div class="a">注文者が受け取る内容のまま、説明紙や付属品も含めて袋か箱に入れます。封をした荷物で重量や外寸を確認します。</div></details><details><summary>単品とまとめ買いの見積もりは共用できますか？</summary><div class="a">商品原価が同じでも包装、保管、梱包作業や運賃が変わります。販売単位ごとに確認した上で、共通の作業を把握します。</div></details><details><summary>商品ページの確認にはどの部署が関わりますか？</summary><div class="a">現物を手配する担当、商品欄と動画を作る担当、出荷をする担当が、箱から出る物を基準に照合します。</div></details><details><summary>撮影の見積もりに含める作業は何ですか？</summary><div class="a">試作、開封、使用場面、字幕と編集、商品ページ用の画像が候補です。箱や中身が変わったときに撮り直す場面も確認します。</div></details><details><summary>返品を費用に入れる時は何を見ますか？</summary><div class="a">注文に関する確認、商品と梱包の状態、窓口の手順、必要な場合の再送対応を分けます。手続きは該当する公式案内で確かめます。</div></details><details><summary>梱包資材を変えたら送料だけを見直しますか？</summary><div class="a">封を閉じる手順、保管、集荷時と出荷画面の確認、届いた後の写真案内も確認します。現物の荷姿から影響する作業を判断します。</div></details></div>
+<div class="ctabox"><div class="ct">日用品の撮影と商品ページを相談する</div><p>倉庫で詰める現物と注文のまとまりを確認し、撮影・発送・問い合わせの見積もりを整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=daily-goods-costs">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html" target="_blank" rel="noopener noreferrer">消費者庁 製品別品質表示の手引き</a></li></ul><p class="src">出品・配送・返品の条件は、セラーセンターと公式ポリシーの最新案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/household-goods/">日用雑貨のTikTok Shop｜実演と販売準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">費用を集める前に、何を届けるか決める</a></li><li><a href="#s2">部署ごとにかかる費用の資料を取る</a></li><li><a href="#s3">開封から撮ると、撮り直す判断がしやすい</a></li><li><a href="#s4">保管、梱包、集荷の工数を受け渡しで確かめる</a></li><li><a href="#s5">配送と問い合わせの理由を分ける</a></li><li><a href="#s6">初回に出す単位と追加する単位を決める</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>日用品の販売準備</b><p>倉庫で詰める現物と注文のまとまりを確認し、撮影・発送・問い合わせの見積もりを整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=daily-goods-costs">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "費用を見積もるとき、何を現物で用意しますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文者が受け取る内容のまま、説明紙や付属品も含めて袋か箱に入れます。封をした荷物で重量や外寸を確認します。"}}, {"@type": "Question", "name": "単品とまとめ買いの見積もりは共用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品原価が同じでも包装、保管、梱包作業や運賃が変わります。販売単位ごとに確認した上で、共通の作業を把握します。"}}, {"@type": "Question", "name": "商品ページの確認にはどの部署が関わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "現物を手配する担当、商品欄と動画を作る担当、出荷をする担当が、箱から出る物を基準に照合します。"}}, {"@type": "Question", "name": "撮影の見積もりに含める作業は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "試作、開封、使用場面、字幕と編集、商品ページ用の画像が候補です。箱や中身が変わったときに撮り直す場面も確認します。"}}, {"@type": "Question", "name": "返品を費用に入れる時は何を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文に関する確認、商品と梱包の状態、窓口の手順、必要な場合の再送対応を分けます。手続きは該当する公式案内で確かめます。"}}, {"@type": "Question", "name": "梱包資材を変えたら送料だけを見直しますか？", "acceptedAnswer": {"@type": "Answer", "text": "封を閉じる手順、保管、集荷時と出荷画面の確認、届いた後の写真案内も確認します。現物の荷姿から影響する作業を判断します。"}}]}</script>
+</body>
+</html>

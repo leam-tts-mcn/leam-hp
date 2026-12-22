@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>乾麺・乾物はTikTok Shopで売れる？調理時間とセット設計</title>
+<meta name="description" content="乾麺・乾物のTikTok Shop向け実演を、ゆで時間、戻し方、麺とつゆの構成で設計。表示と運び方、セット原価の確認まで解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/dried-noodles-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="乾麺・乾物はTikTok Shopで売れる？調理時間とセット設計">
+<meta property="og:description" content="乾麺・乾物のTikTok Shop向け実演を、ゆで時間、戻し方、麺とつゆの構成で設計。表示と運び方、セット原価の確認まで解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/dried-noodles-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/dried-noodles-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="乾麺・乾物はTikTok Shopで売れる？調理時間とセット設計">
+<meta name="twitter:description" content="乾麺・乾物のTikTok Shop向け実演を、ゆで時間、戻し方、麺とつゆの構成で設計。表示と運び方、セット原価の確認まで解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/dried-noodles-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e4-table table{width:100%;min-width:0;table-layout:fixed}.e4-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}.e4-table caption{text-align:left;font-weight:700;padding:.4em 0}@media(max-width:430px){.e4-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "乾麺・乾物はTikTok Shopで売れる？調理時間とセット設計", "description": "乾麺・乾物のTikTok Shop向け実演を、ゆで時間、戻し方、麺とつゆの構成で設計。表示と運び方、セット原価の確認まで解説します。", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/dried-noodles-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/dried-noodles-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf", "name": "消費者庁 インターネット販売における食品表示の情報提供に関するガイドブック"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html", "name": "消費者庁 食物アレルギー表示に関する情報"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&lang=ja-JP", "name": "TikTok Shop カテゴリーの許可の申請"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "乾麺・乾物はTikTok Shopで売れる？調理時間とセット設計", "item": "https://leam.co.jp/column/dried-noodles-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=dried-noodles-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 乾麺・乾物はTikTok Shopで売れる？調理時間とセット設計</p><span class="cat">食品</span><h1>乾麺・乾物はTikTok Shopで売れる？調理時間とセット設計</h1><div class="meta"><time class="upd" datetime="2026-12-22">更新日：2026年12月22日</time><time datetime="2026-12-22">公開日：2026年12月22日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="乾麺の束、湯を沸かす鍋、調理時間用のタイマーのイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v259q-145 54-286 23-240-54-397 0-247 60-517 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 526h988" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 345h415l-37 133q-9 35-53 35H381q-43 0-54-35z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="493" cy="344" rx="206" ry="34" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M288 365h-59q-24 0-21 27l6 20h108m377-47h61q23 0 21 27l-9 20H680" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M396 292q-20-25 2-53m83 53q-27-28 0-56m88 55q-18-29 5-52" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M185 254 341 112 415 191 254 322z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 263l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 272l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 281l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M229 290l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M238 299l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M247 308l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M269 171l69 81-24 26-71-81z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="895" cy="378" rx="98" ry="99" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8"/><rect x="865" y="261" width="60" height="32" rx="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><ellipse cx="895" cy="378" rx="74" ry="74" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8"/><path d="M895 338v45l31 17m-31-79v11m-53 46h11m83 0h10m-52 43v12" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 559h154m624 0h166" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>乾麺の束、湯を沸かす鍋、調理時間用のタイマーのイラスト（LEAM作成）</figcaption></figure><p class="lead">乾麺・乾物はTikTok Shopで売れるのか。乾麺・乾物を含む食品・ドリンクの売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約17億円でした。ただ、この数字から乾麺・乾物の売れ行きまでは分かりません。乾いた状態を映した後に、ゆで上がりや戻した後の状態までつなげると、作る手間を買う前に想像しやすくなります。麺や乾物と、別に用意するつゆや具材を分け、作り方と箱の中身の資料をそれぞれ整えます。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>早回しでも実際の調理時間が伝わる動画</li><li>麺とつゆの組み合わせ</li><li>束割れと湿気を分けた梱包点検</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">袋を開けたところから調理を数える</a></li><li><a href="#s2">箱に入れる物を決めたら調理台を組む</a></li><li><a href="#s3">時計を映す位置を先に決める</a></li><li><a href="#s4">包装表示と購入欄の版を記録する</a></li><li><a href="#s5">乾いた品と、同梱する液体を別の基準で守る</a></li><li><a href="#s6">袋を変えたときに増える原価を追う</a></li><li><a href="#s7">販売の続け方は質問の中身で決める</a></li><li><a href="#s8">作り方の差が出たときの再撮影とページ更新</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>袋を開けたところから調理を数える</h2>
+<p>乾麺と乾物は、同じように軽い袋で届いても、調理のどこで時間を使うかが違います。麺では湯を沸かす時間と、湯に入れてから引き上げる時間を分けます。乾物では、水に浸ける準備と、戻してから食べられる状態に加熱する工程が同じとは限りません。撮影者の時計で起きたことを、そのまま商品全体に当てはめず、包装に示された手順を販売規格ごとに確認します。温かい麺と冷たい麺で湯切り後の扱いが変わる場合は、完成写真を共用しても調理台本は取り替えます。</p>
+<p>最初に袋の状態と、鍋に入れる束を横から撮ります。湯に入れる前の撮影で長さが出るように麺を広げると、すべての束がほどけたまま届くように見える場合があります。封を切った直後と、料理のためにほどいた状態は分けて残します。乾物を器からこぼれるほど盛った画には、乾いた時の内容量の目安がありません。出荷時の内容量は包装で示し、戻した画は、その手順で用意して撮った一皿と分かるようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="調理時間の起点" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">調理時間の起点</text><path d="M317.0 235L317.0 272" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 257L317.0 272L324 257" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M317.0 371L317.0 408" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 393L317.0 408L324 393" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="137" y="147" width="360" height="88" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="317.0" y="200.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">包装の作り方</text><rect x="137" y="283" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="317.0" y="336.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">湯や水に入れる</text><rect x="137" y="419" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="317.0" y="472.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">食べる形を映す</text></svg><figcaption>調理時間の起点（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>箱に入れる物を決めたら調理台を組む</h2>
+<p>麺だけを販売する場合、商品登録は乾いた麺の仕様と、注文すると届く袋を基準にします。盛り付けに使ったねぎ、つゆ、器は撮影側の準備です。麺とつゆを固定のセットで売る場合は、撮影で使うつゆの製品がセットで届く仕様と同じかを確認します。別売の素材で味付けした料理を、セットで完成する料理として見せません。追加の道具や材料が必要なときは購入前に分かる位置へ記載します。</p>
+<div class="tw e4-table"><table><caption>麺・乾物のセットを決める表</caption><thead><tr><th scope="col">選ぶ構成</th><th scope="col">使う人が準備するもの</th><th scope="col">撮影と商品欄で分ける情報</th></tr></thead><tbody><tr><td>麺の袋だけ</td><td>鍋、湯、つゆや具材</td><td>届く袋と容量を正面で示し、完成例では別途用意した物を伝える</td></tr><tr><td>調味袋も入るセット</td><td>鍋、希釈する水、任意の具材</td><td>麺と調味袋を実物で並べ、原材料・アレルゲンを同梱分まで照合</td></tr><tr><td>異なる種類の乾麺</td><td>湯、食べ方に合う道具</td><td>ゆで方が同じか味では判断しない。袋ごとの作り方を注文前に示す</td></tr><tr><td>戻す工程がある乾物</td><td>戻し用の器、商品によって加熱の用具</td><td>乾燥時と戻した時の画。表示量と戻した画の量を混ぜない</td></tr></tbody></table></div>
+<p>出品では<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a>の詳細ページとセット商品の記載を確認し、購入者が選んだ構成がそのまま届くようにします。つゆの種類が変わる可能性があるセットは、仕入れ担当の判断だけで差し替えないようにします。麺の袋の印刷を変えずにつゆだけ更新すると、外からは見分けられない場合があります。入っているすべての商品を注文欄と現物で確認し、切り替え前後の箱は保管場所や在庫記録で区別します。販売を止める担当と変更後の表示を確認する担当を分けると、出荷だけが先に進む事故を防げます。</p>
+<h2 id="s3"><span class="no en">03</span>時計を映す位置を先に決める</h2>
+<p>冒頭の約五秒は、乾いた麺束と、器に盛った状態を続けて見せます。その後の約八秒で湯に入れるところと、計時の開始を撮ります。時計の表示は商品ごとの包装に記載された時間を確認した上で使い、撮影上早回しした区間は時間を飛ばした編集だと分かるようにします。次の約九秒は湯切りか戻した状態を近くで映します。袋の注意に冷水で締める手順があれば、重要な工程として素通りしないよう画を置きます。締めの約六秒で、商品ページに戻って構成と個々の袋の表示を確認する案内を出します。</p>
+<p>「この袋の手順を確認してから、鍋に入れて計りました」と話せば、映像の時計と包装とを照らせます。「撮影時間と同じ時間でできる」は、湯を沸かした時間や水温を選んだ時間まで短縮と受け取られるため使いません。乾物の「そのまま盛れます」は、湯通しが必要かどうかが明らかな商品の場合だけ、包材や仕様書と照合して検討します。比較用に別の乾物を横に置くなら、戻し前後の器の名前をつけて撮り、別の商品の戻し条件を同じ字幕で説明しません。</p>
+<p>料理の手元を撮る人が湯気や火の位置を優先すると、計時前から鍋に麺が入っている映像になることがあります。秒単位の再現よりも、制作担当が「どの工程から計ったか」を明示するのが大切です。ふたを使った場合は閉じる前と開けた後の音も収録し、編集のつなぎで鍋の種類が変わって見えないようにします。乾物の形や量が増えるところを見せるときは、浸水の途中を一瞬挟むと、別々の商品を映しているように見える失敗を避けられます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="鍋と袋をつなぐ撮影" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">鍋と袋をつなぐ撮影</text><g transform="translate(169 180) scale(0.25)"><path d="M285 345h415l-37 133q-9 35-53 35H381q-43 0-54-35z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="493" cy="344" rx="206" ry="34" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M288 365h-59q-24 0-21 27l6 20h108m377-47h61q23 0 21 27l-9 20H680" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M396 292q-20-25 2-53m83 53q-27-28 0-56m88 55q-18-29 5-52" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M185 254 341 112 415 191 254 322z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 263l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 272l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 281l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M229 290l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M238 299l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M247 308l148 -136" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M269 171l69 81-24 26-71-81z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="895" cy="378" rx="98" ry="99" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8"/><rect x="865" y="261" width="60" height="32" rx="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><ellipse cx="895" cy="378" rx="74" ry="74" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8"/><path d="M895 338v45l31 17m-31-79v11m-53 46h11m83 0h10m-52 43v12" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M160 237h-33v-17m354 19h38v-19M320 330v71" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="132" width="277" height="83" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="164.5" y="182.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">投入する束</text><rect x="337" y="132" width="277" height="83" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.5" y="182.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">実物の時計</text><rect x="140" y="410" width="360" height="91" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="320.0" y="464.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">湯切りを映す</text></svg><figcaption>鍋と袋をつなぐ撮影（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>包装表示と購入欄の版を記録する</h2>
+<p>乾麺・乾物の名称、原材料、アレルゲン、内容量、賞味期限、保存方法、製造者等は、出荷に使う容器包装を先に見ます。その上で<a href="https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁 インターネット販売における食品表示の情報提供に関するガイドブック</a>を参照し、注文前にも見られる情報をページに載せます。小麦やそばなどの表記は品目名の印象で判断しません。製造元の表示に当たり、別添のつゆを入れる企画では、つゆの表示も一緒に確認します。<a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html" target="_blank" rel="noopener noreferrer">消費者庁 食物アレルギー表示に関する情報</a>では表示の対象となる原材料を確認できます。原材料に関する問い合わせには、手元にある袋と購入した商品が同じかを確認してから答えます。</p>
+<p>期限は試作品の包材や在庫表だけから転記せず、出荷するロットを決める担当と記載を合わせます。外箱から個包装を出して撮ると、保管表示が外側にだけある場合があります。購入前に見せるための画像は外箱の側面まで残し、開封した後の扱いを聞かれた場合は個包装と製造元の案内で確認します。乾麺・乾物を出品する際は、法令で必要な表示事項が読める商品ラベルの画像を用意します。付属のつゆや具材がある場合は、販売するセットの表示も確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a>に該当する場合は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop カテゴリーの許可の申請</a>の案内に沿って必要な書類を提出し、事前承認を受けてから販売します。対象区分と提出書類は、セラーセンターの最新案内で確認してください。</p>
+<h3>乾麺・乾物を出品する前の確認</h3><ul><li>ゆで時間または戻す手順の起点を、現物の袋と台本で照合する。</li><li>麺、つゆ、別途用意する具材のうち、購入者が受け取る物にだけ購入欄を対応させる。</li><li>つゆや別添の表示を含め、原材料・アレルゲン・名称・内容量を注文単位に結び付ける。</li><li>賞味期限、保存方法、製造者等の記載と、現行在庫の袋が同じ版かを確認する。</li><li>箱の向きと緩衝材を変えて送り、束の折れや同梱袋の当たりを確認する。</li><li>出品の承認の有無、集荷、発送済みへの反映を担当者が確認できるかを点検する。</li></ul>
+<h2 id="s5"><span class="no en">05</span>乾いた品と、同梱する液体を別の基準で守る</h2>
+<p>麺の折れを防ぐときは箱の内寸と束の長さを比べ、端に力がかかる場所がないかを探します。袋を折りたためるように見えても、麺に曲げが入る位置で折れば輸送中に割れることがあります。折れやすい端は仕切りで支え、箱の底で束が滑って端面に当たらないようにします。食べられる長さに欠けた物と、破損を連絡すべき状態の違いは、受注を始める前に検品担当と確認します。動画で撮った麺束の見栄えを理由に、販売用の袋の作業を変えないようにします。</p>
+<p>つゆが同梱されるときは、水気と圧迫を別々に見ます。麺の袋がつゆの口に当たってできた穴は、麺だけで箱を試した時には現れません。満量のつゆを入れた箱で、仕切り、つゆの向き、袋が直接触れるかを確認します。荷物が届いてから濡れを知らせる連絡があったら、湿気、液漏れ、配送中の外装損傷を分けます。外袋が破れた出荷品を再販売せずに処理する手順を倉庫へ渡します。麺の折れや同梱品の液漏れがあった場合は、麺、内袋、外箱の到着時の状態を確認し、販売者向けの<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a>に沿って対応します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="箱の中の二つの点検" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">箱の中の二つの点検</text><rect x="28" y="146" width="274" height="120" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="165.0" y="215.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">乾いた麺束</text><rect x="338" y="146" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.0" y="215.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">同梱するつゆ</text><rect x="28" y="374" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="165.0" y="443.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">端を圧迫しない</text><rect x="338" y="374" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.0" y="443.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">液が袋に触れない</text><path d="M166 274L166 356" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M159 341L166 356L173 341" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M476 274L476 356" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M469 341L476 356L483 341" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>箱の中の二つの点検（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>袋を変えたときに増える原価を追う</h2>
+<p>見積書には、麺・乾物の仕入れ、つゆの同梱、内箱・外箱、緩衝、発送作業、配送、欠品時の入れ替えに伴う表示や撮影の更新を分けます。箱の容量に余裕があっても、在庫のロットやつゆが変われば一緒に詰められる組み合わせが減る可能性があります。いま詰められる箱の数量は、配布した撮影サンプルと、他販路から引き当て済みの在庫を除いた数で判断します。つゆだけ余ったり、麺だけ補充できたりしたときは、別の販売構成を始める前に商品欄と現物の両方を登録し直します。</p>
+<p>撮影の費用には、料理に使って戻せなくなる袋、同じ条件でもう一度仕上げる試作、作業台、調理者、カットの編集が含まれます。時間の違いを撮り比べる企画では、連続で茹でるために鍋や水を確保する手間も記録します。配送については<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a>が示す発送済みへの更新期限を確認し、注文日の翌営業日から起算して三営業日目の23:59までに配送業者への引き渡しと「発送済み」への更新が済むよう、出荷計画を組みます。利用できる発送日を案内するときは倉庫の実際の集荷日を使い、撮影できた日を出荷可能な日として扱いません。</p>
+<h2 id="s7"><span class="no en">07</span>販売の続け方は質問の中身で決める</h2>
+<p>試験販売の記録は、閲覧された時点、麺とつゆの構成を選んだ時点、開封して調理に取り掛かった時点を分けます。ゆで時間を何度も尋ねられた場合は、値段を変える前に、動画と商品欄から同じ作り方を見つけられるようにします。つゆを買ったつもりで麺だけ届いたという連絡があれば、最初の画に実際の袋を示し、注文単位の名前から完成料理の呼び名が先に来ないようにします。予約の数だけを見て新しい組み合わせを増やすと、既存の作り方と表示の管理が追いつきません。</p>
+<p>一度調理した人が同じ商品へ戻ってくる目印には、箱の外観より麺の袋や調味袋に書かれた名称が役立ちます。購入者が写真を送ってきた際に、どの版の包装かが分からないと、案内すべき保存方法を選べません。担当者は、試作の写真、販売期間中の正面と裏面の写真、注文画面の履歴を分けて保存します。次の撮影が必要になったら、パッケージの更新だけで使える画と、手順の違いで撮り直す画を切り分けます。箱だけ新しくした変更は開封カットの更新で済むことがありますが、麺自体を変えたら湯切りの状態から再確認します。</p>
+<h2 id="s8"><span class="no en">08</span>作り方の差が出たときの再撮影とページ更新</h2>
+<h3>出荷後によく来る質問から、次の素材を決める</h3>
+<p>細い麺の食べ比べを扱うときは、袋の表に書いてある名称だけで作り方を振り分けず、指定のゆで方と撮影に使った鍋の大きさを受注前に確かめます。撮影では袋を開ける前の比較、鍋に入れて束がほぐれる画、引き上げた麺を器に移す流れまでたどれる素材を押さえます。商品欄には麺の種類を選ぶ欄と、別々に確認する作り方の位置を用意します。「どちらの麺も同じ時間でゆでられますか」という質問が続いたら、種類ごとに袋と調理をつないだ素材をつくり、一方の作り方を購入欄に貼らないようにします。</p>
+<p>浸水する昆布類では、先に戻すための作業と、だしを取った後に食べるかどうかを区別できる説明の範囲を見ます。乾いた時と戻した時の形を同じ器で確認し、浸水に使った液をどう扱ったかを字幕で示した検証カットの画は製品を選ぶ手がかりになります。商品ページでは、乾燥時の内容量と保存方法をそれぞれ確認できるようにします。別の方法で戻した料理を同じ商品ページに残す場合は、台本を現物の案内で照合し、再現条件が違う場合は古い映像とのつなぎを差し替えます。</p>
+<p>具とだしを含む箱を販売するなら、同じ基準で外箱を開けて確認した構成と、全ての袋に付いた現行版の原材料とアレルゲン情報を控えます。確認のために麺、だし、具を注文単位で手前に並べ、皿に別途足した物を右側へ分けるトップショットを撮り、だしや具ごとの資料を載せ、味の名前だけで構成を省かない案内文を注文前に示します。袋の色だけ残して中身の組み合わせが変わったときは、食品表示の担当と倉庫へ知らせ、商品写真・選択欄・検品用の内容表を同時に更新します。</p>
+<p>長い束の麺を荷姿で比較する企画では購入者が手に取れないため、箱の内寸と折らずに出荷できる長さ、束の端が触れる方向と緩衝材を入れる位置を実物で確認します。商品画像とは別に手に取り長さが分かる引きの画と、箱へ戻して端の隙間が見える開梱用の素材を撮っておくと照合に使えます。束の状態が分かる袋の全体写真と出荷予定の構成を購入欄に反映し、外装は無傷なのに同じ側だけ束が欠けた場合は倉庫の詰める方向を撮影して再現し、ラベルや商品説明では埋められない梱包作業の差を調べます。</p>
+<p>保管方法や袋の表示を商品一覧に直したあとも、動画の説明欄に古い作り方が残りやすくなります。どの素材が販売欄への案内に使われているかを見られるよう、動画と商品ページを組で管理します。添えるつゆを料理の後半で足す動画は、つゆを煮立てる手順とあえて火を止める手順を混同すると、同じ麺でも作り方が違って見えます。麺束だけの画を再利用する場合は、正面の表示と鍋の部分が新しい商品の条件に合うかを動画担当と売場担当が両方確認します。</p>
+<p>箱の再設計が長引いたときは、料理の動画を全て撮り直すのでなく、発送試験の日を先に押さえます。箱を開ける場面で別の緩衝材や向きが見えるなら、そのカットと出荷の費用だけを更新できます。一方で計時の起点、戻し方、使用するつゆを替えた場合は、注文欄と料理の説明を一緒に直します。撮影で知った情報から倉庫で作業する人が箱を再現できるよう、試作担当の記録には、単に「厳重に梱包」ではなく、束の位置、仕切りとつゆの向き、どの袋を取り出して検品するかを書きます。販売後に開梱した人の写真があれば、掲載している構成と実際の構成をつき合わせる材料になります。</p>
+<h2 id="faq"><span class="no en">09</span>よくある質問</h2><div class="faq"><details><summary>乾麺を茹でる時間は短い動画の秒数で伝えられますか？</summary><div class="a">動画の秒数は見せる順の目安です。実際の調理時間と計り始めるタイミングは、商品ごとの袋の表示に従います。早回しした区間は、編集で時間を短縮したことが分かるようにします。</div></details><details><summary>つゆを使った料理は麺だけの販売でも出せますか？</summary><div class="a">使ったつゆや具材が別途準備と分かるよう、届く袋と料理の例を分けて映します。つゆが買う箱に入るかは購入欄の構成を優先して伝えます。</div></details><details><summary>違う袋の麺を同じ台本で実演してよいですか？</summary><div class="a">湯に入れてからの手順や湯切り後の扱いを袋ごとに照合します。手順が違う場合、器や照明は同じにしても字幕と調理映像は対応するものを使います。</div></details><details><summary>戻した乾物の量をそのまま内容量として書けますか？</summary><div class="a">注文に対応する内容量は現物の包装を見ます。戻した画は、撮影時に使った水や手順の下での調理例として扱い、乾燥状態で届く品と区別します。</div></details><details><summary>つゆだけ在庫切れなら同じ箱で別のつゆに替えられますか？</summary><div class="a">届く構成を正確に案内できるまで受注や紹介の扱いを見直します。別のつゆでは原材料やアレルゲン表示が違うこともあるため、倉庫判断だけで入れ替えません。</div></details><details><summary>箱を開けた時に麺が折れていた場合の案内は？</summary><div class="a">麺、内袋、外箱の到着時の状態を確認し、対象の注文内容と照合して、TikTok Shopの販売者向け返品・返金ポリシーに沿って案内します。</div></details></div>
+<div class="ctabox"><div class="ct">乾麺・乾物の撮影と商品ページを相談する</div><p>戻し方や調理時間の見せ方から、商品ページとセットの情報を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=dried-noodles-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">10</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁 インターネット販売における食品表示の情報提供に関するガイドブック</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a></li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html" target="_blank" rel="noopener noreferrer">消費者庁 食物アレルギー表示に関する情報</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop カテゴリーの許可の申請</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></li></ul><p class="src">出品・配送・返品の条件は、セラーセンターと公式ポリシーの最新案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/food/">食品・飲料のTikTok Shop｜試食・期限・温度帯の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">袋を開けたところから調理を数える</a></li><li><a href="#s2">箱に入れる物を決めたら調理台を組む</a></li><li><a href="#s3">時計を映す位置を先に決める</a></li><li><a href="#s4">包装表示と購入欄の版を記録する</a></li><li><a href="#s5">乾いた品と、同梱する液体を別の基準で守る</a></li><li><a href="#s6">袋を変えたときに増える原価を追う</a></li><li><a href="#s7">販売の続け方は質問の中身で決める</a></li><li><a href="#s8">作り方の差が出たときの再撮影とページ更新</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>乾麺・乾物の販売準備</b><p>戻し方や調理時間の見せ方から、商品ページとセットの情報を整理できます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=dried-noodles-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "乾麺を茹でる時間は短い動画の秒数で伝えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "動画の秒数は見せる順の目安です。実際の調理時間と計り始めるタイミングは、商品ごとの袋の表示に従います。早回しした区間は、編集で時間を短縮したことが分かるようにします。"}}, {"@type": "Question", "name": "つゆを使った料理は麺だけの販売でも出せますか？", "acceptedAnswer": {"@type": "Answer", "text": "使ったつゆや具材が別途準備と分かるよう、届く袋と料理の例を分けて映します。つゆが買う箱に入るかは購入欄の構成を優先して伝えます。"}}, {"@type": "Question", "name": "違う袋の麺を同じ台本で実演してよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "湯に入れてからの手順や湯切り後の扱いを袋ごとに照合します。手順が違う場合、器や照明は同じにしても字幕と調理映像は対応するものを使います。"}}, {"@type": "Question", "name": "戻した乾物の量をそのまま内容量として書けますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文に対応する内容量は現物の包装を見ます。戻した画は、撮影時に使った水や手順の下での調理例として扱い、乾燥状態で届く品と区別します。"}}, {"@type": "Question", "name": "つゆだけ在庫切れなら同じ箱で別のつゆに替えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "届く構成を正確に案内できるまで受注や紹介の扱いを見直します。別のつゆでは原材料やアレルゲン表示が違うこともあるため、倉庫判断だけで入れ替えません。"}}, {"@type": "Question", "name": "箱を開けた時に麺が折れていた場合の案内は？", "acceptedAnswer": {"@type": "Answer", "text": "麺、内袋、外箱の到着時の状態を確認し、対象の注文内容と照合して、TikTok Shopの販売者向け返品・返金ポリシーに沿って案内します。"}}]}</script>
+</body>
+</html>

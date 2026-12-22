@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>掃除クロスのTikTok Shop販売｜汚れと素材別の実演</title>
+<meta name="description" content="掃除クロスをTikTok Shopで紹介するための比較と商品ページの作り方。乾拭きと水拭き、面との相性、素材と寸法、洗い方まで確認します。">
+<link rel="canonical" href="https://leam.co.jp/column/cleaning-cloths-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="掃除クロスのTikTok Shop販売｜汚れと素材別の実演">
+<meta property="og:description" content="掃除クロスをTikTok Shopで紹介するための比較と商品ページの作り方。乾拭きと水拭き、面との相性、素材と寸法、洗い方まで確認します。">
+<meta property="og:url" content="https://leam.co.jp/column/cleaning-cloths-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/cleaning-cloths-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="掃除クロスのTikTok Shop販売｜汚れと素材別の実演">
+<meta name="twitter:description" content="掃除クロスをTikTok Shopで紹介するための比較と商品ページの作り方。乾拭きと水拭き、面との相性、素材と寸法、洗い方まで確認します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/cleaning-cloths-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e4-table table{width:100%;min-width:0;table-layout:fixed}.e4-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}.e4-table caption{text-align:left;font-weight:700;padding:.4em 0}@media(max-width:430px){.e4-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "掃除クロスのTikTok Shop販売｜汚れと素材別の実演", "description": "掃除クロスをTikTok Shopで紹介するための比較と商品ページの作り方。乾拭きと水拭き、面との相性、素材と寸法、洗い方まで確認します。", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/cleaning-cloths-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/cleaning-cloths-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html", "name": "消費者庁 製品別品質表示の手引き"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/what/mailorder/index.html", "name": "消費者庁 特定商取引法ガイド「通信販売」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "掃除クロスのTikTok Shop販売｜汚れと素材別の実演", "item": "https://leam.co.jp/column/cleaning-cloths-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=cleaning-cloths-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 掃除クロスのTikTok Shop販売｜汚れと素材別の実演</p><span class="cat">日用</span><h1>掃除クロスのTikTok Shop販売｜汚れと素材別の実演</h1><div class="meta"><time class="upd" datetime="2026-12-22">更新日：2026年12月22日</time><time datetime="2026-12-22">公開日：2026年12月22日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="折り返した掃除クロスと、拭いた面の手元のイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v259q-145 54-286 23-240-54-397 0-247 60-517 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 526h988" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 251l504-100 342 157-513 179z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M201 270l323 145 468-148m-375-99 354 141m-616-89 321 175m-423-115 496-106m-310 245 449-161" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 348l231-102 272 65-186 146-296 4z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 348q185-40 317 109l32-59q-119-92-312-91z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M306 428l235-6m-214-22 154-7m-92-27 54-10" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M695 259q76-108 109-84 16 13-6 48l142-61q39-14 44 7 6 25-51 51 68-11 74 8 2 21-47 40 48-3 46 17-5 18-43 33-36 44-92 58l-157-33z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 559h154m624 0h166" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M279 346q166-32 287 75m-255-85q146-23 239 64m-245-14 105-12m-90 32 142-8" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M823 390q62-3 109-17m-97 44 89-26m-44 45 45-13" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>折り返した掃除クロスと、拭いた面の手元のイラスト（LEAM作成）</figcaption></figure><p class="lead">掃除クロスの動画は、どの面をどんな状態の布で拭いたのかを最初に見せます。布の表裏や端の処理、広げた寸法、洗って使う場合の取り扱いまで購入前に確認できるようにすると、映る仕上がりを自宅で再現できる条件が伝わります。商品欄の組み合わせ、布以外の用具、梱包時に確認する厚さも、この説明と一緒に整理します。日用雑貨区分全体の売上は約7億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>拭く面とクロスの状態をそろえた実演</li><li>素材と寸法の見せ方</li><li>同梱と包装の見積もり</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">掃除の場面から、映す布の状態を決める</a></li><li><a href="#s2">寸法と素材を手で追える画にする</a></li><li><a href="#s3">広げる、折る、拭く、返す台本</a></li><li><a href="#s4">同梱と選択肢を撮影素材に結びつける</a></li><li><a href="#s5">糸くずや色の問い合わせから説明を直す</a></li><li><a href="#s6">布を薄く見せる梱包より、着荷と作業の費用を優先する</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>掃除の場面から、映す布の状態を決める</h2>
+<p>掃除クロスを撮るときは、布を手に持つ前に、汚れの種類と拭く面を決めます。乾いた棚のほこりを取る場面と、台所の飛び散りを水で湿らせた布で拭く場面では、購入者が準備する物と後片付けが違います。鏡が反射するからといって、塗装面や樹脂板でも同じ触れ方でよいとは判断できません。現物の取り扱いに対象面や避ける面の案内があれば、撮影用に別の板を用意する前に確かめます。</p>
+<p>机の角のほこりを取る場面では、毛足の太さをアップで撮るだけでは使い方が伝わりません。布を折って細い所へ入れる向き、拭いた面を返して汚れが付いた場所を確認する手順を一緒に映します。光沢のある面は、カメラを固定し、拭く前と後を同じ角度と照明で撮ります。作業中に布から落ちた繊維や汚れが見える場合も、画だけで原因を決めず、布の端、拭いた面、使用前の状態を確認します。</p>
+<div class="tw e4-table"><table><caption>実演の面を選ぶメモ</caption><thead><tr><th scope="col">見たい作業</th><th scope="col">撮る接触面</th><th scope="col">一緒に示す前提と片付け</th></tr></thead><tbody><tr><td>棚の乾拭き</td><td>布の広い面を当てて一方向に動かす</td><td>乾いた布で行ったこと、使った面をどこで折り返したか</td></tr><tr><td>水拭き</td><td>湿らせて絞った布が面に触れる位置</td><td>水を使ったこと、対象面と布の案内、拭いた後の扱い</td></tr><tr><td>細い段差</td><td>折った端が溝に沿って進むところ</td><td>段差の幅、布を折る向き、別の用具が必要なら同梱の有無</td></tr><tr><td>洗って使う場合</td><td>使った面と洗った後に干す場所</td><td>洗濯方法や乾燥の注意。回数や耐久を実演から広げない</td></tr></tbody></table></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="拭く条件の分け方" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">拭く条件の分け方</text><path d="M320 255L166 390" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M172.665 374.848L166 390L181.894 385.376" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M320 255L475 390" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M459.091 385.427L475 390L468.286 374.87" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="138" width="404" height="98" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="320.0" y="196.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">拭く面を決める</text><rect x="27" y="409" width="274" height="100" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="164.0" y="468.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">乾いた布で試す</text><rect x="339" y="409" width="274" height="100" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="476.0" y="468.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">湿らせて試す</text></svg><figcaption>拭く条件の分け方（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>寸法と素材を手で追える画にする</h2>
+<p>布の説明に寸法を載せる場合は、たたんだ状態と、平らに広げた状態を分けます。布を引っ張ったまま計ったり、端の縫い目の分を担当者ごとに違う扱いにしたりすると、袋を開けた購入者が同じ寸法を確認できません。寸法は、新品のクロスを平らに広げ、定規と布の両端が見えるように撮影します。洗濯後の状態を映すときは、画面にその旨を表示します。</p>
+<p>同じ色でも表裏の織りや縁の加工が違えば、そのまま両面で同じ拭き方をしてよいとは判断できません。商品欄では素材と寸法を仕様書から確かめ、新しい生地へ切り替わった際には載せている表記と見本を更新します。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html" target="_blank" rel="noopener noreferrer">消費者庁 製品別品質表示の手引き</a>は対象品目ごとの手引きです。掃除クロスという呼び名をもとに一律に対象だと決めず、扱う商品の品目と仕様から確認します。素材を持続性や衛生性能へ結び付ける場合も、生地の見た目から結論を出さず、実演では目で確認できた扱い方を説明します。</p>
+<p>包装に印字した色名が動画の色と違って見えることがあります。色を示す必要がある場面では、照明や色補正で変わりにくい背景を選び、識別できる包装の写真をページに置きます。縁取りが選択肢の印になる商品であれば、表面の色だけでは区別できない向きになります。購入欄の選択肢を説明する撮影では、端の色、布の状態、袋に入る点数を同じ注文内容にそろえます。</p>
+<h2 id="s3"><span class="no en">03</span>広げる、折る、拭く、返す台本</h2>
+<p>冒頭の約四秒で対象面を見せ、画面の奥に広げたクロスを置きます。次の約六秒で布を折り、手元で使う面を写します。約八秒は同じ向きの画で拭き、布を返したところまで動かします。最後の約六秒で素材・寸法・洗い方が読める場所を示し、布以外の物が含まれるかを案内します。水を追加したり洗剤を使ったりする場合は、その準備を映像の前後から切り落とさず、布だけを購入したときに何を用意するかが伝わるようにします。</p>
+<p>「この棚を乾いた布で拭き、汚れた面を内側に折りました」「水で湿らせて使った場面です」は、前提が画面に映っているときに使えます。「この布ならあらゆる面に傷がつかない」「拭くだけで除菌できる」は、見た目の実演から示せる範囲を超えます。布を硬い面に強く押し当てた結果を見せると、押す力によって拭き跡が変わります。説明では何の面に当てたかを明示し、購入者が同じ操作をする際の注意を、現物の表示や案内と合わせます。</p>
+<p>面に洗剤を付けて撮影する場合、洗剤が作業の結果に関わります。布の比較なら、両方に使った水や剤、拭き方、布を替えた時点を撮影前にそろえます。別売のスプレーを画の中央に大きく出したまま布の注文へ進むと、スプレーもセットだと受け取られることがあります。その場合は購入する布だけの開封を先に見せ、実演カットへ移る前に別途用意した用具を示します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="布を返す手元の順番" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">布を返す手元の順番</text><path d="M264.5 235L264.5 272" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.5 257L264.5 272L271.5 257" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M373.5 371L373.5 408" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M366.5 393L373.5 408L380.5 393" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="147" width="360" height="88" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="210.0" y="200.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">広げた布を折る</text><rect x="139" y="283" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="319.0" y="336.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">同じ向きで拭く</text><rect x="248" y="419" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="428.0" y="472.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">汚れた面を返す</text></svg><figcaption>布を返す手元の順番（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>同梱と選択肢を撮影素材に結びつける</h2>
+<p>購入欄を作るときは、商品名より、ひとつの袋から出てくる物で照合します。布の色や大きさを選ぶ商品では、選択した条件で届く物を一画面に置き、どの色が選べるかを別の写真で案内します。布と洗剤を映すときは、購入者が受け取る布の点数と、撮影のために準備した道具を画面上で区別します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a>に沿って、商品ページには選択肢ごとに届くクロスと付属品を明記し、画像や動画も実際のセット内容とそろえます。実演用の洗剤や用具が付属しない場合は、その旨を示します。</p>
+<p>複数の大きさが届く組み合わせでは、平たい状態だけで比べると小さい布が大きい布の下に隠れます。端をずらした写真と、それぞれを広げた写真で、大きさと点数を順に確認できるようにします。大きさや布の色が全て同じ組み合わせと、用途で布を分けた組み合わせを同じ画像で紹介すると、選択後の内容が伝わりにくくなります。違う構成を売る場合は発送用の識別と購入欄の表示を対応させ、在庫が切れた色を現場判断で入れ替えない運用を決めます。</p>
+<h3>撮影・商品ページ・倉庫をつなぐ確認</h3><ul><li>対象面の案内と撮影に使った面を一緒に確認できるか。</li><li>乾いた布、湿らせた布、剤を使った布を同じ手順として説明していないか。</li><li>購入前に広げた寸法、素材、端の処理、洗い方を確認できるか。</li><li>袋を開けて確認した同梱物と、ページの内容、倉庫の識別が対応しているか。</li><li>別途用意した洗剤、スプレー、収納具が同梱に見えないか。</li><li>梱包後の荷姿、集荷、返品の問い合わせ先まで担当が決まっているか。</li></ul>
+<h2 id="s5"><span class="no en">05</span>糸くずや色の問い合わせから説明を直す</h2>
+<p>「布の糸が付く」という連絡があれば、どの面に使ったか、洗濯前後のどちらか、布の端が引っ掛かった場所があるかを聞き取ります。付着物が布由来と判断できない状態で、品質異常がないと答えることも避けます。商品側の資料に初回の取り扱い注意がある場合は、商品欄と発送する表示の両方から確認できるようにします。購入者がやり直す条件を案内する際も、新品の布を使った通しの撮影素材を参照し、投稿でどこまで手順が伝わっていたか確かめます。</p>
+<p>画面で見た色と違うという問い合わせがあったときは、まず注文欄の選択状態と荷物の識別を見ます。同じ品でも周りの光で見え方が変わるため、商品欄の色の写真を実物と照合してから、必要に応じて素材を撮り直します。注文と異なる色が届いた場合、商品説明と実物が異なる場合、購入者都合の場合を分けて確認します。返品・返金は、申請理由と注文状況を照合し、販売者向けの<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a>に沿って案内します。返品特約がある場合は、通信販売の広告と注文の最終確認画面にその内容を表示します。</p>
+<p>洗って干す場面は、実演の最後に短く入れるだけで済む場合と、選び方に直結する場合があります。使用後の洗い方や乾燥条件を購入前に知る必要がある製品なら、使い終えた布を置く画の近くで取り扱いを示します。動画の種類によって洗い方が違って見える場合は、撮影に使った水や洗剤を共有のメモで確かめます。洗濯に向かない条件や避ける乾燥方法が現物にある場合は、編集用の字幕にも該当する注意を残します。</p>
+<h2 id="s6"><span class="no en">06</span>布を薄く見せる梱包より、着荷と作業の費用を優先する</h2>
+<p>梱包の材料は、選ぶ布の大きさや端の加工を押さえてから見積もります。薄い配送袋へ強く押し込むと、開けた時の折り目、袋への引っ掛かり、同梱用の説明紙の折れ方が変わります。布をたたんでから袋を封まで閉じた状態にして厚さを測り、説明紙や別の色を加える分も含めて荷姿ごとに確認します。少量を手で詰めた試験で速く作業できても、選ぶ色や大きさが増えると照合や取り出しの作業が入ります。</p>
+<p>見積もりには布の原価、袋・台紙・配送資材、布をたたむ時間、選択した規格を確認する工程、発送の運賃、再送や交換の問い合わせ対応、撮影に使う布と撮影用の対象面、編集を分けます。規格によって材料と作業が変わる場合は、販売単位ごとに見積もりを取り直します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a>の発送済みへの更新時刻に間に合うよう、梱包した後の確認や集荷の手配、注文画面の更新も担当の作業に含めます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="布と包装の照合点" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">布と包装の照合点</text><g transform="translate(195 198) scale(0.2)"><path d="M192 251l504-100 342 157-513 179z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M201 270l323 145 468-148m-375-99 354 141m-616-89 321 175m-423-115 496-106m-310 245 449-161" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 348l231-102 272 65-186 146-296 4z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 348q185-40 317 109l32-59q-119-92-312-91z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M306 428l235-6m-214-22 154-7m-92-27 54-10" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M695 259q76-108 109-84 16 13-6 48l142-61q39-14 44 7 6 25-51 51 68-11 74 8 2 21-47 40 48-3 46 17-5 18-43 33-36 44-92 58l-157-33z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M160 237h-33v-17m354 19h38v-19M320 330v71" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="132" width="277" height="83" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="164.5" y="182.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">布の素材と縁</text><rect x="337" y="132" width="277" height="83" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.5" y="182.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">広げた寸法</text><rect x="140" y="410" width="360" height="91" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="320.0" y="464.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">袋の厚みと識別</text></svg><figcaption>布と包装の照合点（LEAM作成）</figcaption></figure>
+<h3>こぼれた液を拭くカットに切り替える場合</h3>
+<p>こぼれた水を拭く画に変えるときは、面の水平、たらした液の性質、布が触れていた時間が前の企画と変わります。布が液を吸ったように見えても、机の外へ押し出した分と区別できない画は比較に使えません。漏れた水の後処理を見せる場面を作るなら、端が映る画角にして布を動かす前後をつなぎます。食器まわりなど用途の範囲に注意がある製品では、購入者がその場所で使うと受け取られる背景の小物も、台本を決める段階で見直します。</p>
+<p>試作で布を使い切る費用は、販売用の袋の原価と分けて記録します。別の素材のクロスを並べて比較する企画では、片方を新品、もう片方を洗った後のものにしていないかを作業台で確かめます。購入欄の布が変わった後も動画を残す場合は、旧生地の動画から現行品の購入ボタンへつながっていないか確認します。以前の手順が今の布で再現できるかは、仕様書と現物を見てから判断します。</p>
+<h3>選択肢が増える前に発送棚を試す</h3>
+<p>袋の色が共通で、中の布の色だけが違うと、撮り方以上にピッキングの識別が重要です。袋と棚に対応する表示を付け、注文情報から棚へ進んだときに合う規格を取り出せるか試します。同じ色に見える端材を棚に置くと取り違えやすいため、説明用の見本と販売する在庫を別に置きます。在庫不足で色が一部用意できなくなった場合は、注文ができる状態と商品写真の内容を確認し、違う色を代わりに詰める判断を出荷担当に任せません。</p>
+<p>布の厚みが増え、袋を変えるだけで済むかを調べる際は、梱包後にカゴへ入れた時の取り出し方と、運搬で袋の角が当たる場所も見ます。説明紙を布の内側へ入れると外から注文内容を確認しづらくなるので、発送前に取り出して照合する必要があるかを作業手順で確かめます。送料を軽く見せるために実際の荷姿と異なる箱を商品説明へ使わず、届く状態を購入前の写真に反映します。</p>
+<h3>商品を知る最初の質問を収録に戻す</h3>
+<p>手の届かない所を拭けるか問い合わせがあれば、布そのものの素材に加え、手を入れる幅や、道具に付ける必要があるかが伝わる映像を撮ります。折った角を押し込む見せ方は、布が当たる場所が確認できるカメラ位置を選びます。突起の周りで引っ掛かるときは、対象に使ってよいかを先に確認し、当て方の工夫だけを一般化しません。購入前の質問を元にした映像は、回答した質問と実演の条件を一緒に保存すると、布の仕様が変わったときに更新する箇所を探しやすくなります。</p>
+<h3>布を使い分ける提案を商品に結び付ける</h3>
+<p>複数の布を家の中で使い分ける企画なら、乾いた棚を拭くために手元に置く布と、水を絞って使うために流しの近くに置く布を出し分けます。色で使い分ける説明は考え方の例であり、色によって拭ける面が変わると説明しません。色以外の素材や加工が異なる商品では、その違いと使用範囲を仕様に沿って伝えます。家具や樹脂などの画を入れる場合は、背景の物にも布を使えると誤認されないよう、どこへ当てたかを画の中心で示します。拭く場所に付いた粒が大きい場合は、押し付けて撮影する前に、面と布を傷めないための取り扱いを現物側の案内で確認します。</p>
+<p>折り返して使う場面では、演者の手が布全体を隠すと、布をどの向きに折ったかが見えません。最初に布の表裏を両手で広げ、短辺がどこにあるかが分かる状態で折ります。作業が早すぎて使う面が変わった瞬間が切れる場合は、同じ場面を別の角度から撮っても、拭いている間に布を取り替えたように見えないよう編集します。手元が小さくても布の端が背景と区別できるよう、近い色の台や手袋を避けます。</p>
+<h3>異なる形のクロスの確認票</h3>
+<p>伸びる素材を撮る場合、画面で見せた持ち方だけで加えた力は伝わりません。用途に応じて形が変わることと、伸ばさない状態で示す寸法を区別します。輪やタグが付いた布の収納を説明するなら、掛ける場所を決めて取り扱いの注意を確認し、付属品があるような画を避けます。商品の一部分だけを見せる写真も、拡大後の柄や織り方が素材の変更で違わないか、入荷した現物を撮り直して確かめます。</p>
+<p>袋から出した後の洗い方の質問に対応して、商品欄を直すときは、素材の説明、使う場面、手入れが互いに矛盾していないかを確認します。洗い方の記述を追加するとしても、実演に使った布の状態と、購入された新しい布の初回の取り扱いを同じものとして書きません。撮影時に準備のために洗ったか、乾燥機を使ったかなどの条件を残しておくと、公開後の説明が現場の準備と合っているかを見直せます。</p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>乾拭きと水拭きのどちらを見せますか？</summary><div class="a">拭く面と布の案内を確認し、撮影の目的に合う手順を選びます。両方を紹介する場合は、どちらの操作かを映像の前半で示します。</div></details><details><summary>布の寸法はどの状態で確認しますか？</summary><div class="a">新品を平らに広げ、端から端の寸法を現物と仕様書で確認します。袋で折った状態や、洗った後の状態とは区別します。</div></details><details><summary>同じ布で全ての素材を拭けますか？</summary><div class="a">製品の案内にある使用条件を参照します。撮影した面から別の素材まで一律に使えると説明せず、不明な面は製品側の資料で確認します。</div></details><details><summary>実演用の洗剤も購入した商品に付きますか？</summary><div class="a">購入欄に示す同梱内容で確かめます。撮影にだけ使う剤や用具は、別途用意した物と分かるように映します。</div></details><details><summary>洗い方や乾かし方は動画だけで伝えますか？</summary><div class="a">購入前にも参照できる場所へ、製品の表示や取り扱いに沿った説明を置きます。字幕だけで伝わらない注意は商品欄にも載せます。</div></details><details><summary>袋の費用は布だけ測って決められますか？</summary><div class="a">袋に布と説明紙を入れ、封を閉じた状態で荷姿を確かめます。規格によって厚みや作業が変わるため、配送費も販売単位ごとに確認します。</div></details></div>
+<div class="ctabox"><div class="ct">掃除クロスの撮影と商品ページを相談する</div><p>拭く面に合わせた実演と、布の寸法・取り扱いを購入前に確認できる商品ページを整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cleaning-cloths-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/index.html" target="_blank" rel="noopener noreferrer">消費者庁 特定商取引法ガイド「通信販売」</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html" target="_blank" rel="noopener noreferrer">消費者庁 製品別品質表示の手引き</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 顧客注文のキャンセル、返品及び返金に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a></li></ul><p class="src">出品・配送・返品の条件は、セラーセンターと公式ポリシーの最新案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/household-goods/">日用雑貨のTikTok Shop｜実演と販売準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">掃除の場面から、映す布の状態を決める</a></li><li><a href="#s2">寸法と素材を手で追える画にする</a></li><li><a href="#s3">広げる、折る、拭く、返す台本</a></li><li><a href="#s4">同梱と選択肢を撮影素材に結びつける</a></li><li><a href="#s5">糸くずや色の問い合わせから説明を直す</a></li><li><a href="#s6">布を薄く見せる梱包より、着荷と作業の費用を優先する</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>掃除クロスの販売準備</b><p>拭く面に合わせた実演と、布の寸法・取り扱いを購入前に確認できる商品ページを整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cleaning-cloths-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "乾拭きと水拭きのどちらを見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "拭く面と布の案内を確認し、撮影の目的に合う手順を選びます。両方を紹介する場合は、どちらの操作かを映像の前半で示します。"}}, {"@type": "Question", "name": "布の寸法はどの状態で確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "新品を平らに広げ、端から端の寸法を現物と仕様書で確認します。袋で折った状態や、洗った後の状態とは区別します。"}}, {"@type": "Question", "name": "同じ布で全ての素材を拭けますか？", "acceptedAnswer": {"@type": "Answer", "text": "製品の案内にある使用条件を参照します。撮影した面から別の素材まで一律に使えると説明せず、不明な面は製品側の資料で確認します。"}}, {"@type": "Question", "name": "実演用の洗剤も購入した商品に付きますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入欄に示す同梱内容で確かめます。撮影にだけ使う剤や用具は、別途用意した物と分かるように映します。"}}, {"@type": "Question", "name": "洗い方や乾かし方は動画だけで伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入前にも参照できる場所へ、製品の表示や取り扱いに沿った説明を置きます。字幕だけで伝わらない注意は商品欄にも載せます。"}}, {"@type": "Question", "name": "袋の費用は布だけ測って決められますか？", "acceptedAnswer": {"@type": "Answer", "text": "袋に布と説明紙を入れ、封を閉じた状態で荷姿を確かめます。規格によって厚みや作業が変わるため、配送費も販売単位ごとに確認します。"}}]}</script>
+</body>
+</html>

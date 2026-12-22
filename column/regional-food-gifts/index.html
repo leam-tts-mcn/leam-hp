@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>地域の食品ギフトをTikTok Shopで売る｜詰め合わせと発送日</title>
+<meta name="description" content="地域の食品ギフトを固定の詰め合わせで売る際に、現物の撮影と表示、箱詰めと発送日の案内、季節の構成変更の手順を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/regional-food-gifts/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="地域の食品ギフトをTikTok Shopで売る｜詰め合わせと発送日">
+<meta property="og:description" content="地域の食品ギフトを固定の詰め合わせで売る際に、現物の撮影と表示、箱詰めと発送日の案内、季節の構成変更の手順を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/regional-food-gifts/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/regional-food-gifts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="地域の食品ギフトをTikTok Shopで売る｜詰め合わせと発送日">
+<meta name="twitter:description" content="地域の食品ギフトを固定の詰め合わせで売る際に、現物の撮影と表示、箱詰めと発送日の案内、季節の構成変更の手順を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/regional-food-gifts.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e4-table table{width:100%;min-width:0;table-layout:fixed}.e4-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}.e4-table caption{text-align:left;font-weight:700;padding:.4em 0}@media(max-width:430px){.e4-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "地域の食品ギフトをTikTok Shopで売る｜詰め合わせと発送日", "description": "地域の食品ギフトを固定の詰め合わせで売る際に、現物の撮影と表示、箱詰めと発送日の案内、季節の構成変更の手順を整理します。", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/regional-food-gifts/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/regional-food-gifts.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf", "name": "消費者庁 インターネット販売における食品表示の情報提供に関するガイドブック"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_30.pdf#page=25", "name": "消費者庁「食品期限表示の設定のためのガイドライン」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html", "name": "消費者庁 食物アレルギー表示に関する情報"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&lang=ja-JP", "name": "TikTok Shop カテゴリーの許可の申請"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/what/mailorder/advertising.html", "name": "消費者庁 特定商取引法ガイド「通信販売広告について」"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "地域の食品ギフトをTikTok Shopで売る｜詰め合わせと発送日", "item": "https://leam.co.jp/column/regional-food-gifts/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=regional-food-gifts">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 地域の食品ギフトをTikTok Shopで売る｜詰め合わせと発送日</p><span class="cat">食品</span><h1>地域の食品ギフトをTikTok Shopで売る｜詰め合わせと発送日</h1><div class="meta"><time class="upd" datetime="2026-12-22">更新日：2026年12月22日</time><time datetime="2026-12-22">公開日：2026年12月22日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="仕切りで食品を分けた詰め合わせ箱と、帯を掛けた包装のイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v259q-145 54-286 23-240-54-397 0-247 60-517 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 526h988" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 269l337-151 304 125-315 151z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 269l326 125v140L181 408z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M498 394l315-151-10 145-305 146z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 275l279-128 241 100-251 117z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M333 227l282 93m-247-105l75 68m47-125 4 112m90-84 65 51m-58 44 73-43" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M253 270l75-33 79 31-66 35z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M425 285l73-35 76 33-76 37z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M519 211l57-26 88 37-55 28z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M814 340l124-54 120 52-118 57z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M814 340l3 100 123 61V395zm126 55v106l118-55V338z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M871 316l124 52v105l18-9V358l-122-50z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M915 332q-79-22-48-41 32-18 54 37 24-44 47-32 20 21-47 36" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 559h154m624 0h166" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>仕切りで食品を分けた詰め合わせ箱と、帯を掛けた包装のイラスト（LEAM作成）</figcaption></figure><p class="lead">地域の食品ギフトは箱を開けたときに何が受け取れるかを先に決め、季節で構成が変わる時の表示と発送の段取りを作ります。本稿は酒類を含めない食品ギフトを扱います。差し替えの決定は撮影や開梱の案内に先立って行います。食品・ドリンク区分全体の売上は約17億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>詰め合わせを撮る前の構成表</li><li>季節の差し替えを反映する手順</li><li>贈答用の梱包と到着案内</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">贈る人が買い、別の人が箱を開ける</a></li><li><a href="#s2">詰め合わせの構成を先に固める</a></li><li><a href="#s3">包みを開けた人の順番で映像を作る</a></li><li><a href="#s4">相手が開ける前に確かめる食品表示</a></li><li><a href="#s5">箱を詰める日と配送に渡す日を分ける</a></li><li><a href="#s6">包装・組み立て・販売素材を見積もる</a></li><li><a href="#s7">届いたという連絡を箱の改善へつなぐ</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>贈る人が買い、別の人が箱を開ける</h2>
+<p>贈る側に必要なのは、相手が何を受け取り、どのように保存するかまで分かる案内です。自宅用の商品ページでは購入者本人が包装を読めますが、贈答では注文前に食品表示を確認する人と、届いた後に食べる人が離れることがあります。外箱を飾りとして撮るだけでは、何が入っているか、袋ごとの扱いが分かりません。注文する箱の写真と、届いた箱を開けたときに見る内容物とを分けて撮ります。地域の背景を紹介する場合も、届く箱の中身と食品表示を購入前に確認できるようにします。</p>
+<p>ふだん扱う郷土の菓子や加工食品に季節ごとの種類がある場合、出荷する期間は食品の表示、仕入れ先の予定、箱の組み立てが同じ構成で続けられるかで決めます。過去の紹介に出した袋のうち、現在は通常販売していない袋を一緒に写すと、その箱に入っていると受け取られかねません。詰め合わせには、どんな袋が何組届くかを確認できる現行構成を用意します。箱と無関係の地域の素材を撮る場合は、開封カットと切り替わる画面で商品の外にある物だと分かるようにします。</p>
+<h2 id="s2"><span class="no en">02</span>詰め合わせの構成を先に固める</h2>
+<div class="tw e4-table"><table><caption>贈答用の箱を登録する前の判断</caption><thead><tr><th scope="col">扱う食品の形</th><th scope="col">同じ箱に入れたときの確認</th><th scope="col">注文欄へ反映する情報</th></tr></thead><tbody><tr><td>個包装の加工食品</td><td>食品が開梱で押しつぶされないか、内袋の表示が分かるか</td><td>袋の種類と組み合わせ、各食品の包装表示を確認する先</td></tr><tr><td>割れやすい物を含む箱</td><td>仕切りと硬い食品の角が当たらないか</td><td>中身を並べた写真、包みの範囲、破損時の窓口</td></tr><tr><td>保存条件が異なる食品</td><td>同じ方法で保管・発送できる条件か</td><td>保存方法、配送案内、受け取り後に先に移す品があるか</td></tr><tr><td>季節で仕様が切り替わる企画</td><td>切替前後の品を同時に注文として受けないか</td><td>購入時に確定した構成と表示。古い箱を写した写真を使わない</td></tr></tbody></table></div>
+<p>食品の仕入れと販売の間に、化粧箱の注文と箱詰めが入ります。食品はあるのに包装帯だけが足りない場合、商品欄の写真で帯付きと見せたまま出荷してよいかを即断しません。贈答用の外装、配送用の外箱、箱の中の食品包装を別々に管理し、それぞれの写真が新しいものか確認します。包装紙や手提げのサービスがある場合は、動画の撮影小物とは別の情報として、実際に選べる選択肢の組に合わせます。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a>は商品詳細ページやセットごとの記載に加え、買った人が実際に受け取る物の正確な表示を求めています。季節ごとに入る袋が変わるなら、古い写真を残し、説明の末尾へ「別のものになることがあります」とだけ書いて発送しないようにします。倉庫の出荷分と受注中の内容を照合できるまで受け付けを調整し、変更後の販売に使う構成、原材料、アレルゲンの参照先を更新します。別の候補を用意できても、既に入った注文の食品を売り手側の判断だけで入れ替えません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="季節の箱が変わる時" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">季節の箱が変わる時</text><path d="M317.0 235L317.0 272" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 257L317.0 272L324 257" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M317.0 371L317.0 408" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 393L317.0 408L324 393" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="137" y="147" width="360" height="88" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="317.0" y="200.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">新旧の箱を分ける</text><rect x="137" y="283" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="317.0" y="336.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">構成と表示を更新</text><rect x="137" y="419" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="317.0" y="472.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">種別を照合して出荷</text></svg><figcaption>季節の箱が変わる時（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>包みを開けた人の順番で映像を作る</h2>
+<p>目安として最初の約四秒は外箱と包装の姿を見せ、次の約九秒で帯やふたを外し、箱を上から撮ります。箱の横に賞味期限や温度帯の説明を並べたい場合は、開けた状態を確認した後の場面に移します。続く約八秒で食品の種類ごとに包みを出し、発送する全構成が画に入ります。締めの約六秒で受注や発送案内の確認先を示し、包装や袋の形を選ぶ場合は商品の選択欄をあわせて見せます。各カットを違う箱で撮った時は、出荷する組が同じことを確かめてから編集します。</p>
+<p>「この箱には映っている袋を詰めて届けます」は、その注文で届く構成を確かめた場合に使えます。「季節の品が必ず指定日に届きます」は、仕入れと輸送を分けておらず、受け渡しを約束する形になるため避けます。地域の食品の説明は、原産地や製造地、販売事業者の所在地の区別をつけて現物の資料を見ます。取材で映した生産場面が個別の袋の供給元だと確認できなければ、全品の由来だと案内しません。地域の風景から箱の中身を説明するときも、調理例と出荷品が同じ物と読み違えられない配置にします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="包装と食品を見せる順" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">包装と食品を見せる順</text><g transform="translate(169 180) scale(0.25)"><path d="M172 269l337-151 304 125-315 151z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 269l326 125v140L181 408z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M498 394l315-151-10 145-305 146z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 275l279-128 241 100-251 117z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M333 227l282 93m-247-105l75 68m47-125 4 112m90-84 65 51m-58 44 73-43" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M253 270l75-33 79 31-66 35z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M425 285l73-35 76 33-76 37z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M519 211l57-26 88 37-55 28z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M814 340l124-54 120 52-118 57z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M814 340l3 100 123 61V395zm126 55v106l118-55V338z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M871 316l124 52v105l18-9V358l-122-50z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M915 332q-79-22-48-41 32-18 54 37 24-44 47-32 20 21-47 36" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M160 237h-33v-17m354 19h38v-19M320 330v71" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="132" width="277" height="83" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="164.5" y="182.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">帯のある箱</text><rect x="337" y="132" width="277" height="83" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.5" y="182.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">仕切りを開ける</text><rect x="140" y="410" width="360" height="91" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="320.0" y="464.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">全構成を映す</text></svg><figcaption>包装と食品を見せる順（LEAM作成）</figcaption></figure>
+<p>荷姿を演出する撮影で、帯の上へ未使用のリボンや袋を置く場合は、同梱する物かどうかを担当が確認します。何も付かない荷姿を撮る時間がなければ、余分な小物を取り除いた静止画で注文する内容を示す方が混乱が少なくなります。配送段ボールと化粧箱の両方が写るカットは、到着後どの箱を渡すのかが分かるよう、出荷する順序と同じにします。手提げを付けるサービスが選択制であれば、動画で最初から常に付く印象を作らず、購入欄で選ぶサービスとして示します。</p>
+<h2 id="s4"><span class="no en">04</span>相手が開ける前に確かめる食品表示</h2>
+<p>食品の名称、原材料、アレルゲン、内容量、賞味期限、保存方法、製造者等は、送る包装ごとに確認します。<a href="https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁 インターネット販売における食品表示の情報提供に関するガイドブック</a>を参照して購入前に読む情報を用意し、贈る人が相手へ伝えられるようにします。<a href="https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_30.pdf#page=25" target="_blank" rel="noopener noreferrer">消費者庁「食品期限表示の設定のためのガイドライン」</a>に沿って、賞味期限の異なる食品をあらかじめ固定の詰め合わせとして販売する場合は、箱の外装に、最も早く迎える賞味期限か、中に入っているすべての食品の賞味期限を表示します。原材料やアレルゲンは<a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html" target="_blank" rel="noopener noreferrer">消費者庁 食物アレルギー表示に関する情報</a>と製造元の表示に当たり、別の味に差し替えたときも再確認します。</p>
+<p>箱に添える案内紙には、加熱や保存が必要な食品を先に見つけられるようにし、現物の表示と異なる説明を重ねません。発送に使う箱の状態で画像を撮り、保冷材や仕切りのような資材が食品の一部に見えないようにしましょう。箱に入れる食品ごとに出品条件を確認し、法令で必要な表示事項が読める商品ラベルの画像を用意します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a>に該当する場合は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop カテゴリーの許可の申請</a>の案内に沿って必要な書類を提出し、事前承認を受けてから販売します。冷蔵・冷凍が必要な食品には、対応する配送業者を使い、出荷から配達まで必要な温度を保てるように梱包します。</p>
+<h3>箱の構成を確定する前の点検</h3><ul><li>詰め合わせに入れる全ての袋を並べ、箱詰め表と購入欄の品目を突き合わせる。</li><li>贈り主が原材料やアレルゲン、賞味期限、保存方法、製造者等を注文前に確認できるかを見る。</li><li>撮影した箱の包装紙、帯、手提げが受け取る構成と同じかを確認する。</li><li>配送日と出荷日を同じ意味で使わず、集荷日と条件を配送拠点に確認する。</li><li>構成変更が決まったら、先の注文と新しい注文に使う在庫を分ける。</li><li>異常があったときに照合する箱の写真、注文内容、受付の手順を決める。</li></ul>
+<h2 id="s5"><span class="no en">05</span>箱を詰める日と配送に渡す日を分ける</h2>
+<p>箱の中身が一部入荷していない日、出荷に間に合うからと仕入れに合わせて販売を続けると、発送前に注文した人と箱詰め担当の理解がずれる場合があります。次の仕入れ日、包装作業ができる日、集荷日を別々に記録して、商品欄へ書くのはどういう意味の日かを決めます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a>の発送済みへの更新期限は、注文日の翌営業日から起算して三営業日目の23:59です。「集荷待ち」には別の更新期限があります。両方の最新の期限を配送ポリシーで確認してください。購入者には、発送予定と到着の目安を分けて注文前に示します。受注状況が先に埋まったら、倉庫が包める見込みを確認して受注を調整します。</p>
+<p>よくある失敗は、贈る日の予定を聞いて「間に合います」と答え、受け取る人がその日に在宅できないことや地域の配送条件を確認し忘れることです。送り状を書く前に、注文に表示された配送の条件と配達先を見ます。荷物が届いた後に袋の不足を知らせる連絡は、購入者の注文画面と、受け取った人が開けた箱の状態を分けて照合します。食品が入る箱の扱いや返品の条件は一律に書かず、注文の状態と申し出の理由に応じて<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a>を確かめます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="贈り物の発送の手配" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">贈り物の発送の手配</text><path d="M320 240v64m-146 0h292m-292 0v71m292-71v71" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="320" cy="303" rx="13" ry="13" fill="#FE2C55" stroke="none" stroke-width="0"/><rect x="118" y="137" width="404" height="92" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="320.0" y="192.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">現物の箱を確定</text><rect x="28" y="390" width="272" height="108" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="164.0" y="453.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">倉庫の包装日</text><rect x="340" y="390" width="272" height="108" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="476.0" y="453.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">配送の案内を照合</text></svg><figcaption>贈り物の発送の手配（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>包装・組み立て・販売素材を見積もる</h2>
+<p>費用は、食品の仕入れ、同じ規格を集める作業、個包装、化粧箱、仕切り、帯、送り状、外装、集荷、配送、欠品や破損に備える対応を分けます。化粧箱にお金をかけるときは、購入者が何を見て選ぶのかを写真で確かめ、箱を開けた後に表示を読めることは別の項目で残します。仕入れ元の異なる袋を箱詰めする場合、食品の寸法が変わると仕切りから設計が変わります。一部の袋の原価を変えただけで費用を見直したことにせず、手間と資材の出入りも記録します。</p>
+<p>試作用の箱は、撮影で開ける箱、温度や衝撃の試験に使う箱、販売者が贈答の状態を確認する箱を分けます。同じ箱を使い回すとふたが緩んだり食品の向きがずれたりするため、初回の素材は受け取った時と同じ状態にします。撮影費には、開けるカットの収録、資料用の食品表示の撮影、字幕、商品欄を更新するための画像確認を含めます。試験販売のあと、受取日の質問が続く場合は、包装を替える前に、発送日と到着見込みの表記を読み直します。質問が中身に偏るなら箱の外観を追加するより、各袋名を表示する順と箱全体の開梱素材を直します。</p>
+<h3>季節の切替を扱う具体例</h3>
+<p>同じ外箱で別の詰め合わせを作る企画では、先に内容物の一覧、包装の表示、現行の在庫が同じ版として登録されているかを見ます。出荷する全ての袋を箱から出して正面を揃える画と、同じ箱へ詰める素材の画は製品を選ぶ手がかりになります。商品ページには、選んだセットに入る袋がひと目で分かる写真と、各食品の表示を確認できる案内を載せます。仕切りだけは共用できても中身が変わった場合は、旧注文の箱詰め表を残し、新しい構成の画に更新してから次の受注を開けます。</p>
+<p>贈る日に合わせたい注文を販売するなら、同じ基準で倉庫の包装日、配送業者の集荷、注文画面に出る配送の条件を控えます。確認のために包装紙と配送箱が別であることが分かる、箱を閉じる前後の画を撮り、発送にかかる条件と、購入前に確認する配送案内を注文前に示します。集荷できる日が祝日で変わったときは、到着日を推し量って答えず、倉庫と配送条件を確認した上で注文への案内を決めます。</p>
+<p>割れやすい食品が入る贈答箱では購入者が手に取れないため、箱の中で重い瓶と柔らかい包みの角が当たらないか、贈る前に取り出す資材があるかを実物で確認します。商品画像とは別に外箱から化粧箱を取り出した姿と、ふたを開けて仕切りまで見える画を撮っておくと照合に使えます。食品以外の資材の扱い、破損時に連絡する場所と注文履歴の参照先を購入欄に反映し、同じ位置の袋が繰り返し割れた場合は仕切りが動かなかったかを写真で照合し、外見を変えずとも梱包順を組み直します。</p>
+<h2 id="s7"><span class="no en">07</span>届いたという連絡を箱の改善へつなぐ</h2>
+<p>贈る前に自分の家で中身を確かめたい人と、相手の家へ直接届けたい人では、梱包に求める情報が違います。手渡す人が外箱から贈答箱を取り出す場合は、購入者が包装を傷めずに出せる向きにして、見せる写真の順もそのままにします。相手先に直送する場合は、受け取った人が開梱時に保存方法や取扱いの注意をすぐ確認できるよう、案内の位置を決めます。注文した人が開けずに贈る場合に備え、ギフトの箱を開けた段階で各袋の表示まで届くかを贈答箱の見本で一度確かめます。</p>
+<p>地域の紹介が評価されて売れた場合でも、別の組み合わせが同じように売れるとは判断せず、前の箱の中身でどの袋が興味を持たれたかを質問の内容から確認します。「贈った先で好評だった」などの感想は注文の構成に対応するかを記録し、別の季節の商品を紹介する時にそのまま使わないようにします。出荷に関わる条件を更新した後は、古い公開動画が残っていないかと、購入欄へ誘導するリンクのどちらも確認します。撮影で使った構成がもう注文できない場合、実物の構成を撮り直すことから再開します。</p>
+<p>箱詰め担当が食品だけを棚から取る場合、作業の途中で食品ラベルと包装に貼る販売用の票の区別が見えにくくなります。外箱に貼る票は開けた後の食品ラベルの代わりにならないため、箱を閉じる時点で内側の包装を見直します。まとめて用意した商品を台の上に置くと、例えば同じ袋の色で異なる味を隣に置くことがあります。左右の位置だけを覚えるのではなく、袋の印字と、出荷の構成表の行を見ながら入れます。撮影の見本を同じ台に置く場合も、箱詰め担当が完成の写真を見本にして販売条件を誤らないよう、展示品と販売品の置き場所を分けます。</p>
+<p>受け取った側の感想を次の贈答シーズンの企画に使う際は、贈り主が選びやすかった点と、受け取った人が便利だった点を、同じ文章にまとめる前に分けて記録します。前者は箱の一覧や発送日に関する説明に直結し、後者は個々の食品や案内紙の置き方を見直す材料です。ギフトカードを書く場所が分かりにくいという問合せがあっても、食品の写真を追加すれば解決すると考えません。用意できる選択肢から案内する順序を見直し、仕様変更によって無料・付属などの印象が変わる箇所は、実際の注文画面と照合します。</p>
+<p>食品を箱に入れた人が休んでも同じ箱を再現できるように、現場用の写真は手提げや撮影のリボンを入れず、工程中の箱の姿を取ります。購入者向けの華やかな写真だけでは、仕切りの順、開けた手前に来る品、袋を固定する場所は分かりません。公開の素材のほかに検品用の構成写真を作る費用も見積もれば、残りのシーズンで詰め方だけを直す際に再撮影の要否を判断できます。</p>
+<h2 id="faq"><span class="no en">08</span>よくある質問</h2><div class="faq"><details><summary>季節の食材に差し替えるときはどこから直しますか？</summary><div class="a">箱の構成、個々の表示、商品欄と画像の版を確認してから変更後の受注を扱います。既に注文した人が選んだ箱へ、倉庫判断で異なる袋を混ぜないようにします。</div></details><details><summary>別売の手提げを動画に映せますか？</summary><div class="a">映す場合は、購入した箱に付く物と別に用意する物を分けます。選択制の場合は注文欄を案内し、標準の構成に含まれるように見せません。</div></details><details><summary>届く日を約束して紹介できますか？</summary><div class="a">発送予定と配送にかかる日を区別し、注文と送り先の案内を確認します。確約できない配達日時を、撮影者が字幕や口頭で決めません。</div></details><details><summary>まとめ箱の原材料を一枚の写真にすればよいですか？</summary><div class="a">購入前に各食品の情報がたどれるようにします。現物の袋と箱の表示を確認し、判別しづらい場合は商品欄に分けて載せます。</div></details><details><summary>詰め合わせに酒類も入れて説明できますか？</summary><div class="a">本稿は酒類を含めない食品ギフトを対象にしています。扱う食品に合わせて条件を確認し、別の種類の商品に本文の事例をそのまま適用しません。</div></details><details><summary>贈答箱で中身の袋が破損したら何を照合しますか？</summary><div class="a">購入者の注文と、到着した外箱、化粧箱、中身の袋を分けて確認します。手続きや条件は返品ポリシーの原文を確認します。</div></details></div>
+<div class="ctabox"><div class="ct">地域の食品ギフトの撮影と商品ページを相談する</div><p>季節の詰め合わせを実物で照合し、箱を開ける動画と発送情報を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=regional-food-gifts">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">09</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_30.pdf#page=25" target="_blank" rel="noopener noreferrer">消費者庁「食品期限表示の設定のためのガイドライン」</a></li><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/advertising.html" target="_blank" rel="noopener noreferrer">消費者庁 特定商取引法ガイド「通信販売広告について」</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a></li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁 インターネット販売における食品表示の情報提供に関するガイドブック</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a></li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html" target="_blank" rel="noopener noreferrer">消費者庁 食物アレルギー表示に関する情報</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop カテゴリーの許可の申請</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a></li></ul><p class="src">出品・配送・返品の条件は、セラーセンターと公式ポリシーの最新案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/food/">食品・飲料のTikTok Shop｜試食・期限・温度帯の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">贈る人が買い、別の人が箱を開ける</a></li><li><a href="#s2">詰め合わせの構成を先に固める</a></li><li><a href="#s3">包みを開けた人の順番で映像を作る</a></li><li><a href="#s4">相手が開ける前に確かめる食品表示</a></li><li><a href="#s5">箱を詰める日と配送に渡す日を分ける</a></li><li><a href="#s6">包装・組み立て・販売素材を見積もる</a></li><li><a href="#s7">届いたという連絡を箱の改善へつなぐ</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>地域の食品ギフトの販売準備</b><p>季節の詰め合わせを実物で照合し、箱を開ける動画と発送情報を整理できます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=regional-food-gifts">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "季節の食材に差し替えるときはどこから直しますか？", "acceptedAnswer": {"@type": "Answer", "text": "箱の構成、個々の表示、商品欄と画像の版を確認してから変更後の受注を扱います。既に注文した人が選んだ箱へ、倉庫判断で異なる袋を混ぜないようにします。"}}, {"@type": "Question", "name": "別売の手提げを動画に映せますか？", "acceptedAnswer": {"@type": "Answer", "text": "映す場合は、購入した箱に付く物と別に用意する物を分けます。選択制の場合は注文欄を案内し、標準の構成に含まれるように見せません。"}}, {"@type": "Question", "name": "届く日を約束して紹介できますか？", "acceptedAnswer": {"@type": "Answer", "text": "発送予定と配送にかかる日を区別し、注文と送り先の案内を確認します。確約できない配達日時を、撮影者が字幕や口頭で決めません。"}}, {"@type": "Question", "name": "まとめ箱の原材料を一枚の写真にすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "購入前に各食品の情報がたどれるようにします。現物の袋と箱の表示を確認し、判別しづらい場合は商品欄に分けて載せます。"}}, {"@type": "Question", "name": "詰め合わせに酒類も入れて説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "本稿は酒類を含めない食品ギフトを対象にしています。扱う食品に合わせて条件を確認し、別の種類の商品に本文の事例をそのまま適用しません。"}}, {"@type": "Question", "name": "贈答箱で中身の袋が破損したら何を照合しますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入者の注文と、到着した外箱、化粧箱、中身の袋を分けて確認します。手続きや条件は返品ポリシーの原文を確認します。"}}]}</script>
+</body>
+</html>

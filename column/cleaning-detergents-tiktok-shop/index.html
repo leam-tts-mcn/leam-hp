@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>掃除用洗剤はTikTok Shopで売れる？条件をそろえた実演</title>
+<meta name="description" content="掃除用洗剤のTikTok Shop実演で、対象素材と汚れ、使用量と拭き方をそろえる方法。容器表示、梱包、費用の確認まで解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/cleaning-detergents-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="掃除用洗剤はTikTok Shopで売れる？条件をそろえた実演">
+<meta property="og:description" content="掃除用洗剤のTikTok Shop実演で、対象素材と汚れ、使用量と拭き方をそろえる方法。容器表示、梱包、費用の確認まで解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/cleaning-detergents-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/cleaning-detergents-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="掃除用洗剤はTikTok Shopで売れる？条件をそろえた実演">
+<meta name="twitter:description" content="掃除用洗剤のTikTok Shop実演で、対象素材と汚れ、使用量と拭き方をそろえる方法。容器表示、梱包、費用の確認まで解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/cleaning-detergents-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e4-table table{width:100%;min-width:0;table-layout:fixed}.e4-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}.e4-table caption{text-align:left;font-weight:700;padding:.4em 0}@media(max-width:430px){.e4-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "掃除用洗剤はTikTok Shopで売れる？条件をそろえた実演", "description": "掃除用洗剤のTikTok Shop実演で、対象素材と汚れ、使用量と拭き方をそろえる方法。容器表示、梱包、費用の確認まで解説します。", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/cleaning-detergents-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/cleaning-detergents-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html", "name": "消費者庁 製品別品質表示の手引き"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_06.html", "name": "消費者庁 住宅用又は家具用の洗浄剤"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop 禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.kokusen.go.jp/news/data/n-20260204_2.html", "name": "国民生活センター「飲料用ペットボトルへの移し替えはやめましょう！」"}, {"@type": "WebPage", "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/anzen/kigaikiken/2026/detergent.html", "name": "東京都「洗剤のつめ替え・移し替えに伴う事故に注意！」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁「不実証広告規制」"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "掃除用洗剤はTikTok Shopで売れる？条件をそろえた実演", "item": "https://leam.co.jp/column/cleaning-detergents-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=cleaning-detergents-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 掃除用洗剤はTikTok Shopで売れる？条件をそろえた実演</p><span class="cat">日用</span><h1>掃除用洗剤はTikTok Shopで売れる？条件をそろえた実演</h1><div class="meta"><time class="upd" datetime="2026-12-22">更新日：2026年12月22日</time><time datetime="2026-12-22">公開日：2026年12月22日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="洗剤のスプレーボトル、スポンジ、掃除する面のイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v259q-145 54-286 23-240-54-397 0-247 60-517 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 526h988" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M287 204l13-40 98-12 101 7 20 50-45 31-132 3z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M397 153l51-57 135 13 15 40-65 8-14 52-53-12-9-38" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M553 158l-9 50-23 25m-173 12v42l-56 57-10 123q0 37 35 37h168q36 0 38-37l-9-128-49-52v-45" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="298" y="362" width="208" height="92" rx="15" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M345 383h112m-112 41h84" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M657 382l110-55 229 41-101 86z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M657 382l-2 62 235 56 108-82-2-50-101 86z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M656 434l234 55m-139-122 6 1m52 7 6 1m54 5 6 1m44-6 6 1m-100 29 6 1m-72-10 6 1" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M622 168l34-22m7 54 41-8m-71 31 29 8m93 39h178m-80-87v104m-72-46h165" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 559h154m624 0h166" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>洗剤のスプレーボトル、スポンジ、掃除する面のイラスト（LEAM作成）</figcaption></figure><p class="lead">掃除用洗剤はTikTok Shopで売れるのか。掃除用洗剤を含む日用雑貨の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約7億円でした。ただ、この数字から掃除用洗剤の売れ行きまでは分かりません。容器に書かれた使用条件を優先し、素材・汚れ・使う量をそろえた手元を撮ります。映像で示せるのはその条件での実演です。商品欄でも用途、使えない場所、注意を買う前に見分けられるようにします。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>使う面と対象外の面</li><li>使用量を見せる前後比較</li><li>液漏れと試作を分けた見積もり</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">面の素材から実演できる範囲を決める</a></li><li><a href="#s2">使用量と注意を同じラベルから拾う</a></li><li><a href="#s3">前の状態と後の状態の間を切らない台本</a></li><li><a href="#s4">容器の状態を見ながら出荷を設計する</a></li><li><a href="#s5">実演の再現にかかる費用を別に組む</a></li><li><a href="#s6">返品の連絡や質問から撮り直す場所を決める</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>面の素材から実演できる範囲を決める</h2>
+<p>洗剤の実演を始める前に、撮影に使う面を製品の容器表示と照らします。同じ台所にある物でも、金属、塗装面、樹脂、タイルは見かけの光り方が似ていても、使えるかどうかを外観だけで判断できません。合板の見本や撮影台の化粧板を使う場合は、台所の壁や調理台へそのまま適用できるとは言えません。製品の担当者が、使用可能な素材と避ける面が確認できる資料を用意した上で、撮影者へ実物を渡します。容器の表示に手袋や換気などの案内があれば、映像でも省かず、その商品に応じた手順を撮ります。</p>
+<p>素材を正しく選んでも、汚れの付き方が撮るたびに違うと、洗剤を変えた結果なのか比較できません。表面に付いた指紋、油のはね、乾いた汚れを、同じ扱いで落ちると説明しないようにします。比較画を用意する際は、面と汚れの位置を把握できる引きの画を最初に撮り、付着させてから拭くまでの時間や乾き方を控えます。実験用の汚れを付けた画で、長い間使った台所の汚れを落としたように編集しません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="素材から見る洗剤の実演" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">素材から見る洗剤の実演</text><path d="M320 255L166 390" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M172.665 374.848L166 390L181.894 385.376" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M320 255L475 390" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M459.091 385.427L475 390L468.286 374.87" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="138" width="404" height="98" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="320.0" y="196.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">容器表示で確認</text><rect x="27" y="409" width="274" height="100" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="164.0" y="468.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">使える面で撮影</text><rect x="339" y="409" width="274" height="100" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="476.0" y="468.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">対象外の面は除く</text></svg><figcaption>素材から見る洗剤の実演（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>使用量と注意を同じラベルから拾う</h2>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html" target="_blank" rel="noopener noreferrer">消費者庁 製品別品質表示の手引き</a>には合成洗剤や住宅用・家具用の洗浄剤など、品目ごとの表示の手引きがあります。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_06.html" target="_blank" rel="noopener noreferrer">消費者庁 住宅用又は家具用の洗浄剤</a>も参照し、対象商品に該当するかは製品の成分・用途や対象の定義を確認して決めます。掃除用と呼ばれる物をすべて同じ表示対象と扱いません。容器の用途、使える面・使えない面、使用量、注意に沿って、制作チームがその商品を使える場所だけを選びます。液の色や容器の形で商品の適用範囲を決めず、仕入れた品のラベルや仕様書によって確認します。</p>
+<div class="tw e4-table"><table><caption>洗剤を画面で扱うときの資料</caption><thead><tr><th scope="col">確かめる条件</th><th scope="col">撮影用に記録する事</th><th scope="col">販売する画面での説明</th></tr></thead><tbody><tr><td>使える素材</td><td>試す面の種類と、対象から外した面</td><td>容器に書かれた使用範囲。別の面にも使えるとは広げない</td></tr><tr><td>使用量の目安</td><td>容器から出す量と、使った布やスポンジ</td><td>原液か薄めるかを現物で確認し、撮影条件と分ける</td></tr><tr><td>使用時の注意</td><td>換気、手袋、他の剤を混ぜないなど表示の該当箇所</td><td>購入前に読める文字と、ラベルを寄って撮った写真</td></tr><tr><td>拭く工程</td><td>洗剤を付ける位置、拭く方向、必要な仕上げ</td><td> 容器の案内に沿って何を用意して実演したかを記載</td></tr></tbody></table></div>
+<p>単品の洗剤と、専用の用具が付いたセットでは、映像の手順が同じでも購入者が準備する物が違います。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a>に沿い、実演のスポンジや拭き取り布が別に必要なら、商品に付いてくるように映さず、注文欄から確かめられるようにします。複数の容器を一つの画で映す場合は、どれを買うとどの容器が届くかが伝わるようにし、同じ実演に別の洗剤を使って商品を取り違えないようにします。出品前に、製品の成分や危険性を確認し、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a>を照合します。禁止・対象外に該当する商品は出品できません。制限付き商品に該当する場合は、販売前にTikTok Shopの承認を受けます。</p>
+<p>混ぜない旨の注意がある製品で、洗浄力の比較のために他製品と混ぜる企画は採りません。混ぜない表示が撮影で判読できなければ、同じ現物の容器を明るい所で寄って撮り、表示を確認して使うよう説明します。撮影には製品本体の容器を使います。詰め替え品は、製品表示で指定された容器に詰め替えて使います。使用量を示すときも、製品表示に沿った方法で撮影します。公開する手順と現場で安全に扱う手順が食い違っていれば、映像側を直します。</p>
+<h2 id="s3"><span class="no en">03</span>前の状態と後の状態の間を切らない台本</h2>
+<p>冒頭の約五秒で、実演面、汚れが付いた場所、使う容器を同じ画角に入れます。次の約八秒で出す量と付け方を撮ります。製品の表示と合わない量で比較する場合は、広告の実演には使いません。続く約八秒で拭く向きと布の表面を見せ、締めの約六秒は容器の使用条件と購入欄に戻ります。動画を短くするために置いた時間を省く場合は、実際の表示や作業時間を見失わないよう、工程の省略であることを画面で分かるようにします。役者が量を多く見せるために別の容器から継ぎ足す場面は確認素材に含めません。</p>
+<p>比較の声には「この面で、ラベルに沿う量を使って拭きました」「動画では油を付けた面で試しました」を使えます。「どんな素材にも使える」「これだけで除菌できる」といった発言は対象の範囲や効き目を必要以上に広げます。除菌などの効果を動画や商品ページで示す場合は、表示する効果や使用条件に対応した客観的な根拠を確認します。拭き取りの実演では、画面で確認できる表面の汚れの変化と、使用した手順を伝えます。</p>
+<p>白い面の実演で照明を強くすると、拭いた後の面だけ反射が増えて磨いたように見える場合があります。前後どちらもカメラとライトの位置を決め、同じ時間帯に撮るか光が変化しない照明にします。水で濡れた状態の写真だけを選ぶと、乾いた後には同じに見えないことがあります。仕上がりを映す時は拭き取った直後か、そのあと乾いた状態かを区別し、拭く前との比較を同じ条件で見せます。面のツヤに焦点を当てる場合は、角度がわずかにずれても印象が変わる理由を撮影者へ渡します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="前後でそろえる撮影条件" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">前後でそろえる撮影条件</text><rect x="28" y="146" width="274" height="120" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="165.0" y="215.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">同じ照明と角度</text><rect x="338" y="146" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.0" y="215.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">表示に沿う使用量</text><rect x="28" y="374" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="165.0" y="443.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">同じ面と汚れ</text><rect x="338" y="374" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.0" y="443.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">拭く方向を記録</text><path d="M320 136v367M20 320h600" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>前後でそろえる撮影条件（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>容器の状態を見ながら出荷を設計する</h2>
+<p>特別な取扱いが必要な製品は、梱包を決める前に配送業者の引受条件を確認します。ノズルやふたのあるボトルを発送する場合、封が閉じているか、輸送中の振動で押されやすい向きかを点検します。ノズルのロックが付いたモデルでも、その機構だけで漏れないと言わず、容器を入れた袋・仕切り・外箱をまとめた荷姿で試します。倉庫で開封した確認品を出荷に混ぜないよう、実演棚と出荷棚を分けます。撮影担当には空の容器を用意することがあっても、梱包の試験は販売品と同じ重さ・ふた・封のある物で行います。</p>
+<p>よくある失敗は、撮影に使う本体と詰め替えを一緒に映し、発送に本体が付くように見せてしまうことです。詰め替えを売るなら詰め替えだけの写真を商品欄へ置き、実演のボトルは別に用意した物と示します。ボトルの変更で注ぐ量や持ち方が変わった場合は、詰め替えの説明を差し替えるだけでなく、現物から使う道具まで確認します。破損や漏れ、注文した容器との違いが届いたという連絡は分け、受付の条件と手続きは<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a>の原文と注文状態を確かめます。</p>
+<h3>洗剤の出品を始める前に見るもの</h3><ul><li>撮影者が使う素材の名称と照合した容器表示、使えない面の情報を台本に残したか。</li><li>使用量と薄め方が現物の表示に沿い、別の洗剤を混ぜる場面や話が入っていないか。</li><li>露出や照明、汚れの置き方をそろえ、前後で別の面に見えていないか。</li><li>販売容器、詰め替え、実演用のスポンジのうち、注文に付く物が明確か。</li><li>使用上の注意を購入前の画像で読めるか。回答する担当が原資料に戻れるか。</li><li>ノズルとふた、漏れた場合に必要な連絡素材、梱包後の重量と外寸を現物で確かめたか。</li></ul>
+<h2 id="s5"><span class="no en">05</span>実演の再現にかかる費用を別に組む</h2>
+<p>撮影は、面の素材の用意、汚れを付けるための試作、比較する照明と固定台、使用量を測る器具、対象外の面を伝える画像、収録と編集の費用に分けます。作業する人が映る場合、商品が確かめた面に使う操作だけを依頼し、撮影のために複数の掃除材を混ぜる指示はしません。映像の内容を一箇所だけ変更しても、比較する前後の光や面を合わせるために両方を撮り直す場合があります。比較動画を元に幾つもの用途を説明するときも、対象素材が違う回は別の費用にします。</p>
+<p>出荷の見積には製品原価、容器と封、袋、仕切り、外箱、梱包、配送、漏れや破損の確認と再送、在庫移動を置きます。漏れた箱だけ返品や破棄の処理になる場合でも、担当者が画像を見て判断する時間がかかります。注文の量を決めるときは、箱詰めの作業だけでなく<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a>に示す発送済みへの更新期限を確認し、集荷と注文画面の反映まで終えられる数を見ます。撮影のサンプルと販売棚の在庫を同じ箱にすると、既に封を開けた物を販路へ回すことがあるので、管理場所を決めます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="洗剤を出す時の照合" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">洗剤を出す時の照合</text><rect x="28" y="146" width="274" height="120" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="165.0" y="215.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">販売する容器</text><rect x="338" y="146" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.0" y="215.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">表示と注意</text><rect x="28" y="374" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="165.0" y="443.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">実物を箱詰め</text><rect x="338" y="374" width="274" height="120" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.0" y="443.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">購入欄で読める形</text><path d="M166 274L166 356" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M159 341L166 356L173 341" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M476 274L476 356" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M469 341L476 356L483 341" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>洗剤を出す時の照合（LEAM作成）</figcaption></figure>
+<h3>実演の説明で修正が必要になる場面</h3>
+<p>スプレーで素材へ直接付ける撮影では購入者が手に取れないため、直接使うことが容器の案内に合うか、拭き取る道具や換気を用意したかを実物で確認します。商品画像とは別にラベルから使用面を確認し、噴霧後に使う布を広げる手元を撮っておくと照合に使えます。使える面と、避ける面または使用の注意を分けた情報を購入欄に反映し、布に付ける方法が指定されている場合は噴霧場所を撮影時に変更し、既に直接吹き付けた素材は公開に使いません。</p>
+<p>片方だけを拭く比較の画を扱うときは、同じ汚れ、表面、照明、撮影角度で比較できるか。片方に前処理をしていないかを受注前に確かめます。撮影では掃除を始める前と拭き取った後を同じ角度でつなげる素材を押さえます。商品ページには、実演に使った面の素材と洗剤の使用量を記載します。ほかの面への使用可否は、製品表示に沿って案内します。別の素材の光沢が比較に混ざった場合は面と条件をそろえて撮り直し、動画に映る変化を商品による一般的な効果として表現しません。</p>
+<p>詰め替えと販売容器の撮影では、先に撮影に使う容器と購入欄で選ぶ規格に本体や用具が含まれるかを見ます。詰め替えの袋と空の容器を分け、開け口を自然に見せる素材の画は製品を選ぶ手がかりになります。購入前は詰め替えだけを購入するのか、本体とのセットかを選べる情報を照合できる形にし、撮影用の容器も届くと問い合わせがあった場合は袋から何を受け取るかの画を先に置き、撮影用の器にはその場で分かる説明を足します。</p>
+<h2 id="s6"><span class="no en">06</span>返品の連絡や質問から撮り直す場所を決める</h2>
+<p>使える素材を何度も聞かれたときは、説明の最後に注意を寄せる構成を見直します。質問が出る時点は比較の後ではなく、その面を拭き始めたときかもしれません。用途を示す字幕は、実演の冒頭で面と容器を映したときに出し、対象外を質問した人に塗りつぶした画だけを見せないようにします。素材の種類が分からない場合は、容器表示や製品側の問い合わせ先で確認できるようにし、動画のコメントだけで使えると判断しません。</p>
+<p>保管している容器に汚れが付いた場合、外側が濡れたものを撮影用に回すだけでは、出荷中の漏れを見落とすことがあります。封の状態、ノズルの尖った部分、仕切りに当たっていた位置を確認し、袋に液が見えるときは入荷時か出荷時かを棚卸しの記録と照合します。販売する組み合わせを変える場合も、撮影素材の中で旧ノズルや旧ラベルの注意が混ざらないようにします。出荷前の試験の見本は、編集した実演素材と同じ発注番号で追えるようにすると、受け取った人から製品と梱包をまとめて確認しやすくなります。</p>
+<h3>手元の撮影で、見せる量と使った量を照合する</h3>
+<p>量を撮るときは、ポンプを押す指の回数より、実演に使った量を後から確認できる画を優先します。液を入れる器に目盛りがある場合は正面を撮り、曲面の容器越しに量が実際より多く見えないようにします。用具へ直接付ける製品なら、布やスポンジのどこに付けてから拭くかまで同じ画角で見せます。音声で伝える注意が字幕では欠けている場合、音を切って動画を見た担当者に作業を説明してもらうと、その場で抜けに気づけます。公開前に台本、無音の画、商品欄の順に見て、購入者が手がかりを失う場所を直します。</p>
+<p>比較のために同じ素材の予備を買う場合、面の加工やコーティングが異なる製品を混ぜないよう、仕入れ時の情報を控えます。演者が布で強く押したときだけ汚れが取れたように見えたら、比較用の画と商品説明をそのまま使わず、容器に沿った手順で拭き直します。洗剤を拭き取る時に布の色が変わる場合も、取れた物の種類を見た目だけで断定しません。使用後の洗剤や用具の扱いを映す場合は、片付け方が製品側の案内と矛盾しないか確認します。</p>
+<h3>品質担当が商品を見直す条件を決める</h3>
+<p>液の漏れが見つかった注文では、梱包を追加する前に、ふたの締め方、ボトルの置き向き、運ぶ間に外箱が押された跡を分けます。仕切りを足すと箱の外寸が変わり、受注の締めや集荷の手順にも影響することがあります。変更前後の荷姿を中身を入れて作り、配送契約のサイズ判定と、作業台から集荷までの運び方を同じ条件で確かめます。販売規格が変わらなければ撮影済みの容器の画を使える場合もありますが、同梱の説明書や用具が変われば、開梱を見せる画も修正します。</p>
+<p>同じ用途名で複数の洗剤がある場合は、クリエイターに渡す資料の表紙へ型番やラベルの版を記録します。打ち合わせで使ったラベルが旧版だったと気づいたら、使用方法と対象外の面を再確認し、字幕を置き換えるだけで済むか、手元から撮り直すか決めます。台本の共有リンクを更新した後は、動画投稿の設定に古い説明が残っていないか、購入欄と並べて確認します。</p>
+<p>店頭用の写真と販売容器のラベルを兼用する場合、注意が容器の裏にあれば正面の写真だけでは伝わりません。商品ページの用途の欄から裏面の写真にたどり着けるかを確認し、画像が縮む画面でも文字情報が読めるようにします。製品が使えるかの問い合わせを受けた担当が、販売ページの文と原資料のどちらを見ればよいかも共有します。</p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>使える面と使えない面をどこで確認しますか？</summary><div class="a">購入する容器の表示と製造元の仕様書を照らします。見た目が似ていても違う素材はあるため、撮影した面の説明を他の面へ広げません。</div></details><details><summary>比較を強く見せるために他の剤と混ぜてもよいですか？</summary><div class="a">混ぜない注意を含め、販売する容器にある使用条件を守ります。比較では製品を混ぜず、使用量や照明などを記録して撮ります。</div></details><details><summary>前後の差を除菌の効果として説明できますか？</summary><div class="a">見た目の汚れの変化から、菌の状態は確認できません。映像では面、汚れ、使った量、拭き取りで結果がどう見えたかを示します。</div></details><details><summary>撮影用のスポンジも商品に含まれますか？</summary><div class="a">注文欄の構成で確認します。購入者に届く物だけを販売単位に対応させ、手元で使う道具は同梱か別途用意かを見分けられる画にします。</div></details><details><summary>住宅用の洗浄剤なら全て一律の表示ですか？</summary><div class="a">消費者庁の品目別手引きで対象の定義と表示事項を確かめます。洗剤という売場の呼び方だけで製品の対象区分を決めません。</div></details><details><summary>箱やボトルから漏れの連絡があった場合は？</summary><div class="a">ラベルとふた周り、内袋、外箱の状態を分けて確認します。注文からの処理は、該当する返品ポリシーと注文の状態を確認して行います。</div></details></div>
+<div class="ctabox"><div class="ct">掃除用洗剤の撮影と商品ページを相談する</div><p>使う素材と洗剤の表示から、再現できる撮影条件と商品ページの情報を整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cleaning-detergents-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://www.kokusen.go.jp/news/data/n-20260204_2.html" target="_blank" rel="noopener noreferrer">国民生活センター「飲料用ペットボトルへの移し替えはやめましょう！」</a></li><li><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/anzen/kigaikiken/2026/detergent.html" target="_blank" rel="noopener noreferrer">東京都「洗剤のつめ替え・移し替えに伴う事故に注意！」</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 禁止商品と対象外商品</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" target="_blank" rel="noopener noreferrer">消費者庁「不実証広告規制」</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/index.html" target="_blank" rel="noopener noreferrer">消費者庁 製品別品質表示の手引き</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_06.html" target="_blank" rel="noopener noreferrer">消費者庁 住宅用又は家具用の洗浄剤</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a></li></ul><p class="src">出品・配送・返品の条件は、セラーセンターと公式ポリシーの最新案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/household-goods/">日用雑貨のTikTok Shop｜実演と販売準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">面の素材から実演できる範囲を決める</a></li><li><a href="#s2">使用量と注意を同じラベルから拾う</a></li><li><a href="#s3">前の状態と後の状態の間を切らない台本</a></li><li><a href="#s4">容器の状態を見ながら出荷を設計する</a></li><li><a href="#s5">実演の再現にかかる費用を別に組む</a></li><li><a href="#s6">返品の連絡や質問から撮り直す場所を決める</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>掃除用洗剤の販売準備</b><p>使う素材と洗剤の表示から、再現できる撮影条件と商品ページの情報を整理できます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cleaning-detergents-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "使える面と使えない面をどこで確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入する容器の表示と製造元の仕様書を照らします。見た目が似ていても違う素材はあるため、撮影した面の説明を他の面へ広げません。"}}, {"@type": "Question", "name": "比較を強く見せるために他の剤と混ぜてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "混ぜない注意を含め、販売する容器にある使用条件を守ります。比較では製品を混ぜず、使用量や照明などを記録して撮ります。"}}, {"@type": "Question", "name": "前後の差を除菌の効果として説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "見た目の汚れの変化から、菌の状態は確認できません。映像では面、汚れ、使った量、拭き取りで結果がどう見えたかを示します。"}}, {"@type": "Question", "name": "撮影用のスポンジも商品に含まれますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文欄の構成で確認します。購入者に届く物だけを販売単位に対応させ、手元で使う道具は同梱か別途用意かを見分けられる画にします。"}}, {"@type": "Question", "name": "住宅用の洗浄剤なら全て一律の表示ですか？", "acceptedAnswer": {"@type": "Answer", "text": "消費者庁の品目別手引きで対象の定義と表示事項を確かめます。洗剤という売場の呼び方だけで製品の対象区分を決めません。"}}, {"@type": "Question", "name": "箱やボトルから漏れの連絡があった場合は？", "acceptedAnswer": {"@type": "Answer", "text": "ラベルとふた周り、内袋、外箱の状態を分けて確認します。注文からの処理は、該当する返品ポリシーと注文の状態を確認して行います。"}}]}</script>
+</body>
+</html>

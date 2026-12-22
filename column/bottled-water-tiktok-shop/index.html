@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>飲料水のTikTok Shop販売｜箱売りの送料と補充頻度の考え方</title>
+<meta name="description" content="飲料水の箱売りをTikTok Shopで行うための、梱包後の重量と送料、置き場所、補充と発送の設計を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/bottled-water-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="飲料水のTikTok Shop販売｜箱売りの送料と補充頻度の考え方">
+<meta property="og:description" content="飲料水の箱売りをTikTok Shopで行うための、梱包後の重量と送料、置き場所、補充と発送の設計を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/bottled-water-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/bottled-water-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="飲料水のTikTok Shop販売｜箱売りの送料と補充頻度の考え方">
+<meta name="twitter:description" content="飲料水の箱売りをTikTok Shopで行うための、梱包後の重量と送料、置き場所、補充と発送の設計を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/bottled-water-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e4-table table{width:100%;min-width:0;table-layout:fixed}.e4-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}.e4-table caption{text-align:left;font-weight:700;padding:.4em 0}@media(max-width:430px){.e4-table :is(th,td){padding:6px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "飲料水のTikTok Shop販売｜箱売りの送料と補充頻度の考え方", "description": "飲料水の箱売りをTikTok Shopで行うための、梱包後の重量と送料、置き場所、補充と発送の設計を解説します。", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/bottled-water-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/bottled-water-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop 出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop 注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf", "name": "消費者庁 インターネット販売における食品表示の情報提供に関するガイドブック"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html", "name": "消費者庁 食物アレルギー表示に関する情報"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop 制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&lang=ja-JP", "name": "TikTok Shop カテゴリーの許可の申請"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/what/mailorder/advertising.html", "name": "消費者庁 特定商取引法ガイド「通信販売広告について」"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/pdf/20240315ac01.pdf", "name": "消費者庁「通信販売における最終確認画面」"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "飲料水のTikTok Shop販売｜箱売りの送料と補充頻度の考え方", "item": "https://leam.co.jp/column/bottled-water-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=bottled-water-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 飲料水のTikTok Shop販売｜箱売りの送料と補充頻度の考え方</p><span class="cat">食品</span><h1>飲料水のTikTok Shop販売｜箱売りの送料と補充頻度の考え方</h1><div class="meta"><time class="upd" datetime="2026-12-22">更新日：2026年12月22日</time><time datetime="2026-12-22">公開日：2026年12月22日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="箱に並ぶ水のボトルと、箱から取り出した水のイラスト" style="width:100%;height:auto;display:block;border-radius:14px"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0h1200v259q-145 54-286 23-240-54-397 0-247 60-517 1z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 526h988" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(330 119)"><rect x="47" y="0" width="88" height="36" rx="9" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M54 36v34l-32 35q-16 14-16 38v160q0 26 25 26h119q26 0 26-26V143q0-22-17-38l-31-35V36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="150" width="168" height="100" rx="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M25 270v25q0 12 13 12h45M67 11v13m20-13v13m20-13v13" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 123q4-12 17-25" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(501 130)"><rect x="47" y="0" width="88" height="36" rx="9" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M54 36v34l-32 35q-16 14-16 38v160q0 26 25 26h119q26 0 26-26V143q0-22-17-38l-31-35V36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="150" width="168" height="100" rx="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M25 270v25q0 12 13 12h45M67 11v13m20-13v13m20-13v13" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 123q4-12 17-25" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M230 322l435-10 84 69-412 34z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 322l8 112 99 90V415z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M337 415l412-34-13 116-399 27z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M399 468h175m-333-61 75 65m371-49 35-3-1 28-35 4z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(851 171)"><rect x="47" y="0" width="88" height="36" rx="9" fill="#FE2C55" stroke="#0B0C10" stroke-width="8"/><path d="M54 36v34l-32 35q-16 14-16 38v160q0 26 25 26h119q26 0 26-26V143q0-22-17-38l-31-35V36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="150" width="168" height="100" rx="8" fill="#FE2C55" stroke="#0B0C10" stroke-width="8"/><path d="M25 270v25q0 12 13 12h45M67 11v13m20-13v13m20-13v13" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 123q4-12 17-25" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M127 559h154m624 0h166" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>箱に並ぶ水のボトルと、箱から取り出した水のイラスト（LEAM作成）</figcaption></figure><p class="lead">飲料水の箱売りでは、梱包済みの箱の大きさと重さを実測し、配送先での持ち運びと置き場所を見せてから受注します。補充の頻度は、購入者の使う場面と出荷拠点での在庫管理の両方から考えます。食品・ドリンク区分全体の売上は約17億円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>箱の実測と配送費</li><li>置き場所を見せる動画</li><li>販売在庫と入荷予定の区別</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">売り方を決めるのはボトルより発送する箱</a></li><li><a href="#s2">一箱を使う一日の動きに置き直す</a></li><li><a href="#s3">手で持つ場面を、重さの根拠と結び付ける</a></li><li><a href="#s4">入荷予定と、今受けられる注文を分ける</a></li><li><a href="#s5">水の種類と、行き先ごとの配送条件を照合する</a></li><li><a href="#s6">送料は外箱を閉めた後で見積もる</a></li><li><a href="#s7">到着の状態を聞き、次の補充は倉庫の実数で決める</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>売り方を決めるのはボトルより発送する箱</h2>
+<p>飲料水は一本を手に取る画だけでは、注文した箱を受け取った後の負担が分かりません。玄関から台所まで運ぶのか、箱からボトルを出して別の場所に置くのかで、購入者が知りたい大きさは違います。販売する箱で外寸を測り、取っ手がある場合は手を入れる部分と、持ち上げる位置を撮ります。小さいボトルを手に載せる場面と、箱の重さを量る場面を続けると、届くのはボトル単体ではなく箱だと伝えられます。</p>
+<p>発送用の箱に製造元の外箱をそのまま使う場合でも、梱包後の測り方を確認します。同じ本数でも、保護用の外箱を追加すると荷物全体の重量や外寸が変わり、配送費が変わることがあります。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a>は梱包した荷物の正確な重量と寸法を販売者センターの指示に従って示すよう案内しています。商品と一緒に届く本数、内容量、梱包後の実測値を分けて記録し、どの箱を測ったかも写真で残します。箱を共用して配送するなら、入っている組み合わせで重い面がどちらになるかを確かめます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="届く箱を測る順" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">届く箱を測る順</text><path d="M264.5 235L264.5 272" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.5 257L264.5 272L271.5 257" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M373.5 371L373.5 408" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M366.5 393L373.5 408L380.5 393" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="147" width="360" height="88" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="210.0" y="200.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">送る構成を詰める</text><rect x="139" y="283" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="319.0" y="336.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">外寸と重さを測る</text><rect x="248" y="419" width="360" height="88" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="428.0" y="472.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">送り先の条件を照合</text></svg><figcaption>届く箱を測る順（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>一箱を使う一日の動きに置き直す</h2>
+<div class="tw e4-table"><table><caption>箱の荷姿と購入前情報</caption><thead><tr><th scope="col">置く場所の候補</th><th scope="col">開封後の取り出し方</th><th scope="col">注文側で知らせること</th></tr></thead><tbody><tr><td>玄関脇</td><td>蓋を手前から開き、必要な分を取り出して運ぶ</td><td>届く箱の寸法、開ける向き、内容量</td></tr><tr><td>床下や棚の下</td><td>手が届く奥行きまで入れ、前から引き出す</td><td>ケースを開けるために必要な空き、積む際の案内</td></tr><tr><td>共用スペース</td><td>箱を分けて置き、減った列を見て補充する</td><td>箱単位の構成、置き場所に応じた開け方の例</td></tr><tr><td>保管棚から冷蔵庫</td><td>ボトルだけ移し、残りは表示条件で保管する</td><td>容器の寸法の目安と保管の表示。箱ごと入るとは案内しない</td></tr></tbody></table></div>
+<p>箱の置き方を映す前に、撮影場所の棚と箱を測ります。棚の表示が箱の外寸と同じでも、出し入れの指の余白や扉を開ける幅が足りない場合があります。購入者に寸法の読み方を案内するときは、置けるかと、置いたあと手を入れられるかを分けます。玄関で受け取った後の運び方を撮る場合、役者が軽い空箱を持った映像を混ぜると重さの印象が違います。空箱を使うなら寸法だけの撮影とし、重量は中身を入れた荷姿で量ります。</p>
+<p>箱の前を切り取る例は、包装や保管の条件を確認してから示します。撮影のために開け口を設備で切った場合、購入後に同じ開け方ができるとは限りません。箱から出したボトルの飲み方と、出荷する箱そのものの操作を別の場面にします。備蓄用として買う人向けの説明で期限を取り上げる場合は、注文品がどの期限の表示に対応するかを在庫担当と確認し、見本のボトルの日付だけを全ての出荷品に使いません。</p>
+<h2 id="s3"><span class="no en">03</span>手で持つ場面を、重さの根拠と結び付ける</h2>
+<p>冒頭の約五秒で箱を置いた玄関か棚の手前を示します。その次の約七秒で中身のある箱を量り、外寸の測り始めから端までを一度映します。続く約八秒で箱を開け、手を入れる口とボトルを移す手元を示します。締めの約六秒は注文単位と、配送先に応じて確認する送料の位置を案内します。実際の作業で人が無理に重い箱を持つ撮影は避け、台やカートの補助を使う場合は機材も画面に出します。箱の重さと棚への置き方を説明する場面では、梱包後に測った重量と、設置に必要な寸法を伝えます。たとえば、「梱包した箱を量りました。置く場所の寸法も確かめてください」のように言います。</p>
+<p>送料が別途かかる場合は、販売価格と送料の金額を購入前に確認できるようにします。動画で価格を紹介するときは、送料込みか別途かが伝わる字幕を付け、注文の最終確認画面で配送先に応じた送料と支払総額を確認できるようにします。「どの地域でも同じ送料」といった表現は、実際に適用される注文条件が確認できないなら使いません。ケースを複数買う画では、注文の画面で複数の箱が同じ送り方になることを事前に確かめます。別便になる例をひとつの荷物を受け取る動画に置くと、届く箱の数に迷いが出ます。映像は箱ごとに注文状況と照合できるようにして、到着する荷姿を見せます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="箱売りで映す実物" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">箱売りで映す実物</text><g transform="translate(169 180) scale(0.25)"><g transform="translate(330 119)"><rect x="47" y="0" width="88" height="36" rx="9" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M54 36v34l-32 35q-16 14-16 38v160q0 26 25 26h119q26 0 26-26V143q0-22-17-38l-31-35V36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="150" width="168" height="100" rx="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M25 270v25q0 12 13 12h45M67 11v13m20-13v13m20-13v13" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 123q4-12 17-25" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(501 130)"><rect x="47" y="0" width="88" height="36" rx="9" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M54 36v34l-32 35q-16 14-16 38v160q0 26 25 26h119q26 0 26-26V143q0-22-17-38l-31-35V36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="150" width="168" height="100" rx="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="8"/><path d="M25 270v25q0 12 13 12h45M67 11v13m20-13v13m20-13v13" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 123q4-12 17-25" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M230 322l435-10 84 69-412 34z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 322l8 112 99 90V415z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M337 415l412-34-13 116-399 27z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M399 468h175m-333-61 75 65m371-49 35-3-1 28-35 4z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(851 171)"><rect x="47" y="0" width="88" height="36" rx="9" fill="#FE2C55" stroke="#0B0C10" stroke-width="8"/><path d="M54 36v34l-32 35q-16 14-16 38v160q0 26 25 26h119q26 0 26-26V143q0-22-17-38l-31-35V36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="150" width="168" height="100" rx="8" fill="#FE2C55" stroke="#0B0C10" stroke-width="8"/><path d="M25 270v25q0 12 13 12h45M67 11v13m20-13v13m20-13v13" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 123q4-12 17-25" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g><path d="M160 237h-33v-17m354 19h38v-19M320 330v71" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="132" width="277" height="83" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="164.5" y="182.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">量った箱</text><rect x="337" y="132" width="277" height="83" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="475.5" y="182.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">開封の手元</text><rect x="140" y="410" width="360" height="91" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="320.0" y="464.5" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">一本ずつ取り出す</text></svg><figcaption>箱売りで映す実物（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>入荷予定と、今受けられる注文を分ける</h2>
+<p>補充の頻度は、倉庫が次の発注を判断する費用の項目でもあります。倉庫にある数、別の販路に確保した数、検品待ち、入荷予定を分けて記録します。ケースで注文を受けたあとにボトル単位の別販路へ出してしまうと、商品には水があっても必要な箱数をそろえられません。開けて確認した箱も、そのまま販売在庫として数えてよいかを商品管理の基準で確認します。箱とボトルを同じ棚に置く場合には、箱売り用と開封済みを物理的に分けます。</p>
+<p>補充が遅れる日に広告や配信を入れる場合は、その日の出せる注文を事前に絞ります。箱を運ぶ拠点に注文が偏ったときは、先に他拠点で出荷できる条件を確認し、商品規格や配送表示が違う場合は業務側だけで切り替えません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a>では注文日の翌営業日から起算して三営業日目の23:59までに発送済みへの更新が必要です。「集荷待ち」には別の更新期限があるため、両方を最新のポリシーで確認してください。梱包を終えた状態と、配送業者へ渡して注文画面への反映を確認した状態を分けておくと、残っている作業がはっきりします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="補充と受注の線引き" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="20" y="22" width="600" height="78" rx="19" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="320" y="72" text-anchor="middle" font-size="30" font-family="sans-serif" font-weight="700" fill="#FFFFFF">補充と受注の線引き</text><path d="M320 255L166 390" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M172.665 374.848L166 390L181.894 385.376" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M320 255L475 390" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M459.091 385.427L475 390L468.286 374.87" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="138" width="404" height="98" rx="18" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><text x="320.0" y="196.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">入荷予定</text><rect x="27" y="409" width="274" height="100" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="164.0" y="468.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">受けられる在庫</text><rect x="339" y="409" width="274" height="100" rx="18" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="476.0" y="468.0" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">出荷できる箱</text></svg><figcaption>補充と受注の線引き（LEAM作成）</figcaption></figure>
+<p>破損が多いケースでは、倉庫の積み重ねの高さ、集荷前の移動で箱の角が擦れる位置、外装から漏れを確認できるかを見ます。よくある失敗は、返品で外装が濡れた原因を注文情報の確認前に全て配送のせいにすることです。口元からの漏れ、段ボールの底の破れ、別の箱から付いた水気を分けて写真や現物で確認します。破損の連絡と購入者都合を同じ判定基準で受けず、対象の注文と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a>の原文から手続きを確かめます。</p>
+<h2 id="s5"><span class="no en">05</span>水の種類と、行き先ごとの配送条件を照合する</h2>
+<p>包装の名称、原材料、内容量、賞味期限、保存方法、製造者等を現物で確認し、アレルゲンは対象となる原材料があるかを商品ごとに見ます。水と、香味や成分を加えた飲料とで、同じ写真や説明を流用しません。表示の情報提供は<a href="https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁 インターネット販売における食品表示の情報提供に関するガイドブック</a>、アレルギー表示の扱いは<a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html" target="_blank" rel="noopener noreferrer">消費者庁 食物アレルギー表示に関する情報</a>を確認し、味や炭酸の違いを説明した映像だけで注文を決めさせないようにします。見本を冷やした場合、保管方法に関する記載が動画の冷蔵場面で上書きされないよう包装の指示を示します。</p>
+<p>出品する飲料のカテゴリーをセラーセンターで確認します。食品・飲料の出品要件に沿って、法令で必要な表示事項が読める商品ラベルの画像を用意します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a>に該当する場合は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop カテゴリーの許可の申請</a>の案内に沿って必要な書類を提出し、事前承認を受けてから販売します。販売する箱の容量や本数に違いがあれば<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a>の掲載条件を確認し、それぞれの組み合わせを注文欄で見分けられるようにします。倉庫や配送を変える場合は商品ページの表示だけで終えず、梱包済みの寸法と重さを測り直し、送り先の条件に反映します。</p>
+<h3>箱売りの受注を開ける前の確認</h3><ul><li>ボトルの内容量と箱に入れる本数、梱包重量、実際に発送する箱の外寸を記録したか。</li><li>玄関や棚で箱が通るかを撮る際、箱の外寸と開封後の作業の余白を分けたか。</li><li>包装の名称、原材料、期限、保存方法、製造者等と、注文欄の規格が合っているか。</li><li>配送先、送料の扱い、受け取る箱の構成、誤配送や漏れの案内を確認したか。</li><li>受けられる在庫と入荷予定を分けて、梱包済みと発送済みの状況を担当者が追えるか。</li><li>箱がつぶれたり、漏れがあったりした時に、どの状態を聞くかを受注開始前に決めたか。</li></ul>
+<h2 id="s6"><span class="no en">06</span>送料は外箱を閉めた後で見積もる</h2>
+<p>商品原価、梱包材、テープ、組み立ての作業、配送、保管場所、問い合わせと再送を見積書で分けます。外箱に取っ手を付ける場合は、強度を確認し、取っ手を付けた状態で梱包後の重量を量ります。追加の包材費と作業時間は見積書に反映します。在庫を複数箱まとめて棚へ置く場合は、箱が入る容積だけでなく通路をふさがないか、補充のたびに人が移動できるかを倉庫で確認します。外箱に追加の保護を入れた試験と、元箱のままの試験を、それぞれ現場で追跡できる記録に残します。</p>
+<p>出荷が週の一部に集中する場合、費用表に発送の回数だけを置くと荷物の積み下ろしに割く人員が見えません。入荷分の移動、出荷する箱の組み立て、注文との突き合わせ、集荷後のステータス確認に分け、作業のどこで時間を使ったかを受注担当に返します。補充頻度を高くできるなら棚に溜める量が減る可能性がありますが、入荷検品の作業は増えます。補充の見込みを売り場に書く前に、供給側の締め時刻と倉庫の受け入れ可能な日を照らします。</p>
+<h3>箱の見積書を作り直す場面</h3>
+<p>配送条件が地域によって異なる場合は、梱包後の外寸と重量を測り、その荷姿に適用される地域別の配送条件を記録します。確認のために詰めた箱を実際に量り、外寸と箱の規格が映る素材を撮り、注文段階で送り先と送料を確認する案内と、届く箱の構成を注文前に示します。重量のある箱だけが別の配送契約になったときは、倉庫の実測を取り直し、古い運賃を使った告知やまとめ買いの条件を整理し直します。</p>
+<p>玄関から階段を通して置く用途では購入者が手に取れないため、箱の外寸と、出し入れに使う通路や棚の扉の開き方を実物で確認します。商品画像とは別に箱ごと持つ場所と、開けてボトルを取り出す場所の両方が分かる画を撮っておくと照合に使えます。配送時の箱と中身の容量、開けた後に保管する物の違いを購入欄に反映し、入ると思っていた棚の裏に補強板があり箱が通らない場合は置いている例の棚の条件を字幕に加え、どこでも置けるとの説明をやめます。</p>
+<p>季節で補充する日程が変わる運用を扱うときは、倉庫の受け入れ日、既に確保した注文、次の荷物が入荷しているかを受注前に確かめます。撮影では倉庫が出荷前に箱を積む際、数量と荷姿を記録した素材を押さえます。通常販売では、検品を終え、出荷期限に間に合う在庫だけを販売可能数に入れます。入荷前に予約販売を受け付ける場合は、対象商品で利用できるかをセラーセンターで確認し、引渡時期を購入前に示します。注文の確定後に入荷予定がずれた場合は販売数を調整するとともに、注文品配送ポリシーの原文で取るべき処理を確かめます。</p>
+<h2 id="s7"><span class="no en">07</span>到着の状態を聞き、次の補充は倉庫の実数で決める</h2>
+<p>受け取った箱についての問合せが増えたら、注文欄で選んだ規格と現物のボトルの組を照らすところから始めます。ボトルの容量違いは、箱に書かれた名前だけでは分かりません。箱の内側とボトルのラベルを見て、長さや本数の違いが分かるかを確かめます。破損が一部に限られている場合、どの面が押されたかや取っ手の位置を聞くと、次の荷姿を設計する手がかりが残ります。購入者からの写真を使うときは、配送ラベルの個人情報が画面に出ないようにし、商品ページに転載するために集めた写真と配送の確認に使う写真を混ぜません。</p>
+<p>同じ箱を朝に倉庫から何度も移動する場合は、作業用の台の高さと、人が手を入れる位置で負担が変わります。倉庫が荷姿を新しく提案した時は、集荷前の台車へ載せる動きを実物で試します。破損が起きた場合に別の箱をすぐ詰められるよう、予備在庫は撮影用や他販路の出荷分の残りと区別します。届いた箱が大きくて開けにくいという声があるなら、単に小さな箱へ入れ替えるのではなく、中でボトルが動かないこと、入数の表示と注文の内容が変わらないこと、テープを切る位置が分かることを見直します。</p>
+<p>売り始めた日の注文量を見て次の補充分を全部出してしまうと、集荷が増えたときに出荷の準備期限を守る作業が詰まります。注文と在庫の引当を合わせた時点で、誰が箱を運び、箱を閉め、追跡番号の登録を確認するかを決めます。発送済みと表示されたあとすぐに到着すると案内せず、配送先ごとの案内を確認する場所を示します。休日前に動画を出す場合は、次に集荷できる日と受注を受けられる量を倉庫側で決め、撮影者が受注再開の時刻を独断で知らせないようにします。</p>
+<p>まとめ買いの新しい箱を試すときは、最初の形態と同じ場所へ置けるか、持ち上げる向きを変える必要があるか、詰めた状態で重心が偏らないかを試します。照明のために空ボトルを詰めた箱で撮った素材は、配置の説明では使えても、運べる重さの説明には使えません。購入者が見られる画から、箱の外寸と実際の荷姿の違いが伝わるかを確認します。荷量の違いを注文欄に出せば、玄関へ運ぶ人と棚へ持ち上げる人の双方が選びやすくなります。高さだけでなく操作に要る余白も示すと、箱を棚へそのまま入れて使う想定を、届いてから改めて測り直す手間が減ります。</p>
+<p>出荷の運用を評価するときは、画面を見て選びにくかったことと、保管の問題と、配送時の異常を混ぜて数えません。送料欄を見つけられなかったという質問が多いなら、置き場所の動画を増やす前に、発送先で確認する画面への案内を目立たせます。濡れの連絡が同じ箱の角に集まるなら、食卓に置いた画よりも箱を運ぶ時の角と梱包材の当たりを調べます。補充が遅くなった場合は販売可能在庫の更新を先に行い、入荷予定や過去の在庫写真を見て注文できると誤解されないようにします。</p>
+<p>複数のサイズを同じ撮影日に扱うなら、箱を置く位置にそれぞれ対応する寸法票を用意して撮り違いを防ぎます。特に違う容量のボトルを同じ向きに並べると、高さの差が分かっても、注文した箱の奥行きや本数は判別しにくくなります。商品を登録する人が映像の中の箱を間違えないよう、注文に使う規格名と、計測した実物の写真を同じ記録に貼り付けます。玄関へ置いた箱は実測に使った箱と同じかを確認します。</p>
+<h2 id="faq"><span class="no en">08</span>よくある質問</h2><div class="faq"><details><summary>送料はボトルの中身の重さだけ見ればよいですか？</summary><div class="a">発送時は箱と保護資材を含めた荷姿を量ります。ボトルの容量は商品比較の情報で、発送用の重量や寸法とは別の欄で確認します。</div></details><details><summary>動画では空箱を使って撮ってもよいですか？</summary><div class="a">外寸や置く向きを示すための素材にできます。持って運べる重さは中身を入れた荷姿で確かめ、空箱の画で軽さを説明しません。</div></details><details><summary>届いたボトルの保管は冷蔵が前提ですか？</summary><div class="a">動画で冷やして飲む場面と、商品としての保存方法を分けます。保管は出荷する商品の包装に記載された扱いで確認します。</div></details><details><summary>まとめて買う場合、必ず送料が下がりますか？</summary><div class="a">梱包方法や配送先、出荷の単位によります。箱を組み合わせたときの実際の寸法と重量を測り、注文時の配送条件を確認します。</div></details><details><summary>配送の箱が濡れていたら何を聞きますか？</summary><div class="a">外箱の底、口元、ボトルの破損など、どこが濡れていたかを分けて確認します。注文に関する手続きは公式の返品ポリシーで条件を照合します。</div></details><details><summary>補充予定の分も注文数に入れられますか？</summary><div class="a">通常販売では、検品を終え、出荷期限に間に合う在庫だけを販売可能数に入れます。入荷前に予約販売を受け付ける場合は、対象商品で利用できるかをセラーセンターで確認し、引渡時期を購入前に示します。</div></details></div>
+<div class="ctabox"><div class="ct">飲料水の撮影と商品ページを相談する</div><p>箱の重さと置き場所を映す台本から、送料を確認できる商品ページを整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=bottled-water-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">09</span>参考情報</h2><ul class="source-list"><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/advertising.html" target="_blank" rel="noopener noreferrer">消費者庁 特定商取引法ガイド「通信販売広告について」</a></li><li><a href="https://www.no-trouble.caa.go.jp/pdf/20240315ac01.pdf" target="_blank" rel="noopener noreferrer">消費者庁「通信販売における最終確認画面」</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 出品ポリシー</a></li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁 インターネット販売における食品表示の情報提供に関するガイドブック</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 制限付き商品</a></li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html" target="_blank" rel="noopener noreferrer">消費者庁 食物アレルギー表示に関する情報</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop カテゴリーの許可の申請</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop 注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop ユーザーのキャンセル及び返品に関するポリシー</a></li></ul><p class="src">出品・配送・返品の条件は、セラーセンターと公式ポリシーの最新案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/food/">食品・飲料のTikTok Shop｜試食・期限・温度帯の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">売り方を決めるのはボトルより発送する箱</a></li><li><a href="#s2">一箱を使う一日の動きに置き直す</a></li><li><a href="#s3">手で持つ場面を、重さの根拠と結び付ける</a></li><li><a href="#s4">入荷予定と、今受けられる注文を分ける</a></li><li><a href="#s5">水の種類と、行き先ごとの配送条件を照合する</a></li><li><a href="#s6">送料は外箱を閉めた後で見積もる</a></li><li><a href="#s7">到着の状態を聞き、次の補充は倉庫の実数で決める</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>飲料水の販売準備</b><p>箱の重さと置き場所を映す台本から、送料を確認できる商品ページを整理できます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=bottled-water-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "送料はボトルの中身の重さだけ見ればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "発送時は箱と保護資材を含めた荷姿を量ります。ボトルの容量は商品比較の情報で、発送用の重量や寸法とは別の欄で確認します。"}}, {"@type": "Question", "name": "動画では空箱を使って撮ってもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "外寸や置く向きを示すための素材にできます。持って運べる重さは中身を入れた荷姿で確かめ、空箱の画で軽さを説明しません。"}}, {"@type": "Question", "name": "届いたボトルの保管は冷蔵が前提ですか？", "acceptedAnswer": {"@type": "Answer", "text": "動画で冷やして飲む場面と、商品としての保存方法を分けます。保管は出荷する商品の包装に記載された扱いで確認します。"}}, {"@type": "Question", "name": "まとめて買う場合、必ず送料が下がりますか？", "acceptedAnswer": {"@type": "Answer", "text": "梱包方法や配送先、出荷の単位によります。箱を組み合わせたときの実際の寸法と重量を測り、注文時の配送条件を確認します。"}}, {"@type": "Question", "name": "配送の箱が濡れていたら何を聞きますか？", "acceptedAnswer": {"@type": "Answer", "text": "外箱の底、口元、ボトルの破損など、どこが濡れていたかを分けて確認します。注文に関する手続きは公式の返品ポリシーで条件を照合します。"}}, {"@type": "Question", "name": "補充予定の分も注文数に入れられますか？", "acceptedAnswer": {"@type": "Answer", "text": "通常販売では、検品を終え、出荷期限に間に合う在庫だけを販売可能数に入れます。入荷前に予約販売を受け付ける場合は、対象商品で利用できるかをセラーセンターで確認し、引渡時期を購入前に示します。"}}]}</script>
+</body>
+</html>
