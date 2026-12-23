@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>化粧品・美容家電のTikTok Shop採算｜手数料とサンプル費</title>
+<meta name="description" content="化粧品・美容家電のTikTok Shop採算。販売手数料10%（美容家電7%）と紹介料・送料・サンプル・返品を入れた1注文の残りと、市場規模（2026年11月30日時点・当社集計）を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/beauty-brand-costs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="化粧品・美容家電のTikTok Shop採算｜手数料とサンプル費">
+<meta property="og:description" content="化粧品・美容家電のTikTok Shop採算。販売手数料10%（美容家電7%）と紹介料・送料・サンプル・返品を入れた1注文の残りと、市場規模（2026年11月30日時点・当社集計）を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/beauty-brand-costs/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/beauty-brand-costs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="化粧品・美容家電のTikTok Shop採算｜手数料とサンプル費">
+<meta name="twitter:description" content="化粧品・美容家電のTikTok Shop採算。販売手数料10%（美容家電7%）と紹介料・送料・サンプル・返品を入れた1注文の残りと、市場規模（2026年11月30日時点・当社集計）を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/beauty-brand-costs.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "化粧品・美容家電のTikTok Shop採算｜手数料とサンプル費", "description": "化粧品・美容家電のTikTok Shop採算。販売手数料10%（美容家電7%）と紹介料・送料・サンプル・返品を入れた1注文の残りと、市場規模（2026年11月30日時点・当社集計）を整理します。", "inLanguage": "ja", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/beauty-brand-costs/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/beauty-brand-costs.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.chubu.meti.go.jp/c23product_safety/electrical_products/faq/faq20251225.pdf#page=3", "name": "中部経済産業局の電気用品安全法FAQ"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=671023062877973", "name": "TikTok ShopのLIVEクーポン案内"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf", "name": "消費者庁の価格表示に関する景品表示法上の考え方"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shop：販売手数料（日本）"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1", "name": "厚生労働省：化粧品の効能の範囲の改正について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省：医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/", "name": "消費者庁：景品表示法関係ガイドライン等"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/what/mailorder/", "name": "消費者庁：特定商取引法ガイド（通信販売）"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shop：ユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2241772836407057&lang=ja-JP", "name": "TikTok Shop：誤解を招く主張（健康および美容製品）"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop：禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5554058321364752&lang=ja-JP", "name": "TikTok Shop：アフィリエイトのコミッションおよび支払いに関する規約"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "化粧品・美容家電のTikTok Shop採算｜手数料とサンプル費", "item": "https://leam.co.jp/column/beauty-brand-costs/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=beauty-brand-costs">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 化粧品・美容家電のTikTok Shop採算｜手数料とサンプル費</p><span class="cat">美容</span><h1>化粧品・美容家電のTikTok Shop採算｜手数料とサンプル費</h1><div class="meta"><time class="upd" datetime="2026-12-23">更新日：2026年12月23日</time><time datetime="2026-12-23">公開日：2026年12月23日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="美容液のボトル、クリーム、サンプルの小袋、電卓と硬貨のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="610" cy="545" rx="520" ry="38" fill="#ECEEF1"/><rect x="288" y="108" width="54" height="84" rx="27" fill="#FE2C55" stroke="#0B0C10" stroke-width="5"/><rect x="280" y="186" width="70" height="48" rx="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="228" y="230" width="174" height="264" rx="28" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="254" y="300" width="122" height="96" rx="10" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="440" y="384" width="196" height="40" rx="12" fill="#FE2C55" stroke="#0B0C10" stroke-width="5"/><rect x="452" y="420" width="172" height="86" rx="20" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="486" y="182" width="116" height="148" rx="10" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M486 216H602" fill="none" stroke="#D8DADE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="544" cy="270" r="22" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><rect x="712" y="132" width="268" height="360" rx="26" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="742" y="164" width="208" height="74" rx="10" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="746" y="268" width="60" height="46" rx="8" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4"/><rect x="816" y="268" width="60" height="46" rx="8" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4"/><rect x="886" y="268" width="60" height="46" rx="8" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4"/><rect x="746" y="330" width="60" height="46" rx="8" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4"/><rect x="816" y="330" width="60" height="46" rx="8" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4"/><rect x="886" y="330" width="60" height="46" rx="8" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4"/><rect x="746" y="392" width="60" height="46" rx="8" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4"/><rect x="816" y="392" width="60" height="46" rx="8" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4"/><rect x="886" y="392" width="60" height="46" rx="8" fill="#FE2C55" stroke="#0B0C10" stroke-width="4"/><path d="M760 450H930" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1046" cy="468" r="42" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><circle cx="1080" cy="420" r="42" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M1066 420H1094" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>化粧品と美容家電の採算を、手数料・紹介料・サンプル・返品の順に積み上げる（LEAM作成）</figcaption></figure><p class="lead">化粧品や美容家電をTikTok Shopで売るとき、1注文から引かれる費用は販売手数料だけではありません。クリエイター経由なら紹介料が、送料無料なら送料が、そしてサンプルと返品の費用が後から乗ります。美容・パーソナルケアの売上は、2026年11月30日時点の直近30日・当社集計で約27億円の大きな売り場ですが、利益が残るかは商品ごとの採算表で決まります。手数料、紹介料、送料、サンプル、返品を商品ごとに並べ、単品と初回セットのどちらで残りが出るかを確かめる手順を整理します。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>スキンケア10%・美容家電7%の販売手数料と、紹介料を入れた1注文の残り</li><li>クリエイターに送るサンプルの費用を、回収に要る注文数に直す計算</li><li>開封品の返品、色の合わない返品、セット割引の表示で採算が崩れる場面</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">美容の1注文から引かれる費用｜販売手数料10%と美容家電7%</a></li><li><a href="#s2">美容の採算が崩れる場面｜開封品と色違いの返品</a></li><li><a href="#s3">利益が残る美容商品の選び方｜単品と初回セットの比べ方</a></li><li><a href="#s4">美容の撮影指示｜塗り比べと使用時間を条件つきで残す</a></li><li><a href="#s5">美容はライブで売るべきか｜配信の固定費から考える</a></li><li><a href="#s6">化粧品・美容家電の表示｜効能の範囲とセット割引の書き方</a></li><li><a href="#s7">美容のクリエイター起用の費用｜サンプル本数と紹介料</a></li><li><a href="#s8">美容の初回テスト｜1色・1容量から採算を確かめる</a></li><li><a href="#s9">美容の市場規模｜スキンケア・美容家電・メイク</a></li><li><a href="#s10">美容の採算から次の投資を決める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>美容の1注文から引かれる費用｜販売手数料10%と美容家電7%</h2><p>TikTok Shopの販売手数料は、美容・パーソナルケアが10%で、その中の「パーソナルケア家電」だけが7%です（公式の手数料ページ）。この記事では、この区分を美容家電と呼びます。スキンケアやメイクは10%、美顔器やヘアアイロンのような美容家電は7%と、同じ美容の棚でも商品の区分で料率が変わります。自社の商品がどの区分に入るかは、出品の画面で確かめます。手数料の計算の元になるのは、お客様が払った額（商品代金と送料の税込合計）と、プラットフォームが負担した割引額の合計です。</p><p>クリエイター経由の注文では、ここに紹介料が加わります。この記事の計算例は、値引き・返金・購入者負担の送料がなく、両料率を商品代金に掛け、比べる商品の原価・送料・梱包費を同額としたものです。紹介料率は商品ごと・依頼ごとに決めるもので、仮に10%とすると、化粧品をクリエイター経由で売ったときは、販売手数料と紹介料だけで売価の約2割が先に差し引かれます。</p><p>送料も見落とせない費目です。送料無料の表示にすると、送料は販売する側が1注文ごとに持つ費用になります。販売手数料はお客様が払った送料も含めた額にかかるため、送料を価格に含めても送料別にしても、お客様の支払総額が同じなら手数料の基準額は変わりません。送料無料と送料別は、お客様の支払総額と、店が持つ送料をそろえて比べます。</p><p>架空の例で、5,280円・送料無料の美容液をクリエイター経由で1本売り、紹介料率を仮に10%とすると、販売手数料10%で528円、紹介料で528円です。原価1,300円、送料と梱包500円を引くと残りは2,424円になります。同じ価格の美容家電なら販売手数料は7%の370円で、残りは2,582円です。広告費と人件費はこの外で見ます。</p><div class="tw"><table><thead><tr><th>費目</th><th>スキンケア・メイク</th><th>美容家電</th></tr></thead><tbody><tr><td>販売手数料（公式表）</td><td>10%</td><td>7%</td></tr><tr><td>紹介料（仮の率）</td><td>10%</td><td>10%</td></tr><tr><td>架空の例：5,280円の手数料と紹介料</td><td>1,056円</td><td>898円</td></tr><tr><td>架空の例：原価・送料を引いた残り</td><td>2,424円</td><td>2,582円</td></tr></tbody></table></div><p class="cap">美容の1注文の差し引き（販売手数料は公式表、紹介料率は仮の値、金額は架空の例）（LEAM作成）</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="5,280円の1注文から引かれる額" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="56" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">5,280円の1注文から引かれる額</text><text x="32" y="96" font-family="sans-serif" font-size="24" fill="#5E6064">架空の例・紹介料率は仮に10%</text><text x="32" y="152" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10">スキンケア（手数料10%）</text><rect x="32" y="166" width="58" height="48" rx="0" fill="#FE2C55"/><rect x="90" y="166" width="58" height="48" rx="0" fill="#FF9DB0"/><rect x="148" y="166" width="142" height="48" rx="0" fill="#5E6064"/><rect x="290" y="166" width="55" height="48" rx="0" fill="#D8DADE"/><rect x="345" y="166" width="263" height="48" rx="0" fill="#25F4EE"/><text x="32" y="244" font-family="sans-serif" font-size="24" fill="#5E6064">手数料528円・紹介料528円・残り2,424円</text><text x="32" y="322" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10">美容家電（手数料7%）</text><rect x="32" y="336" width="40" height="48" rx="0" fill="#FE2C55"/><rect x="72" y="336" width="58" height="48" rx="0" fill="#FF9DB0"/><rect x="130" y="336" width="142" height="48" rx="0" fill="#5E6064"/><rect x="272" y="336" width="55" height="48" rx="0" fill="#D8DADE"/><rect x="327" y="336" width="281" height="48" rx="0" fill="#25F4EE"/><text x="32" y="414" font-family="sans-serif" font-size="24" fill="#5E6064">手数料370円・紹介料528円・残り2,582円</text><rect x="32" y="506" width="26" height="26" rx="6" fill="#FE2C55"/><text x="68" y="528" font-family="sans-serif" font-size="24" fill="#0B0C10">手数料</text><rect x="158" y="506" width="26" height="26" rx="6" fill="#FF9DB0"/><text x="194" y="528" font-family="sans-serif" font-size="24" fill="#0B0C10">紹介料</text><rect x="284" y="506" width="26" height="26" rx="6" fill="#5E6064"/><text x="320" y="528" font-family="sans-serif" font-size="24" fill="#0B0C10">原価</text><rect x="386" y="506" width="26" height="26" rx="6" fill="#D8DADE"/><text x="422" y="528" font-family="sans-serif" font-size="24" fill="#0B0C10">送料</text><rect x="488" y="506" width="26" height="26" rx="6" fill="#25F4EE"/><text x="524" y="528" font-family="sans-serif" font-size="24" fill="#0B0C10">残り</text></svg><figcaption>図1：同じ5,280円でも、美容家電は販売手数料が7%のため残りが増える。原価と送料は架空の値（LEAM作成）</figcaption></figure><h2 id="s2"><span class="no en">02</span>美容の採算が崩れる場面｜開封品と色違いの返品</h2><p>化粧品の採算を崩すのは、売れた後に戻ってくる費用です。開封した化粧品は再販売できず、返品されると原価がそのまま損失になります。ファンデーションやリップのように色が合わないことが返品理由になりやすい商品では、色選びの説明そのものが費用の問題です。</p><p>TikTok Shopでは、返品期間内の返品・返金で、該当する商品の販売手数料が返金されます（公式の手数料ページ）。一方で、往復の送料、検品の手間、再販売できない商品の原価は戻りません。返品の多い色番が分かれば、その色だけ販売を止める判断も採算表から出せます。</p><p>通信販売の返品は、特定商取引法で、広告に返品の特約を表示していなければ、商品を受け取ってから8日以内は消費者の送料負担で返品できると定められています。特約を設けるなら、商品ページ（広告）と注文の最終確認画面の両方に表示が要ります。TikTok Shopでは、お客様の都合による返品の申請は原則、商品を受け取ってから30日以内です。店がそれより長い返品期間を明示した場合は、その期間が適用されます。出荷後に開封された化粧品や衛生のための封が破られた化粧品は、お客様の都合による返品の対象外です。一方で、欠陥・破損・誤配送・説明と一致しない商品は、開封の有無にかかわらず別の返品・返金のルールで扱います。開封品を一律に断れるわけではないため、店独自の条件は公式のルールより不利にならない範囲で決めます。</p><p>買う前の迷いを減らす材料は、色物なら自然光と室内灯の2条件で塗り比べた映像、美容家電なら1回の使用時間と充電の持ちです。動画で答えられる迷いを先に答えておくことが、返品の理由を減らす準備になります。</p><div class="tw"><table><thead><tr><th>返品で発生するもの</th><th>戻るか</th><th>採算表での扱い</th></tr></thead><tbody><tr><td>販売手数料</td><td>返品期間内なら返金（公式の手数料ページ）</td><td>返品率に応じて差し引きを戻す</td></tr><tr><td>紹介料</td><td>返金額に応じて減る（公式の規約：（売上−返金額）×率）</td><td>返金額に応じて差し引きを戻す</td></tr><tr><td>往復の送料</td><td>負担の取り決めによる</td><td>1件ごとの費用として計上</td></tr><tr><td>開封した化粧品</td><td>再販売できない</td><td>原価をそのまま損失に入れる</td></tr><tr><td>未開封品・美容家電</td><td>検品して再販売できる場合がある</td><td>検品の手間と再梱包の費用</td></tr></tbody></table></div><p class="cap">美容の返品1件で動く費用（販売手数料は公式の手数料ページ、ほかは設計例）（LEAM作成）</p><h2 id="s3"><span class="no en">03</span>利益が残る美容商品の選び方｜単品と初回セットの比べ方</h2><p>セットやまとめ売りは、1注文の金額が大きく、送料と梱包が1回で済むため、1注文あたりの残りを作りやすい形です。手数料と紹介料は売価に比例してかかりますが、送料と梱包は1注文ごとの定額に近いので、まとめて買ってもらうほど、その比率が下がります。</p><p>ただし初回セットに使い切れない品目が入ると、開封後の不満と返品のもとになります。化粧水・美容液・クリームの3点なら、3点を同じスキンケアの手順で使う理由を動画で示せるかが条件です。単品と初回セットの両方を出すなら、採算表を別々に作り、それぞれの売価から原価、手数料、紹介料、送料・梱包費を引いた1注文の残りを比べます。</p><p>お試しサイズやミニボトルのような少量品は、売価に対する送料の比率が高くなるため、単独で販売するより、クリエイターへのサンプルや同梱の特典に回す方が数字を組みやすい場合があります。</p><p>美容家電は、販売手数料が7%で済む一方、初期不良の交換や保証の受付など、化粧品にはない費用が出ます。型式ごとに<a href="https://www.chubu.meti.go.jp/c23product_safety/electrical_products/faq/faq20251225.pdf#page=3" target="_blank" rel="noopener noreferrer">中部経済産業局の電気用品安全法FAQ</a>で電気用品安全法の対象かを確かめます。対象品は、PSEマークや届出事業者名などの法定表示を確認して販売します。自社で製造・輸入する場合は、届出や検査などの義務も確認します。TikTok Shopでは出品できる品目かを確かめ、制限付き商品に該当する場合は事前承認を受けてから出品します。</p><p>香水は、香りが映像で届かないため、香調を表す言葉と、似た系統の香りへの例え方を説明欄でそろえます。試供品を同梱する場合は、店で香水を小分けして詰めるのではなく、法令で必要な表示がそろった未開封の試供品を使います。化粧品の小分けは製造の工程に当たり、TikTok Shopも再包装などで本来の正規の包装でない状態の商品の出品を禁じています。同梱する場合は、その原価と梱包の手間を1注文の費用に入れます。</p><div class="tw"><table><thead><tr><th>販売の形</th><th>向いている場面</th><th>採算で見るところ</th></tr></thead><tbody><tr><td>セット・まとめ売り</td><td>同じ手順で使う品目をまとめられるとき</td><td>割引額と、使い切れない品目</td></tr><tr><td>単品</td><td>初めての人に1品から試してもらうとき</td><td>売価に対する送料と手数料の比率</td></tr><tr><td>お試し・ミニサイズ</td><td>単独で売るより、サンプルや同梱の特典に回すとき</td><td>サンプルに回す場合の原価</td></tr><tr><td>美容家電</td><td>使い方と使用時間を動画で見せられるとき</td><td>手数料7%と、保証・交換の費用</td></tr></tbody></table></div><p class="cap">美容の販売単位と、採算の見どころ（LEAM作成）</p><h2 id="s4"><span class="no en">04</span>美容の撮影指示｜塗り比べと使用時間を条件つきで残す</h2><p>化粧品の撮影指示には、肌の条件、照明、カメラの位置、塗った量を書きます。色物は自然光と室内灯で同じ腕に塗り比べ、色番号をテロップに出します。スキンケアは1回の使用量を手のひらで見せ、容量と1回量から何日分になるかを、計算できる範囲で伝えます。</p><p>美容家電は、1回の使用時間や動作音を撮ります。充電式なら満充電での使用時間や使用可能回数も示します。使用前後の比較は、商品ごとに法令とTikTok Shopが認める表現かを確かめ、根拠を用意できる場合に使います。同じ照明・距離で撮った、加工していない実際の映像を使います。「個人の感想」の字幕を付けても、認められない効果の表現は使えません。</p><p>撮影に使うサンプルの本数も採算に入ります。色物は撮る色を決めてから本数を出し、スキンケアは撮影用と予備の2本、美容家電は撮影用1台と初期不良に備えた予備、のように指示書に書いておくと、サンプル費が知らないうちに膨らむのを防げます。</p><p>撮った素材は、撮影の条件と一緒に保管します。広告や別のクリエイターの動画に転用するとき、照明や塗った量の違う映像を同じ商品の比較として並べないためです。</p><div class="tw"><table><thead><tr><th>商品</th><th>撮る条件</th><th>サンプルの本数（設計例）</th></tr></thead><tbody><tr><td>ファンデーション・リップ</td><td>自然光と室内灯・同じ腕で塗り比べ</td><td>撮る色を決めてから1色1本</td></tr><tr><td>化粧水・美容液</td><td>1回量と、容量から出す日数</td><td>撮影用と予備の2本</td></tr><tr><td>美顔器・ヘアアイロン</td><td>使用時間・動作音（充電式は満充電での使用時間や使用可能回数も）</td><td>撮影用1台と予備1台</td></tr></tbody></table></div><p class="cap">美容の撮影条件とサンプルの本数（設計例）（LEAM作成）</p><h2 id="s5"><span class="no en">05</span>美容はライブで売るべきか｜配信の固定費から考える</h2><p>美容の商品は、色番の相談、肌質ごとの使い方、使用感の質問など、視聴者ごとに違う質問を受けやすく、ライブで答える場を作りやすい商品です。その場で塗って見せたり、質問した人の肌の色に近い色番を勧めたりできるのは、配信ならではの強みです。</p><p>ただし、配信をすれば売れるとは限りません。配信には1回ごとに固定費がかかり、値引きを大きくすると1本の残りも減ります。採算では、配信1回ごとにかかる固定費を、その回に売れた本数で割って判断します。</p><p>動画は、色や使用感の質問に先回りして答える役割です。ライブは、色番の相談や肌質ごとの使い方など、視聴者ごとに違う質問を受ける場として使えます。配信中に化粧品の効能の範囲を超える言葉が出ないよう、言い換えの一覧を出演者の手元に置きます。</p><p>出演料と準備費を配信の固定費に入れます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=671023062877973" target="_blank" rel="noopener noreferrer">TikTok ShopのLIVEクーポン案内</a>を使うときは、実際に使われた店負担の割引を、その注文の売上に反映します。TikTok Shop負担の割引は店の値引き費用に入れません。注文ごとの残りを合計し、配信の固定費を引きます。</p><p>1本あたりの残りが正で一定なら、固定費をその残りで割り、切り上げると回収に要る最少本数が出ます。架空の例では、固定費が3万円、5,280円の美容液の残りが1本2,424円なら、回収には13本が要ります。配信と動画を比べるときは、配信の固定費を引いた後の注文あたりの残りを使います。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="配信の採算を確かめる順番。1．配信の固定費を出す。出演料と準備費。2．注文ごとの残りを出す。使われた店負担の割引を売上に反映。3．固定費を回収する本数。3万円 ÷ 2,424円を切り上げて13本。4．配信と動画を比べる。配信は固定費を引いた注文あたりで比較。金額は架空の例で、1本の残りが正で一定の場合。" style="width:100%;height:auto;display:block"><desc>1．配信の固定費を出す。出演料と準備費。2．注文ごとの残りを出す。使われた店負担の割引を売上に反映。3．固定費を回収する本数。3万円 ÷ 2,424円を切り上げて13本。4．配信と動画を比べる。配信は固定費を引いた注文あたりで比較。金額は架空の例で、1本の残りが正で一定の場合。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">配信の採算を確かめる順番</text><rect x="32" y="103" width="576" height="87" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="143" r="21" fill="#25F4EE"/><text x="66" y="152" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">1</text><text x="104" y="138" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">配信の固定費を出す</text><text x="104" y="170" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">出演料と準備費</text><path d="M320 193v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="211" width="576" height="87" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="251" r="21" fill="#25F4EE"/><text x="66" y="260" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">2</text><text x="104" y="246" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">注文ごとの残りを出す</text><text x="104" y="278" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">使われた店負担の割引を売上に反映</text><path d="M320 301v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="319" width="576" height="87" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="359" r="21" fill="#25F4EE"/><text x="66" y="368" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">3</text><text x="104" y="354" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">固定費を回収する本数</text><text x="104" y="386" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">3万円 ÷ 2,424円を切り上げて13本</text><path d="M320 409v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="427" width="576" height="87" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="467" r="21" fill="#25F4EE"/><text x="66" y="476" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">4</text><text x="104" y="462" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">配信と動画を比べる</text><text x="104" y="494" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">配信は固定費を引いた注文あたりで比較</text></svg><figcaption>図2：配信の採算を確かめる順番。金額は架空の例です。回収本数は、1本の残りが正で一定の場合に算出します（LEAM作成）</figcaption></figure><h2 id="s6"><span class="no en">06</span>化粧品・美容家電の表示｜効能の範囲とセット割引の書き方</h2><p>化粧品で言える効能は、厚生労働省が示す化粧品の効能の範囲（56項目）が基準です。「皮膚にうるおいを与える」「肌のキメを整える」などが含まれ、シミが消える、たるみが治るといった表現は範囲の外です。薬用化粧品などの医薬部外品は、品目ごとに承認された効能の範囲を超えて書けません。TikTok Shopの制限付き商品（出品前にTikTok Shopの事前承認が要る商品）の案内では、美容・パーソナルケア商品に、許可の書類（該当する場合）と、法令で必要な表示がそろった商品ラベルの画像を求めています。</p><p>医薬品等の広告の考え方も確認します。医療機器に当たる場合は、製品に必要な承認・認証等と、TikTok Shopで出品できる品目かを確認します。美容家電を紹介するときは、治療や医療上の効果をうたわないようにします。出演者のアドリブで出やすいため、依頼書に使わない言葉と、その代わりに言える事実を並べて渡します。</p><p>セット割引を「通常価格◯円が◯円」と見せる場合は、景品表示法の価格表示の考え方に沿い、同じ商品をその価格で通常の販売活動として提供した時期と期間を確かめます。比較のためだけに一時的に付けた価格を通常価格として使うと、有利誤認のおそれがあります。単品の合計と比べる場合は、比べる相手が分かるように書きます。商品名で「期間限定」をうたうなら、終わりの日を決めてから出し、期間を過ぎても同じ表示のまま売り続けないようにします。</p><p>店が投稿内容の決定に関与したと認められる場合は、広告だと視聴者に分かるように表示します。関与したかは、やり取りの内容、対価の内容、取引関係などから客観的に判断され、紹介料を払う場合や投稿の内容に注文を付ける場合は当たりやすくなります。サンプルを無償で渡すだけでも、提供の目的やその後のやり取りによっては同じ扱いになりえるため、表示の方法を依頼書に書いておきます。</p><h2 id="s7"><span class="no en">07</span>美容のクリエイター起用の費用｜サンプル本数と紹介料</h2><p>美容の商品は、肌の色や肌質の違う多くの人に試してもらいたくなる分、サンプルを送る人数が膨らみがちです。サンプルの予算を最初に決めないと、費用が先に膨らみます。</p><p>紹介者が多いほど売れるとは限りません。人数を増やすかは、1人あたりのサンプル費と、その人経由の注文数で決めます。少人数で始め、注文につながった人の肌の悩みや動画の作り方を見てから、似た人に広げていきます。</p><p>サンプル費は「原価＋送料＋梱包」×人数です。架空の例で、原価1,300円の美容液を送料と梱包500円で50人に送ると9万円です。5,280円の例で1本の残りが2,424円なら、サンプル費の回収には38本の注文が要ります。</p><p>紹介料率を上げる判断も、同じ表で計算します。5,280円の例で紹介料を10%から15%に上げると、1本の残りは264円減って2,160円になり、50人分のサンプル費の回収には42本が要ります。率を上げて紹介者が増えるかどうかは、上げた後の依頼の承諾数で確かめます。</p><p>色物は全色を送ると費用が膨らむため、クリエイターの肌の色に合う2色に絞り、塗り比べを依頼します。投稿がなかった場合に再依頼するか、次回は送らないかも、依頼書に先に書いておきます。</p><h2 id="s8"><span class="no en">08</span>美容の初回テスト｜1色・1容量から採算を確かめる</h2><p>初回は、色や容量を絞って始めます。全色を一度に出すと、サンプル、撮影、在庫の費用が色の数だけ増え、どの色が返品を生んだのかも追いにくくなります。売れる色が分かってから色数を増やしても遅くありません。</p><p>記録するのは、注文数、返品数とその理由、クリエイター経由の比率、1注文あたりの残りです。クリエイター経由の比率が高い週は紹介料が増えるため、売上が同じでも残りが減ることがあります。</p><p>2回目は、変える項目を一つにします。紹介料率を上げる、セットを足す、ライブを入れる、のどれか一つに絞り、前の回と1注文の残りを比べます。</p><p>色番ごとの撤退ラインも、始める前に決めておきます。返品率が採算表の想定を超えた色、表示の根拠がそろわない訴求、在庫が切れたままの商品は、紹介を増やす前に手を入れます。</p><div class="tw"><table><thead><tr><th>段階</th><th>決めること</th><th>記録する数字</th></tr></thead><tbody><tr><td>販売前</td><td>料率・紹介料・送料・返品の条件</td><td>1注文の残り（計画）</td></tr><tr><td>1回目</td><td>1色または1容量で始める</td><td>注文・返品・紹介経由の比率</td></tr><tr><td>2回目</td><td>変える項目を一つに絞る</td><td>1注文の残りの変化</td></tr><tr><td>判断</td><td>色・容量を増やすか</td><td>サンプル費の回収本数</td></tr></tbody></table></div><p class="cap">美容の初回テストの記録表（設計例）（LEAM作成）</p><h2 id="s9"><span class="no en">09</span>美容の市場規模｜スキンケア・美容家電・メイク</h2><p>美容・パーソナルケア全体の売上は、2026年11月1日〜11月30日の30日間で約27億円でした（2026年11月30日時点・当社集計）。金額は億円単位に丸めた規模です。</p><p>中区分では、美容家電が約8億円、スキンケアが約6億円、メイクアップが約5億円でした（いずれも2026年11月30日時点の直近30日・当社集計）。美容家電は販売手数料が7%、スキンケアとメイクアップは10%で、同じ美容の売り場でも、区分によって1注文から引かれる額が変わります。</p><p>市場の規模は、どの区分に買い物が集まっているかの目安です。自社の商品がその中で利益を残せるかは、前の節までの採算表で確かめます。区分が大きいことは、そのまま自社の1注文の残りが大きいことを意味しません。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="美容の中区分の売上。2026年11月30日時点の直近30日・当社集計で、美容家電が約8億円、スキンケアが約6億円、メイクアップが約5億円" style="width:100%;height:auto;display:block"><rect width="640" height="560" rx="18" fill="#F6F7F9"/><text x="32" y="56" font-family="sans-serif" font-size="32" font-weight="700" fill="#0B0C10">美容の中区分の売上</text><text x="32" y="96" font-family="sans-serif" font-size="24" fill="#5E6064">2026年11月30日時点・直近30日・当社集計</text><text x="32" y="160" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10">美容家電（手数料7%）</text><rect x="32" y="174" width="360" height="44" rx="8" fill="#FE2C55"/><text x="406" y="210" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">約8億円</text><text x="32" y="272" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10">スキンケア（手数料10%）</text><rect x="32" y="286" width="270" height="44" rx="8" fill="#25F4EE"/><text x="316" y="322" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">約6億円</text><text x="32" y="384" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10">メイクアップ（手数料10%）</text><rect x="32" y="398" width="225" height="44" rx="8" fill="#25F4EE"/><text x="271" y="434" font-family="sans-serif" font-size="28" font-weight="700" fill="#0B0C10">約5億円</text><text x="32" y="528" font-family="sans-serif" font-size="24" fill="#5E6064">金額は億円単位に丸めた規模・美容全体は約27億円</text></svg><figcaption>図3：美容の中区分ごとの直近30日の売上と、適用される販売手数料（売上は2026年11月30日時点・当社集計、料率は公式表）（LEAM作成）</figcaption></figure><h2 id="s10"><span class="no en">10</span>美容の採算から次の投資を決める</h2><p>次の投資を決める数字は、1注文の残り、返品率、サンプル費の回収本数の三つです。売上が伸びても、クリエイター経由の比率が上がって紹介料が増え、そこに返品が重なると、残りは伸びません。</p><p>市場の規模は背景として使います。美容全体の約27億円は2026年11月30日時点の直近30日の値で、月によって変わります。初回の結果が採算表どおりかを確かめてから、色数や紹介者を増やします。</p><p>12月以降は、自社の注文と返品の記録を11月と並べて見ます。セールの時期に値引きで売った本数は、通常の価格で売れた本数と分けて記録し、1注文の残りを比べます。化粧品の追加仕入れは、その数字を見てからでも間に合います。</p><p>ここで使った市場の数字は、TikTok Shopの販売データを当社が毎営業日蓄積して集計したものです。集計には当社の支援先の売上も区別せずに含みます。5,280円の採算の例は、計算の順番を示すために置いた架空の値です。</p><h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>化粧品のTikTok Shop販売手数料は何%ですか？</summary><div class="a">美容・パーソナルケアは10%で、パーソナルケア家電（美顔器などの美容家電）だけ7%です（公式の手数料ページ）。お客様の支払額（送料を含む）とプラットフォームの割引額の合計にかかり、返品期間内の返品・返金では該当する手数料が返金されます。</div></details><details><summary>クリエイターへの紹介料はどれくらいですか？</summary><div class="a">紹介料率は商品ごと・依頼ごとに決まります。仮に10%とすると、美容・パーソナルケアの販売手数料10%と合わせて、売価の約2割を先に見込むことになります。率を何通りか変えて、利益が残る範囲を先に計算しておきます。</div></details><details><summary>送料は無料にすべきですか？</summary><div class="a">送料を持つなら1注文ごとの費用として採算表に入れます。販売手数料はお客様が払った送料も含めた額にかかるため、送料込みと送料別は、お客様の支払総額と店が持つ送料をそろえて比べます。送料の比率が下がるセット販売との差も計算しておきます。</div></details><details><summary>サンプルは何人に送ればよいですか？</summary><div class="a">人数を増やした分だけ売れるとは限りません。「原価＋送料＋梱包」×人数を1本の残りで割り、回収に要る注文数を出し、それだけの注文が見込める人数までを上限の目安にします。少人数で始め、注文につながった人の傾向を見てから広げます。</div></details><details><summary>開封済みの化粧品の返品はどう扱いますか？</summary><div class="a">出荷後に開封された化粧品や衛生のための封が破られた化粧品は、お客様の都合による返品の対象外です。対象となる商品の申請は受け取りから原則30日以内で、店がそれより長い期間を明示した場合はその期間が適用されます。欠陥・破損・誤配送・説明と一致しない商品は、開封していても別の返品・返金のルールで扱います。店独自の条件は公式のルールより不利にならない範囲で決め、特約は商品ページと注文の最終確認画面の両方に表示します。</div></details><details><summary>美容のライブ配信は採算に合いますか？</summary><div class="a">実際に使われた店負担の割引を注文の売上に反映します。注文ごとの残りを足して出演料と準備費を引きます。その額を配信経由の注文数で割り、動画経由の注文あたりの残りと比べます。</div></details></div><div class="ctabox"><div class="ct">美容商品の採算表を、手数料・紹介料・返品から作ります</div><p>LEAMはTikTok Shopの運用支援を行っています。料率の確認、サンプル本数の設計、返品を入れた1注文の残りの計算まで一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=beauty-brand-costs">美容商品の採算を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.chubu.meti.go.jp/c23product_safety/electrical_products/faq/faq20251225.pdf#page=3" target="_blank" rel="noopener noreferrer">中部経済産業局の電気用品安全法FAQ</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=671023062877973" target="_blank" rel="noopener noreferrer">TikTok ShopのLIVEクーポン案内</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf" target="_blank" rel="noopener noreferrer">消費者庁の価格表示に関する景品表示法上の考え方</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：販売手数料（日本）</a>（2026年11月26日確認）</li><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&amp;dataType=1" target="_blank" rel="noopener noreferrer">厚生労働省：化粧品の効能の範囲の改正について</a>（2026年11月26日確認）</li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" target="_blank" rel="noopener noreferrer">厚生労働省：医薬品等の広告規制について</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/" target="_blank" rel="noopener noreferrer">消費者庁：景品表示法関係ガイドライン等</a>（2026年11月26日確認）</li><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/" target="_blank" rel="noopener noreferrer">消費者庁：特定商取引法ガイド（通信販売）</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：ユーザーのキャンセル及び返品に関するポリシー</a>（2026年12月14日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2241772836407057&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：誤解を招く主張（健康および美容製品）</a>（2026年12月14日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：禁止商品と対象外商品</a>（2026年12月14日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5554058321364752&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：アフィリエイトのコミッションおよび支払いに関する規約</a>（2026年12月14日確認）</li></ul><p class="src">市場の数字は、TikTok Shopの販売データを当社が毎営業日蓄積し、当社で集計したものです。美容・パーソナルケアの約27億円と、美容家電・スキンケア・メイクアップの金額は、2026年11月30日時点の直近30日（2026年11月1日〜11月30日）の各区分全体の売上の合計で、金額は億円単位に丸めた規模です。集計には当社の支援先の売上も区別せずに含みます。採算の金額と紹介料率は架空の例で、相場や実績ではありません。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>料率の一覧と計算の基準を確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-commission/">TikTok Shopのコミッション相場は？報酬の決め方</a></b><span>紹介料率の決め方を確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/returns-refunds/">TikTok Shopの返品・返金｜セラーの対応期限と自動承認</a></b><span>返品と返金の手続きを確認する</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">美容の1注文から引かれる費用｜販売手数料10%と美容家電7%</a></li><li><a href="#s2">美容の採算が崩れる場面｜開封品と色違いの返品</a></li><li><a href="#s3">利益が残る美容商品の選び方｜単品と初回セットの比べ方</a></li><li><a href="#s4">美容の撮影指示｜塗り比べと使用時間を条件つきで残す</a></li><li><a href="#s5">美容はライブで売るべきか｜配信の固定費から考える</a></li><li><a href="#s6">化粧品・美容家電の表示｜効能の範囲とセット割引の書き方</a></li><li><a href="#s7">美容のクリエイター起用の費用｜サンプル本数と紹介料</a></li><li><a href="#s8">美容の初回テスト｜1色・1容量から採算を確かめる</a></li><li><a href="#s9">美容の市場規模｜スキンケア・美容家電・メイク</a></li><li><a href="#s10">美容の採算から次の投資を決める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>美容商品の採算を相談</b><p>料率と返品の条件から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=beauty-brand-costs">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "化粧品のTikTok Shop販売手数料は何%ですか？", "acceptedAnswer": {"@type": "Answer", "text": "美容・パーソナルケアは10%で、パーソナルケア家電（美顔器などの美容家電）だけ7%です（公式の手数料ページ）。お客様の支払額（送料を含む）とプラットフォームの割引額の合計にかかり、返品期間内の返品・返金では該当する手数料が返金されます。"}}, {"@type": "Question", "name": "クリエイターへの紹介料はどれくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "紹介料率は商品ごと・依頼ごとに決まります。仮に10%とすると、美容・パーソナルケアの販売手数料10%と合わせて、売価の約2割を先に見込むことになります。率を何通りか変えて、利益が残る範囲を先に計算しておきます。"}}, {"@type": "Question", "name": "送料は無料にすべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "送料を持つなら1注文ごとの費用として採算表に入れます。販売手数料はお客様が払った送料も含めた額にかかるため、送料込みと送料別は、お客様の支払総額と店が持つ送料をそろえて比べます。送料の比率が下がるセット販売との差も計算しておきます。"}}, {"@type": "Question", "name": "サンプルは何人に送ればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "人数を増やした分だけ売れるとは限りません。「原価＋送料＋梱包」×人数を1本の残りで割り、回収に要る注文数を出し、それだけの注文が見込める人数までを上限の目安にします。少人数で始め、注文につながった人の傾向を見てから広げます。"}}, {"@type": "Question", "name": "開封済みの化粧品の返品はどう扱いますか？", "acceptedAnswer": {"@type": "Answer", "text": "出荷後に開封された化粧品や衛生のための封が破られた化粧品は、お客様の都合による返品の対象外です。対象となる商品の申請は受け取りから原則30日以内で、店がそれより長い期間を明示した場合はその期間が適用されます。欠陥・破損・誤配送・説明と一致しない商品は、開封していても別の返品・返金のルールで扱います。店独自の条件は公式のルールより不利にならない範囲で決め、特約は商品ページと注文の最終確認画面の両方に表示します。"}}, {"@type": "Question", "name": "美容のライブ配信は採算に合いますか？", "acceptedAnswer": {"@type": "Answer", "text": "実際に使われた店負担の割引を注文の売上に反映します。注文ごとの残りを足して出演料と準備費を引きます。その額を配信経由の注文数で割り、動画経由の注文あたりの残りと比べます。"}}]}</script>
+</body>
+</html>

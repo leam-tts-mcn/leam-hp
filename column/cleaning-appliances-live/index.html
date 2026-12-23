@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>掃除家電のTikTok Shop LIVE｜家具のある部屋で実演</title>
+<meta name="description" content="家具のある部屋で掃除家電を実演するTikTok Shop LIVEの組み方。ノズルが届く範囲、実演で扱わない場所、型番ごとの表示、付属品と配送を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/cleaning-appliances-live/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="掃除家電のTikTok Shop LIVE｜家具のある部屋で実演">
+<meta property="og:description" content="家具のある部屋で掃除家電を実演するTikTok Shop LIVEの組み方。ノズルが届く範囲、実演で扱わない場所、型番ごとの表示、付属品と配送を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/cleaning-appliances-live/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/cleaning-appliances-live.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="掃除家電のTikTok Shop LIVE｜家具のある部屋で実演">
+<meta name="twitter:description" content="家具のある部屋で掃除家電を実演するTikTok Shop LIVEの組み方。ノズルが届く範囲、実演で扱わない場所、型番ごとの表示、付属品と配送を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/cleaning-appliances-live.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e5-table table{width:100%;min-width:0;table-layout:fixed}
+.e5-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}
+.e5-table caption{text-align:left;font-weight:700;padding:.4em 0}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "掃除家電のTikTok Shop LIVE｜家具のある部屋で実演", "description": "家具のある部屋で掃除家電を実演するTikTok Shop LIVEの組み方。ノズルが届く範囲、実演で扱わない場所、型番ごとの表示、付属品と配送を整理します。", "inLanguage": "ja", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/cleaning-appliances-live/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/cleaning-appliances-live.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/electric/electric_04.html", "name": "消費者庁の電気掃除機の品質表示"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.chubu.meti.go.jp/c23product_safety/electrical_products/faq/faq20251225.pdf#page=3", "name": "中部経済産業局の電気用品安全法FAQ"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://www.kyushu.meti.go.jp/seisaku/shohisya/oshirase/241115_2.html", "name": "経済産業省のPSE表示の案内"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/policy/consumer/seian/denan/non_specified_electrical.html", "name": "経済産業省の電気用品対象品目一覧"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "掃除家電のTikTok Shop LIVE｜家具のある部屋で実演", "item": "https://leam.co.jp/column/cleaning-appliances-live/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=cleaning-appliances-live">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 掃除家電のTikTok Shop LIVE｜家具のある部屋で実演</p><span class="cat">家電</span><h1>掃除家電のTikTok Shop LIVE｜家具のある部屋で実演</h1><div class="meta"><time class="upd" datetime="2026-12-23">更新日：2026年12月23日</time><time datetime="2026-12-23">公開日：2026年12月23日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="椅子と低い棚の間を掃除機のノズルで掃除する場面のイラスト"><rect x="0" y="0" width="1200" height="630" rx="20" fill="#F6F7F9"/><ellipse cx="600" cy="503" rx="513" ry="81" fill="#EFF1F4"/><g stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M105 455 H1090 M130 511 H1056 M212 563 H947" fill="none"/><rect x="741" y="179" width="342" height="228" rx="17" fill="#EFF1F4"/><rect x="766" y="214" width="291" height="137" rx="6" fill="#FFFFFF"/><path d="M753 407v57h30v-57 M1031 407v57h30v-57 M766 266h291 M895 215v135 M866 282h12 M915 282h12" fill="none"/><rect x="176" y="201" width="175" height="153" rx="45" fill="#25F4EE"/><path d="M186 334 172 480h26l23-109h99l18 109h27l-17-144" fill="#EFF1F4"/><rect x="154" y="319" width="224" height="66" rx="28" fill="#FFFFFF"/><path d="M166 374h202 M340 383l37 90h24l-23-111 M192 377l-38 96h-25l25-117" fill="#D8DADE"/><path d="M553 258l121 187-27 18-124-187Z" fill="#FFFFFF"/><path d="M548 207q11 0 14 12l-2 45-38 32-44-65 32-22Z" fill="#FE2C55"/><rect x="483" y="194" width="56" height="28" rx="11" fill="#EFF1F4"/><path d="M486 239l25 38m91 67 15-10 M628 387l14-10" fill="none"/><path d="M643 438h64l58 35v35H602v-35Z" fill="#25F4EE"/><path d="M611 482h146 M628 505v13m105-13v13" fill="none"/><circle cx="657" cy="464" r="11" fill="#FFFFFF"/><path d="M780 481l21-13m-4 35 24-5m-15 21 57-2" fill="none"/><circle cx="847" cy="468" r="6" fill="#5E6064"/><circle cx="874" cy="484" r="5" fill="#5E6064"/><circle cx="907" cy="505" r="7" fill="#5E6064"/><path d="M595 144h89m-72 25h44 M441 412l15 24m17-34 14 28" fill="none"/><circle cx="104" cy="275" r="6" fill="#FFFFFF"/><circle cx="390" cy="152" r="6" fill="#FFFFFF"/><circle cx="675" cy="204" r="6" fill="#FFFFFF"/><circle cx="1033" cy="492" r="6" fill="#FFFFFF"/><circle cx="330" cy="540" r="6" fill="#FFFFFF"/></g></svg><figcaption>椅子と低い棚の間を掃除機のノズルで掃除する場面（LEAM作成）</figcaption></figure>
+<p class="lead">家電製品の売上上位100店の合計は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約4.4億円でした。この集計だけでは掃除家電の売れ行きは分かりません。掃除家電のLIVEでは、実際に使う部屋をつくり、家具の間にノズルが入るか、無理なく出し戻せるかを映します。配信を見て判断できるように、実演した条件と販売する型番の付属品を先にそろえます。</p>
+<div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>家具の周りで実演する場所の選び方</li><li>配信中に見せる動きと質問の受け方</li><li>実機の表示、同梱物、配送までの確認</li></ul></div>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">掃除機を動かす前に家具の通り道を作る</a></li><li><a href="#s2">床材とごみの条件をそろえ、確認した動作を伝える</a></li><li><a href="#s3">本番は試す場面を先に見せて、質問で順番を変える</a></li><li><a href="#s4">型番を決めてから、電源周りと表示の資料を集める</a></li><li><a href="#s5">動かない時と説明が違った時の対応を分ける</a></li><li><a href="#s6">部屋づくりの費用と、出荷後も残る費用を見積もる</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>掃除機を動かす前に家具の通り道を作る</h2>
+<p>広い床の真ん中だけを掃除する映像では、買う人が自宅に置いたときの使い方まで想像しにくくなります。撮影場所には背の低い棚と脚のある椅子を置きます。棚の下に入るか、椅子を動かさずに脚の間を通せるか、ノズルを手前まで引き戻せるかを順に試します。上から見た床の広さに加えて、実際の持ち手の角度も撮ります。棚の下の高さだけ測っても、首の部分やホースが当たれば奥まで届きません。</p>
+<p>引っ掛かりがある家具は実演から消さず、どこで止まるかを別の画に残します。ノズルを寝かせたときに継ぎ目が家具に触れるなら、触れるところで動作を止めます。無理に続けて入れてしまうと、買う人はその角度で通せると受け取ります。奥まで届かないところは別の吸込口が使えるかを同じ説明書で調べます。付属しないものを使う場合は、試験用の道具と今回届くものが分かるようにします。</p>
+<p>棚の前にラグの縁がある部屋では、床から棚の下に入るまでの助走が短くなります。フローリングだけの画をそのまま使わず、ラグを敷いた状態で首が傾くかを見ます。販売品が対応する床を先に確認し、使えない素材で試しません。家具を動かしてから使う方法を提案するなら、その作業を最初に映します。棚を映さず家具の位置を変えると、吸込口が通れた理由が伝わりません。</p>
+<div class="tw e5-table"><table><caption>実演場所ごとのカメラと止めどころ</caption><thead><tr><th>部屋にある物</th><th>横から映す範囲</th><th>実演を止める目安</th></tr></thead><tbody><tr><td>低い棚の脚元</td><td>床から棚の下端、ノズルの首の動き、引き戻す手まで</td><td>首やノズルが当たる場合は無理に差し込まない。映した位置を説明する</td></tr><tr><td>脚付きの椅子</td><td>脚の内側に開いた幅と、入れた後の向き直し</td><td>床や脚に接触しそうなら、椅子を動かす手順を撮り直す</td></tr><tr><td>壁ぎわの巾木</td><td>壁に当てない角度と、吸込口の届いた線</td><td>端まで届くとまとめず、壁との距離が見える位置で止める</td></tr><tr><td>段差のある床</td><td>床の境目と、吸込口から手元まで</td><td>使える床と段差は取扱説明書を確かめ、不明ならその場所で動かさない</td></tr><tr><td>配線のある場所</td><td>通り道から配線をよける場面だけを別撮り</td><td>コードや紐を巻き込む恐れがあるため、そのまま動かさない</td></tr></tbody></table></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="家具に対するノズルの位置。棚の下に入るか。ノズルの首が当たる位置を見る。椅子の脚の間を通るか。脚との距離を横から映す。手前へ引き戻せるか。止まった場所もそのまま残す。" style="width:100%;height:auto;display:block"><desc>棚の下に入るか。ノズルの首が当たる位置を見る。椅子の脚の間を通るか。脚との距離を横から映す。手前へ引き戻せるか。止まった場所もそのまま残す。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">家具に対するノズルの位置</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">棚の下に入るか</text><text x="57" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">ノズルの首が当たる位置を見る</text><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">椅子の脚の間を通るか</text><text x="57" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">脚との距離を横から映す</text><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">手前へ引き戻せるか</text><text x="57" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">止まった場所もそのまま残す</text></svg><figcaption>図1：家具に対するノズルの位置（LEAM作成）</figcaption></figure>
+<p>家具の寸法を読んでもらうときは、棚の脚の付け根にメジャーを当てた写真と、最も低い桟を測った写真を用意します。下端が斜めなら、どこの高さかを画の中で示します。床に厚い敷物を置いた条件で撮った場合は、その条件も付けます。文字で何にでも入ると書く代わりに、買う人が自分で測る点を商品ページへ移します。寸法を示す写真と動かす場面で違う棚を使うと、数字と映像を結びつけられません。</p>
+<h2 id="s2"><span class="no en">02</span>床材とごみの条件をそろえ、確認した動作を伝える</h2>
+<p>撮影用に用意するのは、説明書で扱えると確かめた軽いごみや床材です。何を置くか、どこからどこまで動かすか、実演後の床をどの向きから映すかを撮影担当に渡します。試したごみの種類が分かると、買う人は自宅で困っている場面と照らせます。液体や細かな粉、硬い異物などを撮影映えだけで選ばず、その型番が取り扱えるものかを確かめます。試す対象を決められなければ、扱う場面は撮らず進行を変更します。</p>
+<p>同じ床を続けて映し、吸込口の後ろと周りを画面に残します。前後の映像をつなぐ場合は撮影位置と範囲を固定します。画面外で床を整えたカットを実演直後に置いたり、取り残しが見えない角度だけを使ったりすると、どこまで動かせたのかが伝わりません。ごみが残ったときは、床の溝や向きが分かる画を撮り、再度動かした場合はその工程も見せます。</p>
+<p>「この床で吸込口を手前へ動かし、映っているごみを取りました」は、実際に行った操作の説明です。「どんな床でも一度で取れる」「見えない菌もなくなる」は、この場面からは確認できません。除菌や吸引力の強さを示す言葉を使う前に、何をどう測った資料なのかを型番単位で確かめます。放送中に比較対象や測定条件をそろえられない場合は、吸込口の動きと掃除の作業だけを説明します。</p>
+<p>室内で動かした音を紹介するなら、話す声を重ねる前の音も残します。マイクと本体の位置を動かして静かさを比較しません。視聴者の端末で聞こえる音と、部屋での音の感じ方は同じではありません。配信では音を聞く区間を作り、静音の保証はせず、使っているモードを言います。マイクに風が当たる場合は離して撮り、位置を変えたことが分かるようにします。</p>
+<h2 id="s3"><span class="no en">03</span>本番は試す場面を先に見せて、質問で順番を変える</h2>
+<p>冒頭の約五秒は、全体の画で椅子と棚、使う型番の吸込口を示します。「椅子をこの位置に置いたまま、脚の間から奥へ入れます」と予告します。続く約八秒は横から、棚の縁を画に残したままゆっくり動かします。間の約六秒で手元に寄り、首を向け直す動きと、本体が椅子の脚から離れる位置を撮ります。秒数はカメラを切り替える目安です。動作を済ませるために手を急がせません。</p>
+<p>次に視聴者の質問を受ける区間を入れます。進行役が「低い棚の質問なので、下の桟に合わせて測ります」と言い、手元担当が実機とメジャーを映します。付属ノズルについて聞かれたら、吸込口の形が映る画に切り替え、箱と取扱説明書で確認した物を指します。対応をその場で調べられない場合は、使えると言わず型番と質問を控え、説明書で確かめた後に案内します。</p>
+<p>配信の実演機に貸出機を使う場合は、販売品と同じ型番、同じ吸込口、同じ仕様であることを品番表と現物で合わせます。試作機や展示機で付属品が増えているときは、カメラの外に置くか、購入品に含まれないと明示します。商品の紹介中に別商品のカードが出る事故を防ぐため、画面を操作する担当に「本体」「別売り」「付属」の読み上げを任せます。画面側と実演側が確認できる合図を決めておくと、質問が重なっても進めやすくなります。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="配信中に質問を受けたら。1．設置条件を聞く。型番が分からない場合は保留。2．現物と説明書を確認。違う機種で代わりに試さない。3．画面で回答する。確認した床と付属品で答える。" style="width:100%;height:auto;display:block"><desc>1．設置条件を聞く。型番が分からない場合は保留。2．現物と説明書を確認。違う機種で代わりに試さない。3．画面で回答する。確認した床と付属品で答える。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">配信中に質問を受けたら</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="151" r="21" fill="#25F4EE"/><text x="66" y="160" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">1</text><text x="104" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">設置条件を聞く</text><text x="104" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">型番が分からない場合は保留</text><path d="M320 229v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="288" r="21" fill="#25F4EE"/><text x="66" y="297" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">2</text><text x="104" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">現物と説明書を確認</text><text x="104" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">違う機種で代わりに試さない</text><path d="M320 366v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="425" r="21" fill="#25F4EE"/><text x="66" y="434" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">3</text><text x="104" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">画面で回答する</text><text x="104" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">確認した床と付属品で答える</text></svg><figcaption>図2：配信中に質問を受けたら（LEAM作成）</figcaption></figure>
+<p>試し配信を一人で見返すと、映像を作った側が前提を補って理解しがちです。初めて見る担当に、棚の下へ入った面と入らなかった面を指してもらいます。吸込口の名前を知らなくても、箱に含まれる形を選べるかを確かめます。商品ページに戻らないと判別できない部分は、冒頭かカードを開く直前に短い画を差し込みます。購入を急がせる言い方を足すより、視聴者が自宅で測る対象を一つ決められる形にします。</p>
+<h2 id="s4"><span class="no en">04</span>型番を決めてから、電源周りと表示の資料を集める</h2>
+<p>電気用品安全法のPSE表示は、電源の方式、定格、構成品ごとに経済産業省の原文で対象を確かめます。本体・充電器・ACアダプターは型番と構成品ごとに対象を確認します。対象品を販売する場合は、原則として法定のPSE表示が付いているかを、銘板などで確かめます。商品が似ていても別の型番の表示写真を使い回さず、販売する組み合わせで照合してください。仕様書が本体しか扱っていない場合は、電源部品の資料を仕入先から取り寄せます。</p>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/electric/electric_04.html" target="_blank" rel="noopener noreferrer">消費者庁の電気掃除機の品質表示</a>では、対象品の吸込仕事率などの表示事項を案内しています。電池を使わない真空式でも業務用や特殊用途は対象外です。販売する型番を手引きの定義と対象外の一覧に照らします。家庭用品品質表示法の確認とPSEの確認は、資料と対象をそれぞれ記録します。規格の表示値があっても、配信で使った床やごみで同じ結果が得られるという裏付けにはしません。数字を見せるなら、商品表示のどの項目を読んでいるかを明示します。</p>
+<p>商品ページで先に答えるのは、届く型番と、この型番でできることです。色を選ぶ欄より先に、コード式か充電式かや運転時の状態が分かる写真を揃えます。手元で使った小型の吸込口が別売りなら、同梱品の集合写真に混ぜません。充電台に置いている画と箱の中の台が違うときは、写真を差し替えて出荷担当にも共有します。動かせる床の説明は、実演した部屋だけでなく取扱説明書の範囲を基準にします。</p>
+<h3>掃除家電を出品する前の確認一覧</h3>
+<ul><li>本体の品番を注文欄と合わせ、取扱説明書と箱に書かれた品番の違いを調べる。コード、吸込口、電源アダプターも販売する組み合わせを決めて照合する。</li><li>撮った部屋の寸法、床材、使った運転モード、試したごみを記録する。使用できない場所が映っていれば、撮影素材と商品説明の両方を直す。</li><li>電池や充電器を含む場合は配送業者に荷物の扱いを確認する。販売する型番が<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop制限付き商品</a>の対象に当たるときは、必要書類を確認し、事前承認を受けてから出品する。</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>を開き、購入画面の画像・選択肢・同梱品が出荷する物と一致するかを検査する。本体とは別に用意した撮影小物は購入一覧に入れない。</li><li>動作不良や外箱の破損を受けた担当が型番、付属品、荷姿を確認できるよう、受注画面の情報と梱包時の写真をつなげる。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー</a>で注文に適用される手続きを確認する。</li></ul>
+<h2 id="s5"><span class="no en">05</span>動かない時と説明が違った時の対応を分ける</h2>
+<p>よくある行き違いは、短い吸込口を映した後に、標準の床用吸込口だけが届くことです。商品ページの部品写真だけを差し替えても、配信の録画が買う人を連れてくる間は誤解が残ります。録画から注文までを通して見直し、該当の区間に映った型番と付属品の位置を記録します。別売りを映したままなら購入前に分かる案内を添え、確認が取れるまでは同じ映像での案内を止めます。</p>
+<p>「家具の下に入らなかった」という連絡が来たら、故障と決める前に、当たった場所と使用した吸込口を聞きます。首で止まった場合と、棚の奥で本体側のホースが当たった場合とでは、直す写真が違います。危険な操作を試すよう頼まず、受け取った製品と注文内の仕様、撮影の条件を照合します。表示に不足があったら必要な寸法を次の動画へ加えます。購入後の対応は注文の表示と公式条件に従います。</p>
+<p>動かない連絡では、同じ形の部品でも品番が合っているかを確認し、取扱説明書に沿って初期案内をします。利用者の判断で分解したり、手持ちの別の電源をつないだりするよう勧めません。修理を受ける窓口、付属品不足の窓口、配送中の破損の窓口を先に決め、問い合わせがどこにも渡らない状態を防ぎます。返品条件を表示する際は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー</a>の不要になった商品の箇所と、破損・説明違いの箇所を別々に確かめます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="同梱品を戻す順。1．本体を固定。箱の中で本体が動かないか。2．吸込口を分ける。硬い部品を本体から離す。3．付属品を照合。型番ごとに箱詰めの写真を残す。" style="width:100%;height:auto;display:block"><desc>1．本体を固定。箱の中で本体が動かないか。2．吸込口を分ける。硬い部品を本体から離す。3．付属品を照合。型番ごとに箱詰めの写真を残す。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">同梱品を戻す順</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="151" r="21" fill="#25F4EE"/><text x="66" y="160" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">1</text><text x="104" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">本体を固定</text><text x="104" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">箱の中で本体が動かないか</text><path d="M320 229v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="288" r="21" fill="#25F4EE"/><text x="66" y="297" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">2</text><text x="104" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">吸込口を分ける</text><text x="104" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">硬い部品を本体から離す</text><path d="M320 366v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="425" r="21" fill="#25F4EE"/><text x="66" y="434" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">3</text><text x="104" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">付属品を照合</text><text x="104" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">型番ごとに箱詰めの写真を残す</text></svg><figcaption>図3：同梱品を戻す順（LEAM作成）</figcaption></figure>
+<p>梱包の検査では、硬い吸込口が本体の表示面に当たらないか、電源アダプターが緩衝材の外へ出ないかを、実際の荷姿で確かめます。箱を閉める前に荷物の中を撮り、受け取った人の開封写真と比べられるようにします。販売品が複数の箱に分かれる場合は、どの箱に何があるかを出荷ラベルと作業表に結びつけます。箱は揃っているのに部品が足りないときと、箱自体が届かないときを区別できます。</p>
+<h2 id="s6"><span class="no en">06</span>部屋づくりの費用と、出荷後も残る費用を見積もる</h2>
+<p>配信の準備費には、場所を借りる費用、実演機の運搬と設置、家具と床材の準備、撮影担当、質問を受ける担当を含めます。違う部屋を試すときは、家具を入れ替える時間と取り直す場面を決めます。場面を増やす場合も、照会の多い家具から選ぶと追加撮影の目的がはっきりします。床だけを入れ替えるなら引きの画を残せるか、型番を変えるなら機材や箱まで撮り直す必要があるかを分けます。</p>
+<p>注文が入るたびに変わるのは、本体と付属品の仕入れ、緩衝材、梱包作業、送料、販売に伴う手数料などです。箱の大きさは商品そのものより広く取るため、測るのは保護材を入れて封をした後です。重量も付属品を揃えた梱包後に量ります。配信で注文が重なるときも、同じ手順で品番と付属品を入れられるかを倉庫で試し、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop注文品配送ポリシー</a>の発送済みへの更新期限に照らして引き渡しの時刻を決めます。</p>
+<p>出荷後に残るのは、説明に迷った人への案内、初期の動作確認、戻った商品の検品、欠けた付属品の補充です。手元の小型ノズルだけ不良の場合と、本体ごと返ってきた場合の作業を分けて見積もります。機器は動くが床に合わなかったときには、撮影と商品欄の修正を予算に入れます。返品の件数だけを見て判断せず、どの説明の行き違いに時間がかかったかを担当ごとに残します。</p>
+<h3>配信の範囲を広げる判断</h3>
+<p>初回の配信は、見せ方を修正できる範囲で組みます。質問が増えて説明が長くなる場面を、製品の不備と説明の不足に分けて整理します。棚の高さについて何度も聞かれたなら、ノズルの可動域と入口が一緒に写る画を出品時の素材へ移します。複数の型番を混ぜると確認が追いつかない場合は、実演の型番を分けて次回に回します。担当者は画面の盛り上がりだけで続投を決めず、注文前に迷いが解けたか、箱や連絡の手順を繰り返せるかを見ます。</p>
+<p>試し配信の終わりには、質問と答えられた根拠の組を記録します。商品ページの寸法写真で答えた質問ならその写真を残し、表示を見ただけでは答えられなかった質問なら仕入先に確認する項目へ回します。再配信前に型番が変わったときは、同じ答えを使えるかその記録を辿ります。掃除機の見せ場を増やす前に、選ぶ人が見ていた画と、届いた箱の内容がつながっているかを確かめます。</p>
+<p>配信の進行を台本に残すときは、質問への答えを商品名だけで記録しないようにします。たとえば「椅子の脚をよけて横向きに動かせた」は、実演した家具の写真と一緒に残します。商品ページの図に展開する担当が、ノズルの幅だけで対応を説明しないためです。床の表面を撮った写真も、掃除後の性能を示す画像としてではなく、撮影した材質が分かる資料として扱います。</p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>LIVEで最初に映すのはどこですか？</summary><div class="a">家具を含めた部屋の全体を映します。次に、吸込口の向きと当たりやすい位置が分かる横の画に切り替えます。</div></details><details><summary>強い吸引力があると言ってよいですか？</summary><div class="a">画面だけで、他の製品や床に対する強さまでは確認できません。実演した床、ごみ、モードと、確認できた動作を伝えます。</div></details><details><summary>実演に使う小型の吸込口はどこに載せますか？</summary><div class="a">購入品に付く場合は同梱品の写真に載せます。付かない場合は実演用または別売りという扱いを動画と商品ページの両方で示します。</div></details><details><summary>PSEはどこまで確認しますか？</summary><div class="a">本体と充電器などの構成品を区別し、経済産業省の原文で品目、仕様、表示の扱いを確かめます。</div></details><details><summary>棚の手前は通るのに奥で止まる時はどうしますか？</summary><div class="a">手前と奥の高さ、棚の桟、吸込口の首が当たる位置を横から映します。無理に押し込む動作は続けません。</div></details><details><summary>配信が好調なら商材を増やしてよいですか？</summary><div class="a">型番を増やすときは、同じ進行で質問に答えられるか、付属品を違えず出荷できるかを倉庫と確認します。</div></details></div>
+<div class="ctabox"><div class="ct">掃除家電の撮影と商品ページを相談する</div><p>実演する部屋をもとに、掃除家電の撮影範囲と販売する型番の伝え方を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cleaning-appliances-live">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://www.chubu.meti.go.jp/c23product_safety/electrical_products/faq/faq20251225.pdf#page=3" target="_blank" rel="noopener noreferrer">中部経済産業局の電気用品安全法FAQ</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" target="_blank" rel="noopener noreferrer">消費者庁の不実証広告規制</a></li><li><a href="https://www.kyushu.meti.go.jp/seisaku/shohisya/oshirase/241115_2.html" target="_blank" rel="noopener noreferrer">経済産業省のPSE表示の案内</a>（原文で対象を確認）</li><li><a href="https://www.meti.go.jp/policy/consumer/seian/denan/non_specified_electrical.html" target="_blank" rel="noopener noreferrer">経済産業省の電気用品対象品目一覧</a>（原文で対象を確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/electric/electric_04.html" target="_blank" rel="noopener noreferrer">消費者庁の電気掃除機の品質表示</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー</a></li></ul><p class="src">閲覧できた一次資料は2026年12月23日に確認しました。取扱いは、出品する製品の仕様と最新の公式案内を照合してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/beauty-gadgets/">美容家電のTikTok Shop｜比較・実演・保証の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">掃除機を動かす前に家具の通り道を作る</a></li><li><a href="#s2">床材とごみの条件をそろえ、確認した動作を伝える</a></li><li><a href="#s3">本番は試す場面を先に見せて、質問で順番を変える</a></li><li><a href="#s4">型番を決めてから、電源周りと表示の資料を集める</a></li><li><a href="#s5">動かない時と説明が違った時の対応を分ける</a></li><li><a href="#s6">部屋づくりの費用と、出荷後も残る費用を見積もる</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>掃除家電のLIVEの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cleaning-appliances-live">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "LIVEで最初に映すのはどこですか？", "acceptedAnswer": {"@type": "Answer", "text": "家具を含めた部屋の全体を映します。次に、吸込口の向きと当たりやすい位置が分かる横の画に切り替えます。"}}, {"@type": "Question", "name": "強い吸引力があると言ってよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "画面だけで、他の製品や床に対する強さまでは確認できません。実演した床、ごみ、モードと、確認できた動作を伝えます。"}}, {"@type": "Question", "name": "実演に使う小型の吸込口はどこに載せますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入品に付く場合は同梱品の写真に載せます。付かない場合は実演用または別売りという扱いを動画と商品ページの両方で示します。"}}, {"@type": "Question", "name": "PSEはどこまで確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "本体と充電器などの構成品を区別し、経済産業省の原文で品目、仕様、表示の扱いを確かめます。"}}, {"@type": "Question", "name": "棚の手前は通るのに奥で止まる時はどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "手前と奥の高さ、棚の桟、吸込口の首が当たる位置を横から映します。無理に押し込む動作は続けません。"}}, {"@type": "Question", "name": "配信が好調なら商材を増やしてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "型番を増やすときは、同じ進行で質問に答えられるか、付属品を違えず出荷できるかを倉庫と確認します。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>車内収納用品のTikTok Shop動画｜寸法と運転への干渉を確認</title>
+<meta name="description" content="車内収納用品のTikTok Shop動画で、取付部の寸法と動かす空間を伝える方法。停車中に視界、エアバッグ、ペダルへの干渉を確かめます。">
+<link rel="canonical" href="https://leam.co.jp/column/car-storage-video/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="車内収納用品のTikTok Shop動画｜寸法と運転への干渉を確認">
+<meta property="og:description" content="車内収納用品のTikTok Shop動画で、取付部の寸法と動かす空間を伝える方法。停車中に視界、エアバッグ、ペダルへの干渉を確かめます。">
+<meta property="og:url" content="https://leam.co.jp/column/car-storage-video/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/car-storage-video.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="車内収納用品のTikTok Shop動画｜寸法と運転への干渉を確認">
+<meta name="twitter:description" content="車内収納用品のTikTok Shop動画で、取付部の寸法と動かす空間を伝える方法。停車中に視界、エアバッグ、ペダルへの干渉を確かめます。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/car-storage-video.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e5-table table{width:100%;min-width:0;table-layout:fixed}
+.e5-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}
+.e5-table caption{text-align:left;font-weight:700;padding:.4em 0}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "車内収納用品のTikTok Shop動画｜寸法と運転への干渉を確認", "description": "車内収納用品のTikTok Shop動画で、取付部の寸法と動かす空間を伝える方法。停車中に視界、エアバッグ、ペダルへの干渉を確かめます。", "inLanguage": "ja", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/car-storage-video/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/car-storage-video.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.mlit.go.jp/jidosha/anzen/02assessment/car_h20/safetydevice/airbag.html", "name": "国土交通省のエアバッグの使用上の注意"}, {"@type": "WebPage", "url": "https://www.mlit.go.jp/jidosha/carinf/rcl/carsafety_sub/carsafety014.html", "name": "国土交通省のフロアマットとペダル干渉の注意"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop制限付き商品"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "車内収納用品のTikTok Shop動画｜寸法と運転への干渉を確認", "item": "https://leam.co.jp/column/car-storage-video/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=car-storage-video">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 車内収納用品のTikTok Shop動画｜寸法と運転への干渉を確認</p><span class="cat">車</span><h1>車内収納用品のTikTok Shop動画｜寸法と運転への干渉を確認</h1><div class="meta"><time class="upd" datetime="2026-12-23">更新日：2026年12月23日</time><time datetime="2026-12-23">公開日：2026年12月23日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="車の後部座席の脇に固定した収納ポケットと寸法を測るメジャーのイラスト"><rect x="0" y="0" width="1200" height="630" rx="20" fill="#F6F7F9"/><ellipse cx="600" cy="503" rx="513" ry="81" fill="#EFF1F4"/><g stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M130 465V242l103-98h502l206 70 122 126v125Z" fill="#EFF1F4"/><path d="M164 256l81-78h205v124H183Z" fill="#25F4EE"/><path d="M478 178h252l194 63 59 63H478Z" fill="#FFFFFF"/><path d="M158 464v-77q0-29 33-42l76-17h114l63 65v72Z" fill="#FFFFFF"/><path d="M244 395h123l57 70H191Z" fill="#D8DADE"/><rect x="229" y="289" width="121" height="80" rx="24" fill="#FFFFFF"/><path d="M510 449l39-111 86-35 247 2 115 45 54 114Z" fill="#FFFFFF"/><path d="M630 304v146m166-146v148" fill="none"/><path d="M641 286l14-39q10-24 31-24h64q29 0 38 25l12 41Z" fill="#EFF1F4"/><path d="M641 326l16 112h194l18-112-38-46H680Z" fill="#25F4EE"/><path d="M682 280v46m149-46v46 M646 328h221 M666 370h180 M721 332v104 M795 333v103" fill="none"/><rect x="678" y="346" width="42" height="46" rx="5" fill="#FE2C55"/><rect x="749" y="350" width="41" height="53" rx="8" fill="#EFF1F4"/><path d="M816 339l19 18-8 48h-24v-53Z" fill="#FFFFFF"/><path d="M207 465v31h802v-31 M253 496v38h80v-38 M879 496v38h82v-38" fill="#EFF1F4"/><rect x="869" y="467" width="94" height="56" rx="17" fill="#FE2C55"/><circle cx="902" cy="495" r="16" fill="#FFFFFF"/><path d="M869 487H683v19h185Z" fill="#FFFFFF"/><path d="M714 488v12m28-12v17m28-17v12m29-12v17m27-17v12" fill="none"/><path d="M102 547h1000 M129 507h82 M1002 389h26" fill="none"/><circle cx="123" cy="213" r="6" fill="#FFFFFF"/><circle cx="429" cy="137" r="6" fill="#FFFFFF"/><circle cx="1013" cy="220" r="6" fill="#FFFFFF"/><circle cx="1080" cy="441" r="6" fill="#FFFFFF"/><circle cx="119" cy="512" r="6" fill="#FFFFFF"/></g></svg><figcaption>車の後部座席の脇に固定した収納ポケットと寸法を測るメジャー（LEAM作成）</figcaption></figure>
+<p class="lead">車・バイク区分全体の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約10億円でした。この集計だけでは車内収納用品の売れ行きは分かりません。車内収納用品の動画では、何が入るかに加え、取付部の寸法と、運転席からの視界や可動部に干渉しないかを確かめます。車を停めた状態で設置から出し入れまでを記録し、確認した車両以外に適合を広げない説明を作ります。</p>
+<div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>幅だけでは決まらない車内収納の適合</li><li>停車中に取付け、視界と可動部を映す台本</li><li>車種を聞かれたときの答え方と出品前の判断</li></ul></div>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">写真を撮る前に設置を見送る場所を決める</a></li><li><a href="#s2">取付ける寸法と使うための空間を別に測る</a></li><li><a href="#s3">短い動画は空の状態と荷物を入れた状態を続けて写す</a></li><li><a href="#s4">問い合わせを条件の確認に使い、商品欄を直す</a></li><li><a href="#s5">撮影場所と部品の梱包を見積もりに入れる</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>写真を撮る前に設置を見送る場所を決める</h2>
+<p>入口は、置きたい物から収納場所を決めることです。後席で使う布や小物を入れるのか、荷室に買い物袋を置きたいのかで、製品の形と手が届く方向が変わります。運転中に手を伸ばす使い方や、制御部に近い足元を収納場所として紹介しません。停車した状態で、本人が荷物を手に取り、閉じてから座席に座るまでの流れを試します。買う人が家族のために用意する場合でも、座席に誰が座るかを先に考えます。</p>
+<p>車両側の取扱説明書を開き、収納用品を置こうとしている位置の周辺に、エアバッグや操作部、固定点などがあるかを確認します。<a href="https://www.mlit.go.jp/jidosha/anzen/02assessment/car_h20/safetydevice/airbag.html" target="_blank" rel="noopener noreferrer">国土交通省のエアバッグの使用上の注意</a>では、サイドエアバッグ装備車について使用上の注意が示されています。エアバッグが展開する部分やその周辺には取り付ける案を出さず、位置が判別できない場合は撮影に使いません。座面やシートバックの内側に部品がある場合もあるため、外から印が見えないことだけで判断しないようにします。</p>
+<p>運転席からは、前方と左右、後方の確認に使う窓やミラーに物が掛からないかを見ます。空の収納では見えても、荷物が上に伸びると見え方が変わります。カメラを外に置いた見映えのよい画だけで済ませず、運転する人の目線に近い位置から、荷物を入れた状態を確認します。使う人の座席位置が違うなら、見え方は変わります。撮影した座席の高さと向きを伝え、同じ映像から別の車の視界を保証しません。</p>
+<p>ペダルの近くを動画で使いません。<a href="https://www.mlit.go.jp/jidosha/carinf/rcl/carsafety_sub/carsafety014.html" target="_blank" rel="noopener noreferrer">国土交通省のフロアマットとペダル干渉の注意</a>は、適切に固定されていないフロアマットとペダルの干渉について注意を呼びかけています。収納用品でも、取付部から垂れた紐やこぼれた物が前へ移動するおそれがある配置は避けます。試しにペダルを動かす映像や、収納物を床に落としたまま走る画は使いません。停車中に干渉が見えなかった結果は、揺れや急な動きの際の保持を確認したことにはなりません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="撮影前に避ける場所。視界の範囲。運転席からの見え方を確かめる。エアバッグ周辺。車の説明書で位置を確認する。ペダルの動線。運転席の足元を設置例から外す。" style="width:100%;height:auto;display:block"><desc>視界の範囲。運転席からの見え方を確かめる。エアバッグ周辺。車の説明書で位置を確認する。ペダルの動線。運転席の足元を設置例から外す。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">撮影前に避ける場所</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">視界の範囲</text><text x="57" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">運転席からの見え方を確かめる</text><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">エアバッグ周辺</text><text x="57" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">車の説明書で位置を確認する</text><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">ペダルの動線</text><text x="57" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">運転席の足元を設置例から外す</text></svg><figcaption>図1：撮影前に避ける場所（LEAM作成）</figcaption></figure>
+<p>運転席と後席の間に置くものは、座席を普段動かす範囲や、乗り降りするときに手を掛ける位置を確認します。シートベルトやその金具を覆う形、ドアを開け閉めすると引っ掛かる形も避けます。後席で旅行用品を撮るときに座席を普段より前へ寄せるなら、その状態が設置の条件になります。通常に戻したときに取付けられない場合には、適合する配置として掲載しません。</p>
+<h2 id="s2"><span class="no en">02</span>取付ける寸法と使うための空間を別に測る</h2>
+<p>例えば後席の座席脇に挟む形の収納では、開口部の幅だけを見ても挟まる深さは分かりません。浅いところに内装の出っ張りがあれば、入口に収まっても奥で止まります。ベルトで固定する形では、ベルトが通る幅と、バックルを閉じて引ける範囲を取り分けて記録します。説明書で想定されていない位置に固定具を付け替えたり、内装に穴を開けたりする手順は加えません。</p>
+<p>空の収納用品は外幅を測ります。荷物を入れた後は、最も張り出す位置を空のときと並べて示します。布製品はたわみが出るので上の縁だけを測らず、最も出た場所を見るようにします。荷室で使う箱は、持ち手、ふたを開ける高さ、外へ引き出すときの奥行きも写します。測った点を見せるには、メジャーの先端と製品の端を同じ画に入れます。目盛りを拡大した画に移る前に、どの面を測ったかを示します。</p>
+<p>適合問い合わせが多い商品では、車の名前を大きく出すことより、取付け位置と寸法の条件を読める画を先に作ります。同じ車名でも年式、形状、内装の仕様によって取付ける場所が違うことがあります。適合を確認済みと書く場合は、資料と現物で確認した仕様を特定します。確認したのが後席の片側なら、反対側や前席まで対象になったように示しません。車名の例は増やさず、測ってもらう場所を写真で案内します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="空き寸法と動く範囲。取付部の幅。固定具が入る幅と深さを見る。外幅と張り出し。空の外幅と荷物入りの張り出しを比べる。座席とドアの可動域。普段動かす範囲で当たらないかを見る。" style="width:100%;height:auto;display:block"><desc>取付部の幅。固定具が入る幅と深さを見る。外幅と張り出し。空の外幅と荷物入りの張り出しを比べる。座席とドアの可動域。普段動かす範囲で当たらないかを見る。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">空き寸法と動く範囲</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">取付部の幅</text><text x="57" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">固定具が入る幅と深さを見る</text><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">外幅と張り出し</text><text x="57" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">空の外幅と荷物入りの張り出しを比べる</text><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">座席とドアの可動域</text><text x="57" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">普段動かす範囲で当たらないかを見る</text></svg><figcaption>図2：空き寸法と動く範囲（LEAM作成）</figcaption></figure>
+<div class="tw e5-table"><table><caption>取付け場所を候補から外すためのメモ</caption><thead><tr><th>設置したい位置</th><th>測る線と動かす物</th><th>説明を載せる前に判断すること</th></tr></thead><tbody><tr><td>ヘッドレストの近く</td><td>支柱や固定点の間隔、背もたれの動く範囲、ベルトの通り方</td><td>車両側の説明書で設置できる場所かを照合し、頭部や安全装置に干渉する形は避ける</td></tr><tr><td>後席の座面の脇</td><td>入口から奥までのすき間と、荷物を入れた後の横幅</td><td>座席周辺の固定点とベルトの操作を妨げるなら見送る</td></tr><tr><td>荷室</td><td>床の幅と奥行き、開口部までの通り道、箱のふたを開ける余白</td><td>窓や後方確認を妨げる高さ、車両側で固定できない場所を候補から外す</td></tr><tr><td>ドアの近く</td><td>開け閉めに使う手の位置とドアが動く範囲</td><td>持ち手が隠れる、乗り降りに支障が出る場合は動画の使用例から外す</td></tr></tbody></table></div>
+<p>布の収納は柔らかいので、寸法が足りないところも押し込めそうに見えます。押し込む前に、固定具を所定の位置に置けるかと、収納物を入れたときの引き出し方を確認します。測ったすき間に外寸が入りそうでも、取付ける向きが変わると固定できない場合があります。商品ページには、付けられる条件だけでなく、どこで見送るかも載せます。買う人が車の外からメジャーで確かめられるよう、取り付ける前の写真も残します。</p>
+<h2 id="s3"><span class="no en">03</span>短い動画は空の状態と荷物を入れた状態を続けて写す</h2>
+<p>冒頭の約四秒は、開いたドアの外から後席や荷室全体を見せます。停車していることと、使う場所が分かる構図にします。「この後席の取付部を測ります」と伝え、荷物の便利さの説明は寸法を示した後に回します。続く約六秒は、入口と固定点を寄りで撮り、メジャーの端と出っ張りが同時に見える角度を選びます。狭い場所でカメラが近くなり過ぎたら、何の部品か分かる画を挟みます。</p>
+<p>次の約八秒は、車内用収納を説明書で確認した位置に取り付け、実物に合う物を入れます。紐の余りがどこに納まったか、収納品がどちら向きに出るかまで見せます。荷物を入れる前を見せた後、同じ側から入れた後を撮ります。商品に付かない小物は実演用と分かるようにし、入れた荷物が製品の荷重条件に適合するかを確かめます。車を揺らしたり急に動かしたりして実験する構成は使いません。</p>
+<p>終わりの約五秒は、運転席周辺を確認して、実演した制限を伝えます。「この取付部で幅と張り出しを見ました」「座席を動かす方は先に動く範囲を見てください」と言えます。「全車種で使える」「事故のときにも落ちない」「安全な場所がどの車でも同じ」はこの動画で確かめられません。車両や取付品の説明書にない適合を、映像の印象から言い足しません。</p>
+<p>車の外観を見せることが目的にならないよう、見る人の手が入った状態を画の中心にします。照明を調整して影が減ったら、別の室内色に見えない程度にして、取付位置の境目を残します。座席を倒して荷室を広げる例を撮るときは、座席を戻した状態で同じ箱が使えるか別に確認します。引きと寄りで前後の状態が逆になった場合は、車内の配置が連続して見えるように撮り直します。</p>
+<h2 id="s4"><span class="no en">04</span>問い合わせを条件の確認に使い、商品欄を直す</h2>
+<p>「自分の車でも付くか」と聞かれたら、車の型式や仕様、どの座席や荷室に付けたいか、取付部分の形を分けて聞きます。写真をもらう場合は、住所などを含む書類や車を識別する情報が写らないよう案内します。見た目が似ていることだけでは適合と答えられません。車両側の説明書と商品の資料を合わせ、確認できない点はそのまま伝えます。先に写真が撮れたことを、販売できる車種が決まったことと扱わないようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="適合の問い合わせ。1．車の仕様を聞く。型式や座席の形を確かめる。2．予定位置を聞く。寸法と固定点を聞く。3．資料に照らす。確認できない場合は回答を保留する。" style="width:100%;height:auto;display:block"><desc>1．車の仕様を聞く。型式や座席の形を確かめる。2．予定位置を聞く。寸法と固定点を聞く。3．資料に照らす。確認できない場合は回答を保留する。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">適合の問い合わせ</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="151" r="21" fill="#25F4EE"/><text x="66" y="160" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">1</text><text x="104" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">車の仕様を聞く</text><text x="104" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">型式や座席の形を確かめる</text><path d="M320 229v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="288" r="21" fill="#25F4EE"/><text x="66" y="297" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">2</text><text x="104" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">予定位置を聞く</text><text x="104" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">寸法と固定点を聞く</text><path d="M320 366v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="425" r="21" fill="#25F4EE"/><text x="66" y="434" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">3</text><text x="104" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">資料に照らす</text><text x="104" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">確認できない場合は回答を保留する</text></svg><figcaption>図3：適合の問い合わせ（LEAM作成）</figcaption></figure>
+<p>よくある失敗は、すき間に入ったところだけを動画にしたため、荷物を入れてからドアを閉めると当たることです。見直すのは、収納が出っ張った辺りと開閉の円弧です。空の状態と荷物が入った状態を同じ角度で撮り、ドアと取っ手へ当たるかを止まった状態で確認し直します。当たると分かった配置は、設置例から外して、必要な余白の説明を商品ページに載せます。</p>
+<p>後席の座面に沿って付けた収納で、ふたを開けると隣の人の乗り降りを妨げる場合もあります。静止画では確認しにくいので、物を取る人がどこに足を置き、ふたをどちらに開くかを撮ります。使い方の例を撮り直すなら、収納以外の荷物も普段運ぶ範囲で置きます。試験した車では納まっても、車内の形状によっては外さなければならないことを説明に残します。</p>
+<p>購入者から「固定用ベルトが入っていない」と連絡が来た場合は、撮影品と出荷品の内訳が合っていたかを確認します。撮影用に別商品から借りたベルトを使ったまま編集すると、注文欄と食い違います。袋の中の金具やベルトの種類も、取り付ける場所を示す写真と同じ形で揃えます。入っていないものを車内の別のベルトで代用する案内はせず、対象の注文と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopユーザーのキャンセル及び返品に関するポリシー</a>を確認して対応します。</p>
+<h3>車内収納用品を出品する前の確認一覧</h3>
+<ul><li>車両と商品の説明書を照らし、取付ける場所と固定の方法が分かることを確認する。視界、エアバッグ、ペダル、座席やドアの動きも検討し、不明な位置は候補から外す。</li><li>寸法は最も狭い取付点、荷物を入れた状態、手を入れる余白を別に撮る。測り始めと終わりの位置を画像内で示し、映した車の条件を添える。</li><li>商品ページはベルト、箱、仕切り、滑り止めなどの有無を現物と照合する。取付けに必要な物が別売りなら、購入する選択欄に含まれるように見せない。</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>で実物に合った表示を確認し、寸法の選択肢を切り替えた画面でも古い写真が残っていないかを見る。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop制限付き商品</a>の「自動車・オートバイ商品」に当たるかを先に確認する。該当する場合は法人セラーに限られ、事前承認が必要。不明なときは商品仕様を示してセラーセンターに確認する。</li><li>停車中の実演の条件を、動画制作、注文画面、問い合わせ担当で共有する。走行中の使用結果を推し量るような文を追加しない。</li></ul>
+<h2 id="s5"><span class="no en">05</span>撮影場所と部品の梱包を見積もりに入れる</h2>
+<p>費用は、適合を調べる時間と現場で撮る時間を分けます。車の手配、室内を使う場所の許可、乗り降りのためのスペース、照明、寸法を撮る時間を項目にします。別仕様の車で新たに確認する場合は、最初の車と同じ画を撮るだけで済ませず、座席や開口部など違う箇所の確認も作業に入れます。機材が入りにくい場所では、撮影前に車内のどこにカメラを置くかを決め、撮影のために運転席側の空間を塞がない計画にします。</p>
+<p>梱包は、硬い金具や面ファスナーが生地を傷つけない状態で試します。折りたたむ品は届いた後に開けて戻せることを確かめ、写真で開封時の形を載せるか決めます。箱を小さくするために固定具を曲げると、取り付けるときに形が戻らない場合があります。部品専用の袋や説明書、梱包の作業、送料、販売時の手数料、返送後の検品を見積もります。倉庫には、箱に詰めた物と本数を照合できる荷姿の写真を渡します。</p>
+<p>適合の問い合わせに答える作業も、撮影とは別に時間を取ります。商品の選択肢が多いと、寸法の図を更新しても古い説明が残りやすくなります。値の修正だけで済む場合と、取付位置が変わって映像から見直す場合を別に見積もります。試験中は、何が入るかの質問と、どの車に付くかの質問を記録します。後者だけが続いたら、商品の容量説明を増やす前に、取付部の写真や適合を判断できない条件を補います。</p>
+<h3>試験販売で残す記録</h3>
+<p>いくつもある候補から初めに扱うのは、使う場所が分かり、見せた部品をそのまま届けられる品です。各撮影で使った車両の仕様と実物を紐づけておけば、別の担当が問い合わせを引き継いだときにも、その場で使える範囲を想像で答えずに済みます。取付けが確認できなかった条件も、投稿する素材から除くための記録として残します。便利そうに見えることを基準に動画を選ばず、説明を見た人が適合を確かめられるかを確認します。</p>
+<p>初回の注文を受ける前に、購入者が間違えやすい選択欄を点検します。写真の中では同じモデルに見えても、後席用と荷室用では固定方法が異なる場合があります。自分の車を見て戻ってきた人が、測った位置から同じ品にたどれるよう、写真と選択肢の表記を対応させます。個々の問い合わせで判明した違いは台本だけに記録せず、サイズの画像と梱包の照合表にも反映します。</p>
+<h3>撮影素材を車内の見取り図に結びつける</h3>
+<p>引きで撮った一枚に、寸法を測った点と実際に付けた場所を書き入れます。メジャーの寄りだけを切り出して商品ページに載せると、目盛りは読めても買う人の車のどこを測るか分かりません。取付け点を選んだ理由と、別の点を使わなかった理由を編集担当に渡します。たとえば後席の取付け点までが映る引きを残せば、左右の違いを過信せずに案内できます。車両側に適合が確認できない場面を、編集で分かりやすいからと使うことも防げます。</p>
+<p>画像を作った後、初めて見る人に説明を見ながら実測してもらいます。荷物の幅を測り始めたら、撮影では製品の外側と設置場所の内側をどう示したかを見返します。座席を少し動かしただけで測り始めが変わる場合には、位置を示す写真を追加します。紐を通す穴の幅が読みにくければ、購入者がどの部分を指で触れば分かるかを添えます。車の助手席や後席の配置は、画像の上下が逆になるだけでも伝わりづらくなるため、車の前側が分かる全体写真を先に置きます。</p>
+<p>荷室の箱を取り出す場面は、入れたときと同じ開口から取り出してみます。車内で箱を傾けないと出ないなら、荷物の量を減らすか、箱を外してから入れる使い方に見直します。他の荷物をどけなければ開けられないと分かったら、整った静止画だけで使いやすさを伝えず、ふたを操作する空間を示します。こうして記録した余白は、完成写真よりも、自分の車で同じ配置を試す人の参考になります。</p>
+<h2 id="faq"><span class="no en">06</span>よくある質問</h2><div class="faq"><details><summary>車のすき間に入りさえすれば使えますか？</summary><div class="a">固定位置と、荷物を入れた後の張り出し、ドアや座席の可動範囲も確認します。車両と商品の説明書を照らしてください。</div></details><details><summary>車が停まっている状態なら安全を説明できますか？</summary><div class="a">停車中の確認は実演した状態の記録です。走行中の揺れや事故時の保持までは保証できません。</div></details><details><summary>運転席周りでどこを見ますか？</summary><div class="a">視界に掛からないか、エアバッグの位置やペダルの動作に干渉しないかを確認します。不明な場所は設置の例に使いません。</div></details><details><summary>車の名前だけで適合を答えられますか？</summary><div class="a">年式や車内の仕様が異なることがあります。取付けたい位置と寸法、固定方法まで確かめてから答えます。</div></details><details><summary>画面では何を測れば伝わりますか？</summary><div class="a">メジャーの端と製品が当たる側を同じ画に入れます。空の状態と荷物を入れた状態を区別します。</div></details><details><summary>届いた部品が動画と違う場合はどうしますか？</summary><div class="a">注文の選択欄と届いた物を照合します。撮影にだけ使った部品か、出荷の不足かを確かめ、対象注文の案内に沿って対応します。</div></details></div>
+<div class="ctabox"><div class="ct">車内収納用品の撮影と商品ページを相談する</div><p>車内で測る場所を決め、装着動画と購入前の寸法案内を整えます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=car-storage-video">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">07</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mlit.go.jp/jidosha/anzen/02assessment/car_h20/safetydevice/airbag.html" target="_blank" rel="noopener noreferrer">国土交通省のエアバッグの使用上の注意</a></li><li><a href="https://www.mlit.go.jp/jidosha/carinf/rcl/carsafety_sub/carsafety014.html" target="_blank" rel="noopener noreferrer">国土交通省のフロアマットとペダル干渉の注意</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop制限付き商品</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopユーザーのキャンセル及び返品に関するポリシー</a></li></ul><p class="src">閲覧できた一次資料は2026年12月23日に確認しました。取扱いは、出品する製品の仕様と最新の公式案内を照合してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/car-bike-goods/">車・バイク用品のTikTok Shop｜取り付け動画と保安基準の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">写真を撮る前に設置を見送る場所を決める</a></li><li><a href="#s2">取付ける寸法と使うための空間を別に測る</a></li><li><a href="#s3">短い動画は空の状態と荷物を入れた状態を続けて写す</a></li><li><a href="#s4">問い合わせを条件の確認に使い、商品欄を直す</a></li><li><a href="#s5">撮影場所と部品の梱包を見積もりに入れる</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>車内収納用品の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=car-storage-video">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "車のすき間に入りさえすれば使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "固定位置と、荷物を入れた後の張り出し、ドアや座席の可動範囲も確認します。車両と商品の説明書を照らしてください。"}}, {"@type": "Question", "name": "車が停まっている状態なら安全を説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "停車中の確認は実演した状態の記録です。走行中の揺れや事故時の保持までは保証できません。"}}, {"@type": "Question", "name": "運転席周りでどこを見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "視界に掛からないか、エアバッグの位置やペダルの動作に干渉しないかを確認します。不明な場所は設置の例に使いません。"}}, {"@type": "Question", "name": "車の名前だけで適合を答えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "年式や車内の仕様が異なることがあります。取付けたい位置と寸法、固定方法まで確かめてから答えます。"}}, {"@type": "Question", "name": "画面では何を測れば伝わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "メジャーの端と製品が当たる側を同じ画に入れます。空の状態と荷物を入れた状態を区別します。"}}, {"@type": "Question", "name": "届いた部品が動画と違う場合はどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文の選択欄と届いた物を照合します。撮影にだけ使った部品か、出荷の不足かを確かめ、対象注文の案内に沿って対応します。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>調理器具のTikTok Shop動画｜一品で使い方を伝える実演台本</title>
+<meta name="description" content="調理器具をTikTok Shopで紹介するために、熱源と底の対応を確認し、野菜を炒めて一皿に盛る実演から商品ページを組み立てます。">
+<link rel="canonical" href="https://leam.co.jp/column/cookware-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="調理器具のTikTok Shop動画｜一品で使い方を伝える実演台本">
+<meta property="og:description" content="調理器具をTikTok Shopで紹介するために、熱源と底の対応を確認し、野菜を炒めて一皿に盛る実演から商品ページを組み立てます。">
+<meta property="og:url" content="https://leam.co.jp/column/cookware-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/cookware-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="調理器具のTikTok Shop動画｜一品で使い方を伝える実演台本">
+<meta name="twitter:description" content="調理器具をTikTok Shopで紹介するために、熱源と底の対応を確認し、野菜を炒めて一皿に盛る実演から商品ページを組み立てます。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/cookware-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e5-table table{width:100%;min-width:0;table-layout:fixed}
+.e5-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}
+.e5-table caption{text-align:left;font-weight:700;padding:.4em 0}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "調理器具のTikTok Shop動画｜一品で使い方を伝える実演台本", "description": "調理器具をTikTok Shopで紹介するために、熱源と底の対応を確認し、野菜を炒めて一皿に盛る実演から商品ページを組み立てます。", "inLanguage": "ja", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/cookware-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/cookware-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/", "name": "消費者庁の器具・容器包装の案内"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/", "name": "消費者庁の食品用器具・容器包装のポジティブリスト制度"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_28.html", "name": "消費者庁の鍋の品質表示"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html", "name": "厚生労働省の食品等輸入手続"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "調理器具のTikTok Shop動画｜一品で使い方を伝える実演台本", "item": "https://leam.co.jp/column/cookware-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=cookware-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 調理器具のTikTok Shop動画｜一品で使い方を伝える実演台本</p><span class="cat">キッチン</span><h1>調理器具のTikTok Shop動画｜一品で使い方を伝える実演台本</h1><div class="meta"><time class="upd" datetime="2026-12-23">更新日：2026年12月23日</time><time datetime="2026-12-23">公開日：2026年12月23日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="加熱台に置いたフライパン、木べら、切った野菜を並べたイラスト"><rect x="0" y="0" width="1200" height="630" rx="20" fill="#F6F7F9"/><ellipse cx="600" cy="503" rx="513" ry="81" fill="#EFF1F4"/><g stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M110 463 173 307h624l96 155-17 48H122Z" fill="#EFF1F4"/><path d="M112 464h778 M124 490h755" fill="none"/><ellipse cx="437" cy="390" rx="222" ry="55" fill="#5E6064"/><ellipse cx="437" cy="387" rx="177" ry="36" fill="#D8DADE"/><rect x="147" y="432" width="76" height="20" rx="7" fill="#FFFFFF"/><circle cx="816" cy="438" r="13" fill="#25F4EE"/><path d="M250 317q0 17 18 49 41 77 175 75 134 3 182-77 15-23 22-49Z" fill="#FE2C55"/><ellipse cx="451" cy="313" rx="197" ry="68" fill="#FFFFFF"/><ellipse cx="451" cy="309" rx="168" ry="48" fill="#EFF1F4"/><path d="M629 294l190-67 18 32-183 74Z" fill="#0B0C10"/><rect x="791" y="220" width="59" height="40" rx="12" fill="#5E6064"/><path d="M318 294l45-22 42 13-15 28-47 5Z" fill="#25F4EE"/><path d="M460 287l40-18 72 17-19 31-57 5Z" fill="#FE2C55"/><path d="M419 312l24-26 33 13 4 30-52 7Z" fill="#D8DADE"/><circle cx="588" cy="317" r="13" fill="#25F4EE"/><path d="M395 209q-16-19 4-44m86 39q-15-18 0-38m70 56q-14-20 6-37" fill="none"/><path d="M858 333q29-19 42-9l148 87 52 44-26 31-61-22-155-97Q840 346 858 333Z" fill="#25F4EE"/><path d="M865 347l153 93m-24-34 30 19" fill="none"/><path d="M916 529h155m-837 21h417" fill="none"/><path d="M340 302l25-11 19 2m96 1 25-10 33 8" fill="none"/><path d="M216 473h87m146 0h95" fill="none"/><circle cx="722" cy="438" r="11" fill="#FE2C55"/><circle cx="756" cy="438" r="11" fill="#FFFFFF"/><path d="M233 502h110m34 0h111m30 0h201" fill="none"/><circle cx="181" cy="258" r="6" fill="#FFFFFF"/><circle cx="274" cy="202" r="6" fill="#FFFFFF"/><circle cx="861" cy="160" r="6" fill="#FFFFFF"/><circle cx="1010" cy="340" r="6" fill="#FFFFFF"/><circle cx="1045" cy="507" r="6" fill="#FFFFFF"/></g></svg><figcaption>加熱台に置いたフライパン、木べら、切った野菜を並べたイラスト（LEAM作成）</figcaption></figure>
+<p class="lead">調理器具の動画では、熱源と型番を示し、具を返して皿へ移すまでを撮ります。キッチン用品の売上上位100店の合計は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約1.2億円でした。ただ、この数字から調理器具の売れ行きまでは分かりません。自社の商品で試すなら、対応する熱源を確かめ、野菜を炒めて一品を皿に移すところまで実演します。どの加熱機器と器具を使ったか、作る量と道具が購入品とどう対応するかを、撮影と商品ページで揃えます。</p>
+<div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>加熱に入る前に見る器具と熱源の表示</li><li>一品で器具の深さと扱い方が伝わる台本</li><li>用途別の確認資料と調理器具の見積もり</li></ul></div>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">作りたい一品を決め、器具が働く動作を選ぶ</a></li><li><a href="#s2">撮影場所の熱源と、器具の底の条件を照らす</a></li><li><a href="#s3">一皿を作る台本は具を返す場面に時間を使う</a></li><li><a href="#s4">食品に触れる部品は、材質ごとに資料を探す</a></li><li><a href="#s5">調理の失敗と器具の行き違いは原因を分ける</a></li><li><a href="#s6">調理場所と梱包の条件を見積もりの項目に分ける</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>作りたい一品を決め、器具が働く動作を選ぶ</h2>
+<p>調理器具を紹介するときは、料理の仕上がりだけでなく、道具がどこで役立つかを決めます。例えば野菜炒めなら、切った野菜を入れる、具を返す、皿へ移す動きを使えます。料理を何品も並べるより、具が縁に当たるところや、へらを入れる角度を映したほうが、器具を選ぶ材料になります。日常ではふたを使う器具でも、ふたを付属する商品と別売りにする商品を混ぜず、実演に必要なものを一品分だけ机に並べます。</p>
+<p>調理する量は、見栄えのために器具の容量ぎりぎりまで増やさず、取扱説明書に合った範囲で決めます。深い器具なら、具を返す際にどの辺りまで持ち上がるかを横から見ます。浅い器具なら、へらが縁にぶつからず底を動けるかを近くから映します。大きさの異なる製品を比較する場合は、料理の種類と加熱機器、撮影位置を揃えます。小さい型に同じ量を入れられない場合は、同じ手順で撮れる量から見直します。</p>
+<p>試し撮りの段階で、料理の工程から動作を抜き出してメモします。切る場面が長くても器具の使い勝手が伝わらないなら、切った材料を用意したところから始めます。取っ手を持つところを見せたいなら、火を止めて器具を動かせる状態で、手の下にどのくらい空間があるかまで映します。食材が強く色づいた時点で切り上げず、盛り付けのあとに残った食材や汁が、器具の中でどう見えるかも確認します。</p>
+<p>器具を見せる前に、写真を見た人が何を買えると受け取るかを点検します。へらで返した場面が印象に残っても、へらが付かないなら、品物を手に取る直前に明示します。鍋敷きや加熱機器、盛り付けの皿も基本は実演用の小物です。購入する型番ごとに同梱品を机に出し、調理に使う機材の写真とは分けます。油のボトルや食材のパッケージなど、商品の選択に関係ないものはカメラの外に置きます。</p>
+<h2 id="s2"><span class="no en">02</span>撮影場所の熱源と、器具の底の条件を照らす</h2>
+<p>加熱を始める前に、型番と熱源の対応を仕入先の資料や取扱説明書で照合します。ガスで使う様子が撮れたことだけで、電磁調理器でも使えると案内しません。加熱機器側の説明にも、器具の底の形や大きさなどの条件がある場合があります。器具の対応表と、撮影場所の機器が求める条件を両方見ます。一致しない場合は撮影機器を調整するか、熱源の説明だけを冷えた状態で撮ります。</p>
+<p>保管時の大きさに使う外寸と、加熱機器で確かめる鍋底の大きさは違う場所を測ります。上からの写真で縁の直径だけを見せると、購入者が鍋底の適合を自己判断しにくくなります。横の写真で口径と底の違いが見えるように置き、底の写真には、測った位置と型番を添えます。加熱する面を覆う装飾がある場合も、それを含めた外形を使って加熱面の寸法を答えないようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="熱源と器具の照合。1．器具の底の表示。対応する熱源と底の条件を読む。2．加熱機器の説明書。使える鍋底の形と大きさを読む。3．両方の条件を照合。合わない組み合わせは加熱しない。" style="width:100%;height:auto;display:block"><desc>1．器具の底の表示。対応する熱源と底の条件を読む。2．加熱機器の説明書。使える鍋底の形と大きさを読む。3．両方の条件を照合。合わない組み合わせは加熱しない。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">熱源と器具の照合</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="151" r="21" fill="#25F4EE"/><text x="66" y="160" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">1</text><text x="104" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">器具の底の表示</text><text x="104" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">対応する熱源と底の条件を読む</text><path d="M320 229v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="288" r="21" fill="#25F4EE"/><text x="66" y="297" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">2</text><text x="104" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">加熱機器の説明書</text><text x="104" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">使える鍋底の形と大きさを読む</text><path d="M320 366v14m-7-7 7 7 7-7" stroke="#FE2C55" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="425" r="21" fill="#25F4EE"/><text x="66" y="434" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">3</text><text x="104" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">両方の条件を照合</text><text x="104" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">合わない組み合わせは加熱しない</text></svg><figcaption>図1：熱源と器具の照合（LEAM作成）</figcaption></figure>
+<div class="tw e5-table"><table><caption>熱源を選ぶ判断表</caption><thead><tr><th>加熱に使う場所</th><th>器具で確かめる箇所</th><th>一致しない時の扱い</th></tr></thead><tbody><tr><td>ガスの調理台</td><td>直火への対応と、使う五徳に底が安定して載るか</td><td>底が安定しない組み合わせは撮影に使わず、使用できる条件を商品欄で確認する</td></tr><tr><td>電磁調理器</td><td>器具の対応表示、底の形と大きさ、加熱機器の説明</td><td>見た目だけで使えると答えず、型番と適合する条件を照会する</td></tr><tr><td>ふたをして加熱する場面</td><td>実際に出荷するふたか、蒸気の抜け方と取扱い上の注意</td><td>別売りのふたを使う場合は購入品に含まれないと明示する</td></tr><tr><td>持ち手の付け外しがある器具</td><td>どの状態で加熱できるか、どこを確認して取り付けるか</td><td>取扱説明書で確認できない状態のまま加熱せず、操作は冷えた状態で示す</td></tr></tbody></table></div>
+<p>乾いた空の器具を長く置く画が必要でも、熱を入れた状態でその画を何度も撮りません。材質と製品の注意に従い、熱源を入れる前に器具を触るカットや表示のカットを済ませます。配信で中断が入りそうなら、加熱を止めてから話せる区間を設けます。蒸気が出る場合は、ふたを持ち上げる向きや画の位置を確認し、撮影者が調理者の動きを妨げないようにします。台本では安全に作業できる見取りを先に取ります。</p>
+<h2 id="s3"><span class="no en">03</span>一皿を作る台本は具を返す場面に時間を使う</h2>
+<p>冒頭の約五秒は、完成した一皿の横に冷めた器具を置き、何を使って作ったかと、熱源の表示を先に伝えます。続く約六秒は、器具と加熱機器が画面に入った状態で、具を入れるところを撮ります。料理ができるまでを全部映す必要はありません。途中を短く編集するときも、加熱を飛ばしたことが伝わるつなぎにして、器具だけで調理時間が短くなると受け取られないようにします。</p>
+<p>具を返す場面は約八秒を目安にし、へらが底から具を持ち上げ、縁の内側に戻る動きを映します。手元の寄りに移る前に、器具の底と取っ手がどの向きか確かめられる引きの画を置きます。器具を傾ける演出は、調理台と器具の扱いに従って無理なくできる範囲にします。へらで混ぜた際に底が見えるよう、カメラの影を避けます。具が見えないほど撮影角度を下げると、深さの比較ができなくなるので注意します。</p>
+<p>最後の約六秒は、加熱を終えた器具から皿に移す場面を使います。皿までの距離や持ち替え方を映し、器具の中身が動いた結果を見せます。「この器具と熱源で、野菜をへらで返して皿へ移しました」と、見えた操作を説明できます。「油なしで何を作っても付かない」「どの電磁調理器でも使える」「調理が必ず速くなる」といった説明は、この撮影条件からは成り立ちません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="一皿の実演を組む。1．約5秒。完成皿を見せる。使う熱源も示す。2．約6秒。具を入れる。量と器具を映す。3．約8秒。具を返す。へらの動きと縁。4．約6秒。皿へ移す。加熱を終えてから。" style="width:100%;height:auto;display:block"><desc>1．約5秒。完成皿を見せる。使う熱源も示す。2．約6秒。具を入れる。量と器具を映す。3．約8秒。具を返す。へらの動きと縁。4．約6秒。皿へ移す。加熱を終えてから。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">一皿の実演を組む</text><rect x="28" y="108" width="287" height="187" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="68" cy="153" r="21" fill="#25F4EE"/><text x="68" y="162" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">1</text><text x="103" y="162" font-family="sans-serif" font-size="27" text-anchor="start" font-weight="700" fill="#0B0C10">約5秒</text><text x="46" y="218" font-family="sans-serif" font-size="27" text-anchor="start" font-weight="700" fill="#0B0C10">完成皿を見せる</text><text x="46" y="259" font-family="sans-serif" font-size="24" text-anchor="start" font-weight="500" fill="#5E6064">使う熱源も示す</text><rect x="326" y="108" width="287" height="187" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="366" cy="153" r="21" fill="#25F4EE"/><text x="366" y="162" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">2</text><text x="401" y="162" font-family="sans-serif" font-size="27" text-anchor="start" font-weight="700" fill="#0B0C10">約6秒</text><text x="344" y="218" font-family="sans-serif" font-size="27" text-anchor="start" font-weight="700" fill="#0B0C10">具を入れる</text><text x="344" y="259" font-family="sans-serif" font-size="24" text-anchor="start" font-weight="500" fill="#5E6064">量と器具を映す</text><rect x="28" y="323" width="287" height="187" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="68" cy="368" r="21" fill="#25F4EE"/><text x="68" y="377" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">3</text><text x="103" y="377" font-family="sans-serif" font-size="27" text-anchor="start" font-weight="700" fill="#0B0C10">約8秒</text><text x="46" y="433" font-family="sans-serif" font-size="27" text-anchor="start" font-weight="700" fill="#0B0C10">具を返す</text><text x="46" y="474" font-family="sans-serif" font-size="24" text-anchor="start" font-weight="500" fill="#5E6064">へらの動きと縁</text><rect x="326" y="323" width="287" height="187" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><circle cx="366" cy="368" r="21" fill="#25F4EE"/><text x="366" y="377" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="700" fill="#0B0C10">4</text><text x="401" y="377" font-family="sans-serif" font-size="27" text-anchor="start" font-weight="700" fill="#0B0C10">約6秒</text><text x="344" y="433" font-family="sans-serif" font-size="27" text-anchor="start" font-weight="700" fill="#0B0C10">皿へ移す</text><text x="344" y="474" font-family="sans-serif" font-size="24" text-anchor="start" font-weight="500" fill="#5E6064">加熱を終えてから</text></svg><figcaption>図2：一皿の実演を組む（LEAM作成）</figcaption></figure>
+<p>切り替えの途中で別の型の器具を使った場合は、編集前に確認して差し替えます。取っ手の形が似ていても底の条件やふたの形が違う場合があります。余った時間で、同じ調理台に別サイズの器具を置いて一覧を撮るなら、本編で使った型がどれかを分けます。動画の中で出た量を、すべてのサイズで調理できるという例にしません。別の型を選ぶ人には、大きさと対応条件が分かる注文画面を案内します。</p>
+<p>皿に移したあとは、器具が冷めてから片付ける手順を撮れます。洗い方、洗う道具、表面の扱いは取扱説明書にある範囲で説明します。映像に映らなかったこびり付きまで簡単に落ちると述べず、確かめたときの器具の状態を残します。お手入れの動画では、他の器具の洗浄方法や専用の機材を無断で試さず、食洗機の可否を知りたい場合は製品と機器の両方の案内を確認します。</p>
+<h3>同じ料理を作り直す時の撮り方</h3>
+<p>撮影の確認は、出来上がった皿の写真だけで決めません。別の担当が見て「何をどちら向きに動かしたか」を辿れるか確かめます。へらが具に隠れて見えないなら、材料の量を見直すか、底に沿った動きが見える斜め上から撮り直します。器具が滑らないと見せるために人が画面外で器具を押さえることは避け、押さえて使ったならその手も映します。自分の台所に置いた場合の扱いを想像できる画を選びます。</p>
+<p>器具があると同じ一品をすぐに作れる、と料理の難しさまで保証する必要はありません。動作が分かりづらいカットは、調理前に置いた器具で持ち方を見せた上で、本番の動作に続ければ伝わります。食材が入った画の中では、加熱している箇所にカメラを寄せ過ぎず、作業する人が器具を持ち替える空間を確保します。撮影の都合で調理手順を変えたら、視聴者がその手順を再現することを想定して説明を見直します。</p>
+<h2 id="s4"><span class="no en">04</span>食品に触れる部品は、材質ごとに資料を探す</h2>
+<p>調理器具は、本体の金属だけでなく内側の加工、食品に触れるふたの部分、付属のへらなどを確認します。<a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/" target="_blank" rel="noopener noreferrer">消費者庁の器具・容器包装の案内</a>にある食品衛生法に基づく規格と、<a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/" target="_blank" rel="noopener noreferrer">消費者庁の食品用器具・容器包装のポジティブリスト制度</a>の合成樹脂に関する対象範囲を確認します。本体の加工面や付属品まで、販売する型番が食品衛生法の該当規格に適合するかを確認します。販売用に自社で輸入する場合は、検疫所へ届出を行います。底の見た目や商品名だけから材質を判定したり、付属部品まで同じ資料が使えると決めたりしません。</p>
+<p>表面に加工がある調理器具では、素地を確認した資料だけで判断せず、食品に触れる側の層についても確認します。熱源への対応表示、食品接触部の規格、使用上の注意は、それぞれ裏付ける資料が異なります。熱源に合うことを説明できても、その写真から食品に触れる材質の規格は分かりません。食品に触れない部位まで一律にポジティブリストの対象になるとは扱わず、該当する範囲を原文と製品資料で確認します。</p>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_28.html" target="_blank" rel="noopener noreferrer">消費者庁の鍋の品質表示</a>では、家庭用品品質表示法で案内する鍋の対象や表示項目が示されています。対象かどうかは用途・材質・容量・加熱装置の有無で確かめます。該当する鍋には、材料や寸法など定められた表示をします。鍋に似た形の製品すべてに表示義務があるとは判断しないため、仕入書類では用途と材質を先に確かめます。確認できない品目の扱いは資料を取り寄せ、撮影より前に判断できる人に渡します。</p>
+<h3>調理器具を出品する前の確認一覧</h3>
+<ul><li>加熱に使うすべての組み合わせについて、器具と加熱機器の仕様を確認する。底寸法の測定位置、熱源、使ったふたや取っ手を撮影メモに残す。</li><li>食品に触れる面と付属品は、材質・用途の資料を販売する型番にひもづけ、該当規格への適合を確かめる。製品の形が変わったときは、旧版の資料を流用できるか確認する。</li><li>現物を並べ、本体、ふた、取っ手、説明書のどれが入るかを照合する。編集した盛り付け写真の皿やカトラリーを商品写真に混ぜない。</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>を読んで、注文画面の型番と映像に出る器具、箱詰めする用品を照合する。熱源対応やお手入れの注意を、選択肢を変えたときも見られるようにする。</li><li>当て傷やふたの破損を防げる梱包かを確認する。対応に迷う場合は<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー</a>を開いて、届いた状態や説明と違う場合の申請と購入者都合の扱いを確かめる。</li></ul>
+<h2 id="s5"><span class="no en">05</span>調理の失敗と器具の行き違いは原因を分ける</h2>
+<p>「電磁調理器で動かない」という相談では、選んだ器具の型番、使った熱源の案内、器具の底の形を照合します。動画で使っていた加熱機器と同じ見た目でも、条件が同じとは限りません。動かない器具を無理に使うよう勧めず、撮影した条件がどこまでページに伝わっていたかを見直します。底の対応を写真で示せていないなら、商品説明の上の方に追加します。</p>
+<p>器具のサイズを判断しにくい失敗は、調理を真上だけから撮ったときに起こります。完成量が多そうでも、深さや縁の形が見えなければ、買う人は作る量を判断できません。入れる前の器具と、具を返した瞬間を横から撮り、どの量で試したかを説明します。容量の数値を入れるときは、販売品の表示と合っているかを確認します。入れられる限界まで詰めた見せ方を、普段使う量の例にしないようにします。</p>
+<p>仕入れ先の仕様と違わない場合も、撮影品にだけ専用のへらやふたが付いていたら、映像と購入する物が合っていません。届く物の確認に使う写真を撮り直し、調理の場面では撮影小物の扱いを明示します。購入者の手元に届くまでに傷が付いた可能性があるときは、加熱を勧めず、梱包時の写真と傷の位置を照らします。表面加工の不良と、取っ手やふたが箱の中で接触した傷は、対策する担当が異なります。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="注文前に写真を選ぶ。底と取っ手。型番の判断に使う。付属品を別に並べる。同梱品と別売りを区別する。盛り付け写真。器具で作った料理の例だと示す。" style="width:100%;height:auto;display:block"><desc>底と取っ手。型番の判断に使う。付属品を別に並べる。同梱品と別売りを区別する。盛り付け写真。器具で作った料理の例だと示す。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">注文前に写真を選ぶ</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">底と取っ手</text><text x="57" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">型番の判断に使う</text><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">付属品を別に並べる</text><text x="57" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">同梱品と別売りを区別する</text><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">盛り付け写真</text><text x="57" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">器具で作った料理の例だと示す</text></svg><figcaption>図3：注文前に写真を選ぶ（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>調理場所と梱包の条件を見積もりの項目に分ける</h2>
+<p>準備費には、規格の資料を取り寄せる時間、熱源を使える台所、加熱機器の手配、材料と撮影スタッフを含めます。説明する熱源が増えたら、器具が機器に合うかを確認する時間も増えます。完成の写真だけ別の場所で撮る場合は、料理と器具の対応を取り違えない方法を決めます。料理を作る人と商品説明をする人は、火を止めて接点や表示を確かめる時間を見積もりに入れます。</p>
+<p>発送にかかる作業は、器具を付属品ごとに数え、縁と取っ手に緩衝材を当て、箱に収める順で測ります。ふたが本体の内側に落ちて当たらないよう、どこで固定するかを決めます。取っ手を外して送る品では、部品の袋が抜け落ちない位置に入れ、説明書を取り出せる向きにします。箱の大きさと重さは梱包後の実物で確認し、送料や販売の手数料、梱包資材、返品後の検品を別の項目にします。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop注文品配送ポリシー</a>では、発送済みへの更新期限を注文日の翌営業日から起算して三営業日目の23:59と案内しています。台本を撮り終えてから配送の担当を探すと、付属品の照合に時間が必要なことを注文が来て初めて知る場合があります。販売前に箱詰めと伝票の確認から引き渡しまでを通し、注文画面の期限と倉庫の動ける時間を照らします。工程のうち、実演用の台所と出荷場所で分ける作業を決めておきます。</p>
+<p>試験販売を続けるかは、一皿の映像で購入者の質問が減ったか、問い合わせに型番と資料で返せたか、梱包の状態で傷が出なかったかを記録して決めます。別サイズを追加する場合は、一品の量と器具の底だけを差し替えず、熱源と同梱品まで見直します。熱源の説明で止まる視聴者が多ければ、撮影する料理を増やす前に、商品ページへ底面の写真と説明を追加します。</p>
+<p>料理の提供までを撮る場合は、加熱中に使うへら、仕上げに使う取り分けの道具、器具を置く台を先に決めます。画面に実演品が増えると、購入品の一部だと思われやすくなります。調理前は器具を手に取って裏側を示し、料理を皿に移したあとに、販売品だけの写真へ戻ります。取っ手の形が同じ別製品の写真をしめくくりに使わないよう、台本の最後に型番を入れます。資料確認の担当も、商品欄から動画へ戻って、同じ底と取っ手が写っているかを見ます。</p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>調理器具を使った動画は何を一つ見せますか？</summary><div class="a">野菜を入れ、へらで返し、皿へ移すまでを見せます。器具の縁と深さが分かる角度を使います。</div></details><details><summary>直火で使えた器具を電磁調理器対応と書けますか？</summary><div class="a">器具の対応表示と加熱機器の説明を照合してください。直火での映像だけでは電磁調理器の可否を判断できません。</div></details><details><summary>縁の直径が合えば加熱機器に載せられますか？</summary><div class="a">口径と底の寸法は別です。器具の底の形と加熱機器の条件を確かめます。</div></details><details><summary>本体とへらは同じ規格資料で確認できますか？</summary><div class="a">食品に触れる部分ごとに材質と用途を確認します。販売する型番と資料に記載された部品が一致するかを確かめてください。</div></details><details><summary>盛り付けに使った皿は商品写真に置けますか？</summary><div class="a">調理した例として示せます。同梱されないと分かる画にし、注文内容を示す写真とは分けます。</div></details><details><summary>器具の温まり方を動画で比較できますか？</summary><div class="a">違う熱源や量を使うと、その条件の差が混ざります。用途の説明には熱源と調理量が分かる動作の映像を使います。</div></details></div>
+<div class="ctabox"><div class="ct">調理器具の撮影と商品ページを相談する</div><p>調理の流れと現物の表示を突き合わせて、動画で見せる工程と商品ページの伝え方を決めます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cookware-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html" target="_blank" rel="noopener noreferrer">厚生労働省の食品等輸入手続</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_28.html" target="_blank" rel="noopener noreferrer">消費者庁の鍋の品質表示</a></li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/" target="_blank" rel="noopener noreferrer">消費者庁の器具・容器包装の案内</a></li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/" target="_blank" rel="noopener noreferrer">消費者庁の食品用器具・容器包装のポジティブリスト制度</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー</a></li></ul><p class="src">閲覧できた一次資料は2026年12月23日に確認しました。取扱いは、出品する製品の仕様と最新の公式案内を照合してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">作りたい一品を決め、器具が働く動作を選ぶ</a></li><li><a href="#s2">撮影場所の熱源と、器具の底の条件を照らす</a></li><li><a href="#s3">一皿を作る台本は具を返す場面に時間を使う</a></li><li><a href="#s4">食品に触れる部品は、材質ごとに資料を探す</a></li><li><a href="#s5">調理の失敗と器具の行き違いは原因を分ける</a></li><li><a href="#s6">調理場所と梱包の条件を見積もりの項目に分ける</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>調理器具の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cookware-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "調理器具を使った動画は何を一つ見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "野菜を入れ、へらで返し、皿へ移すまでを見せます。器具の縁と深さが分かる角度を使います。"}}, {"@type": "Question", "name": "直火で使えた器具を電磁調理器対応と書けますか？", "acceptedAnswer": {"@type": "Answer", "text": "器具の対応表示と加熱機器の説明を照合してください。直火での映像だけでは電磁調理器の可否を判断できません。"}}, {"@type": "Question", "name": "縁の直径が合えば加熱機器に載せられますか？", "acceptedAnswer": {"@type": "Answer", "text": "口径と底の寸法は別です。器具の底の形と加熱機器の条件を確かめます。"}}, {"@type": "Question", "name": "本体とへらは同じ規格資料で確認できますか？", "acceptedAnswer": {"@type": "Answer", "text": "食品に触れる部分ごとに材質と用途を確認します。販売する型番と資料に記載された部品が一致するかを確かめてください。"}}, {"@type": "Question", "name": "盛り付けに使った皿は商品写真に置けますか？", "acceptedAnswer": {"@type": "Answer", "text": "調理した例として示せます。同梱されないと分かる画にし、注文内容を示す写真とは分けます。"}}, {"@type": "Question", "name": "器具の温まり方を動画で比較できますか？", "acceptedAnswer": {"@type": "Answer", "text": "違う熱源や量を使うと、その条件の差が混ざります。用途の説明には熱源と調理量が分かる動作の映像を使います。"}}]}</script>
+</body>
+</html>

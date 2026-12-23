@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>保存容器のTikTok Shop動画｜寸法・重ね方・ふたの扱い</title>
+<meta name="description" content="保存容器の外寸・内寸、空のときと食品を入れたときの重ね方をTikTok Shopで説明。ふたと本体のレンジ・食洗機の条件も確認します。">
+<link rel="canonical" href="https://leam.co.jp/column/food-containers-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="保存容器のTikTok Shop動画｜寸法・重ね方・ふたの扱い">
+<meta property="og:description" content="保存容器の外寸・内寸、空のときと食品を入れたときの重ね方をTikTok Shopで説明。ふたと本体のレンジ・食洗機の条件も確認します。">
+<meta property="og:url" content="https://leam.co.jp/column/food-containers-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/food-containers-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="保存容器のTikTok Shop動画｜寸法・重ね方・ふたの扱い">
+<meta name="twitter:description" content="保存容器の外寸・内寸、空のときと食品を入れたときの重ね方をTikTok Shopで説明。ふたと本体のレンジ・食洗機の条件も確認します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/food-containers-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e5-table table{width:100%;min-width:0;table-layout:fixed}
+.e5-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}
+.e5-table caption{text-align:left;font-weight:700;padding:.4em 0}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "保存容器のTikTok Shop動画｜寸法・重ね方・ふたの扱い", "description": "保存容器の外寸・内寸、空のときと食品を入れたときの重ね方をTikTok Shopで説明。ふたと本体のレンジ・食洗機の条件も確認します。", "inLanguage": "ja", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/food-containers-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/food-containers-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_05.html", "name": "消費者庁の合成樹脂加工品品質表示規程"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/", "name": "消費者庁の器具・容器包装の案内"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/", "name": "消費者庁の食品用器具・容器包装のポジティブリスト制度"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html", "name": "厚生労働省の食品等輸入手続"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "保存容器のTikTok Shop動画｜寸法・重ね方・ふたの扱い", "item": "https://leam.co.jp/column/food-containers-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=food-containers-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 保存容器のTikTok Shop動画｜寸法・重ね方・ふたの扱い</p><span class="cat">キッチン</span><h1>保存容器のTikTok Shop動画｜寸法・重ね方・ふたの扱い</h1><div class="meta"><time class="upd" datetime="2026-12-23">更新日：2026年12月23日</time><time datetime="2026-12-23">公開日：2026年12月23日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="ふた付き保存容器を冷蔵庫の棚に重ね、空の容器を手前で入れ子にしたイラスト"><rect x="0" y="0" width="1200" height="630" rx="20" fill="#F6F7F9"/><ellipse cx="600" cy="503" rx="513" ry="81" fill="#EFF1F4"/><g stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="103" y="103" width="546" height="407" rx="19" fill="#EFF1F4"/><rect x="132" y="129" width="488" height="350" rx="18" fill="#FFFFFF"/><path d="M134 325h484v29H134Z" fill="#D8DADE"/><path d="M134 432h484v24H134Z" fill="#D8DADE"/><path d="M161 188v99m0 81v45 M589 187v104m0 74v47" fill="none"/><path d="M207 270l19 54h284l18-54Z" fill="#25F4EE"/><rect x="187" y="253" width="360" height="28" rx="12" fill="#EFF1F4"/><rect x="208" y="255" width="38" height="36" rx="5" fill="#FE2C55"/><rect x="490" y="255" width="38" height="36" rx="5" fill="#FE2C55"/><path d="M259 202l17 49h183l19-49Z" fill="#FFFFFF"/><rect x="242" y="188" width="251" height="24" rx="9" fill="#25F4EE"/><path d="M296 224h52l21 21h-76Z" fill="#FE2C55"/><circle cx="390" cy="229" r="14" fill="#25F4EE"/><rect x="181" y="390" width="100" height="35" rx="7" fill="#25F4EE"/><rect x="300" y="400" width="91" height="26" rx="7" fill="#FFFFFF"/><path d="M717 363l51 145h267l56-145Z" fill="#EFF1F4"/><ellipse cx="905" cy="366" rx="188" ry="55" fill="#FFFFFF"/><path d="M764 349l38 107h210l36-107" fill="#FFFFFF"/><ellipse cx="904" cy="349" rx="142" ry="39" fill="#25F4EE"/><path d="M800 329l35 84h145l25-84Z" fill="#FFFFFF"/><ellipse cx="903" cy="328" rx="102" ry="32" fill="#EFF1F4"/><path d="M726 475l-37-3-20 20 87 26m306-94 44 4 15 28-68 16" fill="#FE2C55"/><path d="M701 532h389 M689 219h350 M703 203v32m318-32v32 M852 203v32" fill="none"/><path d="M778 549h257 M197 540h348" fill="none"/><path d="M182 166h137m24 0h102" fill="none"/><path d="M742 407l23 65m267-2 26-68" fill="none"/><circle cx="568" cy="338" r="7" fill="#FE2C55"/><circle cx="74" cy="225" r="6" fill="#FFFFFF"/><circle cx="670" cy="164" r="6" fill="#FFFFFF"/><circle cx="1108" cy="311" r="6" fill="#FFFFFF"/><circle cx="1129" cy="499" r="6" fill="#FFFFFF"/><circle cx="463" cy="556" r="6" fill="#FFFFFF"/></g></svg><figcaption>ふた付き保存容器を冷蔵庫の棚に重ね、空の容器を手前で入れ子にしたイラスト（LEAM作成）</figcaption></figure>
+<p class="lead">保存容器の動画では、食品が入る内寸と、ふたを閉じたときの外寸を分けて見せます。キッチン用品の売上上位100店の合計は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約1.2億円でした。ただ、この数字から保存容器の売れ行きまでは分かりません。保存容器を選ぶ担当者は、入れる食品、冷蔵庫で使う高さ、洗ってから重ねる場所を先に決めます。ふたと本体に別の使用条件がある場合は、それぞれの表示を撮り、レンジと食洗機の可否を一つにまとめないようにします。</p>
+<div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>外寸と内寸を取り違えずに測る方法</li><li>冷蔵庫に置く時と空で片付ける時の重ね方</li><li>レンジや食洗機の表示を部品ごとに確認する方法</li></ul></div>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">注文前に必要な寸法を冷蔵庫の前で洗い出す</a></li><li><a href="#s2">重ねた写真は中身がある時と空の時を別に作る</a></li><li><a href="#s3">レンジに入れる可否と、食洗機に入れる可否を分ける</a></li><li><a href="#s4">動画は冷蔵庫から取り出し、空になって戻すところまで撮る</a></li><li><a href="#s5">使う時に気づく行き違いを購入前の写真に戻す</a></li><li><a href="#s6">梱包後にふたが曲がらない出荷単位を見積もる</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>注文前に必要な寸法を冷蔵庫の前で洗い出す</h2>
+<p>保存容器は、食品が容器に入ることと、ふたを閉めた容器が冷蔵庫に入ることが別の判断です。パンや長い野菜を入れたい人には、底に置いた食品の横にメジャーを置き、内側の幅と長さを見せます。棚から取り出すときにつまみや留め具を持つ人には、ふたと張り出しを含む外寸が必要です。持ち手まで寸法に含むなら、測り終わりの位置を画像で示します。</p>
+<p>食品が外から見える容器でも、内側の底が狭くなっていると、ふた付近の内寸では入る物を判断できません。容器の底側と開口部の内幅をそれぞれ測り、どちらの寸法かを商品写真に示します。角の丸みがある形は、直角のパンや容器を重ねて入れる際にどう収まるかを映します。力を加えて押し込む実演は避け、食品を自然に入れて、ふたを閉められる位置までを画に残します。</p>
+<p>冷蔵庫は棚の内部だけでなく、手前の縁やドアのポケットに当たることがあります。奥に押し込んだ写真を撮る前に、置こうとした棚へふたを閉めたまま入れて、同じ持ち方で取り出します。高さが収まっても、手を掛ける余白がないと手前で傾けることになります。容器の中に料理を入れて使う場面では、傾けないと取り出せない配置をそのまま便利な例にしません。撮影した棚の都合だけで他の冷蔵庫への適合は言えません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="棚に入る高さの測り方。棚の開口高。手前の縁を含めて通せる高さを測る。ふた込みの外寸。つまみと留め具を含める。出し入れの余白。手を掛けたまま取り出せるかを見る。" style="width:100%;height:auto;display:block"><desc>棚の開口高。手前の縁を含めて通せる高さを測る。ふた込みの外寸。つまみと留め具を含める。出し入れの余白。手を掛けたまま取り出せるかを見る。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">棚に入る高さの測り方</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">棚の開口高</text><text x="57" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">手前の縁を含めて通せる高さを測る</text><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">ふた込みの外寸</text><text x="57" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">つまみと留め具を含める</text><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">出し入れの余白</text><text x="57" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">手を掛けたまま取り出せるかを見る</text></svg><figcaption>図1：棚に入る高さの測り方（LEAM作成）</figcaption></figure>
+<p>冷凍室で使う案内をするなら、まず容器の製品表示で冷凍用途に対応しているかと、入れる量や取り扱いの注意を確認します。引き出しが閉まるかを映すときは、取っ手や仕切りだけでなく、冷凍室を動かしたときにふたが他の物に当たらないかも見ます。食品の保存期間や鮮度を容器だけで保証するような言い方を避けます。保存状態に関する質問は、製品の取扱説明書と食品側の保存案内をそれぞれ確認します。</p>
+<p>縦に長い品は、冷蔵庫の扉側の高さで比べると分かりやすくなります。扉のポケットに収まっても、開閉時に上の棚や仕切りに当たると出し入れに困ります。まず空の状態で置き、扉をゆっくり動かして位置と隙間を見ます。中身を入れた試し撮りをする際は、取扱説明書の範囲で行い、落ちそうな配置で意図的に揺らしません。型が異なる容器を隣に並べたなら、どちらを使ったかを明示します。</p>
+<h2 id="s2"><span class="no en">02</span>重ねた写真は中身がある時と空の時を別に作る</h2>
+<p>空の容器を入れ子にして同じ場所に片付けるときは、本体だけを重ねた状態と、ふたをどこに置くかを分けて写します。棚に隙間なく収まる写真では、一番下に置いた容器がどれか分かりづらくなります。上から順に抜き取って、最後に戻すところまで残します。重ねた物が固くて外れなければ、片付けやすいと説明する前に、どの型をどの順に重ねられるかを製品の案内で確かめます。</p>
+<p>食品を入れた容器を積む場合は、ふたを閉めた状態で、重ね方の指定と容器底面が乗る位置を見ます。空の容器を入れ子にする写真で、食品入りの容器を同じ高さで片付けられるように見せないようにします。ふたに段や溝がある容器は、同じ型でも表裏や向きで置き方が変わる場合があります。実際に確認した向きでしか撮影せず、重ねる数や荷重の条件を製品資料で確認できないまま、多く載せても安定するとは書きません。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="空と使用中の重ね方。左は空で片付けるとき。本体を入れ子にし、ふたは別に置きます。右は食品を入れたとき。ふたを閉め、指定の組み合わせで積みます。" style="width:100%;height:auto;display:block"><desc>左は空で片付けるとき。本体を入れ子にし、ふたは別に置きます。右は食品を入れたとき。ふたを閉め、指定の組み合わせで積みます。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">空と使用中の重ね方</text><rect x="28" y="112" width="283" height="413" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><rect x="329" y="112" width="283" height="413" rx="16" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="169" y="161" font-family="sans-serif" font-size="29" text-anchor="middle" font-weight="700" fill="#0B0C10">空で片付ける</text><text x="470" y="161" font-family="sans-serif" font-size="29" text-anchor="middle" font-weight="700" fill="#0B0C10">食品を入れて積む</text><path d="M74 235h192l-17 103H90Z" stroke="#0B0C10" stroke-width="4" fill="#25F4EE" stroke-linecap="round" stroke-linejoin="round"/><path d="M97 224h145l-15 72H113Z" stroke="#0B0C10" stroke-width="4" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/><rect x="72" y="355" width="193" height="14" rx="4" fill="#D8DADE" stroke="#0B0C10" stroke-width="2"/><path d="M379 226h184l-17 54H396Z" stroke="#0B0C10" stroke-width="4" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/><rect x="372" y="212" width="199" height="16" rx="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><path d="M379 310h184l-17 55H396Z" stroke="#0B0C10" stroke-width="4" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/><rect x="372" y="296" width="199" height="16" rx="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><path d="M409 262q35-33 53 0m7 0q28-31 54 0m-114 82q35-33 53 0m7 0q28-31 54 0" stroke="#FE2C55" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="169" y="432" font-family="sans-serif" font-size="24" text-anchor="middle" font-weight="700" fill="#0B0C10">本体を入れ子にする</text><text x="169" y="472" font-family="sans-serif" font-size="24" text-anchor="middle" font-weight="700" fill="#0B0C10">ふたは別に置く</text><text x="470" y="432" font-family="sans-serif" font-size="24" text-anchor="middle" font-weight="700" fill="#0B0C10">ふたを閉めて</text><text x="470" y="472" font-family="sans-serif" font-size="24" text-anchor="middle" font-weight="700" fill="#0B0C10">指定の組み合わせで積む</text></svg><figcaption>図2：空と使用中の重ね方（LEAM作成）</figcaption></figure>
+<p>容器の種類を選ぶ表では、容量の大小だけでなく、使わないときの置き方も比較します。似た容量の長方形と丸い形を比べるなら、冷蔵庫の扉を閉めた状態と、食器棚に戻した状態の両方を撮ります。大きさだけが違うセットでは、上から見たときにどのふたがどの本体のものかを取り違えないよう、撮影後も並べた順を記録します。見栄えのためにふたを締めず重ねた画は、実際の収納例とは分けます。</p>
+<div class="tw e5-table"><table><caption>片付け方から使う容器を選ぶ表</caption><thead><tr><th>使い方</th><th>買う前に見たい寸法と部品</th><th>商品ページに載せる写真</th></tr></thead><tbody><tr><td>冷蔵庫の手前で出し入れ</td><td>ふたの張り出しを含む幅・高さと、つかむ場所</td><td>容器を入れた棚の開口と、手が入る余白</td></tr><tr><td>空の本体を入れ子にする</td><td>底の形、重ねられる型の組み合わせ、外す時の持ち方</td><td>大きい方から重ねた本体と、別に置いたふた</td></tr><tr><td>食品を入れて重ねる</td><td>ふたを閉じた外寸、下の容器と接する位置</td><td>食品を入れ、ふたを閉めた状態で使える組み合わせ</td></tr><tr><td>洗ったふたを乾かす</td><td>ばらしてもよい部品と、乾かす場所</td><td>ふたと本体を分け、組み付ける向きが読める写真</td></tr></tbody></table></div>
+<p>空の容器に入れ子の状態でふたを押し込むと、乾いていない部品をどこに置いたかが分からなくなります。乾かす必要がある場合は、ふたを立てる場所と、組み付けて棚へ戻すまでを別のカットにします。撮影品で一部のパッキンが外れないなら、その部品を無理に取り外して片付けやすさを演出しません。交換用の部品が販売されるかという質問も、外せるかという話とは分けて、仕入先の資料で確認します。</p>
+<h2 id="s3"><span class="no en">03</span>レンジに入れる可否と、食洗機に入れる可否を分ける</h2>
+<p>レンジの対応を確認する際は、本体、ふた、パッキンや弁を分けます。本体が使えてもふたは外す場合、ふたをずらす場合、加熱する中身や時間に条件がある場合など、現物の案内を読みます。動画ではふたを閉めた収納場面のままレンジに移らないようにします。加熱を見せるなら事前に確認した使い方で撮影し、使えない構成はレンジの庫内に置いて撮りません。</p>
+<p>食洗機はレンジとは別に、製品側と機器側の取扱説明を確認します。可否をまとめたマークを自社で作り、製品の表示より広い使い方を連想させないようにします。ふたが反らないか、留め具が外れないかといった個々の質問は、商品表示の使用条件を超える実験の証明として扱いません。撮影ではラックに置く手順が確認できる範囲を示し、加熱や洗い方が分からない部品は両方使えると答えないようにします。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="部品別に読む使用条件。本体の表示。レンジと食洗機の可否を別々に読む。ふたの表示。外すか、弁や留め具をどうするか。パッキンの案内。外して洗えるか、戻す向きも確認。" style="width:100%;height:auto;display:block"><desc>本体の表示。レンジと食洗機の可否を別々に読む。ふたの表示。外すか、弁や留め具をどうするか。パッキンの案内。外して洗えるか、戻す向きも確認。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">部品別に読む使用条件</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">本体の表示</text><text x="57" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">レンジと食洗機の可否を別々に読む</text><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">ふたの表示</text><text x="57" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">外すか、弁や留め具をどうするか</text><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">パッキンの案内</text><text x="57" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">外して洗えるか、戻す向きも確認</text></svg><figcaption>図3：部品別に読む使用条件（LEAM作成）</figcaption></figure>
+<div class="tw e5-table"><table><caption>本体とふたに分ける表示の控え</caption><thead><tr><th>部品</th><th>レンジで使う前に読むこと</th><th>食洗機で洗う前に読むこと</th></tr></thead><tbody><tr><td>本体</td><td>対応の有無、食品や加熱条件の注意、容器を置く向き</td><td>本体の対応表示と、食洗機の置き方の案内</td></tr><tr><td>ふた</td><td>乗せたままか外すか、留め具や弁をどうするか</td><td>本体と別の可否がないか、留め具を開くか</td></tr><tr><td>パッキン・弁</td><td>外せる部品か、組み付けたまま加熱する案内があるか</td><td>外して洗えるか、小さい部品が落ちない位置に置けるか</td></tr></tbody></table></div>
+<p>説明の根拠は商品と同じ版の取扱説明書か包装です。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_05.html" target="_blank" rel="noopener noreferrer">消費者庁の合成樹脂加工品品質表示規程</a>では、該当する合成樹脂加工品について、原料樹脂や耐熱温度、取扱い上の注意などの表示が案内されています。規程の対象となる台所用容器等では、レンジ非対応ならその旨を、対応する場合は使い方や内容物に応じた注意を表示します。表示が読める現物写真を残し、商品ページに寸法と一緒に載せる場合も、使用の可否と温度の表示を混同しないようにします。</p>
+<p>食品に触れる部位は、本体、ふた、取り外せる部品を分けて、仕入先へ材質や用途を照会します。<a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/" target="_blank" rel="noopener noreferrer">消費者庁の器具・容器包装の案内</a>にある食品衛生法に基づく規格と、合成樹脂の取扱いを示す<a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/" target="_blank" rel="noopener noreferrer">消費者庁の食品用器具・容器包装のポジティブリスト制度</a>を原文で確かめます。食品と接する部分を部品図で特定し、販売する型番が該当規格に適合するかを資料で確認します。自社で販売用に輸入する場合は、検疫所へ届出を行います。食品用という表示から、レンジや食洗機で使えるとは判断しません。仕入先の仕様が変わったときは、確認した資料と新しい品が同じ範囲かも見直します。</p>
+<h2 id="s4"><span class="no en">04</span>動画は冷蔵庫から取り出し、空になって戻すところまで撮る</h2>
+<p>冒頭の約五秒は、食品を入れた容器を棚の手前から引き出します。ふたを閉めた容器を引き出し、手を掛ける位置と棚の縁を同じ画に入れます。「ここがふたを含めた高さです」と伝えます。続く約七秒は、空の容器を台に置いて内側の底と食品を並べます。測っているのは食品が入る範囲か、冷蔵庫の棚へ置くための外形か、どちらかを声で伝えます。映像ではメジャーの先端を画面の外に出さないようにします。</p>
+<p>次の約八秒は、食品を盛り終えた後に、本体とふたを分けます。レンジや食洗機に対応する部品の案内を見せる場合は、その製品の表示に合わせて対象を指します。最後の約五秒は、洗った後に使う置き場所へ、空の本体とふたを別々に戻します。食品が入った容器を何段も積むことで便利さを伝えようとせず、空で片付ける時と食品入りの時の違いを残します。</p>
+<p>言ってよいのは「この棚に置くために、ふたを閉じて高さを測りました」「ふたの扱いはこちらの表示に従います」という説明です。避けるのは「どの冷蔵庫にも収まる」「ふたをしたまま何でも温められる」「密閉容器だから液体を入れて持ち歩ける」といった言い切りです。保存用の容器を持ち運びの例で扱うなら、商品がその用途と中身に対応するかを先に確認します。逆さに振る画だけで漏れない用途を広げないようにします。</p>
+<p>この動画では、棚に出し入れする場面を一番分かりやすい角度で撮り直してから、商品カードにつなぎます。重ねて見せた中に別サイズが入っているときは、それをまとめて買えるのか、使い方の例に並べただけかを伝えます。写真の上下にサイズ名を置く際は、容器を入れ替える編集でラベルがずれないようにします。最後の確認では、商品を手にしたことのない担当に、映像を見てふたをどこへ置いたかまで説明してもらいます。</p>
+<h2 id="s5"><span class="no en">05</span>使う時に気づく行き違いを購入前の写真に戻す</h2>
+<p>同じ幅でも、ふたを閉じると手前の留め具が棚の縁に当たることがあります。棚に入らないという相談を受けたら、容器の実寸と、ふたを閉めた時に張り出す位置を分けて確かめます。次の撮影では外寸だけを字幕で出さず、張り出す部品と測った位置を同時に見せます。幅が合うのに困った原因が取り出しの余白なら、冷蔵庫の中の写真に手を掛ける空間を写します。</p>
+<p>ふたの形が似ていて閉じにくいという相談では、本体とふたが同じセットの組み合わせかを先に照合します。倉庫に似たサイズがある場合は、測る手間より、ふたの形と箱の品番を同時に見て選べる作業表を作ります。正しい組み合わせで留め具が閉じない場合は、無理に押し込むよう案内せず、届いた状態と商品情報を確認します。表に載せたふたの使い方が別型のままなら、原因が分かった時点で選択欄と動画を直します。</p>
+<p>加熱後にふたが変形したと聞いた場合は、部品の対応表示、使った機器、購入した組み合わせを確かめ、確認が済むまで同じ使い方を勧めません。商品ページが本体だけをレンジ対応と書いたのに、動画ではふたをしたまま入れていたら、説明の側に行き違いがあります。画像と台本を見直して、どの条件なら使う例を載せられるかを明記します。購入後の手続きは、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopユーザーのキャンセル及び返品に関するポリシー</a>と個別の注文の案内を参照します。</p>
+<h3>保存容器を出品する前の確認一覧</h3>
+<ul><li>本体とふたの外寸、底側の内寸、留め具を含む張り出しを確認する。冷蔵庫のどこで測り、入れるときに手でつかむ場所を写真に残す。</li><li>空で入れ子にする組み合わせと、食品入りで積む組み合わせを分ける。どの部品をばらして乾かせるかも製品の使い方で確かめる。</li><li>本体、ふた、取り外せる部品に関するレンジ・食洗機・冷凍の欄を別に作り、該当する表示を商品欄と照合する。</li><li>食品に触れる面の材質と用途を仕入先資料で確かめ、販売する型番の規格適合を確認する。自社で販売用に輸入する場合は、検疫所への届出を済ませる。</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>を開き、セットに入る本体とふたの組み合わせが注文欄で分かるかを見る。色を選んだ後や別の寸法を選んだ後も、同じ写真が残っていないかを点検する。</li></ul>
+<h2 id="s6"><span class="no en">06</span>梱包後にふたが曲がらない出荷単位を見積もる</h2>
+<p>本体を入れ子にできる場合も、箱に詰めるときに同じ順で重ねられるとは限りません。ふたを本体の間に挟むと、留め具が箱の側面から押されることがあります。薄い部品をまとめる袋や、ふたに荷重を掛けない仕切りを試し、封をした状態で大きさと重量を測ります。梱包作業、送料、販売の手数料、受け取った後の照合に必要な時間を分けて見積もります。</p>
+<p>動画と写真にかかる費用は、冷蔵庫の空き、置ける食品、計測、取扱説明書の確認に分けて出します。似た容器を追加するときも、同じ場所で同じ蓋の向きが使えるとは限りません。画像だけ差し替えられる範囲と、ふたの扱いを撮り直す範囲を、見積もりの段階で撮影担当と決めます。洗った部品を立てて乾かすシーンがあるなら、設備を用意して撮る時間も含めます。</p>
+<p>まとめて販売する候補を決めるときは、ふたの種類や交換できる部品を増やすことより、買った人が毎回取り出せる組み合わせを優先して考えます。試験後は、サイズ、重ね方、レンジ、洗い方のどこで質問があったかを拾います。画像の差し替えと仕様の変更を分けて記録すると、同じ質問が続いた場合に何を見直すか判断できます。発送担当には新しい写真を渡し、ふたの表記が揃ったところで次の販売単位へ進みます。</p>
+<p>ふたやパッキンだけを交換品として扱う場合は、本体とごちゃまぜにして一つの使い方を示さないようにします。別売りの品を掲げるときは、適合する本体の資料と、袋に実際に入っている数を突き合わせます。似た形で接続できても、密閉や加熱に関する条件が変わる場合があります。対応を確認できない組み合わせを「選べる便利さ」のために並べるより、問い合わせで使う型の写真を添えて買う前に照合できるようにします。</p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>容器の外寸と内寸はどちらを測りますか？</summary><div class="a">食品を入れるときは底側の内寸を見ます。置く場所を選ぶときは、ふたや留め具を含めた外寸と出し入れの余白を測ります。</div></details><details><summary>空の容器の重ね方を食品入りでも使えますか？</summary><div class="a">空で入れ子にする時と、ふたを閉じて置く時は条件が違います。ふた付きで積める型と重ね方は製品の案内で確認します。</div></details><details><summary>本体がレンジ対応ならふたも使えますか？</summary><div class="a">ふたと本体では扱いが異なる場合があります。ふたを外すか、弁を開けるかなどを現物の表示で読みます。</div></details><details><summary>レンジ対応を確認したら食洗機にも入れられますか？</summary><div class="a">電子レンジと食洗機は別々に確認します。パッキンなど、取り外せる部品も資料で確かめます。</div></details><details><summary>どのふたか分からなくなった時は？</summary><div class="a">注文欄と型番、ふたの形を照らします。似ている別のふたを無理に付けず、合う組み合わせを確認してください。</div></details><details><summary>食品用という表示だけで何が分かりますか？</summary><div class="a">食品と触れる用途の説明です。温め方や洗い方などの条件は別に商品の取扱説明を確かめます。</div></details></div>
+<div class="ctabox"><div class="ct">保存容器の撮影と商品ページを相談する</div><p>入れる食品と置き場所をもとに、保存容器の寸法カットと部品別の表示をそろえます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=food-containers-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html" target="_blank" rel="noopener noreferrer">厚生労働省の食品等輸入手続</a></li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_05.html" target="_blank" rel="noopener noreferrer">消費者庁の合成樹脂加工品品質表示規程</a></li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/" target="_blank" rel="noopener noreferrer">消費者庁の器具・容器包装の案内</a></li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/" target="_blank" rel="noopener noreferrer">消費者庁の食品用器具・容器包装のポジティブリスト制度</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopユーザーのキャンセル及び返品に関するポリシー</a></li></ul><p class="src">閲覧できた一次資料は2026年12月23日に確認しました。取扱いは、出品する製品の仕様と最新の公式案内を照合してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">注文前に必要な寸法を冷蔵庫の前で洗い出す</a></li><li><a href="#s2">重ねた写真は中身がある時と空の時を別に作る</a></li><li><a href="#s3">レンジに入れる可否と、食洗機に入れる可否を分ける</a></li><li><a href="#s4">動画は冷蔵庫から取り出し、空になって戻すところまで撮る</a></li><li><a href="#s5">使う時に気づく行き違いを購入前の写真に戻す</a></li><li><a href="#s6">梱包後にふたが曲がらない出荷単位を見積もる</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>保存容器の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=food-containers-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "容器の外寸と内寸はどちらを測りますか？", "acceptedAnswer": {"@type": "Answer", "text": "食品を入れるときは底側の内寸を見ます。置く場所を選ぶときは、ふたや留め具を含めた外寸と出し入れの余白を測ります。"}}, {"@type": "Question", "name": "空の容器の重ね方を食品入りでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "空で入れ子にする時と、ふたを閉じて置く時は条件が違います。ふた付きで積める型と重ね方は製品の案内で確認します。"}}, {"@type": "Question", "name": "本体がレンジ対応ならふたも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "ふたと本体では扱いが異なる場合があります。ふたを外すか、弁を開けるかなどを現物の表示で読みます。"}}, {"@type": "Question", "name": "レンジ対応を確認したら食洗機にも入れられますか？", "acceptedAnswer": {"@type": "Answer", "text": "電子レンジと食洗機は別々に確認します。パッキンなど、取り外せる部品も資料で確かめます。"}}, {"@type": "Question", "name": "どのふたか分からなくなった時は？", "acceptedAnswer": {"@type": "Answer", "text": "注文欄と型番、ふたの形を照らします。似ている別のふたを無理に付けず、合う組み合わせを確認してください。"}}, {"@type": "Question", "name": "食品用という表示だけで何が分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "食品と触れる用途の説明です。温め方や洗い方などの条件は別に商品の取扱説明を確かめます。"}}]}</script>
+</body>
+</html>

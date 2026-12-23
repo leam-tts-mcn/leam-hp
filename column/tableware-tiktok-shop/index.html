@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>食器のTikTok Shop販売｜盛り付けと破損対策を整える</title>
+<meta name="description" content="食器の盛り付けを実物で伝えるTikTok Shop販売の手順。真上と横からの写真、注文単位に合う梱包、破損の確認方法を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/tableware-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="食器のTikTok Shop販売｜盛り付けと破損対策を整える">
+<meta property="og:description" content="食器の盛り付けを実物で伝えるTikTok Shop販売の手順。真上と横からの写真、注文単位に合う梱包、破損の確認方法を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/tableware-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/tableware-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="食器のTikTok Shop販売｜盛り付けと破損対策を整える">
+<meta name="twitter:description" content="食器の盛り付けを実物で伝えるTikTok Shop販売の手順。真上と横からの写真、注文単位に合う梱包、破損の確認方法を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/tableware-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+.e5-table table{width:100%;min-width:0;table-layout:fixed}
+.e5-table :is(th,td){overflow-wrap:anywhere;padding:8px;font-size:clamp(12px,2vw,14px)}
+.e5-table caption{text-align:left;font-weight:700;padding:.4em 0}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "食器のTikTok Shop販売｜盛り付けと破損対策を整える", "description": "食器の盛り付けを実物で伝えるTikTok Shop販売の手順。真上と横からの写真、注文単位に合う梱包、破損の確認方法を整理します。", "inLanguage": "ja", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/tableware-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/tableware-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/", "name": "消費者庁の器具・容器包装の案内"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf#page=14", "name": "消費者庁の器具・容器包装の材質別規格"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/", "name": "消費者庁の食品用器具・容器包装のポジティブリスト制度"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopユーザーのキャンセル及び返品に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shop注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html", "name": "厚生労働省の食品等輸入手続"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "食器のTikTok Shop販売｜盛り付けと破損対策を整える", "item": "https://leam.co.jp/column/tableware-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=tableware-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 食器のTikTok Shop販売｜盛り付けと破損対策を整える</p><span class="cat">キッチン</span><h1>食器のTikTok Shop販売｜盛り付けと破損対策を整える</h1><div class="meta"><time class="upd" datetime="2026-12-23">更新日：2026年12月23日</time><time datetime="2026-12-23">公開日：2026年12月23日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="料理を盛った陶磁器の皿と、食器を包む仕切り付き配送箱のイラスト"><rect x="0" y="0" width="1200" height="630" rx="20" fill="#F6F7F9"/><ellipse cx="600" cy="503" rx="513" ry="81" fill="#EFF1F4"/><g stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="393" cy="370" rx="273" ry="147" fill="#EFF1F4"/><ellipse cx="393" cy="362" rx="249" ry="136" fill="#FFFFFF"/><ellipse cx="393" cy="361" rx="179" ry="94" fill="#25F4EE"/><ellipse cx="392" cy="362" rx="164" ry="81" fill="#FFFFFF"/><path d="M295 361q-2-38 40-47l54 16 21 34-24 34-51 7Z" fill="#FE2C55"/><path d="M414 310l75 13 40 26-38 35-55-11-28-35Z" fill="#D8DADE"/><path d="M402 409q-14-62 55-67-1 54-55 67Z" fill="#25F4EE"/><path d="M350 398q-20-25-52 4 22 22 52-4Z" fill="#25F4EE"/><circle cx="481" cy="396" r="10" fill="#FE2C55"/><circle cx="492" cy="412" r="9" fill="#FE2C55"/><path d="M197 537l-10-130 M176 403l-14-91m18 89-3-93m11 94 8-89m-19 85q-8 21 17 24" fill="none"/><path d="M673 317l87-57h268l81 53-93 71H774Z" fill="#FFFFFF"/><path d="M673 318v146l101 68V381Z" fill="#D8DADE"/><path d="M774 381l242 1 92-65v150l-92 65H774Z" fill="#EFF1F4"/><path d="M1016 381v151 M691 332l103-95 70 32-91 86Z" fill="#25F4EE"/><path d="M972 269l86-63 62 42-99 72Z" fill="#FE2C55"/><path d="M789 326l138-34 69 29-128 36Z" fill="#EFF1F4"/><path d="M868 357v22 M928 294v73" fill="none"/><ellipse cx="837" cy="329" rx="41" ry="12" fill="#FFFFFF"/><ellipse cx="957" cy="340" rx="37" ry="10" fill="#FFFFFF"/><path d="M814 425h144m-144 35h144 M730 508l-40 31m322 16h80" fill="none"/><path d="M155 216h83m-47-23v45 M606 228h46m-23-19v37" fill="none"/><path d="M264 391q-23-57 49-94m226 76q0 52-67 65" fill="none"/><path d="M782 400h218 M1036 472l46-34" fill="none"/><circle cx="987" cy="422" r="7" fill="#25F4EE"/><circle cx="115" cy="320" r="6" fill="#FFFFFF"/><circle cx="296" cy="227" r="6" fill="#FFFFFF"/><circle cx="669" cy="209" r="6" fill="#FFFFFF"/><circle cx="1075" cy="548" r="6" fill="#FFFFFF"/><circle cx="572" cy="522" r="6" fill="#FFFFFF"/></g></svg><figcaption>料理を盛った陶磁器の皿と、食器を包む仕切り付き配送箱（LEAM作成）</figcaption></figure>
+<p class="lead">キッチン用品の売上上位100店の合計は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約1.2億円でした。この集計だけでは食器の売れ行きは分かりません。食器は盛り付けたときの大きさや縁の見え方を伝え、同じ器を欠けや割れから守って届ける準備が必要です。空の器と盛り付けを同じ条件で撮り、注文する品数ごとに包材の当たり方と出荷後の確認方法を決めます。</p>
+<div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>余白と深さが分かる盛り付けの撮り方</li><li>器の形と注文単位から包み方を変える理由</li><li>届いた器を確かめるために残す梱包の記録</li></ul></div>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">食べる場面を決め、空の皿と盛り付けを並べる</a></li><li><a href="#s2">割れやすい箇所から、注文単位ごとの包み方を決める</a></li><li><a href="#s3">映像では盛り付け、器の高さ、届く内訳の順に示す</a></li><li><a href="#s4">売り場に載せる前に材質と注文単位を揃える</a></li><li><a href="#s5">「色が違う」と「欠けている」で記録の取り方を変える</a></li><li><a href="#s6">費用は器の組み方と破損時の作業から考える</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>食べる場面を決め、空の皿と盛り付けを並べる</h2>
+<p>食器の販売で最初に伝えたいのは、食べる人の前に置いたときに何がどの程度載るかです。たとえば平皿なら、メインの料理を載せて付け合わせを置く余白を見せます。深皿なら、縁の手前から底までの傾きや、汁が入ったときの器の見え方を映します。料理の量を増やして器の色が見えなくなると、模様や質感が判断しにくくなります。用途を広げるより、盛り付けと空の状態を同じ角度で対比できる一品を選びます。</p>
+<p>手元の小皿を大皿の横に置く際には、どちらが購入する品かを撮影前に決めます。料理の取り分けに使った器が別売りなら、セットの内訳には並べません。食卓の一式が写ると、箸置きや布も購入品に含まれると見られる場合があります。最初の場面では料理を盛った状態を見せ、注文を案内する場面では届く器だけを箱から出して並べます。食卓例と注文に入る物が違う場合は、同じページ内に写真を分けておきます。</p>
+<p>真上の画では器の形と縁から料理までの余白を見せられます。深さを伝えるには横の画が必要です。空の器を同じ高さの台に置き、器を持つ人の手と縁が隠れない位置から撮ります。高台のある器は、底が見える角度も用意します。テーブルの質感と器の色が似て境目が消えるときは、敷物を置き直し、実物の色が大きく変わらない照明で撮り直します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="盛り付けを写す二つの角度。真上から、横から、空の皿を添える。" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10"/><text x="320" y="59" font-size="27" text-anchor="middle" fill="#FFFFFF" font-weight="700">盛り付けを写す二つの角度</text><g stroke="#0B0C10" stroke-width="2"><rect x="20" y="130" width="292" height="144" rx="15" fill="#FFFFFF"/></g><rect x="41" y="148" width="250" height="10" rx="5" fill="#FE2C55"/><text x="166.0" y="194" font-size="27" text-anchor="middle" fill="#0B0C10" font-weight="700">真上から</text><text x="166.0" y="229" font-size="25" text-anchor="middle" fill="#5E6064" font-weight="500">縁までの余白</text><g stroke="#0B0C10" stroke-width="2"><rect x="328" y="130" width="292" height="144" rx="15" fill="#EFF1F4"/></g><rect x="349" y="148" width="250" height="10" rx="5" fill="#25F4EE"/><text x="474.0" y="194" font-size="27" text-anchor="middle" fill="#0B0C10" font-weight="700">横から</text><text x="474.0" y="229" font-size="25" text-anchor="middle" fill="#5E6064" font-weight="500">深さと立ち上がり</text><g stroke="#0B0C10" stroke-width="2"><rect x="102" y="355" width="436" height="141" rx="15" fill="#F6F7F9"/></g><rect x="123" y="373" width="394" height="10" rx="5" fill="#D8DADE"/><text x="320.0" y="419" font-size="27" text-anchor="middle" fill="#0B0C10" font-weight="700">空の皿を添える</text><text x="320.0" y="454" font-size="25" text-anchor="middle" fill="#5E6064" font-weight="500">実際の色を確認</text><g stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M163 291v26h316v-26 M320 317v22 M308 327l12 12 12-12" fill="none"/></g></svg><figcaption>図1：盛り付けを写す二つの角度（LEAM作成）</figcaption></figure>
+<p>食器は手に取る角度によって、表面のつやや細かな模様の見え方が変わります。明るい側だけを撮って模様を均一に見せるのではなく、光が当たった面と横から見た面の両方を提示します。焼き物に個体差が出ると説明する場合は、実際の仕入品を検品し、どの違いが仕様の範囲かを仕入先と確かめます。すでに欠けた縁やひびのような異常を、作風の違いとして済ませる書き方はしません。</p>
+<p>乾いた器と料理を盛った器で色が違って見える場合は、先に空の写真を撮って基準にします。料理の色を強く見せる補正で器の色まで変わらないよう、写真の明るさを一枚ずつ確認します。柄の一部が盛り付けで隠れるなら、柄の位置を変えるために別の個体へ替えず、その器の空の状態も見せます。複数枚のセットに柄の違いがある商品は、盛り付けに使った器だけで全部を表したように説明せず、実際に届く器全体を並べます。</p>
+<h2 id="s2"><span class="no en">02</span>割れやすい箇所から、注文単位ごとの包み方を決める</h2>
+<p>盛り付けの見せ方が整ったら、その器が手元に届くまでを確認します。食器は面全体より縁や取っ手が接触しやすい場合があります。深い器は重ねたときに外側の底が下の器の内側を押すことがあります。倉庫では、包みをしていない状態でどの部位が当たりそうかを観察します。それから、縁を覆う物、器どうしを分ける物、箱内で位置を保つ物に役割を分けます。包材の厚さだけで守れるとは考えず、箱の中でどこに力が伝わるかを見ます。</p>
+<p>単品の皿は縁を保護して、箱の側面との間に緩衝材が入るか確かめます。深皿やカップでは、取っ手や高台の先端に重さが掛からない配置を試します。異なる形を同じ箱へ入れるなら、重い器が箱の中で軽い器に寄らないように仕切ります。仕切りはぴったり収まることだけを目標にせず、梱包担当が器を押し込まなくても置ける順番を作ります。出荷した状態でふたが押し返されないかを確かめます。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="箱の中の接触を切る。箱の断面。器の縁を包み、器の間に仕切りを入れます。器と箱の側面の間は緩衝材で支え、縁や取っ手を押さずに位置を保ちます。" style="width:100%;height:auto;display:block"><desc>箱の断面。器の縁を包み、器の間に仕切りを入れます。器と箱の側面の間は緩衝材で支え、縁や取っ手を押さずに位置を保ちます。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">箱の中の接触を切る</text><rect x="88" y="110" width="463" height="238" rx="15" fill="#D8DADE" stroke="#0B0C10" stroke-width="3"/><rect x="109" y="130" width="421" height="194" rx="7" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"/><rect x="121" y="150" width="63" height="151" rx="9" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><rect x="455" y="150" width="63" height="151" rx="9" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><path d="M193 166h254l-17 37q-4 9-16 9H227q-12 0-16-9Z" stroke="#0B0C10" stroke-width="4" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 168h34m187 0h34" stroke="#FE2C55" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M193 250h254l-17 37q-4 9-16 9H227q-12 0-16-9Z" stroke="#0B0C10" stroke-width="4" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 252h34m187 0h34" stroke="#FE2C55" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="185" y="224" width="270" height="14" rx="3" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="52" y="392" font-family="sans-serif" font-size="26" text-anchor="start" font-weight="700" fill="#0B0C10">縁を包む</text><text x="52" y="433" font-family="sans-serif" font-size="26" text-anchor="start" font-weight="700" fill="#0B0C10">器の間に仕切りを入れる</text><text x="52" y="474" font-family="sans-serif" font-size="26" text-anchor="start" font-weight="700" fill="#0B0C10">箱の側面に緩衝材を入れる</text><text x="52" y="516" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">縁や取っ手を押さず、器の位置を保つ</text></svg><figcaption>図2：箱の中の接触を切る（LEAM作成）</figcaption></figure>
+<div class="tw e5-table"><table><caption>注文する器の組から荷姿を見積もる</caption><thead><tr><th>注文の形</th><th>力がかかりやすい部位</th><th>包むときに残す記録</th></tr></thead><tbody><tr><td>平皿を単品で送る</td><td>円周の縁と箱の側面が近い場所</td><td>どの向きで置き、側面に何を挟んだかを上から撮る</td></tr><tr><td>同型の皿を重ねる</td><td>縁どうしと、上の皿の底が下の皿に当たる場所</td><td>器の間に置いたシートの位置と、積んだ状態の高さ</td></tr><tr><td>持ち手のある器</td><td>取っ手の曲がり、根元と胴の間</td><td>取っ手が仕切りや他の器を押さない状態を横から撮る</td></tr><tr><td>深皿と平皿の組</td><td>高台、重心が違う器の接触する面</td><td>各器を置いた区画と、箱を閉める前の内訳</td></tr></tbody></table></div>
+<p>倉庫で荷姿の例を作るときは、実際に販売する注文単位に合わせます。器の厚みが異なるセットについて、一枚分の包材を置いた写真だけで判断しません。仕切りを先に箱へ入れて、包んだ器を置いた後にずれや押し込みがないかを見ます。箱を閉じる前の写真は、カメラを真上に置いて、どの区画にどの品があるかを記録します。購入者の開封時の写真と左右が逆になるときのために、伝票を貼る面も作業メモに記します。</p>
+<p>箱の中の余白は、詰め物を増やして無条件に埋める場所ではありません。箱を締めたときに包材を強く押し縮めると、縁や取っ手に力が掛かる場合があります。外箱と器の間にある包材も、動きにくさと押されにくさを両方見ます。確認のための試験でも、手で振って壊れなかったことを輸送の保証としません。実際の配送方法や配送業者の案内、使う資材に合わせて試験と改善の範囲を決めます。</p>
+<p>購入品として皿が多いセットを作ると、梱包の全体にかかる重さが変わります。器ごとに分けて包む作業、持ち上げるときの箱の強さ、下段の器を押さない配置を改めて確認します。小さな箱へ押し込むために厚い器を横に立てるときは、支える面を見直します。箱のどの面を下にしてもよいとは映像から判断できないので、出荷先の扱いも調べ、倉庫で再現できる方法を選びます。</p>
+<h2 id="s3"><span class="no en">03</span>映像では盛り付け、器の高さ、届く内訳の順に示す</h2>
+<p>冒頭の約四秒は、料理を載せた器を真上から写します。皿の縁の内側にどのくらい余白が残るかと、隣に置く小皿が見える構図にします。続く約六秒は、同じ皿をテーブルと平行な方向から撮り、皿の立ち上がりと料理が載っている高さを見せます。盛り付けを変えるために料理を乗せ直す場合は、比較したい器と量が途中で変わらないようにします。</p>
+<p>次の約七秒は、手で持った空の器を斜めにし、縁、底、表側の順に映します。汁が入る用途の説明では、浅い皿の盛り付けを深皿と混同させないようにします。重量の伝え方は見た目に頼らず現物の仕様を見ます。食器を片手で持つ映像だけで、誰にとっても軽いと伝えないようにします。硬い机の端で器を傾け続けず、置ける位置を先に確保してから撮ります。</p>
+<p>最後の約六秒は、その注文で届く器の数と、包んだ状態を同じ順に見せます。「この皿に一品を載せると、縁の内側にこのくらい余白があります」「ここから映すのは注文に入る器です」と言えます。「どんな料理でも映える」「輸送で割れることはない」「すべて同じ色に仕上がる」といった説明は、盛り付けと梱包の映像だけからは言えません。画の中に他の器が入ったら、付かない小物は明示します。</p>
+<p>撮り直しを頼む場合は「もう少しきれいに」だけで渡さず、器の余白が切れた、横の深さが見えない、注文単位の画に別売りが混ざった、のどれかを伝えます。真上の画を大きくすれば、器の縁が外に出る場合があります。実物を回して撮るときは、料理が動く場面より、どの縁が大きく見えるかを確かめます。空の器と盛り付けの画で同じ向きを取ると、比較に役立つ素材になります。</p>
+<h3>きれいな盛り付けと、器を選ぶための写真を使い分ける</h3>
+<p>料理を横から撮ると、奥にある器は小さく見えます。器の大きさを比較する画像は手前と奥ではなく、同じ面に置いて撮ります。形が異なる器では、料理が載る内側の範囲と外側の寸法を位置で説明します。例えば縁の広い皿なら、直径の大きさから料理を載せられる範囲を判断できないことがあります。写真の端にフォークを置いて見せる場合も、小物の大きさを基準に数値を答えるのではなく、仕様と照らせる大きさの写真を用意します。</p>
+<p>盛り付けの熱や洗い方に関する質問がありそうな品では、鮮やかな映像を追加する前に使える条件を確認します。熱源から外したばかりの調理器具を直接皿に置く画や、皿の耐熱性を確かめないまま加熱機器に入れる画を撮りません。食卓の見え方を説明するための器であることと、加熱調理に使えることは違います。適用条件が分かる器は、商品の表示や仕様書の範囲を示し、見た目の違いから可否を判断しません。</p>
+<h2 id="s4"><span class="no en">04</span>売り場に載せる前に材質と注文単位を揃える</h2>
+<p><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/" target="_blank" rel="noopener noreferrer">消費者庁の器具・容器包装の案内</a>には、食品衛生法に基づく器具・容器包装の規格が案内されています。<a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf#page=14" target="_blank" rel="noopener noreferrer">消費者庁の器具・容器包装の材質別規格</a>には、ガラス、陶磁器、ホウロウ引きなどの材質に応じた規格があります。飲食用の食器は、品番ごとに材質と用途を照らし、該当する規格への適合を確認します。販売用に自社で輸入する場合は、検疫所へ輸入の届出を行います。陶磁器でも、似た色や厚さだけで資料を共用せず、食器として扱う品か、装飾用の品かを先に分けます。飲食に使えることを確認できない物を、盛り付けの用途として宣伝しません。</p>
+<p>合成樹脂を使った食器や、食品に触れる部分に樹脂の部品がある構成では、<a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/" target="_blank" rel="noopener noreferrer">消費者庁の食品用器具・容器包装のポジティブリスト制度</a>が示す対象範囲を確認します。陶磁器やガラスの扱いと合成樹脂のポジティブリストは、確かめる根拠を分けます。表面の仕上げが違う商品は、食品に接する面や構成部品の材質を仕入先に照会し、使う箇所と資料が対応していれば記録を残します。写真から適合を判断したり、全材質に同じ制度が掛かると書いたりしません。</p>
+<p>出品担当は、料理を載せた写真と、箱を開けた状態の写真から、購入者に届く器を確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>に沿って、注文した品と画像・説明を揃えます。セットは選択肢ごとに、同梱する器と付属品をすべて記載します。色や柄を選べる場合は、選択を切り替えて器の内訳が買う物と対応するかを確認します。注文後に似た器で代える運用にせず、在庫管理の段階でセットに含める品を決めます。料理や小物は、実際の注文に入れない物として伝えます。</p>
+<h3>食器を出品する前の確認一覧</h3>
+<ul><li>器を空にして、口径、縁、深さ、高台の位置が分かる写真を揃える。盛り付けは同じ型を使い、焼き色や柄の違いが説明に必要かを検品する。</li><li>食品に触れる面と用途を確認し、品番ごとに該当規格への適合を確かめる。加熱や洗浄の条件は、器の製品表示で別に確認する。</li><li>盛り付け例にある物と、購入する選択欄に入る器の形、色、内訳が区別できるかを別の担当が読む。セットの写真は器を隠さずに並べる。</li><li>注文の組ごとに緩衝材と仕切りを試し、縁や取っ手と箱が接触しない配置を決める。写真でどの面が上かを確認できるようにする。</li><li>破損の連絡に使う確認項目と担当を決める。どのような申請を受けるかは<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopユーザーのキャンセル及び返品に関するポリシー</a>と対象注文の案内を確認する。</li></ul>
+<h2 id="s5"><span class="no en">05</span>「色が違う」と「欠けている」で記録の取り方を変える</h2>
+<p>「写真より色が暗い」と言われたら、画像の補正、照明、届いた品と注文欄の一致を確認します。注文と合う製品で、照明で写真の色が変わって見えたなら、空の器の写真を同じ光で撮り直します。柄が違う別の品を送っていた場合は、撮影より出荷の照合を直します。どちらの場合も、焼き上がりの個体差を理由にして終わらず、どの範囲を事前に見せていたかを確認します。</p>
+<p>欠けやひびの相談では、使ったり破片を探したりするよう求めず、届いた状態を安全に記録できる範囲で確かめます。外箱のへこみと器の欠けた面、箱の中の区画が対応するかを見ます。外箱がきれいでも、器どうしの接触や、包材が偏ったことは考えられます。初めから配送事故と決めず、使用前の連絡か、写真の状態はどうか、どのように箱詰めしたかを順に照合します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="破損の位置を記録する。外箱のへこみ。伝票の面とへこんだ向きを記録。仕切りの状態。曲がりや押された箇所を記録。欠けた器の位置。区画と器が触れた場所を照合。" style="width:100%;height:auto;display:block"><desc>外箱のへこみ。伝票の面とへこんだ向きを記録。仕切りの状態。曲がりや押された箇所を記録。欠けた器の位置。区画と器が触れた場所を照合。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="2"/><rect x="14" y="14" width="612" height="70" rx="12" fill="#0B0C10" stroke="none" stroke-width="2"/><text x="320" y="59" font-family="sans-serif" font-size="28" text-anchor="middle" font-weight="700" fill="#FFFFFF">破損の位置を記録する</text><rect x="32" y="111" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="154" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">外箱のへこみ</text><text x="57" y="191" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">伝票の面とへこんだ向きを記録</text><rect x="32" y="248" width="576" height="115" rx="14" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="291" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">仕切りの状態</text><text x="57" y="328" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">曲がりや押された箇所を記録</text><rect x="32" y="385" width="576" height="115" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="1.5"/><text x="57" y="428" font-family="sans-serif" font-size="28" text-anchor="start" font-weight="700" fill="#0B0C10">欠けた器の位置</text><text x="57" y="465" font-family="sans-serif" font-size="25" text-anchor="start" font-weight="500" fill="#5E6064">区画と器が触れた場所を照合</text></svg><figcaption>図3：破損の位置を記録する（LEAM作成）</figcaption></figure>
+<p>たとえば、深皿と平皿のセットで小さい方の縁だけが割れたときは、どの区画が空いていたかと、重い方がずれた形跡を写真で確認します。仕切りに押された跡があるなら、仕切りの位置や厚みを試し直します。包材の量を増やして箱のふたを締めにくくすることを改善と扱わず、変えた部分が倉庫で同じように再現できるかを試します。次の出荷前に、注文単位が違う箱にも同じ対策を当ててよいかを見直します。</p>
+<p>破損が連続して見つかったら、梱包する前の器を明るいところで確認する作業も見直します。縁を見る順番を決めて、すでに欠けていた品を流さない方法を作ります。返送された器の写真と出荷前の型が一致するかを確認し、異常がある状態を良品扱いで再出荷しません。注文の返金や交換を案内する担当と、不具合の原因を確認する担当が、同じ品番と荷姿の写真を見られるようにします。</p>
+<h2 id="s6"><span class="no en">06</span>費用は器の組み方と破損時の作業から考える</h2>
+<p>受注ごとの費用には、器の仕入れ、仕切りと緩衝材、箱、検品、梱包、送料、販売の手数料を入れます。単品からセットにしたときに変わるのは箱だけではありません。包む作業が増え、仕切りの配置が変わると、閉じる前の確認にも時間が掛かります。重い器を追加した場合は実際に梱包して量り、使う配送方法と荷姿を決めた後で送料を確かめます。企画担当が考えた価格と、倉庫でかかる作業を同じ注文単位で比べます。</p>
+<p>撮影の見積もりでは、食卓を作る時間、料理を載せた器と空の器の撮影、器の色の確認にかける時間を分けます。盛り付けの手順を変えるだけで済む場合と、器のサイズや図柄が変わり空の写真から直す場合があります。新しい色を追加するときは同じ撮影条件を揃え、別の皿の色まで同時に補正しないようにします。注文欄の画像と映像を作る担当に、撮影する器と提供品の対応表を渡します。</p>
+<p>破損が起きた後は、注文の照合、写真の確認、交換などの手配、梱包を直す試験に時間が掛かります。予算を組むときは、包材の節約でその作業が増えていないかを確かめます。倉庫では<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop注文品配送ポリシー</a>で発送済み更新の期限を確認し、出荷前に器を包む時間と配送業者へ渡す時刻を逆にたどります。急いで詰め直す負担を減らすため、商品を追加する前に箱の構成と器を検品する順を試します。</p>
+<p>試験販売後は、料理の見え方に関する質問と、破損や内訳の相談を別に集めます。深さが伝わらなかった場合は横からの撮影を補い、破損が見つかった場合は箱内の接触を記録します。販売単位を広げるかは、盛り付けへの反応、破損の記録、梱包を見直した結果を合わせて判断します。新しい形の器は、同じ撮り方と詰め方で作業できると決めず、事前に検品と手配をしてから販売します。</p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2><div class="faq"><details><summary>食器を真上だけから撮れば十分ですか？</summary><div class="a">縁の余白は真上から、深さや立ち上がりは横から見せます。空の器も同じ向きで用意すると比べられます。</div></details><details><summary>盛り付けに使った小皿も商品に入りますか？</summary><div class="a">注文の内訳にある物が届きます。盛り付け例の小皿が付かない場合は、届く器だけを並べた写真と説明を用意します。</div></details><details><summary>釉薬の色はどの器も同じだと説明できますか？</summary><div class="a">製品の仕様と実際の仕入れ品を確認し、案内できる違いを説明します。撮影時の照明と補正も確認します。</div></details><details><summary>重ねて送る皿のどこを守ればよいですか？</summary><div class="a">縁どうしと、上の皿の底が下の皿に触れる場所を見ます。器を分けて包み、外箱にも直接当たらない配置を確かめます。</div></details><details><summary>食品に触れる食器は材料をどこで見ますか？</summary><div class="a">食品に触れる面の材質と用途を仕入先の資料で確かめ、消費者庁の器具・容器包装の規格を確認します。</div></details><details><summary>箱がつぶれていないのに器が割れたら？</summary><div class="a">梱包した向きや器どうしの接触も確認します。購入者には安全を優先して、届いた状態で分かることを伝えてもらいます。</div></details></div>
+<div class="ctabox"><div class="ct">食器の撮影と商品ページを相談する</div><p>料理が載ったときの見え方と出荷する荷姿をもとに、食器の商品ページを組み立てます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tableware-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2 id="sources"><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html" target="_blank" rel="noopener noreferrer">厚生労働省の食品等輸入手続</a></li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/" target="_blank" rel="noopener noreferrer">消費者庁の器具・容器包装の案内</a></li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/positive_list_new/" target="_blank" rel="noopener noreferrer">消費者庁の食品用器具・容器包装のポジティブリスト制度</a></li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf#page=14" target="_blank" rel="noopener noreferrer">消費者庁の器具・容器包装の材質別規格</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop注文品配送ポリシー</a></li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopユーザーのキャンセル及び返品に関するポリシー</a></li></ul><p class="src">閲覧できた一次資料は2026年12月23日に確認しました。取扱いは、出品する製品の仕様と最新の公式案内を照合してください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">食べる場面を決め、空の皿と盛り付けを並べる</a></li><li><a href="#s2">割れやすい箇所から、注文単位ごとの包み方を決める</a></li><li><a href="#s3">映像では盛り付け、器の高さ、届く内訳の順に示す</a></li><li><a href="#s4">売り場に載せる前に材質と注文単位を揃える</a></li><li><a href="#s5">「色が違う」と「欠けている」で記録の取り方を変える</a></li><li><a href="#s6">費用は器の組み方と破損時の作業から考える</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#sources">参考情報</a></li></ol></nav><div class="railcta"><b>食器の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=tableware-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "食器を真上だけから撮れば十分ですか？", "acceptedAnswer": {"@type": "Answer", "text": "縁の余白は真上から、深さや立ち上がりは横から見せます。空の器も同じ向きで用意すると比べられます。"}}, {"@type": "Question", "name": "盛り付けに使った小皿も商品に入りますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文の内訳にある物が届きます。盛り付け例の小皿が付かない場合は、届く器だけを並べた写真と説明を用意します。"}}, {"@type": "Question", "name": "釉薬の色はどの器も同じだと説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "製品の仕様と実際の仕入れ品を確認し、案内できる違いを説明します。撮影時の照明と補正も確認します。"}}, {"@type": "Question", "name": "重ねて送る皿のどこを守ればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "縁どうしと、上の皿の底が下の皿に触れる場所を見ます。器を分けて包み、外箱にも直接当たらない配置を確かめます。"}}, {"@type": "Question", "name": "食品に触れる食器は材料をどこで見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "食品に触れる面の材質と用途を仕入先の資料で確かめ、消費者庁の器具・容器包装の規格を確認します。"}}, {"@type": "Question", "name": "箱がつぶれていないのに器が割れたら？", "acceptedAnswer": {"@type": "Answer", "text": "梱包した向きや器どうしの接触も確認します。購入者には安全を優先して、届いた状態で分かることを伝えてもらいます。"}}]}</script>
+</body>
+</html>
