@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>手袋のTikTok Shop動画｜手の測り方と作業の実演</title>
+<meta name="description" content="手袋は手囲いと指の長さを測り、着用後に鍵やスマートフォンを扱う動きを撮ります。素材表示、機能の裏付け、左右とサイズの取り違えを出品前に確認する手順を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/gloves-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="手袋のTikTok Shop動画｜手の測り方と作業の実演">
+<meta property="og:description" content="手袋は手囲いと指の長さを測り、着用後に鍵やスマートフォンを扱う動きを撮ります。素材表示、機能の裏付け、左右とサイズの取り違えを出品前に確認する手順を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/gloves-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/gloves-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="手袋のTikTok Shop動画｜手の測り方と作業の実演">
+<meta name="twitter:description" content="手袋は手囲いと指の長さを測り、着用後に鍵やスマートフォンを扱う動きを撮ります。素材表示、機能の裏付け、左右とサイズの取り違えを出品前に確認する手順を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/gloves-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "手袋のTikTok Shop動画｜手の測り方と作業の実演", "description": "手袋は手囲いと指の長さを測り、着用後に鍵やスマートフォンを扱う動きを撮ります。素材表示、機能の裏付け、左右とサイズの取り違えを出品前に確認する手順を解説します。", "inLanguage": "ja", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/gloves-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/gloves-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?course_type=1&from=search&identity=1&knowledge_id=2727550621435664&role=1", "name": "TikTok Shopのブランド商品リスティングガイドライン"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_17.html", "name": "消費者庁の品目別の品質表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_11.html", "name": "消費者庁の革・合成皮革を使った手袋の手引き"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/what/mailorder/index.html", "name": "特定商取引法ガイドの通信販売"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "手袋のTikTok Shop動画｜手の測り方と作業の実演", "item": "https://leam.co.jp/column/gloves-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=gloves-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 手袋のTikTok Shop動画｜手の測り方と作業の実演</p><span class="cat">ファッション小物</span><h1>手袋のTikTok Shop動画｜手の測り方と作業の実演</h1><div class="meta"><time class="upd" datetime="2026-12-24">更新日：2026年12月24日</time><time datetime="2026-12-24">公開日：2026年12月24日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="手袋と操作を試す端末のイラスト。販売前の確認に使う商材イラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><desc>販売前の確認に使う商材イラスト</desc><rect fill="#F6F7F9" height="630" rx="10" stroke="none" stroke-width="4" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="463" rx="38" stroke="none" stroke-width="4" width="1034" x="83" y="77"></rect><path d="M149 489h902" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect fill="white" height="256" rx="24" stroke="#0B0C10" stroke-width="4" width="171" x="747" y="205"></rect><rect fill="#F6F7F9" height="176" rx="8" stroke="#0B0C10" stroke-width="4" width="127" x="769" y="236"></rect><path d="M812 432h47m-53-115 19 17 35-49" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path><g transform="translate(274 76) scale(1.73)"><path d="M133 219l-11-54-37-44q-8-13 5-20 9-5 19 4l20 20 2-63q0-17 14-17t14 15v38l7-61q2-15 15-14t12 17l-2 61 10-47q3-14 17-11t10 18l-6 51 12-29q5-13 17-8t6 18l-14 54q-6 24-29 53Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M132 219l83-19 8 31-84 22Z" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M145 151q30-9 56 12m-69-38 22 11m-7 94 60-15" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><path d="M782 369h35m-35 19h69m29-133v39m-4 64v32" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M114 553h120m-120 16h74m889-434h-85m85 17h-54" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M108 496h250m-231-13v13m32-8v8m32-13v13m32-8v8m32-13v13m32-8v8m32-13v13m32-8v8" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M847 498h222m-215-14v14m31-8v8m31-14v14m31-8v8m31-14v14m31-8v8m31-14v14" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg><figcaption>手袋と操作を試す端末のイラスト（LEAM作成）</figcaption></figure><p class="lead">手袋は、手囲いと指の長さを測る位置を先に示し、着けた後にどの動作ができるかを同じ人で撮ります。実演する用途を絞り、指先の余りや手首の口がどこに来るかを見せます。手袋を含むファッション小物の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約6億円でした。手袋単体の売れ行きは、この区分全体の集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">出品前に、使い道を言える手袋だけを選ぶ</a></li><li><a href="#s2">買う人が自分で測れる手の位置を決める</a></li><li><a href="#s3">実演は、つまむ・触れる・戻す順で撮る</a></li><li><a href="#s4">指先の加工を、ほかの機能の根拠にしない</a></li><li><a href="#s5">上着の袖との重ね方を撮る</a></li><li><a href="#s6">購入時に起きやすい行き違いを解消する</a></li><li><a href="#s7">冬向けの販売に備えて左右と色の在庫を点検する</a></li><li><a href="#s8">出品前に見本と注文欄を通す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>出品前に、使い道を言える手袋だけを選ぶ</h2>
+<p>手袋を仕入れるときは、編み地か布地か、革を使う場所があるか、裏地がどこまで付くかを品番ごとに確かめます。表地の写真だけでは、人差し指の先に付いた加工や、手首を絞る部品の有無が分かりません。仕入先の仕様と現物の左右を並べて確認し、販売ページ用の実演を始める前に、日常用と作業上の保護を目的にした製品を区別します。</p>
+<p>素材と用途が分かったら<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を開きます。禁止・対象外に当たる商品は出品せず、制限付きに当たる場合は事前承認が取れてから進めます。革や毛皮を使う場合は由来が追える資料を確かめ、保護対象動物に由来する禁止品に該当しないかを判断します。ブランド品の扱いがあるなら、<a href="https://seller-jp.tiktok.com/university/essay?course_type=1&amp;from=search&amp;identity=1&amp;knowledge_id=2727550621435664&amp;role=1" rel="noopener noreferrer" target="_blank">TikTok Shopのブランド商品リスティングガイドライン</a>で認定、表示、画像利用の条件を確認します。</p>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_17.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>は対象となる繊維製の手袋について組成と表示者名・連絡先を案内しています。手のひらだけや指先だけに加工をした品は、素材と構造に応じて手引きで扱いを確認します。すべてがゴム製の手袋と、防寒を目的にした布地の手袋を同じ品目とみなしません。繊維製手袋の一部に革や合成皮革を使った場合は、その部位と材料の種類を表示します。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_11.html" rel="noopener noreferrer" target="_blank">消費者庁の革・合成皮革を使った手袋の手引き</a>の対象なら、手囲いによる寸法、取扱い上の注意、表示者の情報も確認します。</p>
+<p>機能を話す台本は、確認済みの仕様から競争上の性能を読み足さずに作ります。暖かさ、蒸れにくさ、発熱、抗菌は、実際に売る手袋の試験資料がある範囲で扱います。スマートフォンに触れて反応するかも、試した端末や指先の条件を控えます。切り傷や熱から守るなど安全性能をうたう場合は現物の用途、資料、販売条件が確認できる範囲に絞り、日常用の映像で保護を保証する言い方はしません。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>で実証の考え方を確認します。</p>
+<h2 id="s2"><span class="no en">02</span>買う人が自分で測れる手の位置を決める</h2>
+<p>手のサイズは、手のひらの周りと指先までの長さを分けます。メーカーが測り方を示している場合は、その位置をまず確認します。巻尺を手に当てたら、測り始めと目盛りが重なる所を両方写します。親指を含めるかどうかで値が変わる箇所は、同じ巻き方ができるように手のひらの写真に線を置きます。手を強く握った状態を普段のサイズの計測に使いません。</p>
+<p>手首側から指先までを測る場合は「手の長さ」、指の付け根から先端までなら「指の長さ」と分けます。測る場所はその商品のサイズ表に合わせます。中指を測るなら、人差し指で測った写真を案内に流用しないようにします。親指の付け根に布が当たる製品では、指の長さが合っても、手を開いたときの使い心地が異なることがあります。採寸の後に着けた手を開き、親指回りと手首の部分を撮ってから動かします。</p>
+<p>手の形に合わせて作る製品と、伸びる編み地の製品は、同じ手囲いでもフィット感が異なります。手袋自体を平らに測るのか、着ける人の手を測るのかをサイズ表で明示します。手袋を伸ばして数値を示すなら、どこまで引っ張ったかの条件を説明できない値は表へ入れません。袖の上から閉じる形では、合わせた上着の袖の厚さも一緒に見せます。</p>
+<p>左右で手の大きさが違う場合は、自分がよく道具を使う手や大きい手も測って写真と照らせるよう案内します。片手だけが入ったサイズ例で両手に合うとは言いません。左右で作りが異なる品は、どちらの手の指先に加工があるかを購入前に見られるようにします。装着する順番を映す場合も、左用と右用の見分け方から始めます。</p>
+<figure data-layout="順番"><svg aria-label="手を測ってから試着する。1．手囲いを測る。測る位置を製品資料で確認。2．指の長さを測る。起点と指を決める。3．袖と手首を見る。口に当たる位置を試す。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>1．手囲いを測る。測る位置を製品資料で確認。2．指の長さを測る。起点と指を決める。3．袖と手首を見る。口に当たる位置を試す。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="4" width="640" x="0" y="0"></rect><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="4" width="608" x="16" y="16"></rect><text fill="white" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="59">手を測ってから試着する</text><rect fill="white" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><circle cx="66" cy="142" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="151">1</text><path d="M320 221v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="144">手囲いを測る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="180">測る位置を製品資料で確認</text><rect fill="#EFF1F4" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="241"></rect><circle cx="66" cy="276" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="285">2</text><path d="M320 355v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="278">指の長さを測る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="314">起点と指を決める</text><rect fill="white" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="375"></rect><circle cx="66" cy="410" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="419">3</text><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="412">袖と手首を見る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="448">口に当たる位置を試す</text></svg><figcaption>図1：手を測ってから試着する（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th scope="col">試す場面</th><th scope="col">手を入れる前に見る所</th><th scope="col">着けた後に撮る変化</th></tr></thead><tbody><tr><td>鍵を持つ</td><td>親指の幅と縫い目</td><td>指先で小さい物をつまむ</td></tr><tr><td>画面に触れる</td><td>加工されている指</td><td>試した機器で触れた位置</td></tr><tr><td>物を持って移動する</td><td>手のひらと指の余り</td><td>握って開いたときの布の寄り</td></tr><tr><td>長い袖と合わせる</td><td>手首の口と留め具</td><td>袖の外や内に入れたときの開き</td></tr></tbody></table></div>
+<h2 id="s3"><span class="no en">03</span>実演は、つまむ・触れる・戻す順で撮る</h2>
+<p>短い動画の冒頭約五秒は、手囲いを測る位置と、どのサイズを着けるかを示します。続く約六秒で手を入れ、指を伸ばした後に軽く握ります。手首だけを持って一気に引っ張るより、親指を通す所と口が開く所が見える位置から撮ります。指先の余りは、空いた部分を押しつぶす前と後を見せます。</p>
+<p>次の約七秒は、鍵を平らな台から拾い、使う場面を映します。細い鍵と太い取っ手を同じ動作の例にしないよう、持っている物の形を見せます。最後の約六秒で、スマートフォンに対応する品なら加工された指で触れ、画面が反応するかを撮ります。対応すると確認できない品は、普段の指の動きや装着した手首を映すカットへ替えます。</p>
+<p>言える例は「この端末のこの画面で、加工のある指を使ったら反応しました」です。「すべての端末で操作できます」は避けます。画面保護材や機器側の設定によって動作が変わる可能性があるため、実演する端末の状態を控えます。動画の都合で端末を別の機種へ替えた場合は、他の条件が同じだったかも確認してから字幕を作ります。</p>
+<p>鍵を回す画は、鍵穴に向けて手を返すときにどこが引っ掛かりやすいかが見える位置にします。鍵を握った手だけを寄りで撮ると、細かい作業をできるかを誤って受け止められることがあります。日常の作業の例では、机上で物をつまむ動作と、道具を使った危険な作業を分けます。作業目的の品はメーカーの用途と安全に関する注意を確かめ、撮影で危険な作業を試さないようにします。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="採寸から実演まで。手を測る。手囲いと指の長さ。指を入れて開く。余りと手首の口。小物をつまむ。鍵をつまむ位置が見える。対応品は端末で試す。未確認なら手指の動きを撮る。" style="width:100%;height:auto;display:block"><desc>手を測る。手囲いと指の長さ。指を入れて開く。余りと手首の口。小物をつまむ。鍵をつまむ位置が見える。対応品は端末で試す。未確認なら手指の動きを撮る。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><rect x="29" y="110" width="582" height="88" rx="13" fill="white" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="145" r="23" fill="#25F4EE"/><text x="66" y="154" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">1</text><path d="M320 200v12m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="104" y="147" text-anchor="start" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">手を測る</text><text x="104" y="182" text-anchor="start" font-size="24" font-family="sans-serif" font-weight="500" fill="#5E6064">手囲いと指の長さ</text><rect x="29" y="216" width="582" height="88" rx="13" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="251" r="23" fill="#25F4EE"/><text x="66" y="260" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">2</text><path d="M320 306v12m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="104" y="253" text-anchor="start" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">指を入れて開く</text><text x="104" y="288" text-anchor="start" font-size="24" font-family="sans-serif" font-weight="500" fill="#5E6064">余りと手首の口</text><rect x="29" y="322" width="582" height="88" rx="13" fill="white" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="357" r="23" fill="#25F4EE"/><text x="66" y="366" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">3</text><path d="M320 412v12m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="104" y="359" text-anchor="start" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">小物をつまむ</text><text x="104" y="394" text-anchor="start" font-size="24" font-family="sans-serif" font-weight="500" fill="#5E6064">鍵をつまむ位置が見える</text><rect x="29" y="428" width="582" height="88" rx="13" fill="#EFF1F4" stroke="#0B0C10" stroke-width="1.5"/><circle cx="66" cy="463" r="23" fill="#25F4EE"/><text x="66" y="472" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#0B0C10">4</text><text x="104" y="465" text-anchor="start" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">対応品は端末で試す</text><text x="104" y="500" text-anchor="start" font-size="24" font-family="sans-serif" font-weight="500" fill="#5E6064">未確認なら手指の動きを撮る</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">採寸から実演まで</text></svg><figcaption>図2：採寸から実演まで（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>指先の加工を、ほかの機能の根拠にしない</h2>
+<p>画面操作を撮る手袋でも、加工されている指がすべてとは限りません。人差し指と親指で異なる場合は、どちらを使ったかが分かる向きへカメラを置きます。操作できた動作が選択ボタンを押すだけなのか、長い文章を打てるのかも区別します。試した動作の範囲を超えて細かい入力までできるようには説明しません。</p>
+<p>手のひらの滑りにくさに触れるときは、道具の表面と手袋が乾いているか、加工の範囲が手のひら全部か点状かを確認します。見せた物を持てた一例で、濡れた所や重い物も同じように持てるとは言いません。販売する手袋の対象となる試験資料があれば、結果の条件と売る品番が一致するかを確かめます。映像中心で紹介する場合も、危険な荷物を持って性能を競う構成は避けます。</p>
+<p>外気で使う場面を説明する品では、手首の口から上着の袖がどれだけ出入りするかを映します。防水や防寒の効果を試すために水へ入れたり、加温して温度を見せたりする方法は、資料の条件を再現できないなら使いません。雨で使えるか尋ねられたら、取扱情報とメーカーの適用範囲を読んでから答えます。製品の性能を表す場合は、何を試験した結果かを明らかにします。</p>
+<p>防寒用でも厚さと暖かさが同じ意味ではないので、映像では指先の膨らみや裏地の位置を示します。着けた人が「暖かく感じた」と話した場合も、それを気温の異なる全ての場面に当てはめる字幕は付けません。見せたい機能の資料が用意できなければ、手に入れる動作、口の留め方、裏返した生地の見え方に台本を切り替えます。</p>
+<h2 id="s5"><span class="no en">05</span>上着の袖との重ね方を撮る</h2>
+<p>手首の口が細い品は、厚い上着の袖を中へ入れる場合と袖の中へ手袋を入れる場合で、開き方が異なります。服の袖を重ねた場面を使うなら、どちらが外に来ているかを横から見せます。調整具が付く品は、締めた位置と緩めた位置の違いを写真に残し、必要以上に引っ張って装着しないよう資料を確認します。</p>
+<p>色の濃い手袋は、室内で指の輪郭が背景に埋もれます。黒い上着を合わせる場合は背景を明るくし、手首の口や留め具の境目が読み取れる光を選びます。手の甲に反射素材がある品は、撮影の光で光っただけで、特定の距離から見えるなどの安全性能を説明しません。反射の位置や形を示し、うたう性能があれば品番と試験条件を確認します。</p>
+<p>紹介する色の選択肢が多いときは、着けた手の映像より先に、左右の実物を開いた写真を用意します。片側だけに装飾が付く品なら、甲と手のひらを同じ向きで左右並べます。画像を左右反転すると装飾の位置が変わって見える場合があるため、編集後に現物と照合します。右手の操作映像を左手用と誤って案内しないよう、撮影記録の冒頭にも左右を入れます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="重ね着で見る手袋の口。手の甲、留め具、袖の端。点と短い線で各箇所を示す。A 留め具。締める向きと範囲。B 袖の端。手袋の口と重なる位置。C 手の甲。装飾の左右を照らす。" style="width:100%;height:auto;display:block"><desc>手の甲、留め具、袖の端。点と短い線で各箇所を示す。A 留め具。締める向きと範囲。B 袖の端。手袋の口と重なる位置。C 手の甲。装飾の左右を照らす。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><path d="M300 293l-9-65-57-62q-15-21 2-29 11-4 27 13l21 18-6-55q-2-17 14-18 16 0 17 16l8 45-1-55q0-15 15-15 14 0 14 17l1 54 8-46q3-15 18-13 13 2 11 17l-7 50 11-23q5-10 15-7t7 17l-13 56q-10 36-35 58l-7 30z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M299 265l64-10 1 41-62 12z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M304 297l58-12 6 34-63 13Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="299" y="277" width="54" height="11" rx="3" fill="white" stroke="#0B0C10" stroke-width="2"/><path d="M318 206q19-12 40 8m-69-44 22 18" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="217" y="286" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">A</text><path d="M243 279H316" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="316" cy="279" r="4.5" fill="#FE2C55"/><text x="434" y="317" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">B</text><path d="M430 309H354" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="354" cy="309" r="4.5" fill="#FE2C55"/><text x="412" y="222" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">C</text><path d="M407 215L350 205" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="350" cy="205" r="4.5" fill="#FE2C55"/><text x="31" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">A 留め具</text><text x="218" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">締める向きと範囲</text><text x="31" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">B 袖の端</text><text x="218" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">手袋の口と重なる位置</text><text x="31" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">C 手の甲</text><text x="218" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">装飾の左右を照らす</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">重ね着で見る手袋の口</text></svg><figcaption>図3：重ね着で見る手袋の口（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>購入時に起きやすい行き違いを解消する</h2>
+<p>よくある失敗は、親指の長さは合ったのに、他の指の先に余りが出て鍵が持ちづらいことです。手囲いの数字を追加するだけでは、指の長さが読めない問題は残ります。どの指の起点で測るかを写真に示し、着用時の余りと一緒に案内します。サイズの選び方を一言で説明する欄には、「手元の手袋と比べられる起点」を置きます。</p>
+<p>もう一つは、対応指を見て買った人が、手元の端末では反応しないと相談することです。端末の種類、画面の状態、左右どちらでどの指を使ったかを先に聞き、販売した品番と加工の位置を確かめます。全ての機器で使えると案内していない場合でも、対応の条件が映像の最後にしかないなら、商品ページにも条件を出します。</p>
+<p>袋が似たサイズや色を出荷するときは、紙のラベルだけで決めず、左右を取り出して揃えます。右用を二枚入れる事故は平置きの検品で見つけやすくなります。店で別の台紙に交換する場合は、組成や表示者の情報が失われないかを確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿って、色・左右・付属物が注文欄と一致することを梱包前に確認します。</p>
+<p>返品や交換では、手が入らない、指が長い、対応指が違う、色が違うなどの理由を分けます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>と注文内容を確かめ、着用済みの扱いだけを先に決めません。受け取った品を検品するときは、手のひらの汚れや留め具の傷を見て、誤品か着用条件の行き違いかを記録します。撮り直しが必要なら、今回分かった測る位置や操作条件を出演者に返します。</p>
+<h2 id="s7"><span class="no en">07</span>冬向けの販売に備えて左右と色の在庫を点検する</h2>
+<p>防寒の品の準備では、冬物を売り切るために、左右が揃った対の在庫と、着用見本の数を分けます。片側に不良があれば対として出せないので、倉庫で左右を別々に保管する場合は、組み合わせられる色とサイズを確認します。色を追加するときは、前に撮った機能と同じ加工か、ラベルが変わっていないかを先に見ます。</p>
+<p>注文ごとの費用は、原価、左右と表裏を確認する作業、台紙と袋、梱包後の配送費と手数料を分けます。薄手でも留め具が大きい場合は袋の一部が厚くなります。包んだ状態から寸法を測り、配送の条件を確かめます。試す前に掛かる費用には、着用する人の手配、撮影用の上着、試す端末や小物の準備を入れます。</p>
+<p>一部のサイズで操作がうまくいかない場合は、全部の品を撮影し直す前に、加工の位置が製品の左右で違うかを確認します。手に余りが出たときだけ反応しづらいなら、手サイズの選び方を見直します。写真が先に役立つのか、操作を続けて見せる短い動画が必要かを、問い合わせの内容から決めます。</p>
+<p>試着用に出した手袋を販売在庫へ戻す場合は、伸び、縫い目、留め具、色の付着がないか、会社の検品条件を確認します。撮影と出荷が同じ机で進むと、まだ撮影で使う見本を袋へ入れる事故が起きるため、品番札と一緒に作業場所を分けます。撮影が終わったら、同じサイズの動画で右手と左手が対応しているか確認します。</p>
+<p>贈答用に買う人は、着ける本人の手の寸法が分からないことがあります。身長や年齢だけでサイズの目安を答えず、今使っている手袋があれば平らに置いた寸法を比べる方法を案内します。手持ち品と測定条件をそろえられない場合は、手囲いの測り方が分かる図を購入者から本人へ見せてもらえるように用意します。返品特約を設ける場合は、<a href="https://www.no-trouble.caa.go.jp/what/mailorder/index.html" rel="noopener noreferrer" target="_blank">特定商取引法ガイドの通信販売</a>に沿い、返品の可否・条件・費用負担を広告と注文の最終確認画面に表示します。</p>
+<p>箱で届く贈答用を作るなら、右と左が開封したときに見える向きへそろえ、台紙が塞ぐ指先の加工がないか確認します。</p>
+<h2 id="s8"><span class="no en">08</span>出品前に見本と注文欄を通す</h2>
+<ul>
+<li>素材・加工・用途の資料を取り、禁止や制限を確認してからページ制作へ進む。</li>
+<li>繊維製手袋は組成と表示者の情報、革や合成皮革を使った品は部位・材料と該当する寸法等の表示を確認する。</li>
+<li>測る手と手袋の実寸を区別し、手囲い・指・手首の位置を図で示す。</li>
+<li>試着者が裸の手と手袋の手で同じ小物を扱い、動作が分かる画を撮る。</li>
+<li>端末操作はテストした指、機器、画面の条件を控える。</li>
+<li>冷えや蒸れなどを説明する原稿は品番と試験資料を確認する。</li>
+<li>色・左右・サイズを袋を閉じる前に照合し、注文欄から見る画像も確かめる。</li>
+</ul>
+<p>購入者に採寸位置を見てもらうテストでは、巻尺が手のどこを通るかを声に出してもらいます。思っていた位置と違うと言われたら、画像を寄る前に線や始点を開いて見せます。撮影した手の大きさを買った人の目安にする場合は、手囲いも長さも数値として正しく照合します。公開時に出せる数字とは別に、社内には実際に測った値とその条件を残します。</p>
+<p>雨や雪が降る場面を使った撮影の提案が来たら、購入者が耐水性の実演だと受け取らないかを確認します。天気を演出するより、上着と手袋の境や、指先でできた動作を近くから写します。生地の試験に裏付けがある場合も、使った機器や温度、時間が映像の状態と違うなら条件を添えます。見せる範囲が分からない説明は、撮影を急がず仕様の確認へ戻します。</p>
+<h2 id="faq"><span class="no en">09</span>よくある質問</h2><div class="faq">
+<details><summary>手囲いだけでサイズは決まりますか？</summary><div class="a">手囲いと指先までの長さを分けて、製品資料の測定位置で比べます。親指の付け根や手首の口が気になる場合は、その位置の試着映像も見ます。</div></details>
+<details><summary>スマートフォンならどれでも使えますか？</summary><div class="a">加工のある指と、動作を試した機器や画面の状態を案内します。別の端末での反応は、実物で確かめた内容がある場合に説明します。</div></details>
+<details><summary>日常用手袋で作業の安全を説明できますか？</summary><div class="a">日常の小物を持つ例と保護性能を区別します。保護に関する説明は、販売する品の用途と必要な資料、適用される条件を確認します。</div></details>
+<details><summary>手袋の裏側はどう見せるとよいですか？</summary><div class="a">手のひら、指先、手首に使われる材質が分かる向きで撮ります。裏地があるならどの部分まで付くかを別の写真で示します。</div></details>
+<details><summary>防寒や抗菌を動画で伝える条件は？</summary><div class="a">当該品の試験資料があり、実際の測定条件と説明が対応する範囲で伝えます。資料がなければ装着の形や裏地、袖との合わせ方を映します。</div></details>
+<details><summary>左右の取り違えはどう防ぎますか？</summary><div class="a">注文の色とサイズを読んだ後、台紙に閉じる前に左右を開いて並べます。加工された指や手の甲の意匠が左右で違う場合は、向きの確認に使います。</div></details>
+</div>
+<div class="ctabox"><div class="ct">手袋の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。手の寸法と指先の動作を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=gloves-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">10</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_11.html" rel="noopener noreferrer" target="_blank">消費者庁の革・合成皮革を使った手袋の手引き</a>（2026年12月23日確認）</li><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/index.html" rel="noopener noreferrer" target="_blank">特定商取引法ガイドの通信販売</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?course_type=1&amp;from=search&amp;identity=1&amp;knowledge_id=2727550621435664&amp;role=1" rel="noopener noreferrer" target="_blank">TikTok Shopのブランド商品リスティングガイドライン</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_17.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/fashion-accessories/">アクセサリー・ファッション小物のTikTok Shop｜小さく始める売り方</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">出品前に、使い道を言える手袋だけを選ぶ</a></li><li><a href="#s2">買う人が自分で測れる手の位置を決める</a></li><li><a href="#s3">実演は、つまむ・触れる・戻す順で撮る</a></li><li><a href="#s4">指先の加工を、ほかの機能の根拠にしない</a></li><li><a href="#s5">上着の袖との重ね方を撮る</a></li><li><a href="#s6">購入時に起きやすい行き違いを解消する</a></li><li><a href="#s7">冬向けの販売に備えて左右と色の在庫を点検する</a></li><li><a href="#s8">出品前に見本と注文欄を通す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>手袋の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=gloves-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手囲いだけでサイズは決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "手囲いと指先までの長さを分けて、製品資料の測定位置で比べます。親指の付け根や手首の口が気になる場合は、その位置の試着映像も見ます。"}}, {"@type": "Question", "name": "スマートフォンならどれでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "加工のある指と、動作を試した機器や画面の状態を案内します。別の端末での反応は、実物で確かめた内容がある場合に説明します。"}}, {"@type": "Question", "name": "日常用手袋で作業の安全を説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "日常の小物を持つ例と保護性能を区別します。保護に関する説明は、販売する品の用途と必要な資料、適用される条件を確認します。"}}, {"@type": "Question", "name": "手袋の裏側はどう見せるとよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "手のひら、指先、手首に使われる材質が分かる向きで撮ります。裏地があるならどの部分まで付くかを別の写真で示します。"}}, {"@type": "Question", "name": "防寒や抗菌を動画で伝える条件は？", "acceptedAnswer": {"@type": "Answer", "text": "当該品の試験資料があり、実際の測定条件と説明が対応する範囲で伝えます。資料がなければ装着の形や裏地、袖との合わせ方を映します。"}}, {"@type": "Question", "name": "左右の取り違えはどう防ぎますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文の色とサイズを読んだ後、台紙に閉じる前に左右を開いて並べます。加工された指や手の甲の意匠が左右で違う場合は、向きの確認に使います。"}}]}</script>
+</body>
+</html>

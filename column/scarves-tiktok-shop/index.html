@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ストールのTikTok Shop販売｜巻き方と季節の見せ方</title>
+<meta name="description" content="ストールは本体と房の寸法を分け、肩掛けと首巻きで柄や厚みが変わる位置を映します。繊維の表示、光による色の違い、贈答用の包装と出品条件を確認する手順を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/scarves-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ストールのTikTok Shop販売｜巻き方と季節の見せ方">
+<meta property="og:description" content="ストールは本体と房の寸法を分け、肩掛けと首巻きで柄や厚みが変わる位置を映します。繊維の表示、光による色の違い、贈答用の包装と出品条件を確認する手順を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/scarves-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/scarves-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ストールのTikTok Shop販売｜巻き方と季節の見せ方">
+<meta name="twitter:description" content="ストールは本体と房の寸法を分け、肩掛けと首巻きで柄や厚みが変わる位置を映します。繊維の表示、光による色の違い、贈答用の包装と出品条件を確認する手順を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/scarves-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ストールのTikTok Shop販売｜巻き方と季節の見せ方", "description": "ストールは本体と房の寸法を分け、肩掛けと首巻きで柄や厚みが変わる位置を映します。繊維の表示、光による色の違い、贈答用の包装と出品条件を確認する手順を解説します。", "inLanguage": "ja", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/scarves-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/scarves-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?course_type=1&from=search&identity=1&knowledge_id=2727550621435664&role=1", "name": "TikTok Shopのブランド商品リスティングガイドライン"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_23.html", "name": "品目別の品質表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/", "name": "消費者庁の表示に関するQ&amp;A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ストールのTikTok Shop販売｜巻き方と季節の見せ方", "item": "https://leam.co.jp/column/scarves-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=scarves-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ストールのTikTok Shop販売｜巻き方と季節の見せ方</p><span class="cat">ファッション小物</span><h1>ストールのTikTok Shop販売｜巻き方と季節の見せ方</h1><div class="meta"><time class="upd" datetime="2026-12-24">更新日：2026年12月24日</time><time datetime="2026-12-24">公開日：2026年12月24日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="首に一周巻き、房のある両端を前に垂らしたストールのイラスト。襟を囲う一周の布と、胸の前へ垂れる二本の端。" style="width:100%;height:auto;display:block"><desc>襟を囲う一周の布と、胸の前へ垂れる二本の端。</desc><rect x="0" y="0" width="1200" height="630" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><rect x="64" y="66" width="1072" height="485" rx="32" fill="white" stroke="none" stroke-width="4"/><g transform="translate(330 61) scale(2.08)"><path d="M42 174l12-43q7-23 64-31l10-22h31l10 22q55 7 64 30l12 44Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 43q0-33 28-33t27 33q0 19-17 30h-20q-18-11-18-30Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M117 70q21 14 50-1l10 13q-4 16-17 21l3 104-31 4-8-86-21 56-30-9 25-82q4-15 19-20Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M109 88q25 15 58-3m-63 12q22 14 50 1m-79 65 31 9m25 27 31-4" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M77 172l-3 12m10-10-3 12m10-10-3 12m10-10-3 12m10-10-3 12m31 16 1 12m7-13 1 12m7-13 1 12m7-13 1 12" fill="none" stroke="#0B0C10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M895 258h113m-113 18h72" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M563 326q50 32 131-5m-157 40q36 16 74 12m8 19q34 0 71-21m-103 30 19 9m79-23 15 33" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M157 493h187m-174-12v12m37-9v9m37-12v12m37-9v9m37-12v12m-149-279 94 0m-94 18h65" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>首に一周巻き、房のある両端を前に垂らしたストールのイラスト（LEAM作成）</figcaption></figure><p class="lead">ストールは、広げた柄と、肩に掛けたときや首に巻いたときに見える部分を撮り分けます。寸法は房を含めるかを明示し、服の襟や肩にどれだけ重なるかを着用例で示します。ストールを含むファッション小物の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約6億円でした。ストール単体の売れ行きは、この区分全体の集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">首巻きか肩掛けか、販売する素材の情報を確かめる</a></li><li><a href="#s2">房を含む長さと、生地だけの長さを分けて測る</a></li><li><a href="#s3">肩掛けと首巻きを、服の襟でじっくり比べる</a></li><li><a href="#s4">動画では戻した形まで見せる</a></li><li><a href="#s5">季節の例と色の説明を、照明条件で分ける</a></li><li><a href="#s6">贈答包装の中身と、開けた後の姿を点検する</a></li><li><a href="#s7">巻き方を真似できないときは、どこで止まったか聞く</a></li><li><a href="#s8">出品前に、巻き方を知らない人に動画を渡す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>首巻きか肩掛けか、販売する素材の情報を確かめる</h2>
+<p>商品ページを作る前に、ストールの現物を広げ、表裏、縁、房、留め具を確認します。マフラーやスカーフなど呼び名が違っていても、売る商品の構造と用途を仕入先へ聞き、登録する品番と照らします。贈答箱や留め具が写真に写る場合は、売る単位に含めるかを決め、後から選択肢で変える場合は組み合わせを明記します。</p>
+<p>素材や装飾をもとに<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を確認します。禁止・対象外の品は載せず、制限付きに該当する場合は承認を得てから出品します。毛皮を使用している場合は由来が分かる資料を仕入先に取り、保護対象の動物などに由来する禁止品が含まれていないかを確かめます。ブランド品を扱う場合も、<a href="https://seller-jp.tiktok.com/university/essay?course_type=1&amp;from=search&amp;identity=1&amp;knowledge_id=2727550621435664&amp;role=1" rel="noopener noreferrer" target="_blank">TikTok Shopのブランド商品リスティングガイドライン</a>で認定と画像利用の条件を調べ、製品の情報を正しく記載します。</p>
+<p>消費者庁の<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_23.html" rel="noopener noreferrer" target="_blank">品目別の品質表示</a>では、マフラー、スカーフ及びショールの品目にストールが含まれます。対象品は、繊維の組成、家庭洗濯等の取扱方法、表示者の氏名または名称と住所または電話番号を現物で確かめます。素材の呼び名は柔らかさや見た目から決めず、組成表示と仕入先の資料を照らします。混用の品で特定の繊維名だけを目立たせ、全部がその繊維で出来ているかのように見える表示も避けます。</p>
+<p>生地の一部に光沢のある糸を使う品は、光沢だけで素材名を説明しません。仕入れ先が使う品番と現物のラベルで販売する色が一致するかを先に確認します。製品の原産国を表示する場合は、素材の産地や包装場所と区別し、製品に実質的な変更を加える工程が行われた国を消費者庁の案内に沿って確認します。素材、産地、ブランドがそれぞれ確かめられた状態で原稿を作ります。</p>
+<h2 id="s2"><span class="no en">02</span>房を含む長さと、生地だけの長さを分けて測る</h2>
+<p>平らな台に広げ、角を無理に引かずに長さと幅を確認します。房付きの品は、生地が織られている端までと、房の先までを分けます。同じストールでも、房は端ごとに形や長さが違うことがあります。商品案内には、寸法に含めた範囲を測定の写真とそろえて書きます。先に端を揃えずに測った数値を、折って首に巻いた時の垂れた長さとして使わないようにします。</p>
+<p>幅は、全体を広げた状態と首巻きのために折った状態で伝える意味が違います。肩掛けとして使う人には両肩に掛かる範囲を、首に巻く人には折り幅と襟に重ねたときの厚みを見せます。柔らかく垂れる品を測るときに端が台から落ちていると、織り地の寸法が小さく見えます。台が小さければつなぎ目のない場所へ移して平らにします。</p>
+<p>柄の中央がずれて見える品は、同じ向きで広げてから折り方を決めます。模様を表にしたときに房が手前に来るのか、首へ回した後に裏面が外に出るのかを写真に残します。柄の幅が色によって異なる場合は、色選択肢に対応した現物を用意します。寸法と柄の位置を同じ写真で確認できれば、届いた時の印象を思い浮かべやすくなります。</p>
+<p>斜めに折って使う場合は、対角に合わせた端と垂れる角の形を撮ります。長方形の一般的な首巻きの撮影だけを使うと、斜めに折ったときの柄がどこに来るか分かりません。左右の端を揃えた姿と、片側を長くした使い方を区別します。測った数字の図には、どの折り方で撮った着用例かの説明を添えます。</p>
+<figure data-layout="比べる"><svg aria-label="房と本体を分ける採寸。本体の長さ。房の付け根が起点と終点。房を含む長さ。房の先から先まで測る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>本体の長さ。房の付け根が起点と終点。房を含む長さ。房の先から先まで測る。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="4" width="640" x="0" y="0"></rect><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="4" width="608" x="16" y="16"></rect><text fill="white" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="59">房と本体を分ける採寸</text><rect fill="white" height="416" rx="14" stroke="#0B0C10" stroke-width="1.5" width="286" x="27" y="103"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="170" y="151">本体の長さ</text><g transform="translate(49 178) scale(0.66)"><rect fill="#25F4EE" height="110" rx="3" stroke="#0B0C10" stroke-width="4" width="309" x="25" y="72"></rect><path d="M57 73v109m247-109v109" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M28 80h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 89h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 98h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 107h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 116h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 125h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 134h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 143h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 152h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 161h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 170h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M58 201h246m-246-8v16m246-16v16" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="48" y="413">房の付け根が</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="48" y="445">起点と終点</text><rect fill="white" height="416" rx="14" stroke="#0B0C10" stroke-width="1.5" width="286" x="325" y="103"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="468" y="151">房を含む長さ</text><g transform="translate(347 178) scale(0.66)"><rect fill="#25F4EE" height="110" rx="3" stroke="#0B0C10" stroke-width="4" width="309" x="25" y="72"></rect><path d="M57 73v109m247-109v109" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M28 80h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 89h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 98h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 107h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 116h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 125h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 134h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 143h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 152h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M36 161h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M28 170h30m247 0h27" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M26 217h313m-313-8v16m313-16v16" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="346" y="413">房の先から先まで測る</text></svg><figcaption>図1：房と本体を分ける採寸（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th scope="col">使う場面</th><th scope="col">折り方と生地の位置</th><th scope="col">買う前に見る項目</th></tr></thead><tbody><tr><td>首に巻く</td><td>幅を折り、両端が襟の外へ来る</td><td>巻いた厚みと房の位置</td></tr><tr><td>肩に掛ける</td><td>広げ、左右の肩を覆う</td><td>肩に掛かる範囲と腕の動き</td></tr><tr><td>上着に合わせる</td><td>襟の外か内に重ねる</td><td>前を閉めたときの余裕</td></tr><tr><td>贈り物にする</td><td>巻かずに広げて色柄を見せる</td><td>箱と留め具の内容</td></tr></tbody></table></div>
+<h2 id="s3"><span class="no en">03</span>肩掛けと首巻きを、服の襟でじっくり比べる</h2>
+<p>肩掛けの撮影では、肩の位置を正面と後ろから見せます。ストールが背中のどこまで垂れるか、腕を曲げたときに裾が手に掛かるかを確認します。留め具を使う場合は実際に付属する物か、別で組み合わせた物かが映像で分かるようにします。留め具を外した後も同じ形を保てるかは、出演者が手を添えない映像を見て確認します。</p>
+<p>首巻きでは、折り幅を変える前後の形を映します。ひと巻きで緩く掛ける場合と、端を通す場合では、襟の内側へ入る生地の量が変わります。結んだ位置が見える方向にカメラを置き、手で布を握ったまま完成として切りません。襟が高い服に合わせるときは、前を閉じた状態でも首元のどこに布が来るか示します。</p>
+<p>衣装を変えるときは、同じ巻き方のまま別の色を使っていないか確かめます。映像で季節を変えたい場合は、合わせるシャツや上着を替える箇所が分かるカットを入れます。ストールの房が衣服の柄と重なると見えづらいため、服を無地に替える場合は色の見え方にも再度注意します。別の服が入るだけで暖かさが増したと結論づけません。</p>
+<p>柄が表と裏で異なる場合は、首から外して線を揃えた映像を入れ、どちらが外側に出るかを見せます。裏も使えると言うなら、タグや縫い代が外に出ないかを実物で確かめます。両面の柄が見える場面でも、メーカーが両面での使用を案内しているかを確かめてから説明します。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="肩掛けと首巻き。肩掛け。広げて肩を覆う、範囲を確認。首巻き。折り幅と襟に重なる、生地の厚みを確認。" style="width:100%;height:auto;display:block"><desc>肩掛け。広げて肩を覆う、範囲を確認。首巻き。折り幅と襟に重なる、生地の厚みを確認。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><rect x="27" y="103" width="286" height="416" rx="14" fill="white" stroke="#0B0C10" stroke-width="1.5"/><text x="170" y="151" text-anchor="middle" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">肩掛け</text><g transform="translate(27 164) scale(1)"><g transform="translate(16 9) scale(0.88)"><path d="M42 174l12-43q7-23 64-31l10-22h31l10 22q55 7 64 30l12 44Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 43q0-33 28-33t27 33q0 19-17 30h-20q-18-11-18-30Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 81q27 11 55 0l13 16q37 9 51 26l-15 50-53 24-23-55-36 40-54-22-3-37q12-18 52-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 124q29-16 57-22m65 0q34 6 58 21M82 139l-13 28m131-27 19 33m-96-66 20 35" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 161l-3 10m12-7-4 12m13-8-4 11m13-8-4 11m84 11 4 12m5-16 4 12m5-16 4 12" fill="none" stroke="#0B0C10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="170" y="425" text-anchor="middle" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">広げて肩を覆う</text><text x="170" y="458" text-anchor="middle" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">範囲を確認</text><rect x="325" y="103" width="286" height="416" rx="14" fill="white" stroke="#0B0C10" stroke-width="1.5"/><text x="468" y="151" text-anchor="middle" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">首巻き</text><g transform="translate(325 164) scale(1)"><g transform="translate(20 7) scale(0.86)"><path d="M42 174l12-43q7-23 64-31l10-22h31l10 22q55 7 64 30l12 44Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 43q0-33 28-33t27 33q0 19-17 30h-20q-18-11-18-30Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M117 70q21 14 50-1l10 13q-4 16-17 21l3 104-31 4-8-86-21 56-30-9 25-82q4-15 19-20Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M109 88q25 15 58-3m-63 12q22 14 50 1m-79 65 31 9m25 27 31-4" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M77 172l-3 12m10-10-3 12m10-10-3 12m10-10-3 12m10-10-3 12m31 16 1 12m7-13 1 12m7-13 1 12m7-13 1 12" fill="none" stroke="#0B0C10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="468" y="425" text-anchor="middle" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">折り幅と襟に重なる</text><text x="468" y="458" text-anchor="middle" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">生地の厚みを確認</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">肩掛けと首巻き</text></svg><figcaption>図2：肩掛けと首巻き（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>動画では戻した形まで見せる</h2>
+<p>冒頭の約五秒は、服の上に広げて柄の位置と房を見せます。次の約七秒で、両肩へ掛けて腕を軽く曲げます。片側だけ落ちやすい場合はそこで布を持ち直す手元を撮り、滑らず止まるように見える所だけ使いません。首巻きに替える前に、ストールをいったん外した映像も入れます。</p>
+<p>次の約七秒は、折り幅を見せてから首に回し、襟の上で房がどちらに来るかを撮ります。最後の約五秒では、台に戻して本体と房を分けた寸法図へつなぎます。「この襟で、この折り幅にすると前が閉まりました」と説明できますが、「どのコートでも首元がすっきりします」とは言いません。暖かさ、発熱、蒸れにくさ、抗菌などは、販売品の試験資料がある場合に、表す条件と試験が一致する範囲で伝えます。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>で考え方を確認します。</p>
+<p>織り模様が小さい場合は、カメラを寄せすぎて色がにじまないよう、手元で解像度を確認します。柄を見せる寄りのカットでは生地を引っ張らず、房を部屋の明るい方向へ向けます。顔のアップを使う場合も、顔の色調を補正した結果でストールの色が変わって見えないかを確かめます。</p>
+<p>撮影の最後に巻き方をほどく場面では、端を優しく外し、房が別の糸に絡んでいないかを見ます。上着のボタンに房が引っ掛かる例は、問題のない巻き方を考える材料にします。特定の衣服で起きた事をすべての組み合わせに当てはめず、どのくらいの長さが垂れたときに当たるかを映像で示します。</p>
+<h2 id="s5"><span class="no en">05</span>季節の例と色の説明を、照明条件で分ける</h2>
+<p>薄手の上着に合わせる例では、肩に掛けたときに生地の向こうに服の柄が見えるかを確認します。冬の襟元に巻く例は、上着の襟がどの高さで、前を閉めたときに折った生地の量がどの程度かを示します。使用例を季節で違えても、素材の試験条件が変わるわけではありません。厚い服に合わせた写真だけで防寒の効果を語らないようにします。</p>
+<p>色名を付ける場合は、仕入先の名称と注文欄の名称を一致させます。自然光と店内照明で見え方が違うときは、撮影条件を分けて記録し、画面の加工だけで近づけようとしません。選択肢で迷う二色は、同じ台と同じ位置に並べ、影が片側だけに落ちないようにします。肌やコートの色との相性を見せる場合も、色そのものを選ぶための単体画像を残します。</p>
+<p>房の色が本体と違う商品や、一部の模様だけ色糸を変えた商品は、首に巻く前の全体の画像を見せます。片側だけ外へ出る使い方を主画像にすると、本来含まれる柄が見えにくくなります。商品ページは、広げた写真で色の範囲を示し、身に着けたカットでどこが外側に出るか補足します。</p>
+<p>防寒向けのストールを冬物を売り切る準備では、先に手持ちの上着と組み合わせて撮れる色や幅を選びます。追加の柄を仕入れる場合は、撮影日と納品日、贈答包装の資材を揃えられる日を確認します。最後に残った個体だけ色味や房の状態が違うなら、注文の選択肢と撮影した現物を照らすまで掲載を増やさないようにします。</p>
+<h2 id="s6"><span class="no en">06</span>贈答包装の中身と、開けた後の姿を点検する</h2>
+<p>ギフトの費用をもらうなら、箱だけなのか、袋やカード、留め具も一緒に入るのかを確かめます。実際の外装と、開けた後に取り出す物を同じ画で並べます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿い、代わりに別の色や留め具が届くことがないよう、注文欄と梱包の指示書を揃えます。箱が写真に写っていても通常包装には付かない場合は、購入前に読める場所へ説明を置きます。</p>
+<p>ストールを折って箱に入れるときは、房が折り重なって癖が付く場所、留め具の角が布へ当たる位置、紙の巻き方で目立つしわを確認します。見本で出荷する形に組んで開けてみると、納品時の順序を撮れます。ギフト用の箱は見た目だけで選ばず、箱を押さえる外装と緩衝材を含めて荷姿を測ります。</p>
+<p>注文ごとに掛かる費用は、製品の原価、紙や帯、箱と外装、房を整える手間、配送と手数料です。準備の費用には、撮影に使う上着、同じ条件で撮り分ける色見本、巻き方の確認、照明が違う撮影の手配が入ります。包装を追加する案では、通常の販売単位と同じ荷姿で送れるかを最初に確かめます。</p>
+<p>結び方を伝える冊子を同梱する場合は、写っている品がそのストールの長さと同じ条件かを調べます。箱の中のカードが別シリーズ用なら、寸法や手入れの表示を誤認させないようにします。注文時に読んだ取扱情報は、箱が開けられた後もラベルから確認できるよう、写真と現物で同じ品の情報を使います。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="通常包装と贈答包装。通常包装。色と房を見て折る。贈答包装。箱・カード・留め具の、有無を確認。" style="width:100%;height:auto;display:block"><desc>通常包装。色と房を見て折る。贈答包装。箱・カード・留め具の、有無を確認。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><rect x="27" y="103" width="286" height="416" rx="14" fill="white" stroke="#0B0C10" stroke-width="1.5"/><text x="170" y="151" text-anchor="middle" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">通常包装</text><g transform="translate(27 164) scale(1)"><g transform="translate(26 45) scale(0.85)"><path d="M37 42l114-28 106 31v106l-119 32-101-31z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 42l101 32 119-29m-119 29v109M86 31l107 32v30l-17 4V67" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 93l56 4v30l-56-4z" fill="white" stroke="#0B0C10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 104l38 3m-38 5 25 2" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="170" y="425" text-anchor="middle" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">色と房を見て折る</text><rect x="325" y="103" width="286" height="416" rx="14" fill="white" stroke="#0B0C10" stroke-width="1.5"/><text x="468" y="151" text-anchor="middle" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">贈答包装</text><g transform="translate(325 164) scale(1)"><g transform="translate(26 45) scale(0.85)"><path d="M37 42l114-28 106 31v106l-119 32-101-31z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 42l101 32 119-29m-119 29v109M86 31l107 32v30l-17 4V67" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 93l56 4v30l-56-4z" fill="white" stroke="#0B0C10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 104l38 3m-38 5 25 2" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M138 74q-51-44-44-56 11-13 44 56 15-45 51-54 20-2-7 24zM138 74v110" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="468" y="425" text-anchor="middle" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">箱・カード・留め具の</text><text x="468" y="458" text-anchor="middle" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">有無を確認</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">通常包装と贈答包装</text></svg><figcaption>図3：通常包装と贈答包装（LEAM作成）</figcaption></figure>
+<p>贈答品では、相手がどんな襟の服をよく着るか分からない場合があります。その場合は巻き方を勧めるだけにせず、本体の幅と長さ、房を含む長さを最初に示します。色を選ぶ人には、贈答箱に畳んだ状態だけでなく広げた写真も渡します。化粧箱に貼る色名が注文欄の名称と異なるなら、開ける前に渡す相手が間違えないよう、現物の品番と購入者が選んだ色を照合します。</p>
+<p>包装を開けたときに房の向きが揃っていない場合は、畳んだときに内側へ折り込んだのか現物で確認します。房を過度に引くと形が変わる品では、強く伸ばす映像を使わず、扱いの条件を仕入先の資料で確かめたうえで案内します。</p>
+<h2 id="s7"><span class="no en">07</span>巻き方を真似できないときは、どこで止まったか聞く</h2>
+<p>よくある失敗は、完成した姿はきれいに撮れても、折り幅が見えずに同じ形へ巻けないことです。どこで手が止まったかを聞き、最初の折り幅が違うのか、襟へ回す向きが違うのか、最後に房を引いた位置が分からないのかを分けます。映像へ一つだけ絵を追加するなら、完成形の別角度より最初の折り目を見せます。</p>
+<p>「掲載画像より柄が小さく見えた」という相談は、広げた全体、首巻き、肩掛けのどれを見て買ったかを聞きます。生地の柄の配置が品番で違うなら、出荷品と画像を照らします。動画で折った後に柄が隠れただけの場合は、全体の写真と折り方が購入前に見られる位置へ移します。</p>
+<p>購入者都合なら、対象注文と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop「不要になった」商品の返品</a>に照らし、タグ・元の包装・商品の状態を確認します。ほつれや傷、注文と異なる品は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>に沿って商品不良や誤配送などの理由を確認します。房のほつれや留め具による傷があるなら、届いた時の状態と出荷前を比べられる写真を確認します。色の相談では部屋の照明で印象が変わることがあるため、写真を送る先や撮影条件を説明し、品番を読み違えた場合と区別します。</p>
+<p>手入れの問い合わせでは、房を結んだまま洗えるか、留め具を外すか、濡らしてよいかを現物表示とメーカーの案内に照らします。房を整えるために強く引くと生地が傷む可能性がある場合は、扱いを確認してから、できる方法だけを説明します。見本を使って示すなら、色違いの同素材か別の組成かも確認します。</p>
+<h2 id="s8"><span class="no en">08</span>出品前に、巻き方を知らない人に動画を渡す</h2>
+<ul>
+<li>品番と組成の資料を確認し、禁止・対象外・制限付き商品の扱いを確かめる。</li>
+<li>本体と房付きの長さを別に測り、幅を測る位置の写真を置く。</li>
+<li>広げた色柄を見せてから、肩掛けと首巻きで隠れる部分を撮る。</li>
+<li>巻くときの襟と衣装の条件を控え、確認した機能だけを原稿に入れる。</li>
+<li>手入れ表示と房・留め具の扱いを、別の品の情報と混ぜない。</li>
+<li>通常包装と贈答包装で同梱内容と外装を分け、閉じた後の荷姿を測る。</li>
+<li>色や柄の選択肢をすべて開き、購入した品と同梱物が分かる画像かを確認する。</li>
+</ul>
+<p>初めて見る担当者に、どこを折り、肩のどこに乗せ、どの手で房を持ったかを声に出してもらいます。完成した姿しか説明できなければ、巻き方の早送りを戻して手が止まる所を見せます。スマートフォンで見たとき、細い房の色が照明と重なって画面から消える場合は、背景を変えて撮り直します。どの服に合わせたか分かる引きのカットも一つ用意します。</p>
+<p>写真を制作担当から倉庫へ渡すときは、箱の有無、留め具の色、同梱するカードを注文欄と対照できる形にします。季節を切り替えて画像だけ差し替える場合も、身に着けたストールの柄が選択肢と同じか、箱に入る房の長さが撮った品と一致するかを確認します。一枚だけの衣装写真では分からない違いを、出荷前の写真で埋めます。</p>
+<h2 id="faq"><span class="no en">09</span>よくある質問</h2><div class="faq">
+<details><summary>ストールの長さには房も含まれますか？</summary><div class="a">品によって表示の基準が異なるため、生地の端までの長さと、房の先までを分けて測ります。写真にどこからどこまでを含むか示します。</div></details>
+<details><summary>肩掛けと首巻きは何を比べますか？</summary><div class="a">肩掛けでは肩の範囲と腕の動きを、首巻きでは折り幅、襟に重なる厚み、房の位置を見ます。同じ品で巻き方を変えたことが分かるように撮ります。</div></details>
+<details><summary>色によって光り方が違う場合は？</summary><div class="a">二色を同じ照明と台に並べ、織りの向きを揃えて撮ります。着用例のほかに単体写真を置き、画面の補正で本来の色が変わらないようにします。</div></details>
+<details><summary>素材が柔らかいだけで特定の繊維名を言えますか？</summary><div class="a">手触りだけでは判断せず、現物の組成表示と仕入先の資料を照らします。混用された品は、全部が一種類の繊維と誤解されない表示にします。</div></details>
+<details><summary>写真にある贈答箱は付属しますか？</summary><div class="a">通常包装か贈答包装かで、箱、カード、留め具の有無を注文欄に示します。届いた時に箱を開けた状態も写真で確認できるようにします。</div></details>
+<details><summary>防寒用のストールをいつ仕入れますか？</summary><div class="a">冬物を売り切る準備として、撮影と包装をそろえられる納期、現在の色別在庫、追加の組み合わせを確認してから決めます。</div></details>
+</div>
+<div class="ctabox"><div class="ct">ストールの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。肩掛けと首巻きで見える柄を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=scarves-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">10</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?course_type=1&amp;from=search&amp;identity=1&amp;knowledge_id=2727550621435664&amp;role=1" rel="noopener noreferrer" target="_blank">TikTok Shopのブランド商品リスティングガイドライン</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_23.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/" rel="noopener noreferrer" target="_blank">消費者庁の表示に関するQ&amp;A</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/fashion-accessories/">アクセサリー・ファッション小物のTikTok Shop｜小さく始める売り方</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">首巻きか肩掛けか、販売する素材の情報を確かめる</a></li><li><a href="#s2">房を含む長さと、生地だけの長さを分けて測る</a></li><li><a href="#s3">肩掛けと首巻きを、服の襟でじっくり比べる</a></li><li><a href="#s4">動画では戻した形まで見せる</a></li><li><a href="#s5">季節の例と色の説明を、照明条件で分ける</a></li><li><a href="#s6">贈答包装の中身と、開けた後の姿を点検する</a></li><li><a href="#s7">巻き方を真似できないときは、どこで止まったか聞く</a></li><li><a href="#s8">出品前に、巻き方を知らない人に動画を渡す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ストールの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=scarves-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ストールの長さには房も含まれますか？", "acceptedAnswer": {"@type": "Answer", "text": "品によって表示の基準が異なるため、生地の端までの長さと、房の先までを分けて測ります。写真にどこからどこまでを含むか示します。"}}, {"@type": "Question", "name": "肩掛けと首巻きは何を比べますか？", "acceptedAnswer": {"@type": "Answer", "text": "肩掛けでは肩の範囲と腕の動きを、首巻きでは折り幅、襟に重なる厚み、房の位置を見ます。同じ品で巻き方を変えたことが分かるように撮ります。"}}, {"@type": "Question", "name": "色によって光り方が違う場合は？", "acceptedAnswer": {"@type": "Answer", "text": "二色を同じ照明と台に並べ、織りの向きを揃えて撮ります。着用例のほかに単体写真を置き、画面の補正で本来の色が変わらないようにします。"}}, {"@type": "Question", "name": "素材が柔らかいだけで特定の繊維名を言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "手触りだけでは判断せず、現物の組成表示と仕入先の資料を照らします。混用された品は、全部が一種類の繊維と誤解されない表示にします。"}}, {"@type": "Question", "name": "写真にある贈答箱は付属しますか？", "acceptedAnswer": {"@type": "Answer", "text": "通常包装か贈答包装かで、箱、カード、留め具の有無を注文欄に示します。届いた時に箱を開けた状態も写真で確認できるようにします。"}}, {"@type": "Question", "name": "防寒用のストールをいつ仕入れますか？", "acceptedAnswer": {"@type": "Answer", "text": "冬物を売り切る準備として、撮影と包装をそろえられる納期、現在の色別在庫、追加の組み合わせを確認してから決めます。"}}]}</script>
+</body>
+</html>

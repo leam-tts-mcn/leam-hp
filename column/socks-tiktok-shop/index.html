@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>靴下のTikTok Shop販売｜素材とまとめ買いの見積もり</title>
+<meta name="description" content="靴下の厚みや丈を靴との組み合わせで見せ、単品と固定セットの費用を荷姿から比べます。同梱する物の表示、素材の裏付け、倉庫で起こる取り違えと直し方をまとめます。">
+<link rel="canonical" href="https://leam.co.jp/column/socks-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="靴下のTikTok Shop販売｜素材とまとめ買いの見積もり">
+<meta property="og:description" content="靴下の厚みや丈を靴との組み合わせで見せ、単品と固定セットの費用を荷姿から比べます。同梱する物の表示、素材の裏付け、倉庫で起こる取り違えと直し方をまとめます。">
+<meta property="og:url" content="https://leam.co.jp/column/socks-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/socks-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="靴下のTikTok Shop販売｜素材とまとめ買いの見積もり">
+<meta name="twitter:description" content="靴下の厚みや丈を靴との組み合わせで見せ、単品と固定セットの費用を荷姿から比べます。同梱する物の表示、素材の裏付け、倉庫で起こる取り違えと直し方をまとめます。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/socks-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "靴下のTikTok Shop販売｜素材とまとめ買いの見積もり", "description": "靴下の厚みや丈を靴との組み合わせで見せ、単品と固定セットの費用を荷姿から比べます。同梱する物の表示、素材の裏付け、倉庫で起こる取り違えと直し方をまとめます。", "inLanguage": "ja", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/socks-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/socks-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://www.std.pmda.go.jp/scripts/stdDB/JMDN/stdDB_jmdn_resr.cgi?Sig=1&jmdn_no=2914", "name": "PMDAの医療用弾性ストッキングの分類"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/web/t_doc?dataId=81004000", "name": "厚生労働省の医薬品医療機器等法"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_15.html", "name": "消費者庁の品目別の品質表示"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&lang=ja-JP", "name": "TikTok Shopのサプライズ商品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "靴下のTikTok Shop販売｜素材とまとめ買いの見積もり", "item": "https://leam.co.jp/column/socks-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=socks-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 靴下のTikTok Shop販売｜素材とまとめ買いの見積もり</p><span class="cat">メンズ</span><h1>靴下のTikTok Shop販売｜素材とまとめ買いの見積もり</h1><div class="meta"><time class="upd" datetime="2026-12-24">更新日：2026年12月24日</time><time datetime="2026-12-24">公開日：2026年12月24日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="重ねた靴下と靴のイラスト。販売前の確認に使う商材イラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><desc>販売前の確認に使う商材イラスト</desc><rect fill="#F6F7F9" height="630" rx="10" stroke="none" stroke-width="4" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="463" rx="38" stroke="none" stroke-width="4" width="1034" x="83" y="77"></rect><path d="M132 481h949" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M723 330q65 4 136-36l58-19 54 79q21 23-12 55l-20 28H724q-57-1-59-32 2-35 58-75Z" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M663 406q58 16 114 9h166m-83-121 30 32m-65-18 31 33m-70-17 38 30" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><g transform="translate(274 76) scale(1.73)"><g transform="translate(46 0) scale(0.87)"><path d="M88 42h105v96q0 16 21 14l46-7q39 1 40 39t-49 42l-92 6q-73-1-71-58Z" fill="#F6F7F9" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M89 73h104m-87-20v15m20-15v15m20-15v15m20-15v15M90 155q47 0 49 72m108-80q-19 36 9 77" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><g transform="translate(-20 44) scale(0.83)"><path d="M88 42h105v96q0 16 21 14l46-7q39 1 40 39t-49 42l-92 6q-73-1-71-58Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M89 73h104m-87-20v15m20-15v15m20-15v15m20-15v15M90 155q47 0 49 72m108-80q-19 36 9 77" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g></g><path d="M772 362h78m-73 18h66m-50 18h39" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M114 553h120m-120 16h74m889-434h-85m85 17h-54" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M108 496h250m-231-13v13m32-8v8m32-13v13m32-8v8m32-13v13m32-8v8m32-13v13m32-8v8" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M847 498h222m-215-14v14m31-8v8m31-14v14m31-8v8m31-14v14m31-8v8m31-14v14" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg><figcaption>重ねた靴下と靴のイラスト（LEAM作成）</figcaption></figure><p class="lead">靴下は、口ゴム、足裏の厚み、かかとの位置を映し、普段の靴と組み合わせて選べるようにします。単品とまとめ買いのどちらを出すかは、同梱する物を決めて実際に包んでから比べます。靴下を含むメンズファッション・インナーの売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約8億円でした。靴下単体の売れ行きは、この区分全体の集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">袋を発注する前に、売る品と出品条件を確定する</a></li><li><a href="#s2">単品と固定セットは「何が入るか」から比べる</a></li><li><a href="#s3">靴を履く前後の画で、厚みと丈を伝える</a></li><li><a href="#s4">台紙のサイズ目安と足の実寸を混ぜない</a></li><li><a href="#s5">袋を閉め、単品とセットの費用を別々の欄に入れる</a></li><li><a href="#s6">取り違えが出たら、発送前と購入前のどちらかを探る</a></li><li><a href="#s7">冬向けの準備は、色より販売単位を先に決める</a></li><li><a href="#s8">日常使いの説明は、乾かすところまで示す</a></li><li><a href="#s9">出品前の荷姿確認を止めずに回す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>袋を発注する前に、売る品と出品条件を確定する</h2>
+<p>仕入先から靴下の品番をもらったら、丈、サイズ、両足の組み合わせと繊維の組成を照合します。口ゴムに使う材料と、直接肌に触れる足裏の材料が同じとは限りません。手元には台紙、袋、靴下の現物をまとめて置き、仕様書の版を控えます。靴を履いた写真に別の色が写っていても、発送する靴下の内容は注文単位で区別します。</p>
+<p>ページ制作より先に<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を読み、素材や用途が対象に当たらないか確かめます。禁止・対象外は出品せず、制限付きなら承認を得てから載せます。この記事は日常用の靴下が対象です。医療用の弾性ストッキングは<a href="https://www.std.pmda.go.jp/scripts/stdDB/JMDN/stdDB_jmdn_resr.cgi?Sig=1&amp;jmdn_no=2914" rel="noopener noreferrer" target="_blank">PMDAの医療用弾性ストッキングの分類</a>で一般医療機器に分類され、TikTok Shopの医療用品の出品可能品目一覧に掲載されていません。出品前に最新の制限と対象区分を確かめます。治療や予防などをうたう場合も、<a href="https://www.mhlw.go.jp/web/t_doc?dataId=81004000" rel="noopener noreferrer" target="_blank">厚生労働省の医薬品医療機器等法</a>に照らして区分を確認します。</p>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_15.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>に照らして対象となる繊維製の靴下かを判断し、組成と表示者名・連絡先を現物で確認します。靴下の品質表示の対象と、商品ページで知らせる丈や実寸は別に整理します。サイズの目安を二つの型番で使い回す前に、編み方、足底の長さ、かかとの位置が同じ条件か確かめます。箱から出した状態で何を測るかを先に決めておくと、写真とサイズ表がずれにくくなります。</p>
+<p>仕入れた靴下が季節の途中で袋替えになる場合は、ラベルの情報が現物と一致するかを照合します。包装の版が変わっても中の製品に変更がなければ、同じ着用映像を使えるかを確認できます。糸の構成や寸法が変わったなら、以前に撮った厚みの動画を次のロットの説明へそのまま使わないようにします。</p>
+<h2 id="s2"><span class="no en">02</span>単品と固定セットは「何が入るか」から比べる</h2>
+<p>まとめ買いを用意するときは、色や丈を変える案より先に、購入者が選ぶ単位を決めます。同じ色を複数入れる場合も、左右対で何足かが分かるようにします。色違いを組む場合は写真にすべての色を並べ、商品名や選択欄にその順で書きます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>では、販売者が色をランダムに詰める靴下のセットは出品できません。固定セットの選択肢ごとに、届く色・丈・足数をSKUに明記します。組めない色は受付を確認します。</p>
+<p>左右の向きがある靴下や、左右で柄がずれる品は、片側の画像だけで内容を説明しません。袋の中に対で入っているか、台紙に向きの情報があるかを受け取る側の順で確認します。同梱物の詳細は、購入後に届く物が商品ページの名前・説明・画像と一致するように示します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>で選択肢とセットの要件を確認します。</p>
+<p>倉庫では、似た色を同じ作業台へ出すと組み違いが起きます。セットを作る場所に品番順の控えを置き、袋を閉じる直前に同梱品を一列に広げた写真を照合します。左右の柄の向きがある品なら、たたむ向きを揃えて確認します。注文ごとに組む場合と事前にまとめて袋へ入れる場合で、ピッキングに掛かる時間、誤出荷を見つける位置、売れ残りをばらせるかが変わります。</p>
+<p>レンジを広げるために、丈の異なる品を同じセットに入れたい場合は、履いた例がどれに対応するかを確かめます。同じ見本の靴で撮っても、丈と編み地で靴口から見える範囲が変わります。薄手と厚手が混ざるセットを作るなら、単品の仕様写真を全部紹介し、購入者が使う靴を思い浮かべて選べるようにします。</p>
+<figure data-layout="チェック"><svg aria-label="袋を閉じる前の確認。左右。対が揃っているか。色。注文欄と同じ色か。丈。足首と脚部の区別が合うか。点数。対で数え同梱物と照合。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>左右。対が揃っているか。色。注文欄と同じ色か。丈。足首と脚部の区別が合うか。点数。対で数え同梱物と照合。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="4" width="640" x="0" y="0"></rect><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="4" width="608" x="16" y="16"></rect><text fill="white" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="59">袋を閉じる前の確認</text><rect fill="white" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><path d="M47 129h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 145l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="144">左右</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="180">対が揃っているか</text><g transform="translate(521 121) scale(0.79)"><path d="M10 7h30v26q0 6 12 2 17-2 20 12 3 10-13 14H29q-20 0-19-19Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M10 19h30m-18-8v7m10-7v7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><g transform="translate(23 3) scale(0.7)"><path d="M10 7h30v26q0 6 12 2 17-2 20 12 3 10-13 14H29q-20 0-19-19Z" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M10 19h30m-18-8v7m10-7v7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g></g><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="213"></rect><path d="M47 235h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 251l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="250">色</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="286">注文欄と同じ色か</text><g transform="translate(521 227) scale(0.79)"><rect fill="#25F4EE" height="48" rx="4" stroke="#0B0C10" stroke-width="2" width="42" x="12" y="11"></rect><rect fill="#F6F7F9" height="40" rx="4" stroke="#0B0C10" stroke-width="2" width="39" x="43" y="22"></rect></g><rect fill="white" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="319"></rect><path d="M47 341h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 357l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="356">丈</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="392">足首と脚部の区別が合うか</text><g transform="translate(521 333) scale(0.79)"><path d="M10 7h30v26q0 6 12 2 17-2 20 12 3 10-13 14H29q-20 0-19-19Z" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M10 19h30m-18-8v7m10-7v7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M86 8v51m-9-51h17m-17 51h17" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="425"></rect><path d="M47 447h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 463l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="462">点数</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="498">対で数え同梱物と照合</text><g transform="translate(521 439) scale(0.79)"><rect fill="white" height="50" rx="7" stroke="#0B0C10" stroke-width="2" width="73" x="13" y="12"></rect><path d="M24 22h49m-45 16h23m-23 12h39" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g></svg><figcaption>図1：袋を閉じる前の確認（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>靴を履く前後の画で、厚みと丈を伝える</h2>
+<p>靴下だけを置いた写真では、口ゴムが足のどこまで来るかは想像しにくいものです。腰から下を写す場合は、地面に着いた足と足首の両方を画面に入れ、履いたときの高さを見せます。靴を履かない状態と履いた後は、同じ人が同じ位置に立って撮ります。丈が気になる人が同じ靴と比べられるよう、靴口の形も示します。</p>
+<p>厚みを伝えるときは、足裏、甲、かかとの補強を分けます。ソールのある靴を履いた映像だけでクッション性を言わず、生地の厚い所を横から示し、合わせた靴がどれかを記録します。試験をしていないなら、長時間の着用で足が疲れにくいといった機能は案内しません。表面を指で押して戻す場面は、どの部位を見ているか分かる画角で撮ります。</p>
+<p>短い動画は約五秒で、履く靴と靴下を並べます。次の約七秒で足裏とかかとを返し、どの位置に編み目の違いがあるかを見せます。約六秒で靴を履き、口ゴムが靴口のどこに来るかを横から撮ります。最後の約六秒は、単品かセットかを明示し、送る組み合わせを台に広げます。</p>
+<p>「この靴では口ゴムまで見えます」は、映像で確認した条件を示す言い方です。「誰でもずれず、蒸れません」は避けます。暖かさ、蒸れにくさ、発熱、抗菌などの効果を言う場合は、当該品の試験資料があり、測定条件と説明が対応する範囲に絞ります。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>の資料の考え方を確認し、加工した繊維だけの試験なのか、製品を使った試験なのかも切り分けます。</p>
+<figure data-layout="チェック"><svg aria-label="靴を履く前後の確認。口ゴム。履いた後、靴口から見える丈。かかと。足の位置と深さ。足裏。厚みが変わる箇所。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>口ゴム。履いた後、靴口から見える丈。かかと。足の位置と深さ。足裏。厚みが変わる箇所。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="4" width="640" x="0" y="0"></rect><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="4" width="608" x="16" y="16"></rect><text fill="white" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="59">靴を履く前後の確認</text><rect fill="white" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><path d="M47 129h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 145l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="144">口ゴム</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="180">履いた後、靴口から見える丈</text><g transform="translate(521 121) scale(0.79)"><path d="M10 7h30v26q0 6 12 2 17-2 20 12 3 10-13 14H29q-20 0-19-19Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M10 19h30m-18-8v7m10-7v7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M9 20h31" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#EFF1F4" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="241"></rect><path d="M47 263h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 279l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="278">かかと</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="314">足の位置と深さ</text><g transform="translate(521 255) scale(0.79)"><path d="M10 7h30v26q0 6 12 2 17-2 20 12 3 10-13 14H29q-20 0-19-19Z" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M10 19h30m-18-8v7m10-7v7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M10 42q19 0 21 19" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="white" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="375"></rect><path d="M47 397h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 413l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="412">足裏</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="448">厚みが変わる箇所</text><g transform="translate(521 389) scale(0.79)"><path d="M10 7h30v26q0 6 12 2 17-2 20 12 3 10-13 14H29q-20 0-19-19Z" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M10 19h30m-18-8v7m10-7v7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M30 60h32" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></svg><figcaption>図2：靴を履く前後の確認（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>台紙のサイズ目安と足の実寸を混ぜない</h2>
+<p>足の長さを案内するときは、測った人の足の実寸、靴のサイズ表記、靴下のサイズ目安のどれかを区別します。靴の表記だけが同じでも、つま先の形や幅で靴下を重ねたときの余裕は変わります。撮影に使った靴と着用者の足の条件を記録し、どの人にも同じフィット感とは言わないようにします。</p>
+<p>同じサイズの製品を横並びにする場合、かかとが立体か平面かでメジャーの当て方が変わります。平らに置いて、編み地を伸ばさずに測る条件を決め、前後や端を画面で示します。仕入先の表が着用時の目安であれば、その数値を平置きの実寸と混ぜません。口ゴムの伸びを示すときは、引っ張った後に戻したときの姿も一続きに撮ります。</p>
+<p>購入者が靴を履いて使う場合と、室内で靴下だけを履く場合では、確認されやすい所が違います。前者にはつま先とかかとが靴の中で収まるか、後者には靴下の裾が足首のどこに来るかを案内します。床に接する加工の性能を説明する場合は、販売する品の試験があり、実演した床と条件の違いが分かる範囲で伝えます。</p>
+<p>履き口が狭く見える品は、無理に引っ張って大きく開く様子を撮るより、履く前の平らな形と、足を通したときの位置を見せます。着用が難しい例は、撮影指示の中で個人の経験として記録して、すべての足に不向きとは述べません。動画との関連を保つため、購入欄から見られる靴下のサイズ案内に、丈の測り方や口ゴムの位置の画像を残します。</p>
+<h2 id="s5"><span class="no en">05</span>袋を閉め、単品とセットの費用を別々の欄に入れる</h2>
+<p>単品の袋は薄く収まっても、セットは折り目を重ねた箇所がふくらみます。品番ごとに台紙と袋を使って閉じ、外側から最も厚くなる位置を測ります。配送会社が見る荷姿に照らし、単品で使った配送方法が固定セットにも使えるか確認します。箱に替える場合は、空間を埋める材料やラベルの貼り替えも含めて作業時間を見積もります。</p>
+<div class="tw"><table><thead><tr><th scope="col">比べる単位</th><th scope="col">注文ごとに掛かる項目</th><th scope="col">費用が変わる境目</th></tr></thead><tbody><tr><td>単品</td><td>靴下原価・台紙・袋・出荷・手数料</td><td>袋の端の厚みで荷姿が変わる</td></tr><tr><td>固定セット</td><td>同梱する靴下の原価・組分け・外装・手数料</td><td>色を揃える作業や袋の変更</td></tr><tr><td>受付後の対応</td><td>組み違いの確認・再梱包・配送</td><td>不足する色や丈の把握</td></tr></tbody></table></div>
+<p>手数料や配送費を比べる欄には、注文単位ごとの受取額と、注文に応じて差し引く項目を入れます。セットの送料が単品と同じで済むとは先に決めず、閉じた現物を持って配送条件を確認します。撮影に使う靴、着用者への依頼、色を写す手順は、商品ページを作る前に掛かる費用として別に見ます。</p>
+<p>セットに組んだ後に一色が切れた場合、他の色が余っても同じセットでは売れません。倉庫に残った靴下を単品として出すなら、出品している単位と表示を照らし、注文欄を分けて確認します。セットから戻した品の袋が単品と違うときは、再梱包の材料と時間も控えます。費用が安い方法を決めるときは、注文あたりの残りが多いかに加え、次の入荷で同じ組み合わせを作れるかを見ます。</p>
+<p>試算を提出するときは、単品を複数注文されたケースと、固定セットを注文されたケースを並べます。単品の注文を一つの袋へまとめる扱いは配送方法を確認し、別送や同梱で何が変わるかを控えます。消費者にとっては、同じ色を繰り返し買う利点と、自分で色を選べる利点が異なります。残りの金額だけで決める前に、組み合わせの違いが注文前の説明から読み取れるか確認します。</p>
+<p>セットの包装を贈答用に替える案では、袋の大きさが変われば保管と配送の見積もりをやり直します。台紙を外す代わりに品番が見えなくなるなら、出荷での照合時間が増えます。紙箱を使う場合も先に箱だけで判断せず、靴下を入れて角に縫い目が当たらない置き方を試します。セットにする理由と支払う費用が両方分かってから、売り場に載せる単位を決めます。</p>
+<p>倉庫で作った固定セットが増えたら、靴下全体の残数と組めるセット数を別の欄にします。色別の台紙を使うなら、裏から見ても品番が読める位置に貼ります。外装の確認を担当する人が、袋を開けなくても色と組み合わせを照らせる方法を用意します。費用を試算するときは、検品で袋を開け直すケースも作業として台帳に取ります。</p>
+<figure data-layout="チェック"><svg aria-label="単品袋とセット袋の点検。単品の袋。口ゴムで厚くなる箇所。セット袋。台紙の重なりを見る。梱包後の外寸と重さ。袋を閉じて測る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>単品の袋。口ゴムで厚くなる箇所。セット袋。台紙の重なりを見る。梱包後の外寸と重さ。袋を閉じて測る。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="4" width="640" x="0" y="0"></rect><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="4" width="608" x="16" y="16"></rect><text fill="white" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="59">単品袋とセット袋の点検</text><rect fill="white" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><path d="M47 129h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 145l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="144">単品の袋</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="180">口ゴムで厚くなる箇所</text><g transform="translate(521 121) scale(0.79)"><rect fill="white" height="50" rx="6" stroke="#0B0C10" stroke-width="2" width="76" x="8" y="14"></rect><g transform="translate(20 16) scale(0.65)"><path d="M10 7h30v26q0 6 12 2 17-2 20 12 3 10-13 14H29q-20 0-19-19Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M10 19h30m-18-8v7m10-7v7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g></g><rect fill="#EFF1F4" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="241"></rect><path d="M47 263h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 279l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="278">セット袋</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="314">台紙の重なりを見る</text><g transform="translate(521 255) scale(0.79)"><rect fill="white" height="58" rx="6" stroke="#0B0C10" stroke-width="2" width="76" x="8" y="9"></rect><g transform="translate(12 11) scale(0.62)"><path d="M10 7h30v26q0 6 12 2 17-2 20 12 3 10-13 14H29q-20 0-19-19Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M10 19h30m-18-8v7m10-7v7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><g transform="translate(33 23) scale(0.61)"><path d="M10 7h30v26q0 6 12 2 17-2 20 12 3 10-13 14H29q-20 0-19-19Z" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M10 19h30m-18-8v7m10-7v7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g></g><rect fill="white" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="375"></rect><path d="M47 397h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 413l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="412">梱包後の外寸と重さ</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="448">袋を閉じて測る</text><g transform="translate(521 389) scale(0.79)"><rect fill="white" height="42" rx="6" stroke="#0B0C10" stroke-width="2" width="76" x="8" y="13"></rect><path d="M9 66h75m-75-6v12m75-12v12m-54-6v-5m19 5v-5m19 5v-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g></svg><figcaption>図3：単品袋とセット袋の点検（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>取り違えが出たら、発送前と購入前のどちらかを探る</h2>
+<p>よくある失敗は、色の表記は同じなのに、丈を選ぶ欄が目立たず短い品を選択してしまうことです。返品と交換の理由を読むときは、購入者が選んだ品と、倉庫から出た品を分けて照合します。倉庫では注文記録と出荷写真を比べ、ページでは商品を開いたときに丈の選択が見えるか確かめます。</p>
+<p>セットの中に同系色だけが並ぶ場合は、本来の色が屋内照明で区別しにくいことがあります。出荷写真は色札と製品が一緒に入るようにし、注文番号と同じ時点の控えを残します。「違う色だった」と言われたときは、確認用の色札と商品ページの写真を見て、照明の違いか実際の誤りかを調べます。</p>
+<p>返品を受ける前の案内は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>と対象注文を照らして行います。開封の有無だけで一律に判断せず、注文した点数が揃うか、届いた品番が一致するか、相談の理由が何かを聞きます。着用の確認が必要な場合は、どの状態を知らせてもらえれば判断できるかを担当と揃えます。</p>
+<p>仕入れ先には、セットで残った片側、台紙が外れた物、検品で除けた物を区分して返します。左右の向きがある商品は、残数だけを見ても対での販売数が分かりません。注文後に片方だけ不足したという相談を繰り返さないよう、封をする前に広げた写真を照合し、倉庫側の作業記録を残します。</p>
+<h2 id="s7"><span class="no en">07</span>冬向けの準備は、色より販売単位を先に決める</h2>
+<p>防寒用として扱う靴下では、冬物を売り切る準備のため、固定セットを何組作れるかを色と丈の組み合わせから確かめます。追加の仕入れをする前に、色別にどの数が残っているかを見ます。人気だと思われる色を複数のセットへ重ねると、一色が切れたときに他の色も売る機会を失います。試験的に載せる最初の組み合わせは、在庫を後からばらして単品でも扱えるかを検討します。</p>
+<p>靴と組み合わせた映像を増やすときは、秋冬向けの靴を履いたカットと、靴下の編み地だけを見せるカットを分けます。別シーズンに商品ページを使う場合、靴の映像だけを入れ替えても、同梱品の厚さや仕様の説明に影響がないようにします。外装を新しくした後は、到着したときの包装と画面の画像を照らします。</p>
+<p>どのサイズでも同じ配送袋を使えると思っていた場合は、最後のサイズも閉じて計り、袋を留める位置を決めます。口ゴムが一箇所に集まりすぎると包装が斜めになり、保管中に台紙が折れることがあります。折り方を変えるなら、色札を確認する窓から見えるかを確かめます。</p>
+<p>撮影スタッフは予備の靴下をすぐ着用しないよう、売る見本、採寸する見本、試着する見本を先に分けます。撮影品の一部を配送用に回す作業があるなら、両足の組み合わせと組成表示を再度確認します。素足で履いた状態を撮る場合も、倉庫へ返す見本と販売分を分けて扱います。</p>
+<h2 id="s8"><span class="no en">08</span>日常使いの説明は、乾かすところまで示す</h2>
+<p>洗濯後に口ゴムがどうなるかを案内するときは、取扱の条件と、洗濯をした現物との対応を見ます。対象となる靴下の法定表示は繊維の組成と、表示者の氏名または名称と住所または電話番号です。洗い方はメーカーの案内を確認します。乾きやすさや耐久性をうたう場合は、試験資料の条件を確かめ、実演で使った干し方以外に結果を広げないようにします。</p>
+<p>色ものと薄い色を同じ袋でまとめる場合は、色移りや洗濯方法に注意があるか仕入先に聞きます。まとめて使うこととまとめて洗えることは別の判断です。注意書きが商品によって違うセットでは、同梱する品の表示をすべて見せ、手入れ情報を代表品のものだけに置き換えません。</p>
+<h2 id="s9"><span class="no en">09</span>出品前の荷姿確認を止めずに回す</h2>
+<ul>
+<li>靴下の品目、素材の資料と出品可否を確認してから商品ページを作る。</li>
+<li>色・丈・サイズ・左右を品番で区別し、固定セットの中身を決める。</li>
+<li>同じ位置で履く前後を撮り、どの靴と合わせた映像か確認する。</li>
+<li>機能の文は販売する靴下の試験に照らし、資料がある範囲でのみ使う。</li>
+<li>台紙と袋を閉じ、単品と固定セットの外寸・重さ・作業を測る。</li>
+<li>注文の選択肢から見た説明と、袋を開けたときの対数および内容を照合する。</li>
+<li>誤出荷やサイズ相談の対応で見る注文記録と写真の場所を倉庫へ伝える。</li>
+</ul>
+<h2 id="faq"><span class="no en">10</span>よくある質問</h2><div class="faq">
+<details><summary>靴下の丈はどう撮ると分かりますか？</summary><div class="a">同じ人が同じ位置に立ち、靴を履く前と後で口ゴムの位置を横から撮ります。足首、靴口、口ゴムが一緒に見える画を選びます。</div></details>
+<details><summary>色をおまかせにしてまとめ売りできますか？</summary><div class="a">販売者が色をランダムに詰める靴下セットは出品できません。固定セットとし、選択肢ごとのSKUに、届く靴下すべての色・丈・足数を明記します。</div></details>
+<details><summary>薄い靴下ならセットの送料も同じですか？</summary><div class="a">個々が薄くても、台紙や折り目が重なれば荷姿は変わります。実際の袋を閉じ、重さと外寸を測って配送条件を調べます。</div></details>
+<details><summary>蒸れにくさや抗菌性はどう説明しますか？</summary><div class="a">販売する靴下に対応した試験資料があり、条件と説明が合う範囲で伝えます。資料がなければ編み地、厚み、靴口から出る位置を映します。</div></details>
+<details><summary>左右の柄が異なる場合はどう写しますか？</summary><div class="a">同梱する左右を広げた写真を注文欄に添えます。靴を履いた横の映像だけでは柄の対応が見えないため、台紙と両足を並べた画像も置きます。</div></details>
+<details><summary>セットの一色だけ切れたらどうしますか？</summary><div class="a">組めない組み合わせの受付を確認し、勝手に別色に替えず、在庫のある販売単位を案内します。残った分を単品で扱う場合は表示と梱包を確認します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">靴下の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。靴との組み合わせと販売単位の費用を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=socks-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">11</span>参考情報</h2><ul class="source-list"><li><a href="https://www.std.pmda.go.jp/scripts/stdDB/JMDN/stdDB_jmdn_resr.cgi?Sig=1&amp;jmdn_no=2914" rel="noopener noreferrer" target="_blank">PMDAの医療用弾性ストッキングの分類</a>（2026年12月23日確認）</li><li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=81004000" rel="noopener noreferrer" target="_blank">厚生労働省の医薬品医療機器等法</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_15.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/mens-fashion/">メンズファッションのTikTok Shop｜動画で伝えるサイズと着こなし</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">袋を発注する前に、売る品と出品条件を確定する</a></li><li><a href="#s2">単品と固定セットは「何が入るか」から比べる</a></li><li><a href="#s3">靴を履く前後の画で、厚みと丈を伝える</a></li><li><a href="#s4">台紙のサイズ目安と足の実寸を混ぜない</a></li><li><a href="#s5">袋を閉め、単品とセットの費用を別々の欄に入れる</a></li><li><a href="#s6">取り違えが出たら、発送前と購入前のどちらかを探る</a></li><li><a href="#s7">冬向けの準備は、色より販売単位を先に決める</a></li><li><a href="#s8">日常使いの説明は、乾かすところまで示す</a></li><li><a href="#s9">出品前の荷姿確認を止めずに回す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>靴下の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=socks-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "靴下の丈はどう撮ると分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ人が同じ位置に立ち、靴を履く前と後で口ゴムの位置を横から撮ります。足首、靴口、口ゴムが一緒に見える画を選びます。"}}, {"@type": "Question", "name": "色をおまかせにしてまとめ売りできますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売者が色をランダムに詰める靴下セットは出品できません。固定セットとし、選択肢ごとのSKUに、届く靴下すべての色・丈・足数を明記します。"}}, {"@type": "Question", "name": "薄い靴下ならセットの送料も同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "個々が薄くても、台紙や折り目が重なれば荷姿は変わります。実際の袋を閉じ、重さと外寸を測って配送条件を調べます。"}}, {"@type": "Question", "name": "蒸れにくさや抗菌性はどう説明しますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する靴下に対応した試験資料があり、条件と説明が合う範囲で伝えます。資料がなければ編み地、厚み、靴口から出る位置を映します。"}}, {"@type": "Question", "name": "左右の柄が異なる場合はどう写しますか？", "acceptedAnswer": {"@type": "Answer", "text": "同梱する左右を広げた写真を注文欄に添えます。靴を履いた横の映像だけでは柄の対応が見えないため、台紙と両足を並べた画像も置きます。"}}, {"@type": "Question", "name": "セットの一色だけ切れたらどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "組めない組み合わせの受付を確認し、勝手に別色に替えず、在庫のある販売単位を案内します。残った分を単品で扱う場合は表示と梱包を確認します。"}}]}</script>
+</body>
+</html>

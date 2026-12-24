@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>布団のTikTok Shop販売｜広げた大きさと配送の準備</title>
+<meta name="description" content="布団を広げた寸法と、外装に入れた荷姿は別に測ります。敷き方の撮影、梱包と受け取り、布団の品質表示、再梱包まで見通して商品ページを作る手順を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/futons-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="布団のTikTok Shop販売｜広げた大きさと配送の準備">
+<meta property="og:description" content="布団を広げた寸法と、外装に入れた荷姿は別に測ります。敷き方の撮影、梱包と受け取り、布団の品質表示、再梱包まで見通して商品ページを作る手順を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/futons-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/futons-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="布団のTikTok Shop販売｜広げた大きさと配送の準備">
+<meta name="twitter:description" content="布団を広げた寸法と、外装に入れた荷姿は別に測ります。敷き方の撮影、梱包と受け取り、布団の品質表示、再梱包まで見通して商品ページを作る手順を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/futons-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "布団のTikTok Shop販売｜広げた大きさと配送の準備", "description": "布団を広げた寸法と、外装に入れた荷姿は別に測ります。敷き方の撮影、梱包と受け取り、布団の品質表示、再梱包まで見通して商品ページを作る手順を解説します。", "inLanguage": "ja", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/futons-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/futons-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_28.html", "name": "消費者庁の品目別の品質表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_04.html", "name": "消費者庁の繊維製品品質表示規程"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/what/mailorder/index.html", "name": "特定商取引法ガイドの通信販売"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "布団のTikTok Shop販売｜広げた大きさと配送の準備", "item": "https://leam.co.jp/column/futons-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=futons-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 布団のTikTok Shop販売｜広げた大きさと配送の準備</p><span class="cat">インテリア</span><h1>布団のTikTok Shop販売｜広げた大きさと配送の準備</h1><div class="meta"><time class="upd" datetime="2026-12-24">更新日：2026年12月24日</time><time datetime="2026-12-24">公開日：2026年12月24日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="床にじかに敷いた掛け布団と枕、発送用の箱のイラスト。脚のない敷き寝具に掛け布団を重ね、頭側に枕を置く。" style="width:100%;height:auto;display:block"><desc>脚のない敷き寝具に掛け布団を重ね、頭側に枕を置く。</desc><rect x="0" y="0" width="1200" height="630" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><rect x="64" y="66" width="1072" height="485" rx="32" fill="white" stroke="none" stroke-width="4"/><g transform="translate(68 62) scale(1.73)"><path d="M39 176l128-65 360 17m-492 74 344 22 176-51m-499 46 330 30 143-41" fill="none" stroke="#D8DADE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 178L231 109l276 15q17 2 7 13l-106 82q-8 6-18 5L91 208q-24-2-18-13z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 195q4 8 17 8l302 16q7 0 14-5l107-84" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 168l108-46q9-4 25-3l210 12q20 2 11 16l-70 60q-9 8-19 5l-268-16q-21-2-14-16q7-9 17-12Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M122 167l275 17m-238-37 270 15m-204-38-54 33-40 40m174-74-53 29-41 48m177-72-55 33-44 46" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M393 115l36-18q13-3 35 1l27 3q15 2 14 10l-27 24q-13 5-31 1l-51-4q-16-3-3-17Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M404 122q16 5 37 3l32 4 22-19" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(847 278) scale(0.86)"><path d="M37 42l114-28 106 31v106l-119 32-101-31z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 42l101 32 119-29m-119 29v109M86 31l107 32v30l-17 4V67" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 93l56 4v30l-56-4z" fill="white" stroke="#0B0C10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 104l38 3m-38 5 25 2" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><figcaption>床にじかに敷いた掛け布団と枕、発送用の箱のイラスト（LEAM作成）</figcaption></figure><p class="lead">布団は、広げたときの大きさと、玄関に届くときの荷姿を別々に伝えます。現物を包んで運び、玄関から敷く場所までの動きが説明できるところまで試します。寝具やラグを含む日用雑貨の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約7億円でした。布団単体の売れ行きは、この区分全体の集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">型番と中身を確定し、出品してよい品か確認する</a></li><li><a href="#s2">広げた大きさを、敷く場所と照らして伝える</a></li><li><a href="#s3">荷姿の判断表を、発送前に埋める</a></li><li><a href="#s4">動画は、開ける前と敷いた後を一続きにする</a></li><li><a href="#s5">再梱包まで通してから、掛かる費用を見積もる</a></li><li><a href="#s6">玄関で困らないページに作り直す</a></li><li><a href="#s7">出荷の写真は、問い合わせに使える向きで残す</a></li><li><a href="#s8">使用例ごとに撮影場所を選ぶ</a></li><li><a href="#s9">布団を載せる前に、梱包実物で通す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>型番と中身を確定し、出品してよい品か確認する</h2>
+<p>布団を売る前に、掛け用か敷き用か、単体か付属品付きかを品番で整理します。寝室の写真にカバーや枕が写っていても、販売する単位が布団だけなら、商品名と注文欄の両方で布団だけだと分かるようにします。セットの場合は、選択肢を開いた人が何を受け取るか判断できるよう、同梱品を並べた写真と説明を用意します。</p>
+<p>商品ページを作る前に、側生地と詰め物の仕様を<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>に照らします。保護対象動物由来など禁止に当たる品は掲載しません。制限付きに当たる場合は事前承認を受けてから進めます。電気で加熱する機能のある敷き寝具はこの手順例から外し、別の品目として扱いを確認します。</p>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_28.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>で対象となる布団は、繊維の組成を確認します。側生地と詰め物を分けて表示する考え方は<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_04.html" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品品質表示規程</a>にも示されています。表示者名と連絡先も現物で確認します。表示上の組成と、梱包や撮影で実測した縦・横・厚みの控えは分けます。表示になかった寸法を載せる場合は、どの状態で測ったかを商品ページに記します。</p>
+<p>仕入先から最初の資料が届いた段階では、詰め物の種類が商品名から読み取れても内側の構造までは判断できません。側生地に使う繊維名と詰め物を別々に読み、ロットに応じて表示が変わる場合は入荷時にも照合します。素材の説明を出演者に渡すときは、呼び名だけでなくラベル写真を添え、見た目で組成を読み替えないようにします。</p>
+<h2 id="s2"><span class="no en">02</span>広げた大きさを、敷く場所と照らして伝える</h2>
+<p>布団を床に広げた状態は、シーツを掛ける前に撮ります。縫い目に沿って布が引きつれる所があれば、端を強く引かずに整え、寸法を読んだ位置を写真で残します。商品によって縁の厚みが違うので、中央と端のどちらを測ったか分かるように側面の写真も用意します。上から撮る全体像は、床の線や計測具がゆがまない角度で固定します。</p>
+<p>ベッドやすのこに載せて使う例では、布団の端と台の端を両方見せます。床に敷く例は、敷く前に空けた範囲と、広げたときに家具との間にできる余白を映します。「この部屋でこう置けました」と言い、同じ呼び名のすべての台に合うとは案内しません。寝具を裏返して使う条件がある場合は、仕入先の指定を写真と照らします。</p>
+<p>掛け布団は、広げた外寸と体を覆う範囲に差があります。ふくらみで裾が浮く場合は、平置きと使用例の両方を用意します。敷布団なら、三つ折りの有無だけで収納性を説明せず、折った状態で置く向き、床に戻して広げる手順を撮ります。敷く人が向きを迷うときは、柄に頼らず、縫い目やラベルが見える位置から撮り始めます。</p>
+<p>同じシリーズでも、サイズ違いでキルティングや縁の幅が異なることがあります。寸法の数字だけ入れ替えて画像を再利用する前に、四隅と縫い目を見ます。現物の実測と仕入先の表にずれがあるときは、個体差なのか測り方の違いなのかを確認し、理由が分かるまで数字の欄を直しません。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="敷く場所と布団の寸法。床にじかに敷いた寝具。掛け布団の縁に沿って長辺・短辺を測り、厚みの測定箇所を示す。" style="width:100%;height:auto;display:block"><desc>床にじかに敷いた寝具。掛け布団の縁に沿って長辺・短辺を測り、厚みの測定箇所を示す。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><g transform="translate(62 34) scale(0.92)"><path d="M39 176l128-65 360 17m-492 74 344 22 176-51m-499 46 330 30 143-41" fill="none" stroke="#D8DADE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 178L231 109l276 15q17 2 7 13l-106 82q-8 6-18 5L91 208q-24-2-18-13z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 195q4 8 17 8l302 16q7 0 14-5l107-84" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 168l108-46q9-4 25-3l210 12q20 2 11 16l-70 60q-9 8-19 5l-268-16q-21-2-14-16q7-9 17-12Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M122 167l275 17m-238-37 270 15m-204-38-54 33-40 40m174-74-53 29-41 48m177-72-55 33-44 46" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M393 115l36-18q13-3 35 1l27 3q15 2 14 10l-27 24q-13 5-31 1l-51-4q-16-3-3-17Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M404 122q16 5 37 3l32 4 22-19" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M156 244L421 258M153 251l6-14M418 265l6-14" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M432 250L557 166M429 257l6-14M554 173l6-14" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M133 198V228m-7 0h14M126 198h14" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">長辺</text><text x="218" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">布団の縁に沿って測る</text><text x="31" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">短辺</text><text x="218" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">端から端まで測る</text><text x="31" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">厚み</text><text x="218" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">測った箇所を示す</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">敷く場所と布団の寸法</text></svg><figcaption>図1：敷く場所と布団の寸法（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>荷姿の判断表を、発送前に埋める</h2>
+<p>荷物としての大きさは、布団だけの寸法からは分かりません。同じ折り方でも、袋の口を折る位置や破れ防止の外装で箱の幅が変わります。荷姿を決めるときは、実際に出荷する袋、台紙、外装をそろえて閉じます。もっとも張った面を含めて外寸を測り、梱包後の総重量も量ります。</p>
+<div class="tw"><table><thead><tr><th scope="col">決める相手</th><th scope="col">確かめる実物</th><th scope="col">記録する項目</th><th scope="col">判断すること</th></tr></thead><tbody><tr><td>梱包担当</td><td>閉じた試験箱</td><td>最も張る面と総重量</td><td>置き姿と資材が安定するか</td></tr><tr><td>配送担当</td><td>出荷時の外装</td><td>箱の外寸と引渡し方法</td><td>見積もりと集荷条件が合うか</td></tr><tr><td>購入者</td><td>玄関に届く荷物</td><td>受取後に運ぶ向き</td><td> 室内で開ける場所を決められるか</td></tr><tr><td>返品担当</td><td>開封された布団</td><td>折り直しと代替の外装</td><td>返送の案内と再検品を準備できるか</td></tr></tbody></table></div>
+<p>大きい箱の場合は、玄関から敷き場所へ運ぶ途中の廊下、階段の曲がり、家具の角を想定します。通販の説明は「箱はこの外寸です」と伝えるところまでとし、すべての家で搬入できるとは言いません。廊下で立てて持つときは、箱の向きに制約がないかを配送会社と資材の仕様に照らします。外装と中身を別々に取り出す場面は、刃物で生地を傷つけない方法を先に確かめます。</p>
+<p>圧縮して出す場合は、メーカーがその梱包を認めているかを確認します。試験梱包を実際に開け、開封直後に目立つ折り跡やふくらみ方を写真に残します。復元に時間が掛かるかどうかは品によるため、いつまでに戻るかを手元の一例だけで案内しません。開封条件が説明書にあるなら、現物で再現して撮影指示にも書きます。</p>
+<p>集荷に渡す前には、荷物を閉じた後に貼る宛先と、箱を閉じる直前に見る型番を分けて照合します。箱の外からサイズを推測してラベルを貼ると、同じ梱包色の他サイズと取り違えます。試し発送では有効な追跡番号を登録し、「集荷待ち」「発送済み」「配達済み」の更新を確認します。各期限は<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">注文品配送ポリシー</a>と対象注文で確かめます。商品の引渡時期は<a href="https://www.no-trouble.caa.go.jp/what/mailorder/index.html" rel="noopener noreferrer" target="_blank">特定商取引法ガイドの通信販売</a>に沿って購入前の表示に反映します。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="発送箱は閉じてから測る。閉じた発送箱の幅、奥行き、高さと総重量を確認する。" style="width:100%;height:auto;display:block"><desc>閉じた発送箱の幅、奥行き、高さと総重量を確認する。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><g transform="translate(173 119) scale(1.04)"><path d="M37 42l114-28 106 31v106l-119 32-101-31z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 42l101 32 119-29m-119 29v109M86 31l107 32v30l-17 4V67" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 93l56 4v30l-56-4z" fill="white" stroke="#0B0C10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 104l38 3m-38 5 25 2" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M314 326L441 291M311 333l6-14M438 298l6-14" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M213 297L300 326M210 304l6-14M297 333l6-14" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M473 171V285m-7 0h14M466 171h14" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">箱の外寸</text><text x="218" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">幅・奥行き・高さを測る</text><text x="31" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">総重量</text><text x="218" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">外装ごと量る</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">発送箱は閉じてから測る</text></svg><figcaption>図2：発送箱は閉じてから測る（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>動画は、開ける前と敷いた後を一続きにする</h2>
+<p>最初の約五秒で、発送するときの箱を玄関に置いた大きさを映します。カメラを近づけて箱だけ大きく見せず、段差や取っ手との位置関係も分かる見え方にします。次の約七秒は、外装を外して別の袋があるかを見せます。実際と異なる袋を撮影用に使った場合は、届く形の説明には使いません。</p>
+<p>続く約八秒で、布団を敷く方向に持ち替えて広げます。端がカメラの外へ出るなら、広げた後に引いた写真を入れます。最後の約五秒は、縫い目の位置を見せながら巻尺を置きます。箱の外寸の字幕を布団の映像に持ち越さず、どちらの寸法を示しているかを表示し直します。</p>
+<p>言ってよい例は「この発送用の箱の外寸を測りました」です。「どの家でも一人で運べます」は避けます。「肌を包み込むから暖かい」のような訴求は、販売する現物の性能を裏付ける試験資料があり、その条件で確かめられた内容だけ伝えます。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>が示すように、示した効果と根拠資料の対応も確認します。</p>
+<p>撮影用の部屋が明るく見えるように照明を変えると、側生地の色や立体感が実際より強調される場合があります。色を説明するカットと、箱を置く大きさのカットは目的を分けます。布団の側面が沈む映像を使うときは、押したのか、平らに広げただけなのかが画面に見えるように撮ります。</p>
+<h2 id="s5"><span class="no en">05</span>再梱包まで通してから、掛かる費用を見積もる</h2>
+<p>布団の配送費は、外装を閉じた寸法と重さを運送の見積もりに渡して確認します。遠方や集荷時間の条件が異なる場合は、使う配送方法に照らします。注文ごとに掛かる外袋、箱、封をする作業、集荷までの保管場所を見積もり表に入れます。撮影用の床を確保する費用、試験梱包に使う資材、運ぶ動作の撮り直しは、初回の準備として別欄にします。</p>
+<p>開封や外箱の有無が返品理由とどう関係するかを、対象注文で確認します。購入者都合の場合は<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop「不要になった」商品の返品</a>で、元の包装・ラベルが未開封か、未使用・未洗濯かなどを確認します。破損・誤配送・説明との不一致は<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>で該当する理由を確認します。返送できる場合は注文画面に沿って返送方法と梱包条件を案内します。</p>
+<p>検品では、外装に刺し傷があるか、生地に汚れがあるか、濡れている所があるかを分けて記録します。購入者から届いた写真が箱の一面だけなら、伝票番号や開口部の写真など、原因を確かめるのに必要な物だけを追加で依頼します。相談の経緯を見られる場所へ残し、梱包が原因なら資材と作業担当に戻します。使い方の説明不足なら撮影や商品ページを直します。</p>
+<p>冬物を売り切る準備は、追加分の確定より先に保管場所の空きと集荷枠を見ます。大きな箱は倉庫の通路を塞がない置き方が必要です。詰め物の仕様が違う切替品が来るなら、先に出荷できる在庫と到着待ちの在庫を分けます。冬の終わりに箱が滞留する費用も見積もり、品番をすぐに増やすか決めます。</p>
+<figure data-layout="チェック"><svg aria-label="出荷から返品までの確認。布団と箱。販売サイズと外装を照合。外寸と重さ。閉じた荷姿で実測。搬入口の案内。箱の外寸を公開。再梱包の記録。戻った品の状態を控える。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>布団と箱。販売サイズと外装を照合。外寸と重さ。閉じた荷姿で実測。搬入口の案内。箱の外寸を公開。再梱包の記録。戻った品の状態を控える。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="4" width="640" x="0" y="0"></rect><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="4" width="608" x="16" y="16"></rect><text fill="white" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="59">出荷から返品までの確認</text><rect fill="white" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><path d="M47 129h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 145l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="144">布団と箱</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="180">販売サイズと外装を照合</text><g transform="translate(521 121) scale(0.79)"><g transform="translate(0 0) scale(0.26)"><path d="M54 75h244l30 32v94l-243 16-31-29Z" fill="#F6F7F9" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M54 75l31 34 243-2M85 109v108M85 162h241" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M103 136h68m-68 16h68" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g></g><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="213"></rect><path d="M47 235h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 251l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="250">外寸と重さ</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="286">閉じた荷姿で実測</text><g transform="translate(521 227) scale(0.79)"><rect fill="white" height="33" rx="4" stroke="#0B0C10" stroke-width="2" width="73" x="12" y="29"></rect><path d="M24 22h49m-44-12 12 12 22-12" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="white" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="319"></rect><path d="M47 341h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 357l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="356">搬入口の案内</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="392">箱の外寸を公開</text><g transform="translate(521 333) scale(0.79)"><path d="M12 65V9h68v56M25 65V23h43v42m-14-16h6" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="425"></rect><path d="M47 447h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 463l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="462">再梱包の記録</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="498">戻った品の状態を控える</text><g transform="translate(521 439) scale(0.79)"><rect fill="white" height="57" rx="4" stroke="#0B0C10" stroke-width="2" width="65" x="14" y="7"></rect><path d="M23 21h47m-47 12h39m-39 13h34" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g></svg><figcaption>図3：出荷から返品までの確認（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>玄関で困らないページに作り直す</h2>
+<p>よくある失敗は、動画では布団を床に敷けても、届いた箱の情報がないことです。箱を廊下や階段で切り返せるかは、使う人が自宅で測る必要があります。包んだ大きさを写す欄を設ければ、動画の見た目だけで判断された可能性を減らせます。注文後に実寸を聞かれたときは、同じ品番の梱包記録を開いて案内します。</p>
+<p>商品ページに載せた写真が圧縮袋入りなら、注文時に選ぶ形が圧縮品か通常梱包かを説明します。別の方法へ切り替えたときは、以前の画像で商品を紹介する動画も確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>の説明に沿って、商品名・画像・動画・届く物の間に食い違いがない状態で注文を受けます。</p>
+<p>運用を始めて荷姿の問い合わせが増えたら、箱の外寸がどの画像にあるかを確認します。表の末尾にしかないなら、受取例の隣に移します。敷き場所に関する問い合わせでは、掛け用と敷き用が同じ名前で並んでいないかを見ます。画像を足す前に、注文欄のどこで勘違いが起きたかを、実際の端末で再現します。</p>
+<p>倉庫で追加撮影をする日には、出荷の時間帯を避け、同じ品を開けた状態と閉じた状態で順に撮ります。担当者が箱を作りながら説明できる箇所は、一言で済む撮影指示にします。搬入が難しかったという連絡が続く品番は、荷姿を変更できるかを仕入先と運送会社に確認し、変更後の採寸が済んでから写真を更新します。</p>
+<h2 id="s7"><span class="no en">07</span>出荷の写真は、問い合わせに使える向きで残す</h2>
+<p>出荷を依頼する倉庫には、外袋を封じた状態だけでなく、外装に入れる前の布団の向きが分かる写真を渡します。開口部と型番が一枚に収まらない場合は、同じ箱を挟んで写真を続けて撮ります。伝票に個人情報が含まれるので、一般公開するサンプル画像は出荷用の控えから流用せず、宛先のない見本箱で撮ります。</p>
+<p>荷物を横に寝かせたときに箱の膨らみが変わる場合は、梱包を閉じてから箱を置き直し、最も張る面を確認します。上面に結束具があるなら、その部分を含めて測るかを使用する配送方法に照らします。置く向きを指定する場合は、配達業者が見る表示がどこにあるかも作業写真に残します。上向きの印を動画に入れるときは、押しつぶして持ち運ぶ演出をしません。</p>
+<p>出荷時に同じ箱を複数品番で使う場合は、外見の違いを頼りにせず、箱を閉じる前に貼る識別ラベルと注文欄を対応させます。出荷後に問い合わせを受ける担当は、注文番号でどの荷姿だったかにたどれるようにします。返品時に外装が違っていても、布団の品番、付属品、申請理由のそろった記録で判断できるようになります。</p>
+<p>受け取り時の写真に破れがある場合は、箱の角や封の位置が出荷時と同じかを調べます。外装の端に変形があって中身が無傷の場合と、外装が無傷でも中身の縫い目にほつれがある場合では、戻す先が違います。配送中と仕入れ時の状況を分けて控えると、次の入荷を止めるのか梱包材を変えるのかを選びやすくなります。</p>
+<h2 id="s8"><span class="no en">08</span>使用例ごとに撮影場所を選ぶ</h2>
+<p>畳の部屋で敷く写真を撮るなら、敷いた直後の四隅と、畳むときに足が入る余地を残して撮ります。ベッドに置く場面では、台の縁と布団の端が同じ画に入る距離から撮ります。配置を替えたら、マットやカバーの有無を画面で示します。布団本体の厚みを伝えたい場面で台の高さを足して見せると、買う側が置いた高さを誤って読みます。</p>
+<p>寝室の広さに余裕がないときは、通常の室内で広げた映像を先に使い、スタジオの広さだけで寸法を印象づけないようにします。広げる手順で縁が家具に接触した場合は、途中だけ切り取って収まったように見せず、動かす場所を変えてやり直します。家具を動かしたなら、そのことが分かる引きの映像を使います。</p>
+<p>組み合わせ写真の撮影後は、同じ画にあるカバーや収納袋が付属品なのかを台本に書きます。付属しない物があっても、画面の端に小さく注記して済ませず、注文ボタン近くの同梱一覧を見てもらえるようにします。寝具セットの注文で別送する場合は、注文時に何がどの荷物に入るかを購入者が識別できるか、発送元と商品ページ担当が一緒に確認します。</p>
+<h2 id="s9"><span class="no en">09</span>布団を載せる前に、梱包実物で通す</h2>
+<ul>
+<li>布団単体か、カバー等を含む販売単位かを型番別に決める。</li>
+<li>側生地と詰め物の資料を手に出品可否を判定し、必要な承認を確認してから制作に進む。</li>
+<li>掛け用・敷き用を区別して、平置きの縦・横と厚みの測定箇所を記録する。</li>
+<li>実際の外装に包み、最も張った箇所を含む外寸と総重量を測る。</li>
+<li>運送会社の引渡し条件と集荷の流れを、閉じた荷物で通す。倉庫の仮置き場所を決め、他の注文の箱が混ざらない導線にする。</li>
+<li>外装の開口部と室内で広げる場所を、受け取る側の順番で撮る。</li>
+<li>問い合わせに使う外寸の記録と、返送後の再検品を倉庫担当へ渡す。</li>
+</ul>
+<p>配信や短い動画を見た人が箱と布団のどちらを測ったか分かるよう、社内の別担当者に数字だけを説明してもらいます。測定対象が入れ替わっていたら、テロップの背景を変える前に字幕を「箱の外寸」「平置きの布団」と書き分けます。出荷倉庫で包み方を変える予定があるなら、見積もりや案内の更新担当を先に決めておきます。</p>
+<h2 id="faq"><span class="no en">10</span>よくある質問</h2><div class="faq">
+<details><summary>布団はどこを測ればよいですか？</summary><div class="a">平らに敷いた端から端までの長辺と短辺を撮り、縁や中央など厚みを読んだ箇所を別に示します。袋や箱の寸法は包んだ後に計測します。</div></details>
+<details><summary>箱を持って家の中へ入れるかは判断できますか？</summary><div class="a">閉じた外装の外寸を示し、通路や曲がり角を購入者に確かめてもらいます。持ち方や向きに制約があるかは配送会社や梱包仕様で確認します。</div></details>
+<details><summary>開封したら何時間で元の厚みに戻りますか？</summary><div class="a">圧縮の可否と復元の案内は、販売する布団の資料を確認します。試験梱包から開けた例を見せる場合は、そのときの扱いと室内条件を添えます。</div></details>
+<details><summary>写真にある枕やカバーも付いていますか？</summary><div class="a">同梱する物を選択肢ごとに記載し、セットを開けた写真で確認できるようにします。撮影に使った寝具で付かない物は、購入前に分かるように表示します。</div></details>
+<details><summary>送料と梱包の費用は何で変わりますか？</summary><div class="a">最も張った箇所を含む外寸、総重量、届け先、使う外装で変わります。梱包担当が実物を包んでから運送の見積もりを取ります。</div></details>
+<details><summary>開けた後に相談が来たら何を確かめますか？</summary><div class="a">購入者都合なら、注文の返品条件と、元の包装・ラベルが未開封か、未使用・未洗濯かを確かめます。破損・誤配送・説明との不一致は申請理由に沿って扱います。返送可能な場合は注文画面の方法と梱包条件を案内します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">布団の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。広げた寸法と梱包後の荷姿を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=futons-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">11</span>参考情報</h2><ul class="source-list"><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/index.html" rel="noopener noreferrer" target="_blank">特定商取引法ガイドの通信販売</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_28.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_04.html" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品品質表示規程</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">型番と中身を確定し、出品してよい品か確認する</a></li><li><a href="#s2">広げた大きさを、敷く場所と照らして伝える</a></li><li><a href="#s3">荷姿の判断表を、発送前に埋める</a></li><li><a href="#s4">動画は、開ける前と敷いた後を一続きにする</a></li><li><a href="#s5">再梱包まで通してから、掛かる費用を見積もる</a></li><li><a href="#s6">玄関で困らないページに作り直す</a></li><li><a href="#s7">出荷の写真は、問い合わせに使える向きで残す</a></li><li><a href="#s8">使用例ごとに撮影場所を選ぶ</a></li><li><a href="#s9">布団を載せる前に、梱包実物で通す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>布団の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=futons-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "布団はどこを測ればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "平らに敷いた端から端までの長辺と短辺を撮り、縁や中央など厚みを読んだ箇所を別に示します。袋や箱の寸法は包んだ後に計測します。"}}, {"@type": "Question", "name": "箱を持って家の中へ入れるかは判断できますか？", "acceptedAnswer": {"@type": "Answer", "text": "閉じた外装の外寸を示し、通路や曲がり角を購入者に確かめてもらいます。持ち方や向きに制約があるかは配送会社や梱包仕様で確認します。"}}, {"@type": "Question", "name": "開封したら何時間で元の厚みに戻りますか？", "acceptedAnswer": {"@type": "Answer", "text": "圧縮の可否と復元の案内は、販売する布団の資料を確認します。試験梱包から開けた例を見せる場合は、そのときの扱いと室内条件を添えます。"}}, {"@type": "Question", "name": "写真にある枕やカバーも付いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "同梱する物を選択肢ごとに記載し、セットを開けた写真で確認できるようにします。撮影に使った寝具で付かない物は、購入前に分かるように表示します。"}}, {"@type": "Question", "name": "送料と梱包の費用は何で変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "最も張った箇所を含む外寸、総重量、届け先、使う外装で変わります。梱包担当が実物を包んでから運送の見積もりを取ります。"}}, {"@type": "Question", "name": "開けた後に相談が来たら何を確かめますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入者都合なら、注文の返品条件と、元の包装・ラベルが未開封か、未使用・未洗濯かを確かめます。破損・誤配送・説明との不一致は申請理由に沿って扱います。返送可能な場合は注文画面の方法と梱包条件を案内します。"}}]}</script>
+</body>
+</html>

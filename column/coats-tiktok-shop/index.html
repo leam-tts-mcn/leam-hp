@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>コートのTikTok Shop動画｜重さと動きの見せ方</title>
+<meta name="description" content="コートはハンガーから取る、袖を通す、座る、脱いで持つ動作を写します。正味の重さと付属品を区別し、毛皮やブランド、品質表示、手入れを出品前に確かめる手順を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/coats-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="コートのTikTok Shop動画｜重さと動きの見せ方">
+<meta property="og:description" content="コートはハンガーから取る、袖を通す、座る、脱いで持つ動作を写します。正味の重さと付属品を区別し、毛皮やブランド、品質表示、手入れを出品前に確かめる手順を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/coats-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/coats-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="コートのTikTok Shop動画｜重さと動きの見せ方">
+<meta name="twitter:description" content="コートはハンガーから取る、袖を通す、座る、脱いで持つ動作を写します。正味の重さと付属品を区別し、毛皮やブランド、品質表示、手入れを出品前に確かめる手順を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/coats-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "コートのTikTok Shop動画｜重さと動きの見せ方", "description": "コートはハンガーから取る、袖を通す、座る、脱いで持つ動作を写します。正味の重さと付属品を区別し、毛皮やブランド、品質表示、手入れを出品前に確かめる手順を解説します。", "inLanguage": "ja", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/coats-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/coats-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?course_type=1&from=search&identity=1&knowledge_id=2727550621435664&role=1", "name": "TikTok Shopのブランド商品リスティングガイドライン"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/", "name": "消費者庁の表示に関するQ&amp;A"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_11.html", "name": "コートの手引き"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "コートのTikTok Shop動画｜重さと動きの見せ方", "item": "https://leam.co.jp/column/coats-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=coats-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › コートのTikTok Shop動画｜重さと動きの見せ方</p><span class="cat">レディース</span><h1>コートのTikTok Shop動画｜重さと動きの見せ方</h1><div class="meta"><time class="upd" datetime="2026-12-24">更新日：2026年12月24日</time><time datetime="2026-12-24">公開日：2026年12月24日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="コート掛けに掛けたひざ下丈のコートのイラスト。長い身頃、両袖、前合わせ、ベルトを備えたコート。" style="width:100%;height:auto;display:block"><desc>長い身頃、両袖、前合わせ、ベルトを備えたコート。</desc><rect x="0" y="0" width="1200" height="630" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><rect x="64" y="66" width="1072" height="485" rx="32" fill="white" stroke="none" stroke-width="4"/><path d="M248 505V103h714v402m-742 0h70m633 0h70" fill="none" stroke="#5E6064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M529 98q0 28-30 33l-58 31h177l-80-34q-13-5-9-15" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(341 139) scale(1.2)"><path d="M100 28l27-14h57l27 14 44 45 27 125-33 10-28-80 15 166q-78 17-160 0l15-166-29 80-33-10L56 73Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 15l29 66 28-66 20 15-12 35 10 11-46 26-44-26 11-11-13-36Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 101v195m-54-153 104-4m-101 10 97-4m-109 25 28-2-2 28-27 4m126-30-28-2 2 28 29 4M38 181l28 10m208-10-27 10M84 282q75 12 144 0" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="147" y="138" width="19" height="13" rx="2" fill="white" stroke="#0B0C10" stroke-width="2"/><path d="M162 110h9m-9 14h9m-9 49h9" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M714 250h106v149H714zM734 270h66v110h-66z" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M724 407l-12 39m106-39 12 39M750 350l35-57m-42 38 31-51" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M135 500h87m-76-12v12m21-8v8m21-12v12m21-8v8" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>コート掛けに掛けたひざ下丈のコートのイラスト（LEAM作成）</figcaption></figure><p class="lead">コート本体を量り、ベルトなどの着脱部品を含めたかを示します。前を閉じて歩く姿、座ったときの裾、腕に掛けて持つ姿を撮り、着るときと運ぶときの両方を伝えます。コートを含むレディースファッション・インナーの売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約16億円でした。コート単体の売れ行きは、この区分全体の集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">候補のコートを、販売条件と素材で確認する</a></li><li><a href="#s2">正味の重さと、手で運ぶ場面を分けて撮る</a></li><li><a href="#s3">歩くときと座るときは、裾を別々に考える</a></li><li><a href="#s4">動画は「量る・歩く・座る・持つ」で切り替える</a></li><li><a href="#s5">色と部品を、注文後の開封に合わせる</a></li><li><a href="#s6">梱包と返品対応の手順を決める</a></li><li><a href="#s7">触れる部位と手入れの確認を、購入者の使い方に当てる</a></li><li><a href="#s8">服を掛けた写真で、着丈としわの見え方を混ぜない</a></li><li><a href="#s9">包む担当と撮る担当が出品前に照らす</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>候補のコートを、販売条件と素材で確認する</h2>
+<p>候補の品を並べるときは、表地、裏地、詰め物、着脱式の襟やベルトの有無を資料と現物で確かめます。コートの襟を触った印象から毛皮の種類を決めたり、羽毛入りと読み替えたりしません。仕入先の一覧とタグを品番が読める写真で残し、色やロットごとの違いがあるかを聞きます。</p>
+<p>商品ページに載せる前に<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を開きます。保護対象動物に由来する毛皮などの禁止商品や対象外商品は出品せず、制限付き商品は承認後に掲載します。着脱式でも同梱する毛皮は、その部品を含めて確認します。毛皮に見える装飾は、天然か人工かと、天然ならその由来を仕入先資料に照らします。由来を確かめられない場合は、商品名を変えるだけで制作を進めないようにします。</p>
+<p>ブランド品は<a href="https://seller-jp.tiktok.com/university/essay?course_type=1&amp;from=search&amp;identity=1&amp;knowledge_id=2727550621435664&amp;role=1" rel="noopener noreferrer" target="_blank">TikTok Shopのブランド商品リスティングガイドライン</a>で認定や表示の条件を確かめ、仕入れを裏付ける書類と商品情報をそろえます。無関係なブランドのコートに似ていると表現したり、許諾を確認できない画像で紹介したりしません。素材や由来に関する表示は、受け手が実際より優れた品と誤認しないよう<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/" rel="noopener noreferrer" target="_blank">消費者庁の表示に関するQ&amp;A</a>の考え方を確認します。</p>
+<p>消費者庁の<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_11.html" rel="noopener noreferrer" target="_blank">コートの手引き</a>に沿い、繊維の組成、取扱表示、表示者の氏名または名称と住所または電話番号を確かめます。詰め物のある品は表生地・裏生地・詰め物を確かめます。ポケット口など、一部の形を整える副資材は詰め物に含めません。革や合成皮革が使われている品は部位と材料の扱いも手引きに照らします。表示者名と連絡先を確認し、買う人がラベルを読みやすい形で参照できる写真を用意します。</p>
+<h2 id="s2"><span class="no en">02</span>正味の重さと、手で運ぶ場面を分けて撮る</h2>
+<p>コートの重さを測るときは、本体に付いたまま使う部品、外して使える装飾、輸送用のハンガーや袋を分けます。ベルトを付けた状態と外した状態を比べるときは、写真を取り直し、重量表のどちらに当たるか明確にします。使う秤は、平台に置いた状態で表示を戻してから量ります。長い裾が机から垂れて別の物に触れている場合は、全部が秤に乗るように折ります。</p>
+<p>詰め物を使ったコートと、生地が厚いコートでは、同じくらいの重さでも、着る人が重さを感じる位置が違う場合があります。機能のように着用感を断定する前に、肩に掛けたとき、腕で持ったとき、椅子で座ったときの形を見せます。撮影の手元で使う重さの数字は、測ったサイズと部品の条件を添え、別のサイズの値として使いません。</p>
+<p>普段の通勤で脱いで持ち歩く人向けには、腕にかけたときに裾がどこまで来るか、同じ手に荷物を持つのかを撮ります。鞄が別の販売物だと誤解されるような並べ方を避けます。ハンガーから外した後の画では、形が整った店頭の見え方と、束ねて持つ形に差があることが分かります。</p>
+<p>商品のページで重さを知らせるときは、梱包後の総重量を着用時の重量として入力しないようにします。出荷表にある数字を参照する場合、袋や箱、保護紙の分を含んでいるか確認します。吊って測る方法を使うなら、秤の表示からハンガーの重さを引く過程を控え、メーカーに重さの測定条件を照らします。最終的な表記は販売するサイズごとに確認します。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="重さを照合するコートの部位。ひざ下丈のコート。A 襟。着脱できるか。B ベルト。付けた状態で量るか。C 裾。秤の外に触れていないか。" style="width:100%;height:auto;display:block"><desc>ひざ下丈のコート。A 襟。着脱できるか。B ベルト。付けた状態で量るか。C 裾。秤の外に触れていないか。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><g transform="translate(183 91) scale(0.78)"><path d="M100 28l27-14h57l27 14 44 45 27 125-33 10-28-80 15 166q-78 17-160 0l15-166-29 80-33-10L56 73Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 15l29 66 28-66 20 15-12 35 10 11-46 26-44-26 11-11-13-36Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 101v195m-54-153 104-4m-101 10 97-4m-109 25 28-2-2 28-27 4m126-30-28-2 2 28 29 4M38 181l28 10m208-10-27 10M84 282q75 12 144 0" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="147" y="138" width="19" height="13" rx="2" fill="white" stroke="#0B0C10" stroke-width="2"/><path d="M162 110h9m-9 14h9m-9 49h9" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="209" y="123" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">A</text><path d="M237 116H270L285 133" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="285" cy="133" r="4.5" fill="#FE2C55"/><text x="396" y="210" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">B</text><path d="M392 204L348 203" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="348" cy="203" r="4.5" fill="#FE2C55"/><text x="260" y="351" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">C</text><path d="M284 344L294 320" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="294" cy="320" r="4.5" fill="#FE2C55"/><text x="31" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">A 襟</text><text x="218" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">着脱できるか</text><text x="31" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">B ベルト</text><text x="218" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">付けた状態で量るか</text><text x="31" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">C 裾</text><text x="218" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">秤の外に触れていないか</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">重さを照合するコートの部位</text></svg><figcaption>図1：重さを照合するコートの部位（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th scope="col">動く場面</th><th scope="col">画面で確認する位置</th><th scope="col">同じ条件で撮るもの</th></tr></thead><tbody><tr><td>前を閉じて歩く</td><td>前身頃・スリット・膝</td><td>合わせた靴、歩く速さ</td></tr><tr><td>椅子に腰を下ろす</td><td>背中と裾の重なり</td><td>椅子の座面と前留めの有無</td></tr><tr><td>腕にかけて持つ</td><td>持ち手と裾の先</td><td>持つ位置と一緒に持つ物</td></tr><tr><td>片腕ずつ袖を通す</td><td>袖口と肩の入り方</td><td>中に着る服とベルトの状態</td></tr></tbody></table></div>
+<h2 id="s3"><span class="no en">03</span>歩くときと座るときは、裾を別々に考える</h2>
+<p>歩く例では、前を開けて風を受ける映像だけで終わらず、前を閉じたときに歩幅が出るかも撮ります。後ろにスリットがある場合は、どこから下が開くかを横や斜めから写します。床から裾までを測るときは、靴の高さが変わると見え方が違うので、合わせた靴を途中で替えません。撮影者が歩きながら近づく場合も、裾が画面の下に切れない距離を保ちます。</p>
+<p>椅子に座る例では、裾を巻き込むかどうかと、前を閉じたときの胸元の余裕を別々に見ます。椅子の高さと膝の位置が分かる角度から撮り、座った後に身頃がどこへ寄るかを見せます。前が閉まることだけを基に、長時間座っても窮屈にならないと説明しません。短時間の動作で見えた範囲を言葉にします。</p>
+<p>上着を脱ぐ場面は、腕を後ろへ引いたときに裏地が袖口から見えるか、袖が中の服に絡むかを見ます。中に厚手を着る場合は、薄手を着た画と同じ姿勢で比較します。前のボタンを外してから脱ぐか、袖だけを抜くかも同じ条件にし、脱ぎやすさが異なるように編集しません。</p>
+<p>肩に掛ける演出では、ベルトが落ちないよう事前に留める位置を決めます。付属のベルトを結ばず使う場面も、外して運んだ場面も撮る場合は、どの状態かを字幕で区別します。装着して撮った映像を見て注文した購入者がベルトを別買いだと誤認しないよう、同梱欄にも合わせます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="歩くときと座るときの裾。ひざ下丈のコートを着て歩く姿と、椅子に腰を掛ける姿。A 裾。前を閉めて歩いたときの位置。B 座面。腰を下ろす前に映す。C 裾の先。座ったときに下がる位置。" style="width:100%;height:auto;display:block"><desc>ひざ下丈のコートを着て歩く姿と、椅子に腰を掛ける姿。A 裾。前を閉めて歩いたときの位置。B 座面。腰を下ろす前に映す。C 裾の先。座ったときに下がる位置。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><g transform="translate(37 99) scale(0.96)"><path d="M116 235l-5 26-13 3m46-29 8 25 14 4M91 48q39-26 77 0l-8 21-14 2-35-1Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="29" r="19" fill="white" stroke="#0B0C10" stroke-width="3"/><g transform="translate(29 51) scale(0.65)"><path d="M100 28l27-14h57l27 14 44 45 27 125-33 10-28-80 15 166q-78 17-160 0l15-166-29 80-33-10L56 73Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 15l29 66 28-66 20 15-12 35 10 11-46 26-44-26 11-11-13-36Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 101v195m-54-153 104-4m-101 10 97-4m-109 25 28-2-2 28-27 4m126-30-28-2 2 28 29 4M38 181l28 10m208-10-27 10M84 282q75 12 144 0" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="147" y="138" width="19" height="13" rx="2" fill="white" stroke="#0B0C10" stroke-width="2"/><path d="M162 110h9m-9 14h9m-9 49h9" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(307 102) scale(0.96)"><path d="M166 131h83v12h-83zm7 12v58m68-58v58" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M218 150l-3 46h21" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="37" r="19" fill="white" stroke="#0B0C10" stroke-width="3"/><path d="M126 63l23-5q14 15 21 50l42 9q21 3 23 22l-7 41-26-3 5-26-53-5q-40-3-42-28l-4-41Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M149 66l18 20 46 16-5 12-51-13-19-21m17 66 54 5m-76-60 3 37" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="72" y="337" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">A</text><path d="M98 330L120 306" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="306" r="4.5" fill="#FE2C55"/><text x="562" y="228" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">B</text><path d="M558 222L538 232" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="538" cy="232" r="4.5" fill="#FE2C55"/><text x="543" y="324" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">C</text><path d="M539 319L513 271" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="513" cy="271" r="4.5" fill="#FE2C55"/><text x="31" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">A 裾</text><text x="218" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">前を閉めて歩いたときの位置</text><text x="31" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">B 座面</text><text x="218" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">腰を下ろす前に映す</text><text x="31" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">C 裾の先</text><text x="218" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">座ったときに下がる位置</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">歩くときと座るときの裾</text></svg><figcaption>図2：歩くときと座るときの裾（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>動画は「量る・歩く・座る・持つ」で切り替える</h2>
+<p>最初の約五秒は、ハンガーから外した品を秤に載せ、袖や裾がすべて台に収まる状態を映します。どのサイズで、外せる付属品を含めたかを表示します。次の約七秒で前を閉め、歩いて止まるまでを横から撮ります。裾が動いた瞬間で切らず、止まってどこへ戻るかまで残します。</p>
+<p>次の約六秒は、椅子の背もたれに触れない位置で腰を下ろし、前身頃と裾を映します。最後の約六秒で立ち上がって脱ぎ、腕に掛けたときの形を確認します。言える例は「このサイズを、この服の上に着て動きました」です。「どんな重ね着でも動きやすい」は避けます。暖かさや蒸れにくさは、販売する現物の試験資料があり、条件が説明と合う場合だけ取り上げます。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>を撮影原稿の確認時に使います。</p>
+<p>重さを一瞬しか表示しないと、視聴者は手に持って軽く見えたという印象しか残りません。秤の数字を止めて見られるカットを入れ、サイズ名と重さの条件を商品ページで見直せるようにします。サイズ別の重量が用意できない場合は、撮った品だけの実測であることを先に書きます。撮影時に袋や補助具を使った場合も除外した物を控えます。</p>
+<p>裏地を見せる映像では、袖の内側を引っ張り過ぎず、肩から裾につながる範囲が分かる寄り方をします。詰め物の入る範囲を図で説明する場合は、抜き取ったサンプルの色をそのまま製品の材料と取り違えないようにします。素材の名称はタグで確かめた表記を使い、似ている手触りから別の繊維名を付けません。</p>
+<h2 id="s5"><span class="no en">05</span>色と部品を、注文後の開封に合わせる</h2>
+<p>同じ型でも、濃い色で縫い目が見えにくい品や、裏地の色が表地と違う品があります。暗いスタジオで撮った映像だけで色を説明せず、平らな明るさに置いた実物の写真をそろえます。襟の取り外しができるなら、外す前と後の形、ボタンや留め具の位置を両方写します。映像で付け替えた部分が別売であれば、購入欄に何が含まれるかを明記します。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>の考え方に合わせ、買ったときに届く物をページの写真と説明で正確に示します。衣装として使ったバッグや帽子がセットだと読めないよう、コートだけを置いた写真を注文欄に結び付けます。写真で前を留めたときにベルトが見えない場合も、袋から出した付属品を並べて見せます。</p>
+<p>よくある失敗は、色違いの映像を借りて裏地の構造を見せたところ、実物には同じポケットが付いていなかったことです。次に仕入れるロットの仕様を調べ、全体像で共通の所と、色ごとに撮り直す所を決めます。前の襟や裏地の画像が残っていないか、選択肢をひとつずつ開いて点検します。</p>
+<p>採寸値を商品ページに入れる担当者は、測った位置にずれがないか、写真と仕入先の資料を見比べます。長い後ろ身頃と短い前身頃のある形なら、着丈をどちらで測ったかを図に残します。丈に関する問い合わせは、歩くときに見える実際の裾と、平らに測った長さのどちらを知りたいかを尋ねて答えます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="コートの撮影順と映す箇所。ひざ下丈のコート。量る、歩く、座る、腕に掛けて持つ順。量る。着脱部品の有無を明示。歩く。前を閉め裾を映す。座る。座面に触れる裾を映す。持つ。腕に掛けた裾を映す。" style="width:100%;height:auto;display:block"><desc>ひざ下丈のコート。量る、歩く、座る、腕に掛けて持つ順。量る。着脱部品の有無を明示。歩く。前を閉め裾を映す。座る。座面に触れる裾を映す。持つ。腕に掛けた裾を映す。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><rect x="29" y="101" width="282" height="207" rx="12" fill="white" stroke="#0B0C10" stroke-width="1.5"/><g transform="translate(102 138) scale(0.78)"><g transform="translate(14 7) scale(0.31)"><path d="M100 28l27-14h57l27 14 44 45 27 125-33 10-28-80 15 166q-78 17-160 0l15-166-29 80-33-10L56 73Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 15l29 66 28-66 20 15-12 35 10 11-46 26-44-26 11-11-13-36Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 101v195m-54-153 104-4m-101 10 97-4m-109 25 28-2-2 28-27 4m126-30-28-2 2 28 29 4M38 181l28 10m208-10-27 10M84 282q75 12 144 0" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="147" y="138" width="19" height="13" rx="2" fill="white" stroke="#0B0C10" stroke-width="2"/><path d="M162 110h9m-9 14h9m-9 49h9" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="22" y="106" width="108" height="12" rx="3" fill="white" stroke="#0B0C10" stroke-width="2"/><path d="M115 126L95 112" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="95" cy="112" r="4.5" fill="#FE2C55"/></g><rect x="323" y="101" width="282" height="207" rx="12" fill="white" stroke="#0B0C10" stroke-width="1.5"/><g transform="translate(396 138) scale(0.78)"><g transform="translate(-10 -1) scale(0.56)"><path d="M116 235l-5 26-13 3m46-29 8 25 14 4M91 48q39-26 77 0l-8 21-14 2-35-1Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="29" r="19" fill="white" stroke="#0B0C10" stroke-width="3"/><g transform="translate(29 51) scale(0.65)"><path d="M100 28l27-14h57l27 14 44 45 27 125-33 10-28-80 15 166q-78 17-160 0l15-166-29 80-33-10L56 73Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M127 15l29 66 28-66 20 15-12 35 10 11-46 26-44-26 11-11-13-36Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 101v195m-54-153 104-4m-101 10 97-4m-109 25 28-2-2 28-27 4m126-30-28-2 2 28 29 4M38 181l28 10m208-10-27 10M84 282q75 12 144 0" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="147" y="138" width="19" height="13" rx="2" fill="white" stroke="#0B0C10" stroke-width="2"/><path d="M162 110h9m-9 14h9m-9 49h9" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g><path d="M101 136L76 131" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="131" r="4.5" fill="#FE2C55"/></g><rect x="29" y="320" width="282" height="207" rx="12" fill="white" stroke="#0B0C10" stroke-width="1.5"/><g transform="translate(102 357) scale(0.78)"><g transform="translate(-1 -1) scale(0.74)"><path d="M166 131h83v12h-83zm7 12v58m68-58v58" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M218 150l-3 46h21" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="37" r="19" fill="white" stroke="#0B0C10" stroke-width="3"/><path d="M126 63l23-5q14 15 21 50l42 9q21 3 23 22l-7 41-26-3 5-26-53-5q-40-3-42-28l-4-41Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M149 66l18 20 46 16-5 12-51-13-19-21m17 66 54 5m-76-60 3 37" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M181 138L161 125" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="161" cy="125" r="4.5" fill="#FE2C55"/></g><rect x="323" y="320" width="282" height="207" rx="12" fill="white" stroke="#0B0C10" stroke-width="1.5"/><g transform="translate(396 357) scale(0.78)"><path d="M31 111l32-58 39-2" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 53l17-22 45 11 18 63-21 26-32-12-7-62-9 67-29-12Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 59l23 4m17 40 9 12" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 130L109 119" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="109" cy="119" r="4.5" fill="#FE2C55"/></g><text x="49" y="136" text-anchor="start" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">1　量る</text><text x="170" y="292" text-anchor="middle" font-size="24" font-family="sans-serif" font-weight="500" fill="#5E6064">着脱部品の有無を明示</text><text x="343" y="136" text-anchor="start" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">2　歩く</text><text x="464" y="292" text-anchor="middle" font-size="24" font-family="sans-serif" font-weight="500" fill="#5E6064">前を閉め裾を映す</text><text x="49" y="355" text-anchor="start" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">3　座る</text><text x="170" y="511" text-anchor="middle" font-size="24" font-family="sans-serif" font-weight="500" fill="#5E6064">座面に触れる裾を映す</text><text x="343" y="355" text-anchor="start" font-size="28" font-family="sans-serif" font-weight="700" fill="#0B0C10">4　持つ</text><text x="464" y="511" text-anchor="middle" font-size="24" font-family="sans-serif" font-weight="500" fill="#5E6064">腕に掛けた裾を映す</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">コートの撮影順と映す箇所</text></svg><figcaption>図3：コートの撮影順と映す箇所（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>梱包と返品対応の手順を決める</h2>
+<p>梱包を決めるときは、裾が長いコートを何回折ると外装に乗るかだけでなく、肩や襟の癖が残らないかを確認します。型崩れしやすい見本は、試験で包んだものを開け直して記録します。衣装袋やハンガーを付ける場合は、注文の同梱欄に入れ、専用の箱や保護材を含めて配送の見積もりを取ります。</p>
+<p>撮影のために必要な費用は、着用者、裾全体が見える場所、椅子や鏡の準備、長い服を床へ引きずらず移動する工数などです。注文ごとの費用は原価、検品、外装、配送、手数料、返品状態の点検から見ます。ベルトを包む作業や留め具の確認に手間が掛かる品なら、同じ箱に入る別の品と工数をひとまとめにしません。</p>
+<p>「肩が合わなかった」という返品の相談では、前を閉めて着たのか、下にどのくらい厚い服を着ていたのかを確認します。品番や付属の部品が違った場合と、着用した人の判断が想定と違った場合では、修正する場所が異なります。サイズが合わなかった場合と、別の品番や付属品が不足した品が届いた場合を分けます。対象注文と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>を確認し、返送後に襟・袖口・ベルトを確かめる順も決めます。</p>
+<p>冬物を売り切るための準備では、棚に掛けられる数と配送までの折り作業を確認し、採寸と着用映像が用意できる品を優先して載せます。仕入れを追加する場合は、サイズごとにどの案内が必要になりそうかを見ます。別の色を増やすとラベル、付属品、撮影した色と注文の照合も増えるため、写真の手配と仕入れの時期を合わせます。</p>
+<h2 id="s7"><span class="no en">07</span>触れる部位と手入れの確認を、購入者の使い方に当てる</h2>
+<p>首元が肌に触れたときの様子を説明するなら、襟の高さと、着用者が頭をわずかに動かしたときの位置を撮ります。装飾の付いた襟については、取り外して別に手入れする必要があるかを仕入先へ確認します。家庭洗濯と専門店への依頼を撮り分けるときは、取扱表示を読んでから行います。使える洗い方を勝手な実演で判断しません。</p>
+<p>袖口が汚れた後にどうするかの問い合わせには、コート本体と付属物の取扱方法を別に案内します。外せる部品を最初に外す必要があるなら、留め具の近くを写真に撮り、どこへ戻すか確認できる形にします。乾かし方や吊るして保管するときの条件は、メーカーの案内があるものを使います。衣替えのために包んで置く場合は、撮影で見せた吊り方をそのまま長期保管の条件にはしません。</p>
+<p>重さの問い合わせが多いときは、梱包の総重量より、着用するサイズの実測値を求めている可能性があります。質問が寄せられた品は、付属のベルトを付けた状態と外した状態のどちらを集計したかを調べます。新たに量るなら、現物が手元にある人が測り、違う色やサイズに値を写さないようにします。</p>
+<p>着用動画の場面を後から切り出すときは、最初の計量カットがないまま「軽い」と聞こえる部分を使わないようにします。視聴者が何に対する話か分かるよう、重さを知りたい人には採寸表と計った条件、動きが知りたい人には同じ前留めと姿勢の映像を案内します。そのうえで注文欄の実物画像に戻れるようにしておきます。</p>
+<h2 id="s8"><span class="no en">08</span>服を掛けた写真で、着丈としわの見え方を混ぜない</h2>
+<p>ハンガーは肩の線が折れない幅を選び、床から裾が浮いている場合だけ着丈の参考にします。着ると肩の傾きで裾の位置が変わるため、ハンガーで測った丈の全体写真と、モデルが歩いている前後の写真を別に用意します。撮影用の薄いハンガーでは肩の形が変わる場合は、屋内で使うときの置き姿を確認し、写したハンガーの種類を社内の記録に添えます。</p>
+<p>長い丈の品を縦型画面に入れると人物の顔か裾が切れることがあります。重さや動きを説明する場面は裾を優先し、見る人がどの位置を追うか分かる画角にします。全体像は離れた位置から固定して撮り、歩く人を追う画は裾がフレームから外れないよう水平に動かします。強い風の当たる場所で前を開いて撮った映像は、平常の着用の見え方とは分けます。</p>
+<p>箱を開けた後に「肩に折り目がある」と問い合わせを受けた場合は、発送前から折り目があったのか、梱包したことで付いたのかを確認します。包装を変えた品は、以前の箱の写真を案内に使わず、メーカーの取扱表示で手入れ方法を調べます。アイロンを掛ける場合の可否と温度条件も、素材の名前だけで推測せず現物表示で照合します。</p>
+<p>事業者側の記録には、座ったときに裾が当たった椅子の形、歩いたときに裾が触れた箇所、箱を開けたときに折れた位置を別々に残します。広告用の映像を作り直す案件か、梱包材料を変更する案件かを、連絡を受けた担当者が見分けられるようにします。</p>
+<h2 id="s9"><span class="no en">09</span>包む担当と撮る担当が出品前に照らす</h2>
+<ul>
+<li>表地・裏地・詰め物・付属物の品番を照合し、毛皮やブランド品は出品条件を個別に確認する。</li>
+<li>該当する品質表示と着脱できる部分の手入れを確認する。</li>
+<li>本体の重量を量り、サイズと付属物を含めた条件を記録する。</li>
+<li>襟、袖、前合わせ、裾を歩行と着座の両方で撮る。</li>
+<li>付属物を外した形がある場合は、外す前と後を現物で確認する。</li>
+<li>襟が箱の内側でつぶれないか、裾をどう折るかを試験梱包で確認する。</li>
+<li>買い手が選んだ色やサイズの画像が、届く品と対応しているかを見る。</li>
+</ul>
+<h2 id="faq"><span class="no en">10</span>よくある質問</h2><div class="faq">
+<details><summary>コートの重さは何を含めて示しますか？</summary><div class="a">着用する本体の重さを量り、ベルトや着脱式の襟を付けた状態かを示します。出荷用の袋や箱を含む総重量は、着用の重さの欄と分けます。</div></details>
+<details><summary>動きやすさはどんな動作を見せますか？</summary><div class="a">前を閉めて歩く、椅子に座る、片腕ずつ袖を通す場面を、重ね着した服が分かる状態で撮ります。撮った条件を他の体格の人や品番に広げません。</div></details>
+<details><summary>動画でモデルが使うベルトは付いていますか？</summary><div class="a">同梱の有無を注文欄で示します。付属品として使う場合は、袋から取り出した写真と取り付けた状態が対応するようにします。</div></details>
+<details><summary>毛皮が外せるコートは出品できますか？</summary><div class="a">着脱式でも、同梱する毛皮の由来を仕入先資料で確認します。禁止・対象外に当たれば出品せず、制限付きなら事前承認を得ます。</div></details>
+<details><summary>厚みがあるコートは暖かいと説明できますか？</summary><div class="a">見た目の厚みだけで性能を伝えません。販売する品の試験資料があり、測定した条件に合う場合にその範囲で説明します。</div></details>
+<details><summary>襟や裏地の手入れを別に案内する必要はありますか？</summary><div class="a">コートの取扱表示と、外せる部品へのメーカーの案内を照らします。別の手入れが必要なら、本体と並べてどの部分が対象か分かる写真を添えます。</div></details>
+</div>
+<div class="ctabox"><div class="ct">コートの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。コートの正味の重さと裾の動きを起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=coats-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">11</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?course_type=1&amp;from=search&amp;identity=1&amp;knowledge_id=2727550621435664&amp;role=1" rel="noopener noreferrer" target="_blank">TikTok Shopのブランド商品リスティングガイドライン</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/" rel="noopener noreferrer" target="_blank">消費者庁の表示に関するQ&amp;A</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_11.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/apparel/">アパレルのTikTok Shop｜試着・サイズ・返品の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">候補のコートを、販売条件と素材で確認する</a></li><li><a href="#s2">正味の重さと、手で運ぶ場面を分けて撮る</a></li><li><a href="#s3">歩くときと座るときは、裾を別々に考える</a></li><li><a href="#s4">動画は「量る・歩く・座る・持つ」で切り替える</a></li><li><a href="#s5">色と部品を、注文後の開封に合わせる</a></li><li><a href="#s6">梱包と返品対応の手順を決める</a></li><li><a href="#s7">触れる部位と手入れの確認を、購入者の使い方に当てる</a></li><li><a href="#s8">服を掛けた写真で、着丈としわの見え方を混ぜない</a></li><li><a href="#s9">包む担当と撮る担当が出品前に照らす</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>コートの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=coats-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "コートの重さは何を含めて示しますか？", "acceptedAnswer": {"@type": "Answer", "text": "着用する本体の重さを量り、ベルトや着脱式の襟を付けた状態かを示します。出荷用の袋や箱を含む総重量は、着用の重さの欄と分けます。"}}, {"@type": "Question", "name": "動きやすさはどんな動作を見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "前を閉めて歩く、椅子に座る、片腕ずつ袖を通す場面を、重ね着した服が分かる状態で撮ります。撮った条件を他の体格の人や品番に広げません。"}}, {"@type": "Question", "name": "動画でモデルが使うベルトは付いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "同梱の有無を注文欄で示します。付属品として使う場合は、袋から取り出した写真と取り付けた状態が対応するようにします。"}}, {"@type": "Question", "name": "毛皮が外せるコートは出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "着脱式でも、同梱する毛皮の由来を仕入先資料で確認します。禁止・対象外に当たれば出品せず、制限付きなら事前承認を得ます。"}}, {"@type": "Question", "name": "厚みがあるコートは暖かいと説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "見た目の厚みだけで性能を伝えません。販売する品の試験資料があり、測定した条件に合う場合にその範囲で説明します。"}}, {"@type": "Question", "name": "襟や裏地の手入れを別に案内する必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "コートの取扱表示と、外せる部品へのメーカーの案内を照らします。別の手入れが必要なら、本体と並べてどの部分が対象か分かる写真を添えます。"}}]}</script>
+</body>
+</html>

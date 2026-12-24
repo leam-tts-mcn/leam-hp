@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>メンズアウターのTikTok Shop LIVE｜サイズ質問への答え方</title>
+<meta name="description" content="メンズアウターのLIVEで、身長だけでは答えられないサイズ質問をどう受けるか。着用者と採寸値の伝え方、実演、在庫の確認、配信後の商品ページへの反映を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/mens-outerwear-live/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="メンズアウターのTikTok Shop LIVE｜サイズ質問への答え方">
+<meta property="og:description" content="メンズアウターのLIVEで、身長だけでは答えられないサイズ質問をどう受けるか。着用者と採寸値の伝え方、実演、在庫の確認、配信後の商品ページへの反映を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/mens-outerwear-live/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/mens-outerwear-live.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="メンズアウターのTikTok Shop LIVE｜サイズ質問への答え方">
+<meta name="twitter:description" content="メンズアウターのLIVEで、身長だけでは答えられないサイズ質問をどう受けるか。着用者と採寸値の伝え方、実演、在庫の確認、配信後の商品ページへの反映を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/mens-outerwear-live.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "メンズアウターのTikTok Shop LIVE｜サイズ質問への答え方", "description": "メンズアウターのLIVEで、身長だけでは答えられないサイズ質問をどう受けるか。着用者と採寸値の伝え方、実演、在庫の確認、配信後の商品ページへの反映を解説します。", "inLanguage": "ja", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/mens-outerwear-live/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/mens-outerwear-live.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?course_type=1&from=search&identity=1&knowledge_id=2727550621435664&role=1", "name": "TikTok Shopのブランド商品リスティングガイドライン"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_03.html", "name": "消費者庁の品目別の品質表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_11.html", "name": "消費者庁のコートの品質表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "メンズアウターのTikTok Shop LIVE｜サイズ質問への答え方", "item": "https://leam.co.jp/column/mens-outerwear-live/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=mens-outerwear-live">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › メンズアウターのTikTok Shop LIVE｜サイズ質問への答え方</p><span class="cat">メンズ</span><h1>メンズアウターのTikTok Shop LIVE｜サイズ質問への答え方</h1><div class="meta"><time class="upd" datetime="2026-12-24">更新日：2026年12月24日</time><time datetime="2026-12-24">公開日：2026年12月24日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="襟付きのメンズアウターと配信用カメラのイラスト。販売前の確認に使う商材イラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><desc>販売前の確認に使う商材イラスト</desc><rect fill="#F6F7F9" height="630" rx="10" stroke="none" stroke-width="4" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="463" rx="38" stroke="none" stroke-width="4" width="1034" x="83" y="77"></rect><rect fill="white" height="173" rx="17" stroke="#0B0C10" stroke-width="4" width="290" x="165" y="308"></rect><path d="M178 451h265M248 308l12-35h82l12 35M310 480v56m0-34-93 45m93-45 93 45" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><g transform="translate(274 76) scale(1.73)"><path d="M135 41l18-13h54l18 13 63 39 43 107-46 17-38-80v90H113V124l-38 80-46-17 43-107Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M151 32l29 73 29-73M180 105v103M112 187h48l-9-36h-27m124 36h-48l9-36h27M38 174l46 17m232-17-45 17m-91-49h22m-22 19h22" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M132 42l18 31-9 14 39 18 39-18-9-14 18-31" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><path d="M173 390h108m-12-19 22 19-22 19m-84-32v25m27-23v21m27-21v21" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M114 553h120m-120 16h74m889-434h-85m85 17h-54" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M108 496h250m-231-13v13m32-8v8m32-13v13m32-8v8m32-13v13m32-8v8m32-13v13m32-8v8" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M847 498h222m-215-14v14m31-8v8m31-14v14m31-8v8m31-14v14m31-8v8m31-14v14" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg><figcaption>襟付きのメンズアウターと配信用カメラのイラスト（LEAM作成）</figcaption></figure><p class="lead">メンズアウターのLIVEでは、手持ちの服の実寸と、下に着る服の厚みを聞いてからサイズを案内します。配信に出す品番と在庫を先にそろえ、質問を受けてから同じ現物を画面で測れるようにします。メンズアウターを含むメンズファッション・インナーの売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約8億円でした。メンズアウター単体の売れ行きは、この区分全体の集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">配信枠を作る前に、出品可否と着る服を決める</a></li><li><a href="#s2">身長の質問を、手持ち服で測れる情報に変える</a></li><li><a href="#s3">配信中の動きに、短い撮影台本を入れる</a></li><li><a href="#s4">手元の採寸役と注文欄の確認役を置く</a></li><li><a href="#s5">注文できる色と、見本で出す色を管理する</a></li><li><a href="#s6">配信後に、質問を商品ページの画像に戻す</a></li><li><a href="#s7">違う聞き方の質問を練習し、回答の抜けを見つける</a></li><li><a href="#s8">試した条件を、次の出演者と倉庫担当に残す</a></li><li><a href="#s9">配信当日の開場前に確認する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>配信枠を作る前に、出品可否と着る服を決める</h2>
+<p>配信当日になって、毛皮の有無や販売するブランド品の確認が取れていないと、着用者が来ても商品を案内できません。アウターの品番、素材、仕入先からの書類、映像で使う画像を先に並べます。襟に取り外せる部品がある場合は付属するかを確認し、付属品を外した状態と取り付けた状態で撮ります。メーカーの写真を使う場合は、撮影した映像と異なる型番が写っていないかも見ます。</p>
+<p>ページや配信を準備する前に、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>で販売する品を確認します。保護対象の動物に由来する毛皮など、禁止に当たる品は載せません。制限付きに当たる場合は事前承認を取り、ブランド品を扱うなら<a href="https://seller-jp.tiktok.com/university/essay?course_type=1&amp;from=search&amp;identity=1&amp;knowledge_id=2727550621435664&amp;role=1" rel="noopener noreferrer" target="_blank">TikTok Shopのブランド商品リスティングガイドライン</a>で販売者に求められる認定や表示、画像使用の条件も確かめます。素材やブランドの来歴を確認できない品は、その場で認められるかを視聴者に答えません。</p>
+<p>対象の繊維製品については、消費者庁の上着類の案内を読みます。上衣は<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_03.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>、コートとして扱う品は<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_11.html" rel="noopener noreferrer" target="_blank">消費者庁のコートの品質表示</a>を参照し、対象となる品で必要な繊維の組成、取扱方法、表示者名と連絡先を現物で確かめます。詰め物のある品は表生地・裏生地・詰め物を確認します。襟や肘などの形を整える副資材は、詰め物の表示から除きます。素材の割合やブランド名を口頭で言う場合は、商品ページと同じ現物の資料を手元に置きます。</p>
+<p>配信の冒頭で出すアウターは、着る人と在庫がそろい、採寸を撮影できる品に絞ります。同じシルエットでも袖山や裏地が違い、重ね着したときの動きが変わるときは別物として準備します。仕入れが止まった色や、配信中に残数を追えない品は、着用例として出す品と注文可能な品とを先に分けます。</p>
+<h2 id="s2"><span class="no en">02</span>身長の質問を、手持ち服で測れる情報に変える</h2>
+<p>視聴者が「自分の身長ならどのサイズか」と聞いたら、普段よく着るアウターを基準にします。肩幅、身幅、袖丈のうち悩んでいる所を聞き、同じ起点で測った手持ち品の実寸と比べてもらいます。下に着る服が薄手のシャツか厚手のニットかで、前を閉めたときの余裕も変わります。体の寸法の目安と、服そのものの実寸を取り違えないようにします。</p>
+<p>袖丈の質問では、どこに袖を出したいかも把握すると案内しやすくなります。手首までを希望している人と、手袋に袖を重ねて使う人では答えが違います。肩先から袖口までの袖丈と、首の後ろ中央から肩を通って袖口までの裄丈を分け、商品ページの採寸図にそれぞれの起点を載せます。</p>
+<p>肩が張るかを聞かれたときは、着用者の肩の位置と、アウターの肩線を一緒に撮ります。そのあと前を閉めてから肘を曲げ、両腕を前に出します。下に何を着ていたかを言ってから動かないと、見た人が薄手・厚手どちらの条件か分かりません。厚手を重ねた実演だけを理由に、全サイズで余裕が出るとは言いません。</p>
+<p>見ている人から手持ちの服の測り方を尋ねられたら、数値を求める前に、手元で見る箇所を配信中に示します。机がない視聴者にも、前を閉めて平らに置いた状態から測ることが伝わるよう、ハンガーと平置きの映像を切り替えます。自分の身体寸法を公開コメントに書くよう促す必要はありません。着る条件を答えられる範囲で聞き、詳しい相談は注文や商品ページで案内できる形にします。</p>
+<div class="tw"><table><thead><tr><th scope="col">配信中の質問</th><th scope="col">まず聞く条件</th><th scope="col">カメラで示す箇所</th></tr></thead><tbody><tr><td>身長からサイズを知りたい</td><td>手持ちのアウターと重ねる服</td><td>採寸の起点と着用者の前面</td></tr><tr><td>袖が余らないか</td><td>手袋やシャツとの重ね方</td><td>手首と袖口の位置</td></tr><tr><td>肩が張らないか</td><td>前を閉めて動く場面</td><td>肩線、肘、背中の動き</td></tr><tr><td>売り切れた色が欲しい</td><td>着たいサイズと色の両方</td><td>販売中の選択肢と在庫表示</td></tr></tbody></table></div>
+<figure data-layout="順番"><svg aria-label="サイズ質問に答える順。1．条件を聞く。重ねる服と悩む場所を聞く。2．同じ場所を測る。手持ち服と起点をそろえる。3．現物を着て見せる。閉じた状態と動きを映す。4．注文欄を確かめる。色とサイズの在庫へ案内。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>1．条件を聞く。重ねる服と悩む場所を聞く。2．同じ場所を測る。手持ち服と起点をそろえる。3．現物を着て見せる。閉じた状態と動きを映す。4．注文欄を確かめる。色とサイズの在庫へ案内。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="4" width="640" x="0" y="0"></rect><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="4" width="608" x="16" y="16"></rect><text fill="white" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="59">サイズ質問に答える順</text><rect fill="white" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><circle cx="66" cy="142" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="151">1</text><path d="M320 200v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="144">条件を聞く</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="180">重ねる服と悩む場所を聞く</text><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="213"></rect><circle cx="66" cy="248" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="257">2</text><path d="M320 306v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="250">同じ場所を測る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="286">手持ち服と起点をそろえる</text><rect fill="white" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="319"></rect><circle cx="66" cy="354" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="363">3</text><path d="M320 412v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="356">現物を着て見せる</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="392">閉じた状態と動きを映す</text><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="425"></rect><circle cx="66" cy="460" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="469">4</text><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="462">注文欄を確かめる</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="498">色とサイズの在庫へ案内</text></svg><figcaption>図1：サイズ質問に答える順（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>配信中の動きに、短い撮影台本を入れる</h2>
+<p>冒頭の約六秒で着用者の正面を映し、どの品番とサイズを着ているかを伝えます。次の約七秒で平らに置いたアウターの身幅を測り、字幕に測った場所を書きます。カメラを切り替えるときは、映像をつないだ別のサイズではなく、同じ品を測っていることが分かるように色や内側のラベルを示します。</p>
+<p>続く約八秒は前を開けた状態から閉め、腕を前へ伸ばします。背中側の動きに合わせて肩の位置へカメラを移します。最後の約六秒で、身幅の数字と選べるサイズを確認できる欄を指します。質問が続いて台本の途中から見た人にも、現在の着用サイズと商品選択肢が分かるよう、表示する札を台の決まった場所へ置きます。</p>
+<p>言い方は「このサイズを、この厚みの服の上に着ています」が使えます。「その身長なら誰でもこのサイズです」は避けます。保温、防風、蒸れにくさなどを説明するときは、販売する品の試験資料を読み、測った条件の範囲で話します。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>の考え方に沿って、生地の試験結果と完成品で示す性能が結びつくかも確認します。</p>
+<p>調子よく話せる出演者でも、視聴者の質問に答えながら背中を向けると声が聞き取りにくくなります。前を閉じる動作は別担当が説明し、着用者は無理に動きながら原稿を読まない段取りにします。鏡を使う場合は左右が反転して見えることがあるので、合わせの向きやポケットの位置を説明するときは直接撮った映像に戻します。</p>
+<h2 id="s4"><span class="no en">04</span>手元の採寸役と注文欄の確認役を置く</h2>
+<p>出演者が実際に着る役、寸法を取り直して出す役、注文欄の在庫を見る役を決めます。小人数で兼務する場合でも、画面の誰がサイズの札を書き替えるかは決めておきます。着る服を変更した後に、さっきの札が残っている状態で注文先を案内しないよう、切り替えの言葉と置き場所を先に揃えます。</p>
+<p>配信台は、平らに置いた服をそのまま測れる幅を取ります。肩線や袖の端が台から垂れるなら、採寸のカットだけ別の台を使います。巻尺の端を持つ人と数字を読む人の手が同じ所に重なると、測った起点が見えなくなります。一人で測る場合は、始点を固定できる方法を選び、布を傷めないか先に試します。</p>
+<p>配信中に聞かれた質問は、サイズの数字だけでなく、試着者との違いか、重ね着の厚さか、商品ページにほしい写真かに分類してメモします。対応できなかった質問には確認先をつけ、その場にないサイズは間違った数字で案内せず、測ってから案内します。質問を最後に回すだけで終わらないよう、配信後にページへ追記する担当を明確にします。</p>
+<figure data-layout="順番"><svg aria-label="配信中に採寸する順。1．肩の起点を示す。肩線がある位置を見せる。2．身幅を測る。前を閉じ脇で測る。3．袖丈と裄丈の起点を示す。肩先と首の後ろ中央を区別。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>1．肩の起点を示す。肩線がある位置を見せる。2．身幅を測る。前を閉じ脇で測る。3．袖丈と裄丈の起点を示す。肩先と首の後ろ中央を区別。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="4" width="640" x="0" y="0"></rect><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="4" width="608" x="16" y="16"></rect><text fill="white" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="59">配信中に採寸する順</text><rect fill="white" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><circle cx="66" cy="142" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="151">1</text><path d="M320 221v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="144">肩の起点を示す</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="180">肩線がある位置を見せる</text><rect fill="#EFF1F4" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="241"></rect><circle cx="66" cy="276" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="285">2</text><path d="M320 355v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="278">身幅を測る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="314">前を閉じ脇で測る</text><rect fill="white" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="375"></rect><circle cx="66" cy="410" fill="#25F4EE" r="23"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="419">3</text><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="412">袖丈と裄丈の起点を示す</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="448">肩先と首の後ろ中央を区別</text></svg><figcaption>図2：配信中に採寸する順（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>注文できる色と、見本で出す色を管理する</h2>
+<p>似た色を重ねて置くと、出演者が見せた色とクリックした選択肢がずれることがあります。配信前にハンガーへ色名と品番を付け、出演者が読み上げる名称を画面の表示と合わせます。着用中の照明で色が浮く場合は、通常の室内光に近い商品写真も見せます。売り切れた色の見本を使うなら、色は見本であることと、現在注文できる色の範囲を分けます。</p>
+<p>在庫を倉庫の表だけで判断せず、視聴者が見る注文欄の選択肢を開きます。同一商品の色・サイズ違いは同じ商品ページにまとめます。薄手と厚手が別モデルならページを分け、LIVEで実演した品番のページへ案内します。出品ポリシーに沿って、注文欄から見える説明や映像が届く品と一致するようにします。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>で確認できる欄には、似た別商品を着ている映像を主画像にする案を入れないようにします。</p>
+<p>ブランド品の着用例では、無関係な衣類のロゴが商品と関係して見えないよう衣装を用意します。販売するブランド商品自体の情報を覆い隠すのではなく、商品ページと実物で認定された表示をそろえます。古いパッケージや別の付属品を撮った資料の再利用は、実際の注文品を誤認させないと確認できた場合に限ります。</p>
+<p>配信中に切れるサイズがあっても、出演者が代替品を即座に勧めると、形の違う品の説明を誤ることがあります。まず対象の注文欄を開いてもらい、該当サイズの受付をどう扱うかを運用担当が確認します。代替の案内をするなら、差が出る着丈や重ね着の条件を画面で改めて見せます。</p>
+<h2 id="s6"><span class="no en">06</span>配信後に、質問を商品ページの画像に戻す</h2>
+<p>よくある失敗は、配信で身幅を丁寧に測ったのに、商品ページにはサイズ記号しかないことです。視聴者が見直せるよう、採寸位置の画像と表を並べます。配信で多かった質問が袖丈なら、身幅の説明を増やす前に、肩線が分かる平置き図を見直します。前を閉めたときの余裕の質問が多ければ、重ねた服と姿勢が写るカットを選びます。</p>
+<p>返品や交換の相談が来たときは、身長、服の厚み、サイズの選択、届いた品番を順に確認します。合わなかった所がどこか分かる場合は、説明の修正先を記録します。注文どおりの品でサイズが合わない場合と、違うサイズが届いた場合を分け、注文内容と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>を確認して案内します。撮影時と注文時の条件の違いは、返信を終えた後に商品担当にも渡します。</p>
+<p>配信の費用は一回ごとに出演料、採寸役や配信の準備、場所と撮影機材の手配を見ます。注文側には原価、梱包、配送、手数料、返品の対応を分けて記録します。繰り返し質問が来た所を動画や画像に移せるなら、次の配信で答える時間が減る可能性があります。どの質問を受けるためにまた配信するかを決めてから、追加の出演者や衣装を手配します。</p>
+<p>冬物を売り切る準備では、出せるサイズと色を先に確認し、次回の配信まで在庫が残る見通しを倉庫とすり合わせます。品薄な組み合わせの見本を撮り直すより、説明だけで注文できるサイズのページを整える選択肢もあります。追加で仕入れる前に、試着に使える見本と、発送する品番の関係を点検します。</p>
+<figure data-layout="チェック"><svg aria-label="配信前に机で確かめること。着用札。サイズと下に着た服。試着者。腕を動かせる場所。在庫欄。注文できる色とサイズ。返信先。保留した質問を渡す。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>着用札。サイズと下に着た服。試着者。腕を動かせる場所。在庫欄。注文できる色とサイズ。返信先。保留した質問を渡す。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="4" width="640" x="0" y="0"></rect><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="4" width="608" x="16" y="16"></rect><text fill="white" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="59">配信前に机で確かめること</text><rect fill="white" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><path d="M47 129h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 145l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="144">着用札</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="180">サイズと下に着た服</text><g transform="translate(521 121) scale(0.79)"><rect fill="white" height="53" rx="4" stroke="#0B0C10" stroke-width="2" width="74" x="10" y="8"></rect><path d="M21 21h51m-51 13h34m-34 13h43" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="213"></rect><path d="M47 235h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 251l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="250">試着者</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="286">腕を動かせる場所</text><g transform="translate(521 227) scale(0.79)"><g transform="translate(6 -2) scale(0.28)"><circle cx="178" cy="30" fill="white" r="17" stroke="#0B0C10" stroke-width="4"></circle><path d="M173 48v13m13-13v13m-24 148-9 37h-19m56-37 13 37h19" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M139 90l-47 -52-13 12 47 70m91-25 50-55 14 12-45 75" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M125 93l35-16 17 28 24-28 28 15-5 105H130Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M177 105v92m-18-120-21 29 22 14 17-15 22 13 17-15-15-26" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g></g><rect fill="white" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="319"></rect><path d="M47 341h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 357l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="356">在庫欄</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="392">注文できる色とサイズ</text><g transform="translate(521 333) scale(0.79)"><rect fill="white" height="55" rx="4" stroke="#0B0C10" stroke-width="2" width="67" x="15" y="9"></rect><path d="M15 29h67m-67 17h67m-45-37v55" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="425"></rect><path d="M47 447h32v32H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M54 463l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="104" y="462">返信先</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="104" y="498">保留した質問を渡す</text><g transform="translate(521 439) scale(0.79)"><path d="M13 9h73v45H47l-14 14V54H13Z" fill="white" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M24 23h47m-47 14h36" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g></svg><figcaption>図3：配信前に机で確かめること（LEAM作成）</figcaption></figure>
+<h2 id="s7"><span class="no en">07</span>違う聞き方の質問を練習し、回答の抜けを見つける</h2>
+<p>「普段は大きめを着ています」という質問には、どの服と比べるかを聞きます。台本では「普段着ている上着を平らに置き、脇から脇を測って商品ページの身幅と比べてください。中に着る服も想定してみてください」と返す形を練習します。答えの後に肩と脇のどちらを測ったかが画面で分かるよう、手を置く位置を先に決めます。</p>
+<p>「袖の長さはどこまで来ますか」には、「今はこの服の袖を伸ばさず、着たまま腕を下げています。続けて手を前に出します」と話します。手首の位置を画面に入れずに袖口だけを寄って撮ると、手との位置関係を判断できません。手袋と重ねる場面では、実際に使う手袋の口の形を画面に入れます。自前のものと見本の違いがあれば、自分の手持ちと照らしてもらう言い方にします。</p>
+<p>「前が閉まる大きさなら動けますか」には、着用者が中に着ている服を見せ、その場で前を閉じ、袖先と肩の両方が見える位置で動きます。閉じられたことを誰でも動きやすい根拠にせず、本人の姿勢と服を変えない範囲で説明します。背中の縫い目が引っ張られるように見えたら、無理に動きを続ける演出をせず、普段の使い方や手持ちの服と見比べるよう案内します。</p>
+<p>質問が前後して同じことを何度も聞かれる場合は、採寸する人が短い表示カードを画面に出します。表示するのは販売中の品番、測った箇所、見本のサイズといった確認済みの情報です。処理が追いつかない場合は「現物がここにないので、商品ページの採寸表を先に見てください」と伝え、注文を急がせないようにします。</p>
+<h2 id="s8"><span class="no en">08</span>試した条件を、次の出演者と倉庫担当に残す</h2>
+<p>配信を引き継ぐ担当者には、前回使用した服を現物の写真と品番で共有します。着用者が変わると、同じ服でも肩線や裾の位置は変わります。素材と採寸の画像は引き継げても、本人の着用動作の説明は新しい条件で見直します。プロフィールに身長を書くだけでは不足する場合、使った上着のサイズ、重ねたシャツやニットの形、その場で動いた内容を添えます。</p>
+<p>倉庫の人が見る資料には、販売中の色と配信見本を別の欄で控えます。出荷時に折った状態だと襟の形しか見えないことがあるため、サイズの札がある位置を撮っておきます。品番が似た製品は、名前の一部だけで照合せず、袋の表示と注文の色名を読んでから梱包を閉じます。</p>
+<p>配信後に映像の一部を商品ページへ移す場合は、画面の数量や臨時の案内を切り取ってから使います。前回だけの在庫の状況が残ると、現在の注文欄と合いません。質問に答える部分を使う場合は、着用条件が話の前で示されているか確かめます。条件が配信冒頭にしかないなら、その条件を映像に添えて聞き返さなくても読める形にします。</p>
+<h2 id="s9"><span class="no en">09</span>配信当日の開場前に確認する</h2>
+<ul>
+<li>仕入先の資料で出品の可否と必要な承認を確認し、公開予定の品番を選ぶ。</li>
+<li>商品ページの表示、認定の確認状況、出演者の原稿を同じ品番でそろえる。</li>
+<li>シャツやニットの厚さを撮影メモに残し、着用サイズの札を用意する。</li>
+<li>平置きで肩・脇・袖を測り、映像で起点が見えるか確かめる。</li>
+<li>見本の色と実際の注文可能な色を分け、配信中の切り替え方を共有する。</li>
+<li>その場で答えられなかった質問を、終了後に確認する担当へ送れる形にする。</li>
+</ul>
+<p>実際の配信を始める前に、社内の人に身長だけの質問と、手持ちの服から実寸が分かる質問を投げてもらいます。出演者がいきなりサイズで答える場合は、最初にどの条件を聞くかを進行表へ戻します。答えられないと判断したときの言葉も用意すると、根拠がない状態で機能や適合を言い切らずに済みます。</p>
+<h2 id="faq"><span class="no en">10</span>よくある質問</h2><div class="faq">
+<details><summary>身長だけでアウターのサイズを勧められますか？</summary><div class="a">肩や身幅の余裕がどこに必要か、下に何を着るかを聞き、手持ち服の実寸と製品の表を比べます。配信ではその場の試着条件も示します。</div></details>
+<details><summary>配信で袖丈はどこを測りますか？</summary><div class="a">袖丈は肩先から袖口まで、裄丈は首の後ろ中央から肩を通って袖口までを測ります。商品ページの採寸図では測り方と起点を分けて示します。</div></details>
+<details><summary>試着の色が売り切れたらどう案内しますか？</summary><div class="a">見本に使った色と、現在注文できる色を分けます。別の色や型を案内する場合は、その選択肢の実物と条件を改めて見せます。</div></details>
+<details><summary>防風や保温の質問に、その場で答えてよいですか？</summary><div class="a">売る製品の試験資料が配信担当の手元にあり、質問された条件について確かめられる範囲で答えます。資料がなければ確認を保留します。</div></details>
+<details><summary>配信後にどんな画像を足すとよいですか？</summary><div class="a">実際に質問が多かった箇所を選びます。肩幅なら平置きの起点、前を閉じたときの余裕なら下に着た服が分かる映像を商品ページへ戻します。</div></details>
+<details><summary>毛皮付きの品をどう確認しますか？</summary><div class="a">素材と由来を仕入先の資料で確認し、プラットフォームの禁止・制限と品番を照らします。表示や販売条件が確かめられない段階で配信には載せません。</div></details>
+</div>
+<div class="ctabox"><div class="ct">メンズアウターの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。サイズ質問の受付と実演を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=mens-outerwear-live">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">11</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?course_type=1&amp;from=search&amp;identity=1&amp;knowledge_id=2727550621435664&amp;role=1" rel="noopener noreferrer" target="_blank">TikTok Shopのブランド商品リスティングガイドライン</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_03.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_11.html" rel="noopener noreferrer" target="_blank">消費者庁のコートの品質表示</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/mens-fashion/">メンズファッションのTikTok Shop｜動画で伝えるサイズと着こなし</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">配信枠を作る前に、出品可否と着る服を決める</a></li><li><a href="#s2">身長の質問を、手持ち服で測れる情報に変える</a></li><li><a href="#s3">配信中の動きに、短い撮影台本を入れる</a></li><li><a href="#s4">手元の採寸役と注文欄の確認役を置く</a></li><li><a href="#s5">注文できる色と、見本で出す色を管理する</a></li><li><a href="#s6">配信後に、質問を商品ページの画像に戻す</a></li><li><a href="#s7">違う聞き方の質問を練習し、回答の抜けを見つける</a></li><li><a href="#s8">試した条件を、次の出演者と倉庫担当に残す</a></li><li><a href="#s9">配信当日の開場前に確認する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>メンズアウターのLIVEの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=mens-outerwear-live">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "身長だけでアウターのサイズを勧められますか？", "acceptedAnswer": {"@type": "Answer", "text": "肩や身幅の余裕がどこに必要か、下に何を着るかを聞き、手持ち服の実寸と製品の表を比べます。配信ではその場の試着条件も示します。"}}, {"@type": "Question", "name": "配信で袖丈はどこを測りますか？", "acceptedAnswer": {"@type": "Answer", "text": "袖丈は肩先から袖口まで、裄丈は首の後ろ中央から肩を通って袖口までを測ります。商品ページの採寸図では測り方と起点を分けて示します。"}}, {"@type": "Question", "name": "試着の色が売り切れたらどう案内しますか？", "acceptedAnswer": {"@type": "Answer", "text": "見本に使った色と、現在注文できる色を分けます。別の色や型を案内する場合は、その選択肢の実物と条件を改めて見せます。"}}, {"@type": "Question", "name": "防風や保温の質問に、その場で答えてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "売る製品の試験資料が配信担当の手元にあり、質問された条件について確かめられる範囲で答えます。資料がなければ確認を保留します。"}}, {"@type": "Question", "name": "配信後にどんな画像を足すとよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "実際に質問が多かった箇所を選びます。肩幅なら平置きの起点、前を閉じたときの余裕なら下に着た服が分かる映像を商品ページへ戻します。"}}, {"@type": "Question", "name": "毛皮付きの品をどう確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "素材と由来を仕入先の資料で確認し、プラットフォームの禁止・制限と品番を照らします。表示や販売条件が確かめられない段階で配信には載せません。"}}]}</script>
+</body>
+</html>

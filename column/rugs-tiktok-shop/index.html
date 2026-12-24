@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ラグのTikTok Shop動画｜部屋での寸法と手入れの見せ方</title>
+<meta name="description" content="ラグは敷きたい場所を床に取ってから、家具の脚や扉との余白を撮ります。表裏の素材、掃除の動き、折り癖の案内をそろえ、購入前に床と手入れに合うか判断できるページを作ります。">
+<link rel="canonical" href="https://leam.co.jp/column/rugs-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ラグのTikTok Shop動画｜部屋での寸法と手入れの見せ方">
+<meta property="og:description" content="ラグは敷きたい場所を床に取ってから、家具の脚や扉との余白を撮ります。表裏の素材、掃除の動き、折り癖の案内をそろえ、購入前に床と手入れに合うか判断できるページを作ります。">
+<meta property="og:url" content="https://leam.co.jp/column/rugs-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/rugs-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ラグのTikTok Shop動画｜部屋での寸法と手入れの見せ方">
+<meta name="twitter:description" content="ラグは敷きたい場所を床に取ってから、家具の脚や扉との余白を撮ります。表裏の素材、掃除の動き、折り癖の案内をそろえ、購入前に床と手入れに合うか判断できるページを作ります。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/rugs-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ラグのTikTok Shop動画｜部屋での寸法と手入れの見せ方", "description": "ラグは敷きたい場所を床に取ってから、家具の脚や扉との余白を撮ります。表裏の素材、掃除の動き、折り癖の案内をそろえ、購入前に床と手入れに合うか判断できるページを作ります。", "inLanguage": "ja", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/rugs-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/rugs-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_26.html", "name": "消費者庁の品目別の品質表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ラグのTikTok Shop動画｜部屋での寸法と手入れの見せ方", "item": "https://leam.co.jp/column/rugs-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=rugs-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ラグのTikTok Shop動画｜部屋での寸法と手入れの見せ方</p><span class="cat">インテリア</span><h1>ラグのTikTok Shop動画｜部屋での寸法と手入れの見せ方</h1><div class="meta"><time class="upd" datetime="2026-12-24">更新日：2026年12月24日</time><time datetime="2026-12-24">公開日：2026年12月24日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="床に平らに敷いたラグにソファの前脚が載るイラスト。ラグの端と床の位置、ソファの前脚が載る範囲。" style="width:100%;height:auto;display:block"><desc>ラグの端と床の位置、ソファの前脚が載る範囲。</desc><rect x="0" y="0" width="1200" height="630" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><rect x="64" y="66" width="1072" height="485" rx="32" fill="white" stroke="none" stroke-width="4"/><g transform="translate(79 56) scale(1.82)"><path d="M26 121L448 121 560 244 102 244Z" fill="#F6F7F9" stroke="#D8DADE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 121l78 123m20-123 82 123m32-123 84 123m30-123 95 123M48 161h438M74 202h449" fill="none" stroke="#D8DADE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 131h277l67 93H186l-71-54Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M151 145h263l46 62H193l-53-38Z" fill="white" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M166 160h253m-237 18h249m-232 16h243" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M215 88h191v49l-16 16h-173V91z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="230" y="32" width="159" height="66" rx="16" fill="white" stroke="#0B0C10" stroke-width="3"/><rect x="203" y="83" width="36" height="41" rx="11" fill="white" stroke="#0B0C10" stroke-width="3"/><rect x="390" y="83" width="36" height="41" rx="11" fill="white" stroke="#0B0C10" stroke-width="3"/><path d="M239 105h151m-151 28h151" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M231 153l-1 24m142-24v24" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg><figcaption>床に平らに敷いたラグにソファの前脚が載るイラスト（LEAM作成）</figcaption></figure><p class="lead">ラグは床に広げ、家具の脚と扉の開閉にどれだけ余裕があるかを撮ります。手入れの案内は毛足と裏面を見せ、手持ちの掃除道具を使えるか考えられる説明にします。寝具やラグを含む日用雑貨の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約7億円でした。ラグ単体の売れ行きは、この区分全体の集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">敷く前に、販売するラグの構造を撮っておく</a></li><li><a href="#s2">家具を置く前に床に目印を付ける</a></li><li><a href="#s3">撮影は、家具の脚が縁を通るところから</a></li><li><a href="#s4">毛足を踏む向きと、手入れをする向きを分ける</a></li><li><a href="#s5">巻くか折るかは、配送後の手入れまで見て決める</a></li><li><a href="#s6">掲載後の見直しは「何に当たったか」で分ける</a></li><li><a href="#s7">変形した床や複数サイズの売り場を整える</a></li><li><a href="#s8">出品前に床・裏面・外装の記録を突き合わせる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>敷く前に、販売するラグの構造を撮っておく</h2>
+<p>カーペットの呼び名だけでは、表面に毛足が立つ品か、糸を平たく織った品か、床に当たる面にどの材料を使っているかは分かりません。仕入れ時は、毛の流れが分かる斜めの写真、裏面を返した写真、縁を横から見た写真を取ります。厚みがある場所が縁だけなら、商品ページで全面に同じ厚みがあるように見せない工夫が必要です。</p>
+<p>商品ページを作る前に、その構造と加工をもとに<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を確認します。禁止・対象外に当たる品は掲載を進めず、事前承認の対象なら認められてから出品します。素材や加工が不明なら、仕入先へ品番と仕様を聞いてから次へ進みます。</p>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_26.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>の床敷物は、パイルのある繊維製床敷物が対象です。対象品については繊維の組成、表示者の氏名または名称と住所または電話番号を確認します。平織りのマットや縁取りだけが毛足のように見える商品を、商品名だけで同じ表示対象と決めません。幅や長さは床に置いたときの判断材料として実測します。パイルの組成、裏面、床に接する材料は混同しないように案内します。</p>
+<p>表裏で材料が違う品は、撮影後に同じ写真を仕入先と確認し、どの部分をどの言葉で説明するか揃えます。裏面を見ただけで「ゴム」と決めてしまうと、樹脂加工の品と読み替える事故が起きます。縁の拡大写真は、踏む所と縁だけの厚さが違う品の問い合わせで使います。製品の中央に置く物と端に当たる物を分けて聞く材料になります。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="ラグの表裏と縁を読む。床に平らに敷いたラグの角だけをめくり、表面・裏面・縁を示す。A 表面。毛足の長さと向き。B 裏面。めくった角の床側。C 縁。段差と縫い仕上げ。" style="width:100%;height:auto;display:block"><desc>床に平らに敷いたラグの角だけをめくり、表面・裏面・縁を示す。A 表面。毛足の長さと向き。B 裏面。めくった角の床側。C 縁。段差と縫い仕上げ。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><g transform="translate(34 86) scale(0.98)"><path d="M26 121L448 121 560 244 102 244Z" fill="#F6F7F9" stroke="#D8DADE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 121l78 123m20-123 82 123m32-123 84 123m30-123 95 123M48 161h438M74 202h449" fill="none" stroke="#D8DADE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 131h277l62 75-61 18H186l-71-54Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M428 224q15-34 38-45 16 15 23 27Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M438 212l32-21m-17 19 25-15" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 143h244l25 32m-261-18h211m-199 18h184" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="152" y="151" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">A</text><path d="M181 145L206 228" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="206" cy="228" r="4.5" fill="#FE2C55"/><text x="546" y="252" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">B</text><path d="M540 244L491 281" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="491" cy="281" r="4.5" fill="#FE2C55"/><text x="225" y="349" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">C</text><path d="M252 342L253 305" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="253" cy="305" r="4.5" fill="#FE2C55"/><text x="31" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">A 表面</text><text x="218" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">毛足の長さと向き</text><text x="31" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">B 裏面</text><text x="218" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">めくった角の床側</text><text x="31" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">C 縁</text><text x="218" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">段差と縫い仕上げ</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">ラグの表裏と縁を読む</text></svg><figcaption>図1：ラグの表裏と縁を読む（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>家具を置く前に床に目印を付ける</h2>
+<p>床を傷めない養生材などで、敷きたいラグの輪郭に沿って目印を付けます。ソファ前なら、座面から降ろした足が範囲に入るかを見ます。ダイニングの下なら、椅子を引いたときに脚の先がラグの縁を越えるかを確認します。部屋の長さだけを測っても、座るために必要な動く部分までは含まれません。</p>
+<p>横の余白が足りない場合は、ラグの向きを変え、家具の脚がどこに来るかを確かめます。家具の片側だけがラグに乗るときは、家具の説明書を確認し、傾きや不安定さが気になればその置き方を使用例から外します。「机の脚はすべてラグに載せるべき」と一般化せず、家具と床の条件を画面に出して何を測ったか説明します。</p>
+<p>扉に当たらないかは、扉が開いている静止画だけでは分かりません。閉じた位置から開いて戻すまで、下端と敷物の縁が近づく位置を横から撮ります。敷物を折り返したところが厚くなる品は、中央を測った値で開閉の可否を答えないようにします。壁と敷物の間にある巾木や家具の張り出しも見て、床のどこを始点としたかを写真に残します。</p>
+<p>撮影床の目地は長さの基準に使えますが、購入者の床と寸法が同じとは限りません。目地を数える映像だけにせず、巻尺の位置と輪郭を示します。円形の場合は直径だけでなく、家具の端がどの位置に当たるかを実際の配置で見せます。四角い商品を撮る台本から字幕を移すときは、幅と奥行きの説明が円形品に残っていないか確かめます。</p>
+<div class="tw"><table><thead><tr><th scope="col">部屋で動かす物</th><th scope="col">干渉を確認する場所</th><th scope="col">合わないときに見直すこと</th></tr></thead><tbody><tr><td>引き戸や開き戸</td><td>ラグの縁と戸の下端</td><td>敷き始める位置や向き</td></tr><tr><td>ダイニングチェア</td><td>引き出した脚とラグの境</td><td> 椅子を引く奥行きの取り方</td></tr><tr><td>ソファ脇の棚</td><td>棚の扉と毛足が立つ場所</td><td>棚の前に空ける幅</td></tr><tr><td>掃除機</td><td>吸込口の下と紙タグのない縁</td><td>掃除道具の種類、かける向き</td></tr></tbody></table></div>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="床で確かめる余白。床に敷いたラグに家具の前脚が載る。外寸と椅子を引き切ったときの脚までの範囲、扉の下の余白を測る。" style="width:100%;height:auto;display:block"><desc>床に敷いたラグに家具の前脚が載る。外寸と椅子を引き切ったときの脚までの範囲、扉の下の余白を測る。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><g transform="translate(36 91) scale(0.93)"><path d="M26 121L448 121 560 244 102 244Z" fill="#F6F7F9" stroke="#D8DADE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 121l78 123m20-123 82 123m32-123 84 123m30-123 95 123M48 161h438M74 202h449" fill="none" stroke="#D8DADE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 131h277l67 93H186l-71-54Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M151 145h263l46 62H193l-53-38Z" fill="white" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M166 160h253m-237 18h249m-232 16h243" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M215 88h191v49l-16 16h-173V91z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="230" y="32" width="159" height="66" rx="16" fill="white" stroke="#0B0C10" stroke-width="3"/><rect x="203" y="83" width="36" height="41" rx="11" fill="white" stroke="#0B0C10" stroke-width="3"/><rect x="390" y="83" width="36" height="41" rx="11" fill="white" stroke="#0B0C10" stroke-width="3"/><path d="M239 105h151m-151 28h151" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M231 153l-1 24m142-24v24" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M213 337H498m0-7v14M213 330v14" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M557 225V335m-7 0h14M550 225h14" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="31" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">敷く幅</text><text x="218" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">家具を避ける外寸</text><text x="31" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">椅子を引く範囲</text><text x="218" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">引き切ったときの脚まで</text><text x="31" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">扉の下</text><text x="218" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">開閉で縁が当たるか</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">床で確かめる余白</text></svg><figcaption>図2：床で確かめる余白（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>撮影は、家具の脚が縁を通るところから</h2>
+<p>短い動画の約五秒は、椅子を引き、脚がラグの縁を越えるか見せます。足元だけを撮る前に、どの家具を動かすか引きのカットを入れます。次の約六秒で、床に置きたい範囲と実際のラグの輪郭を合わせます。広い部屋を借りて撮影したときも、サイズの比較には床の広さではなく計測具を使います。</p>
+<p>続く約七秒で、角をめくって表と裏を映します。毛足の向きで色が変わって見える場合は、同じ照明のまま向きだけを変えて撮ります。最後の約六秒は、手入れ道具を使う向きと縁で止める場所を見せます。購入前の説明には商品ページの手入れ欄への導線を置き、映像で使った掃除道具をすべての品に使えるように言いません。</p>
+<p>言える例は「この床で、椅子を引くと脚はラグの内側に残りました」です。「どんな床でも滑りません」は避けます。滑りにくさ、抗菌、床暖房との相性などを性能として話す場合は、その商品の資料を確認します。効果や性能については、実際に売る品を対象にした試験資料があり、その条件が伝えたい内容と合う場合だけ説明します。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>で判断の考え方を確かめます。</p>
+<p>巻いてあった状態から出したばかりの写真を入れるときは、床に置いてから端がどの位置にあるかを写します。浮いた縁が出ているのに、足で押さえた直後のカットだけを使うと、受け取り後の状態を伝えられません。平らに置く手順が仕様にあるかを先に読み、方法が確認できたときだけ同じ品で試します。</p>
+<h2 id="s4"><span class="no en">04</span>毛足を踏む向きと、手入れをする向きを分ける</h2>
+<p>目に入る毛足の模様は、掃除用具をかけた後にも変わることがあります。毛の向きの違いか、照明による見え方かを確かめるには、同じ場所で向きだけ変えた写真を撮ります。実物の色を案内するときは加工した動画の色だけを使わず、通常の撮影条件の画像も商品ページに置きます。手が触れた跡も別の品の汚れと混同しないよう、見た目の変化が分かる短いカットにします。</p>
+<p>手入れの説明は、日常のほこりを取る場面と、汚れが付いて処理をする場面で分けます。吸込口のブラシに繊維が絡む懸念がある品では、商品と掃除機の双方の説明を確認します。濡らして洗えるか、部分的に拭けるか、専門の手入れを相談するかは、品番ごとの案内から判断できるようにします。洗濯機を使う画が撮れたとしても、それだけで洗濯可能とは説明しません。</p>
+<p>裏面に滑りにくくする加工を加えた品では、加工が全面か点状かを画面で示します。清掃後の床の状態や床材によって挙動が違うこともあるため、裏側の写真だけで転倒を防げるとは言いません。家具を頻繁に引く場所を紹介するなら、引くたびに縁が動かないかを実際の場面で確認し、懸念があれば別の置き方を提案します。</p>
+<p>床面に跡が残ることが心配だという問い合わせには、どの床材か、長時間敷いたままか、床暖房を使うかを聞きます。すべての床への可否をまとめて答えず、資料に対象が載る所まで確認します。使い方が変わる質問は、販売後のチャットだけに埋めず、購入前に見られる注意欄に移しておきます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="手入れの撮影箇所。ラグと掃除機の吸込口、取扱案内。A 掃除の向き。毛並みと手入れ案内に沿う。B 縁で止める所。吸込口が縁を越える前を撮る。C 道具の確認。取扱案内で使える物を調べる。" style="width:100%;height:auto;display:block"><desc>ラグと掃除機の吸込口、取扱案内。A 掃除の向き。毛並みと手入れ案内に沿う。B 縁で止める所。吸込口が縁を越える前を撮る。C 道具の確認。取扱案内で使える物を調べる。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none" stroke-width="4"/><path d="M150 225l63-44 207 19 49 49-66 31-207-22Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 231l38 17 176 17 50-23" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M241 204l72 5 27 24-20 20-98-9-13-22Z" fill="white" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M273 207L385 114l13 6-95 97" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M307 266l55 5m-13-9 13 9-16 7" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M509 212h34l6 6v56h-40z" fill="white" stroke="#0B0C10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M518 227h21m-21 11h21m-21 11h15" fill="none" stroke="#5E6064" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="108" y="223" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">A</text><path d="M134 216H206L235 228" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="235" cy="228" r="4.5" fill="#FE2C55"/><text x="439" y="323" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">B</text><path d="M465 316L427 270" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="427" cy="270" r="4.5" fill="#FE2C55"/><text x="553" y="190" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#FE2C55">C</text><path d="M549 184L537 214" fill="none" stroke="#5E6064" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="537" cy="214" r="4.5" fill="#FE2C55"/><text x="31" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">A 掃除の向き</text><text x="218" y="381" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">毛並みと手入れ案内に沿う</text><text x="31" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">B 縁で止める所</text><text x="218" y="435" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">吸込口が縁を越える前を撮る</text><text x="31" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="700" fill="#0B0C10">C 道具の確認</text><text x="218" y="489" text-anchor="start" font-size="25" font-family="sans-serif" font-weight="500" fill="#5E6064">取扱案内で使える物を調べる</text><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none" stroke-width="4"/><text x="320" y="59" text-anchor="middle" font-size="29" font-family="sans-serif" font-weight="700" fill="white">手入れの撮影箇所</text></svg><figcaption>図3：手入れの撮影箇所（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>巻くか折るかは、配送後の手入れまで見て決める</h2>
+<p>長い芯に巻いて送る場合、梱包の幅だけでなく、芯からラグを抜く場所も要ります。購入者にどの部分を持つかが分かるよう、外袋の写真と開け方を並べます。端を固定するテープが本体に触れるなら、跡が残らないかを試験梱包で確かめます。折って送る方法を選ぶときは、仕入先の出荷条件と折り跡が出る箇所を確認します。</p>
+<p>梱包の見積もりには、芯や袋、縁を保護する材料、ラベルを貼る時間を含めます。芯が長い巻き荷を選ぶと、保管の棚や集荷時の扱いが変わることがあります。折り畳みの方法だけで配送費を比較せず、実際に渡す荷姿をそれぞれ閉じて測ります。撮影用の家具の手配と片付け、床に敷くたびに手入れする時間は、撮影準備の費用として分けておきます。</p>
+<p>返品の相談があれば、注文した色・寸法と届いた品を照合します。購入者都合なら対象注文の返品条件を、破損・誤配送・説明との不一致なら申請理由と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>を確認します。色や材質の不一致は、ロットと掲載画像を照らしてから返品・返金の手続きを案内します。端の浮きや折れも、届いたときの状態が分かる写真を注文の記録と一緒に残します。</p>
+<p>季節の変わり目に厚手の品を扱うときは、冬物を売り切るため、長い巻き荷を置ける棚と集荷枠を確認します。写真で使う家具を替えるなら、ラグだけの平置き写真を先に残し、冬の後も使える素材説明を切り分けます。厚手品と薄手品を同じ確認欄に置くと、対応する掃除道具の違いを見落としやすくなります。</p>
+<h2 id="s6"><span class="no en">06</span>掲載後の見直しは「何に当たったか」で分ける</h2>
+<p>よくある失敗は、広い撮影場所では机の下に収まったのに、購入者の部屋では引いた椅子がラグの縁に引っ掛かることです。椅子を写したカットが前にあっても、引いた終点を見せていなければ選ぶ材料になりません。サイズ表の見出しを増やす前に、前後の動きを映し、脚と縁の位置が誰でも読み取れる写真を加えます。</p>
+<p>別の失敗は、床暖房で使えるかを毛足の短さだけで答えることです。裏面と接着の仕様を仕入先に確認し、答えられる用途が分かった段階で商品情報に加えます。裏の色が似ている別品も同じだと扱わないよう、並べた撮影例の下にそれぞれの品番を控えます。</p>
+<p>色の問い合わせでは、日差しの方向と毛の向きをどちらも尋ねるより、購入前にどの写真を見たかを聞きます。室内で向きが違う映像だけに色味の差があるなら、撮り分けた条件を説明欄に追記します。材質や形が注文の選択肢と違うなら、色の表現を直す前に梱包記録と出荷品を確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>が求めるように、画像や動画から購入者が受け取る品を正確に判断できる状態にします。</p>
+<p>パイルのある品は、品質表示の位置と内容を写すときに毛で文字が隠れないようにします。現物を裏返した画とラベルの寄りが連続していれば、どの位置の表示かが伝わります。貼り付けた撮影用のカードは品質表示と誤認されないようにし、購入者が開けたときに確認できる本来の表示を写真で示します。</p>
+<h2 id="s7"><span class="no en">07</span>変形した床や複数サイズの売り場を整える</h2>
+<p>出窓や柱がある部屋の写真では、ラグの角を折って収める映像をサイズ例にしません。使いたい場所に柱の出っ張りがあるなら、柱を避けた幅を測り、反対の辺も確認します。壁の途中に幅木が張り出すと、床に貼った目印の有効幅と部屋の図面の寸法に差が出ます。通路を残したい場合は、入口と最も狭い部分を画面に写してから、実際にその横を歩いてみます。</p>
+<p>曲線のあるラグは、最大幅のほか、曲線が内側に入る箇所の幅も床で示します。ソファの中央に合わせた例と肘側へ寄せた例では、足を置ける範囲が変わります。商品ページのサイズ図が直線だけだと、曲線上のどこを採寸したかが分かりません。線を引く位置を現物の画像に重ねて、家具の間に入るかを買う人が照らせるようにします。</p>
+<p>同じ模様でもサイズによって柄の位置が違う場合は、縁に来る柄が分かる上からの写真を選択肢ごとに用意します。ショップの一覧ではメインの色を揃えても、注文ボタンを押す前には選んだサイズの現物が分かるようにします。比較画像の中に置いたサイズが多く、ひと目で読めないなら、購入時に迷われやすい二つの寸法に絞る編集をします。</p>
+<p>床で色を見せるときは、照明だけでなく背景の明るさにも気を配ります。明るい床と暗い床で同じ製品がどう見えるか撮る場合は、その差が背景によるものだと分かるよう画面の切り替えの前に同じタグを写します。置き直すたびに毛を撫でる方向まで変えると、何が色の印象を変えたのか説明できなくなります。</p>
+<p>同じラグの色やサイズの違いは、同じ商品ページの選択肢にまとめます。玄関マットが別モデルや別カテゴリーの商品なら、商品ページを分けます。掲載前に<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop出品ポリシー</a>の複数商品の掲載条件を確認します。</p>
+<p>一枚だけ置く例と複数枚を敷き詰める例を見せる場合は、継ぎ目が床のどこへ来るか、歩いたときに端が動かないかを実物で確かめます。撮影だけのために固定したなら、動画に映った状態を製品の性能として説明しません。配置の相談を受けたら、端が見える引きの写真を追加し、歩く人が通る場所と家具の脚の位置を同じ明るさで確認できるようにします。</p>
+<h2 id="s8"><span class="no en">08</span>出品前に床・裏面・外装の記録を突き合わせる</h2>
+<ul>
+<li>仕入先資料と現物で、表面構造、裏面の材質、縁の厚みを確認する。</li>
+<li>素材と加工を基に出品できるかを先に判定し、制限付きなら事前承認を確認する。</li>
+<li>床の輪郭と、椅子を最も引いたときに脚が来る場所を別々に測る。</li>
+<li>扉の下端が通る範囲を動画で確認し、床の開閉条件を案内する。</li>
+<li>使える道具や薬剤の条件を仕入先の手入れ情報と照らす。</li>
+<li>巻いた外装または折った外装を閉じて測り、出荷担当と保管方法を決める。</li>
+<li>商品ページの色・形・付属品を全ての注文の選択肢で確認する。</li>
+</ul>
+<p>写真を初めて見る担当者に、どちらが裏で、どの家具の動作を試したか説明してもらいます。分からなければ、画面の文字を増やす前に表裏を返す動きを入れ、定位置から一続きで収めます。ラグのサイズと収納時の寸法は別に用意し、季節が終わって片付ける場所を検討する人にも読み取れるようにします。</p>
+<p>汚れを拭いた後の場面を撮るときは、使った液体の種類や使える条件を別の品に広げません。撮影した商品の説明書に部分洗いの具体例がなければ、手入れはメーカーの案内を見て判断するよう記します。毛が抜けたという問い合わせを受ける時間帯には、ロットの控え、裏面の写真、梱包後の状態をすぐ見られるよう担当へ渡します。</p>
+<h2 id="faq"><span class="no en">09</span>よくある質問</h2><div class="faq">
+<details><summary>ラグは家具を置く前にどこを測りますか？</summary><div class="a">敷く場所の外寸に加えて、椅子を引いた終点、扉の下端、家具の脚が乗る位置を確認します。床面に目印を取ると、動く範囲が分かります。</div></details>
+<details><summary>パイルのないマットにも同じ品質表示が要りますか？</summary><div class="a">消費者庁の床敷物の手引きはパイルのある繊維製床敷物を対象としています。販売する品の構造を確認し、商品名だけで同じ対象とは判断しません。</div></details>
+<details><summary>どの床でも滑りにくいと言えますか？</summary><div class="a">裏面を見ただけでは判断できません。販売品の試験資料がある場合に、対象の床面と測定条件が説明に合う範囲で伝えます。</div></details>
+<details><summary>毛足の色が角度によって違うときはどう映しますか？</summary><div class="a">照明を変えず、毛の向きだけが変わる位置から撮ります。購入する色と見え方の違いが分かるよう、通常の向きの写真も添えます。</div></details>
+<details><summary>巻き梱包と折り梱包はどう選びますか？</summary><div class="a">メーカーの出荷条件と、開封直後の端や折り跡を確かめます。外装まで閉じた寸法と重さ、保管や集荷の手間をそれぞれ見積もります。</div></details>
+<details><summary>床暖房で使えるかは何を見ますか？</summary><div class="a">毛足の長短では判断せず、品番に対応するメーカーの使用条件を確かめます。床材や設備側の指定も照らしてから案内します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">ラグの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。床の寸法と毛足・裏面の説明を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=rugs-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">10</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_26.html" rel="noopener noreferrer" target="_blank">消費者庁の品目別の品質表示</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">敷く前に、販売するラグの構造を撮っておく</a></li><li><a href="#s2">家具を置く前に床に目印を付ける</a></li><li><a href="#s3">撮影は、家具の脚が縁を通るところから</a></li><li><a href="#s4">毛足を踏む向きと、手入れをする向きを分ける</a></li><li><a href="#s5">巻くか折るかは、配送後の手入れまで見て決める</a></li><li><a href="#s6">掲載後の見直しは「何に当たったか」で分ける</a></li><li><a href="#s7">変形した床や複数サイズの売り場を整える</a></li><li><a href="#s8">出品前に床・裏面・外装の記録を突き合わせる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ラグの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=rugs-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ラグは家具を置く前にどこを測りますか？", "acceptedAnswer": {"@type": "Answer", "text": "敷く場所の外寸に加えて、椅子を引いた終点、扉の下端、家具の脚が乗る位置を確認します。床面に目印を取ると、動く範囲が分かります。"}}, {"@type": "Question", "name": "パイルのないマットにも同じ品質表示が要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "消費者庁の床敷物の手引きはパイルのある繊維製床敷物を対象としています。販売する品の構造を確認し、商品名だけで同じ対象とは判断しません。"}}, {"@type": "Question", "name": "どの床でも滑りにくいと言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "裏面を見ただけでは判断できません。販売品の試験資料がある場合に、対象の床面と測定条件が説明に合う範囲で伝えます。"}}, {"@type": "Question", "name": "毛足の色が角度によって違うときはどう映しますか？", "acceptedAnswer": {"@type": "Answer", "text": "照明を変えず、毛の向きだけが変わる位置から撮ります。購入する色と見え方の違いが分かるよう、通常の向きの写真も添えます。"}}, {"@type": "Question", "name": "巻き梱包と折り梱包はどう選びますか？", "acceptedAnswer": {"@type": "Answer", "text": "メーカーの出荷条件と、開封直後の端や折り跡を確かめます。外装まで閉じた寸法と重さ、保管や集荷の手間をそれぞれ見積もります。"}}, {"@type": "Question", "name": "床暖房で使えるかは何を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "毛足の長短では判断せず、品番に対応するメーカーの使用条件を確かめます。床材や設備側の指定も照らしてから案内します。"}}]}</script>
+</body>
+</html>
