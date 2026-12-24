@@ -1147,6 +1147,18 @@
   }
 
   /* ---------- service page detail ---------- */
+  .pricing .plan-head h3 { font-family: var(--en), "Hiragino Sans", sans-serif; }
+  .pricing .plan-price { font-size: 17px; }
+
+  .fee-list { border-top: 1px solid var(--line); margin: 0; }
+  .fee-list div { display: grid; grid-template-columns: 220px 260px 1fr; align-items: baseline; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .fee-list dt { font-weight: 700; }
+  .fee-list dd { margin: 0; }
+  .fee-list dd strong { font-size: 22px; font-weight: 800; letter-spacing: 0; }
+  .fee-list dd + dd { font-size: 14px; color: #51555c; }
+  .sd-body .fee-note { font-size: 14px; color: #51555c; margin-top: 18px; }
+  @media (max-width: 767px) { .fee-list div { grid-template-columns: 1fr auto; padding: 16px 0; } .fee-list dd + dd { grid-column: 1 / -1; } .fee-list dd strong { font-size: 19px; } }
+
   .svc-detail { border-bottom: 1px solid var(--line); position: relative; }
   .svc-detail:last-of-type { border-bottom: 0; }
   .sd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -2187,6 +2199,188 @@
   .pricing-terms dt { font-weight: 700; }
   .pricing-terms dd, .pricing-footnote { font-size: 14px; }
   .pricing-footnote { margin: 14px 0 18px; }
+
+/* 料金プラン */
+.pricing .rates {
+  --edge:#d7dbe1; --paper:#fff; --ink-rate:#111215;
+  --sub:#51555c; --tone:#e11d48; --boost:#e11d48; --num:var(--f-num);
+  --round:14px; --rule:var(--edge); --band:#fff4f6; --bar:#e1e3e8;
+  text-align:left; line-height:1.6; font-size:15px; letter-spacing:0;
+}
+.pricing .rates :where(p,ul,dl,dd,h3,h4) { margin:0; padding:0; list-style:none; }
+.pricing .rates :is(p,h3) { word-break:keep-all; overflow-wrap:anywhere; }
+.pricing .rates h3 { font-size:22px; font-weight:800; line-height:1.45; }
+.pricing .rt-base {
+  display:grid; grid-template-columns:1fr 1.12fr 1.24fr; align-items:center;
+  padding:26px 0 0; border:1px solid var(--rule); border-radius:var(--round);
+}
+.pricing .rt-unit { text-align:center; font-size:18px; font-weight:700; line-height:1.25; }
+.pricing .rt-unit small { color:var(--sub); font-size:14px; font-weight:600; }
+.pricing .rt-unit + .rt-unit { border-left:1px solid var(--rule); }
+.pricing .rt-unit p { margin-top:7px; white-space:nowrap; font-size:30px; font-weight:800; line-height:1; }
+.pricing .rt-unit span { font-size:18px; }
+.pricing .rt-unit b { font:800 76px/.96 var(--num); color:var(--tone); letter-spacing:-.055em; margin:0 5px; }
+.pricing .rt-terms { display:grid; gap:9px; border-left:1px solid var(--rule); padding-left:8%; }
+.pricing .rt-terms div { display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:baseline; }
+.pricing .rt-terms dt { white-space:nowrap; font-weight:700; }
+.pricing .rt-terms strong { font-size:21px; line-height:1.25; }
+.pricing .rt-terms span { display:block; margin-left:calc(-70px - .5em); color:var(--sub); font-size:14px; word-break:keep-all; }
+.pricing .rt-setup, .pricing .rt-all ul { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 26px; font-weight:600; font-size:14px; }
+.pricing .rt-setup { grid-column:1/-1; margin:21px 3% 0; padding:14px 0; border-top:1px solid var(--rule); }
+.pricing .rates li { display:flex; align-items:center; gap:7px; white-space:nowrap; }
+.pricing .rates li::before { content:""; width:10px; height:6px; border:solid var(--tone); border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg); }
+.pricing .rt-title { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin:42px 0 30px; }
+.pricing .rt-title p, .pricing .rt-note, .pricing .rt-live span { color:var(--sub); font-size:14px; font-weight:500; }
+.pricing .rt-plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.pricing .rt-plan {
+  position:relative; background:var(--paper); color:var(--ink-rate);
+  border:1px solid var(--edge); border-radius:var(--round); scroll-margin-top:120px;
+}
+.pricing .rt-name { padding:22px 20px 15px; }
+.pricing .rt-name h4 { font:800 26px/1.15 var(--num); letter-spacing:-.03em; }
+.pricing .rt-name p { font-size:14px; margin-top:7px; font-weight:600; }
+.pricing .rt-seal {
+  position:absolute; right:12px; top:-18px; width:88px; height:88px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  color:white; background:var(--ink-rate); border-radius:50%; border:3px solid white;
+  box-shadow:0 0 0 1px var(--ink-rate); font-size:14px; line-height:1.2; font-weight:700; text-align:center;
+}
+.pricing .rt-seal svg { width:22px; height:22px; color:var(--boost); }
+.pricing .rt-metrics { margin:0 20px; }
+.pricing .rt-metrics div { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--edge); padding:14px 0; }
+.pricing .rt-metrics dt { font-size:14px; color:#484b52; }
+.pricing .rt-metrics dd { white-space:nowrap; font-size:20px; font-weight:800; line-height:1.2; }
+.pricing .rt-metrics b { font:800 48px/1 var(--num); letter-spacing:-.04em; margin-right:4px; color:var(--tone); }
+.pricing .rt-all { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px 36px; padding:20px 0; }
+.pricing .rt-all h3 { font-size:16px; }
+.pricing .rt-all ul { font-size:15px; }
+.pricing .rt-recovery { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:16px 4%; background:var(--band); border-radius:var(--round); padding:30px; }
+.pricing .rt-recovery h3 { margin-bottom:10px; }
+.pricing .rt-recovery :is(span,strong) { color:var(--tone); }
+.pricing .rt-recovery p { line-height:1.85; }
+.pricing .rt-chart { display:grid; gap:14px; }
+.pricing .rt-chart div { display:grid; grid-template-columns:88px auto; align-items:center; }
+.pricing .rt-chart dt { font:700 16px/1.25 var(--num); }
+.pricing .rt-chart dd { display:flex; align-items:center; gap:8px; }
+.pricing .rt-chart span { position:relative; width:calc(100% - 82px); background:var(--bar); padding:5px 0 5px 12px; font-weight:700; color:var(--ink-rate); }
+.pricing .rt-chart div:first-child span { width:calc(50% - 41px); }
+.pricing .rt-chart span::after { content:""; position:absolute; inset:0 0 0 auto; width:16.66667%; border-left:2px solid var(--band); background:var(--boost); }
+.pricing .rt-chart b { color:var(--tone); white-space:nowrap; font-size:20px; }
+.pricing .rt-recovery .rt-note { grid-column:1/-1; }
+.pricing .rt-live { display:flex; align-items:baseline; flex-wrap:wrap; gap:10px 18px; padding:25px 0 16px; border-bottom:1px solid var(--rule); }
+.pricing .rt-live h3 { font-size:15px; color:var(--tone); }
+.pricing .rt-live p { font-weight:700; font-size:17px; }
+.pricing .rt-live dl, .pricing .rt-live div { display:flex; align-items:baseline; flex-wrap:wrap; gap:10px; }
+.pricing .rt-live dl { margin-left:auto; gap:10px 26px; }
+.pricing .rt-live dd { font-size:18px; font-weight:800; }
+.pricing .rates > .rt-note { margin:14px 0 24px; }
+@media (max-width:1050px) {
+  .pricing .rt-base { grid-template-columns:1fr 1fr; }
+  .pricing .rt-terms { grid-column:1/-1; grid-template-columns:1fr 1fr; padding:16px 0 0; margin:18px 3% 0; border:0; border-top:1px solid var(--rule); }
+  .pricing .rt-terms div { justify-content:center; grid-template-columns:auto auto; }
+  .pricing .rt-terms span { margin-left:-74px; }
+  .pricing .rt-plans { gap:12px; }
+  .pricing .rt-name { padding:22px 12px 14px; }
+  .pricing .rt-name h4 { font-size:23px; }
+  .pricing .rt-seal { right:7px; top:-26px; width:82px; height:82px; letter-spacing:-.04em; }
+  .pricing .rt-metrics { margin:0 12px; }
+  .pricing .rt-metrics div { flex-direction:column; gap:5px; }
+  .pricing .rt-live dl { margin-left:0; }
+}
+@media (max-width:900px) {
+  .pricing .rt-recovery { grid-template-columns:1fr; padding:24px; }
+  .pricing .rt-chart { width:100%; max-width:530px; }
+  .pricing .rt-name h4 { font-size:21px; }
+  .pricing .rt-name p { min-height:3.2em; }
+  .pricing .rt-seal { top:-30px; }
+  .pricing .rt-title { margin-bottom:40px; }
+}
+@media (max-width:767px) {
+  .pricing .rates { font-size:14px; }
+  .pricing .rates h3 { font-size:19px; }
+  .pricing .rt-base { padding-top:18px; }
+  .pricing .rt-unit { font-size:15px; }
+  .pricing .rt-unit small { font-size:13px; letter-spacing:-.06em; }
+  .pricing .rates > .rt-note span { display:block; }
+  .pricing .rt-unit p { font-size:21px; }
+  .pricing .rt-unit b { font-size:clamp(40px,13vw,54px); margin:0 2px; }
+  .pricing .rt-unit span { font-size:13px; letter-spacing:-.06em; }
+  .pricing .rt-terms { grid-template-columns:1fr; gap:9px; margin:16px 10px 0; padding-top:12px; }
+  .pricing .rt-terms div { display:flex; justify-content:flex-start; align-items:baseline; gap:6px; }
+  .pricing .rt-terms dt { font-size:13px; letter-spacing:-.025em; }
+  .pricing .rt-terms dd { display:flex; align-items:baseline; flex:auto; justify-content:space-between; }
+  .pricing .rt-terms strong { font-size:16px; white-space:nowrap; letter-spacing:-.03em; }
+  .pricing .rt-terms span { font-size:13px; margin:0; text-align:right; letter-spacing:-.045em; line-height:1.5; }
+  .pricing .rt-terms div + div span { max-width:14em; }
+  .pricing .rt-setup { margin:12px 12px 0; padding:12px 0; gap:5px 15px; font-size:13px; }
+  .pricing .rt-title { margin:30px 0 16px; display:block; }
+  .pricing .rt-title p { font-size:13px; margin-top:4px; letter-spacing:-.02em; }
+  .pricing .rt-plans { grid-template-columns:1fr; gap:14px; }
+  .pricing .rt-name { padding:14px 16px 10px; }
+  .pricing .rt-name h4 { font-size:22px; }
+  .pricing .rt-name p { font-size:13px; min-height:0; margin-top:4px; letter-spacing:-.015em; }
+  .pricing .rt-seal { width:76px; height:76px; top:-6px; right:10px; font-size:13px; gap:2px; }
+  .pricing .rt-seal svg { width:18px; height:18px; }
+  .pricing .rt-metrics { display:grid; grid-template-columns:44% 56%; margin:0; border-top:1px solid var(--edge); padding:10px 0 12px; }
+  .pricing .rt-metrics div { padding:0; border:0; justify-content:flex-start; gap:4px; }
+  .pricing .rt-metrics div + div { border-left:1px solid var(--edge); }
+  .pricing .rt-metrics dt { font-size:13px; letter-spacing:-.03em; }
+  .pricing .rt-metrics dd { display:flex; align-items:baseline; font-size:18px; line-height:1; }
+  .pricing .rt-metrics div + div dd { line-height:32px; font-size:20px; }
+  .pricing .rt-metrics b { font-size:32px; }
+  .pricing .rt-all { display:block; padding:20px 0 22px; }
+  .pricing .rt-all h3, .pricing .rt-live h3 { font-size:15px; }
+  .pricing .rt-all ul { margin-top:8px; justify-content:flex-start; gap:6px 12px; font-size:13px; }
+  .pricing .rates li { gap:5px; }
+  .pricing .rt-recovery { padding:20px 16px; gap:15px; }
+  .pricing .rt-recovery h3 { font-size:18px; letter-spacing:-.025em; }
+  .pricing .rt-recovery h3 span { display:block; font-size:22px; }
+  .pricing .rt-chart { gap:10px; }
+  .pricing .rt-chart div { grid-template-columns:72px auto; }
+  .pricing .rt-chart dt { font-size:14px; }
+  .pricing .rt-chart dd { gap:4px; }
+  .pricing .rt-chart span { width:calc(100% - 64px); padding:4px 0 4px 6px; font-size:13px; }
+  .pricing .rt-chart div:first-child span { width:calc(50% - 32px); }
+  .pricing .rt-chart b { font-size:16px; }
+  .pricing .rt-note, .pricing .rt-live span { font-size:13px; }
+  .pricing .rt-live { display:block; padding:20px 0 14px; }
+  .pricing .rt-live p { font-size:16px; margin:4px 0 10px; }
+  .pricing .rt-live dl { display:grid; gap:4px; }
+  .pricing .rt-live div { justify-content:space-between; }
+  .pricing .rt-live dd { font-size:16px; }
+}
+@media (max-width:379px) {
+  .pricing .rt-unit small { letter-spacing:-.08em; }
+  .pricing .rt-terms span { max-width:13em; }
+  .pricing .rt-terms div:first-child span { white-space:normal; word-break:keep-all; }
+}
+@media (max-width:369px) {
+  .pricing .rt-unit small { display:block; }
+  .pricing .rt-unit:first-child { align-self:start; padding-top:16px; }
+  .pricing .rt-unit span { display:inline-block; width:5.2em; white-space:normal; line-height:1.3; vertical-align:baseline; }
+  .pricing .rt-terms div { display:grid; grid-template-columns:60px 1fr; }
+  .pricing .rt-terms dd { display:block; }
+  .pricing .rt-terms span { display:block; text-align:left; margin-left:-.5em; }
+  .pricing .rt-chart div { grid-template-columns:66px auto; }
+  .pricing .rt-chart span { padding-left:2px; }
+}
+.pricing .rates { --num:var(--en); --tone:var(--ink); --boost:var(--ink); --sub:var(--gray-1); --round:0; --edge:var(--gray-4); --band:white; --bar:#dfe1e4; }
+.pricing .eyebrow { font-size:14px; }
+.pricing .rt-base { background:white; border-top:3px solid var(--ink); padding-bottom:26px; }
+.pricing .rt-plan { border-top:3px solid var(--ink); }
+.pricing .rt-name h4 { font-weight:700; }
+.pricing .rt-seal svg { color:white; }
+.pricing .rt-recovery { border:1px solid var(--edge); }
+.pricing .rt-live { border-bottom-color:#ccc; }
+.pricing .rt-live h3 { color:var(--sub); }
+@media(max-width:767px) {
+  .pricing .eyebrow { font-size:13px; }
+  .pricing .rt-base { padding-bottom:14px; }
+  .pricing .rt-terms { margin-inline:8px; }
+  .pricing .rt-terms div { gap:4px; }
+  .pricing .btn { font-size:14px; }
+}
+
   .results-section { border-bottom: 1px solid var(--line); }
   .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .result-tile { min-width: 0; padding: clamp(16px, 3vw, 30px); border: 1px solid var(--line); border-top: 2px solid var(--ink); background: #fff; }
@@ -2232,8 +2426,8 @@
   }
 </style>
 
-<script type="application/json" id="brand-schema-data">{"/creator-casting":{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://leam.co.jp/creator-casting/#service","url":"https://leam.co.jp/creator-casting/","name":"TikTok Shopクリエイター起用","description":"ブランド向けのクリエイター候補提案・条件交渉・動画投稿確認・レポート。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP"},{"@type":"FAQPage","@id":"https://leam.co.jp/creator-casting/#faq","url":"https://leam.co.jp/creator-casting/","mainEntity":[{"@type":"Question","name":"クリエイターは自社で選べますか？","acceptedAnswer":{"@type":"Answer","text":"はい。候補リストと見積もりを確認し、クリエイター・条件・費用を承認いただいてから、サンプル発送と制作に進みます。"}},{"@type":"Question","name":"動画はどのアカウントに投稿されますか？","acceptedAnswer":{"@type":"Answer","text":"クリエイター自身のTikTokアカウントに、貴社のTikTok Shopの商品リンクを付けて投稿します。投稿前に日本のTikTok Shopが必要です。"}},{"@type":"Question","name":"料金に販売コミッションは含まれますか？","acceptedAnswer":{"@type":"Answer","text":"動画は1本10,000円〜、最低50本です。クリエイターの固定報酬とLEAMの管理費を含み、販売に応じたコミッションは別途発生します。"}},{"@type":"Question","name":"50本より少ない本数でも依頼できますか？","acceptedAnswer":{"@type":"Answer","text":"ご相談いただけます。ただ、本数が少ないと成果が数本の当たり外れで決まりやすく、次の施策に活かせる傾向もつかみにくくなるため、50本からをおすすめしています。"}},{"@type":"Question","name":"動画データの納品や広告利用も依頼できますか？","acceptedAnswer":{"@type":"Answer","text":"動画ファイルの納品や広告利用は、クリエイターごとの許諾条件によります。必要な場合は施策開始前にご相談ください。"}},{"@type":"Question","name":"ライブ配信のライバーも起用できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ライブ配信は、直近のTikTok Shopでのライブ販売実績がある配信者を候補にします。すべてのクリエイターがライブ配信に対応しているわけではありません。"}}]},{"@type":"BreadcrumbList","@id":"https://leam.co.jp/creator-casting/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"TOP","item":"https://leam.co.jp/"},{"@type":"ListItem","position":2,"name":"SERVICE","item":"https://leam.co.jp/service/"},{"@type":"ListItem","position":3,"name":"TikTok Shopクリエイター起用","item":"https://leam.co.jp/creator-casting/"}]}]},"/live":{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://leam.co.jp/live/#service","url":"https://leam.co.jp/live/","name":"TikTok Shopライブ配信・ライバー起用","description":"自社・クリエイターアカウントでのライブ配信、配信者選定・台本と表示の確認・配信後レビュー。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP"},{"@type":"FAQPage","@id":"https://leam.co.jp/live/#faq","url":"https://leam.co.jp/live/","mainEntity":[{"@type":"Question","name":"自社アカウントでも配信できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ブランド・ショップのアカウントにライバーが出演する形に対応します。LIVEが使えるTikTokアカウントと、商品・価格・特典を配信中に操作する担当者が必要です。運営は貴社、または店舗支援の一部としてLEAMが担います。"}},{"@type":"Question","name":"どのようなライバーを提案しますか？","acceptedAnswer":{"@type":"Answer","text":"商品カテゴリーと価格帯を踏まえ、直近のTikTok Shopでのライブ販売実績がある配信者を探します。条件と日程が確認できた方から候補リストへ追加します。"}},{"@type":"Question","name":"ライブ配信の費用はどのように決まりますか？","acceptedAnswer":{"@type":"Answer","text":"予算の目安は400,000円〜です。配信者自身のアカウントでは1回の固定報酬・販売コミッション・その組み合わせ、自社アカウントでは1回の固定報酬に、合意した場合はコミッションが加わります。回数と配信時間も含めて条件を調整します。"}},{"@type":"Question","name":"配信までに何を準備しますか？","acceptedAnswer":{"@type":"Answer","text":"商品サンプルを配信者へ届け、商品を試してもらいます。出演者・条件・日程を決め、台本と訴求表現、進行表、ショップの商品表示・価格・特典を配信前に確認します。"}},{"@type":"Question","name":"売上やROIの保証はありますか？","acceptedAnswer":{"@type":"Answer","text":"売上やROIは保証していません。依頼前に配信者自身の直近の販売実績と条件を確認いただき、配信後はTikTok Shopのライブデータを使って振り返ります。"}}]},{"@type":"BreadcrumbList","@id":"https://leam.co.jp/live/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"TOP","item":"https://leam.co.jp/"},{"@type":"ListItem","position":2,"name":"SERVICE","item":"https://leam.co.jp/service/"},{"@type":"ListItem","position":3,"name":"TikTok Shopライブ配信・ライバー起用","item":"https://leam.co.jp/live/"}]}]},"/service":{"@context":"https://schema.org","@type":"Service","@id":"https://leam.co.jp/service/#agency","url":"https://leam.co.jp/service/#price","name":"TikTok Shop運用代行","description":"初期費用は20万円、TikTok Shop開設済みの場合は10万円。KOLによるライブコマースは個別見積もり。料金は税別です。広告配信にかかる広告費は別途です。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP","offers":[{"@type":"Offer","name":"Starter","url":"https://leam.co.jp/service/#plan-starter","description":"ショート動画30本、GMV MAXの運用なし、最低契約期間8か月。","priceSpecification":{"@type":"UnitPriceSpecification","price":200000,"priceCurrency":"JPY","unitCode":"MON","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Growth","url":"https://leam.co.jp/service/#plan-growth","description":"標準プラン。ショート動画50本、GMV MAXの運用あり、最低契約期間6か月。","priceSpecification":{"@type":"UnitPriceSpecification","price":300000,"priceCurrency":"JPY","unitCode":"MON","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Performance","url":"https://leam.co.jp/service/#plan-performance","description":"ショート動画100本、GMV MAXの運用あり、最低契約期間6か月。","priceSpecification":{"@type":"UnitPriceSpecification","price":500000,"priceCurrency":"JPY","unitCode":"MON","valueAddedTaxIncluded":false}}]}}</script>
-<script type="application/ld+json" data-brand-schema>{"@context": "https://schema.org", "@type": "Service", "@id": "https://leam.co.jp/service/#agency", "url": "https://leam.co.jp/service/#price", "name": "TikTok Shop運用代行", "description": "初期費用は20万円、TikTok Shop開設済みの場合は10万円。KOLによるライブコマースは個別見積もり。料金は税別です。広告配信にかかる広告費は別途です。", "provider": {"@id": "https://leam.co.jp/#org"}, "areaServed": "JP", "offers": [{"@type": "Offer", "name": "Starter", "url": "https://leam.co.jp/service/#plan-starter", "description": "ショート動画30本、GMV MAXの運用なし、最低契約期間8か月。", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 200000, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Growth", "url": "https://leam.co.jp/service/#plan-growth", "description": "標準プラン。ショート動画50本、GMV MAXの運用あり、最低契約期間6か月。", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 300000, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Performance", "url": "https://leam.co.jp/service/#plan-performance", "description": "ショート動画100本、GMV MAXの運用あり、最低契約期間6か月。", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 500000, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false}}]}</script>
+<script type="application/json" id="brand-schema-data">{"/creator-casting":{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://leam.co.jp/creator-casting/#service","url":"https://leam.co.jp/creator-casting/","name":"TikTok Shopクリエイター起用","description":"ブランド向けのクリエイター候補提案・条件交渉・動画投稿確認・レポート。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP"},{"@type":"FAQPage","@id":"https://leam.co.jp/creator-casting/#faq","url":"https://leam.co.jp/creator-casting/","mainEntity":[{"@type":"Question","name":"クリエイターは自社で選べますか？","acceptedAnswer":{"@type":"Answer","text":"はい。候補リストと見積もりを確認し、クリエイター・条件・費用を承認いただいてから、サンプル発送と制作に進みます。"}},{"@type":"Question","name":"動画はどのアカウントに投稿されますか？","acceptedAnswer":{"@type":"Answer","text":"クリエイター自身のTikTokアカウントに、貴社のTikTok Shopの商品リンクを付けて投稿します。投稿前に日本のTikTok Shopが必要です。"}},{"@type":"Question","name":"料金に販売コミッションは含まれますか？","acceptedAnswer":{"@type":"Answer","text":"含まれません。動画1本1万円には、クリエイターの固定報酬とLEAMの管理費を含みます。販売コミッションと、LEAMの成果報酬8%は別途です。"}},{"@type":"Question","name":"50本より少ない本数でも依頼できますか？","acceptedAnswer":{"@type":"Answer","text":"1サイクル50本以上でお受けしています。本数が多いほど、売れる動画の傾向をつかみやすくなります。"}},{"@type":"Question","name":"動画データの納品や広告利用も依頼できますか？","acceptedAnswer":{"@type":"Answer","text":"動画ファイルの納品や広告利用は、クリエイターごとの許諾条件によります。必要な場合は施策開始前にご相談ください。"}},{"@type":"Question","name":"ライブ配信のライバーも起用できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ライブ配信は、直近のTikTok Shopでのライブ販売実績がある配信者を候補にします。すべてのクリエイターがライブ配信に対応しているわけではありません。"}}]},{"@type":"BreadcrumbList","@id":"https://leam.co.jp/creator-casting/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"TOP","item":"https://leam.co.jp/"},{"@type":"ListItem","position":2,"name":"SERVICE","item":"https://leam.co.jp/service/"},{"@type":"ListItem","position":3,"name":"TikTok Shopクリエイター起用","item":"https://leam.co.jp/creator-casting/"}]}]},"/live":{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://leam.co.jp/live/#service","url":"https://leam.co.jp/live/","name":"TikTok Shopライブ配信・ライバー起用","description":"自社・クリエイターアカウントでのライブ配信、配信者選定・台本と表示の確認・配信後レビュー。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP"},{"@type":"FAQPage","@id":"https://leam.co.jp/live/#faq","url":"https://leam.co.jp/live/","mainEntity":[{"@type":"Question","name":"自社アカウントでも配信できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ブランド・ショップのアカウントにライバーが出演する形に対応します。LIVEが使えるTikTokアカウントと、商品・価格・特典を配信中に操作する担当者が必要です。運営は貴社、または店舗支援の一部としてLEAMが担います。"}},{"@type":"Question","name":"どのようなライバーを提案しますか？","acceptedAnswer":{"@type":"Answer","text":"商品カテゴリーと価格帯を踏まえ、直近のTikTok Shopでのライブ販売実績がある配信者を探します。条件と日程が確認できた方から候補リストへ追加します。"}},{"@type":"Question","name":"ライブ配信の費用はどのように決まりますか？","acceptedAnswer":{"@type":"Answer","text":"1時間の目安は、中堅ライバーで1万〜10万円、トップライバーで20万〜30万円です。ライブ全体では40万円〜が目安です（税別）。配信者自身のアカウントでは1回の固定報酬・販売コミッション・その組み合わせ、自社アカウントでは1回の固定報酬に、合意した場合はコミッションが加わります。回数と配信時間も含めて条件を調整します。"}},{"@type":"Question","name":"配信までに何を準備しますか？","acceptedAnswer":{"@type":"Answer","text":"商品サンプルを配信者へ届け、商品を試してもらいます。出演者・条件・日程を決め、台本と訴求表現、進行表、ショップの商品表示・価格・特典を配信前に確認します。"}},{"@type":"Question","name":"売上やROIの保証はありますか？","acceptedAnswer":{"@type":"Answer","text":"売上やROIは保証していません。依頼前に配信者自身の直近の販売実績と条件を確認いただき、配信後はTikTok Shopのライブデータを使って振り返ります。"}}]},{"@type":"BreadcrumbList","@id":"https://leam.co.jp/live/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"TOP","item":"https://leam.co.jp/"},{"@type":"ListItem","position":2,"name":"SERVICE","item":"https://leam.co.jp/service/"},{"@type":"ListItem","position":3,"name":"TikTok Shopライブ配信・ライバー起用","item":"https://leam.co.jp/live/"}]}]},"/service":{"@context":"https://schema.org","@type":"Service","@id":"https://leam.co.jp/service/#agency","url":"https://leam.co.jp/service/#price","name":"TikTok Shop運用代行","description":"ショート動画は1本1万円、成果報酬は売上（GMV）の8%。初期費用は20万円、TikTok Shop開設済みの場合は10万円。1サイクル50本以上・目安1.5〜2か月、最低3サイクル。ショップ運営・広告運用（GMV MAX）・自社ライブのサポートを含みます。料金は税別です。広告費・クリエイターへの成果報酬・販売手数料は別途です。","provider":{"@id":"https://leam.co.jp/#org"},"areaServed":"JP","offers":[{"@type":"Offer","name":"ショート動画","url":"https://leam.co.jp/service/#price","description":"1本あたりの料金。1サイクル50本以上、最低3サイクル。ほかに成果報酬として売上（GMV）の8%。","priceSpecification":{"@type":"UnitPriceSpecification","price":10000,"priceCurrency":"JPY","valueAddedTaxIncluded":false,"unitText":"1本","eligibleQuantity":{"@type":"QuantitativeValue","minValue":50,"unitText":"本"}}},{"@type":"Offer","name":"初期費用","url":"https://leam.co.jp/service/#price","description":"TikTok Shopを開設済みの場合は10万円。","priceSpecification":{"@type":"UnitPriceSpecification","price":200000,"priceCurrency":"JPY","valueAddedTaxIncluded":false}}]}}</script>
+<script type="application/ld+json" data-brand-schema>{"@context": "https://schema.org", "@type": "Service", "@id": "https://leam.co.jp/service/#agency", "url": "https://leam.co.jp/service/#price", "name": "TikTok Shop運用代行", "description": "ショート動画は1本1万円、成果報酬は売上（GMV）の8%。初期費用は20万円、TikTok Shop開設済みの場合は10万円。1サイクル50本以上・目安1.5〜2か月、最低3サイクル。ショップ運営・広告運用（GMV MAX）・自社ライブのサポートを含みます。料金は税別です。広告費・クリエイターへの成果報酬・販売手数料は別途です。", "provider": {"@id": "https://leam.co.jp/#org"}, "areaServed": "JP", "offers": [{"@type": "Offer", "name": "ショート動画", "url": "https://leam.co.jp/service/#price", "description": "1本あたりの料金。1サイクル50本以上、最低3サイクル。ほかに成果報酬として売上（GMV）の8%。", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 10000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false, "unitText": "1本", "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 50, "unitText": "本"}}}, {"@type": "Offer", "name": "初期費用", "url": "https://leam.co.jp/service/#price", "description": "TikTok Shopを開設済みの場合は10万円。", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 200000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false}}]}</script>
 <!-- shared SVG defs -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -3495,45 +3689,45 @@
         <p class="sec-lead">表示価格はすべて税別です。</p>
       </div>
       <div class="plan-grid">
-        <article class="plan" id="plan-starter">
-          <header class="plan-head"><h3>Starter</h3></header>
-          <p class="plan-price"><strong>20</strong>万円／月</p>
+        <article class="plan plan--standard" id="price-video">
+          <header class="plan-head"><h3>ショート動画</h3></header>
+          <p class="plan-price">1本 <strong>1</strong>万円</p>
           <dl class="plan-details">
-            <div><dt>ショート動画</dt><dd>30本</dd></div>
-            <div><dt>広告運用（GMV MAX）</dt><dd>なし</dd></div>
-            <div><dt>最低契約期間</dt><dd>8か月</dd></div>
+            <div><dt>1サイクルの本数</dt><dd>50本〜</dd></div>
+            <div><dt>1サイクルの目安</dt><dd>1.5〜2か月</dd></div>
+            <div><dt>最低契約</dt><dd>3サイクル</dd></div>
           </dl>
         </article>
-        <article class="plan plan--standard" id="plan-growth">
-          <header class="plan-head"><h3>Growth</h3><span class="plan-label">標準プラン</span></header>
-          <p class="plan-price"><strong>30</strong>万円／月</p>
+        <article class="plan" id="price-fee">
+          <header class="plan-head"><h3>成果報酬</h3></header>
+          <p class="plan-price">売上の <strong>8</strong>%</p>
           <dl class="plan-details">
-            <div><dt>ショート動画</dt><dd>50本</dd></div>
+            <div><dt>ショップ運営</dt><dd>あり</dd></div>
             <div><dt>広告運用（GMV MAX）</dt><dd>あり</dd></div>
-            <div><dt>最低契約期間</dt><dd>6か月</dd></div>
+            <div><dt>自社ライブのサポート</dt><dd>あり</dd></div>
           </dl>
         </article>
-        <article class="plan" id="plan-performance">
-          <header class="plan-head"><h3>Performance</h3></header>
-          <p class="plan-price"><strong>50</strong>万円／月</p>
+        <article class="plan" id="price-setup">
+          <header class="plan-head"><h3>初期費用</h3></header>
+          <p class="plan-price"><strong>20</strong>万円</p>
           <dl class="plan-details">
-            <div><dt>ショート動画</dt><dd>100本</dd></div>
-            <div><dt>広告運用（GMV MAX）</dt><dd>あり</dd></div>
-            <div><dt>最低契約期間</dt><dd>6か月</dd></div>
+            <div><dt>ショップ開設</dt><dd>あり</dd></div>
+            <div><dt>商品登録</dt><dd>あり</dd></div>
+            <div><dt>開設済みの場合</dt><dd>10万円</dd></div>
           </dl>
         </article>
       </div>
       <dl class="pricing-terms">
         <div>
-          <dt>TikTok Shop運用代行の初期費用</dt>
-          <dd><strong>20万円</strong> <span class="nowrap-phrase">（開設済みの場合は<strong>10万円</strong>）</span></dd>
+          <dt>当たり動画が出なかった時のリカバリー</dt>
+          <dd>1サイクル100本以上なら、<wbr><strong>本数の20%</strong>を<wbr><strong>追加費用なし</strong>で補充</dd>
         </div>
         <div>
-          <dt>KOLによるライブコマース</dt>
-          <dd><strong>個別見積もり</strong> <span class="nowrap-phrase">（KOLは影響力のあるクリエイター）</span></dd>
+          <dt>クリエイターライブ（オプション）</dt>
+          <dd>1時間の目安　<wbr><span class="nowrap-phrase">中堅 <strong>1万〜10万円</strong></span>　<wbr><span class="nowrap-phrase">トップ <strong>20万〜30万円</strong></span></dd>
         </div>
       </dl>
-      <p class="pricing-footnote">広告配信にかかる広告費は別途です。</p>
+      <p class="pricing-footnote">広告費・<wbr>クリエイターへの成果報酬・<wbr>販売手数料は別途です。</p>
       <a class="btn btn-fill" href="/contact">運用代行について相談する <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </section>
@@ -4295,8 +4489,8 @@
 </dl>
   </div></section>
   <section class="svc-detail"><div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">FEES & RIGHTS</p><h2>報酬と<wbr>利用条件の<wbr>考え方</h2></div>
-    <div class="sd-body"><p>ショート動画は<strong>1本10,000円〜・最低50本</strong>。クリエイターの固定報酬とLEAMの管理費を含みます。販売に応じたコミッションは別途で、TikTok Shopのアフィリエイト機能を通じて精算されます。</p><p>50本より少ない本数でもご相談いただけます。ただ、どの動画が売れるかは投稿してみるまで読みにくく、本数が少ないと成果が数本の当たり外れで決まりやすくなるため、50本からをおすすめしています。</p><p>動画はクリエイター自身の言葉とスタイルで制作します。動画ファイルの納品や広告利用が必要な場合は、開始前に各クリエイターの許諾条件を確認します。撮影前には商品サンプルの手配が必要です。</p></div>
+    <div class="sec-head rv"><p class="eyebrow">FEES & RIGHTS</p><h2>クリエイター起用の<wbr>料金</h2></div>
+    <div class="sd-body"><dl class="fee-list"><div><dt>ショート動画</dt><dd><strong>1本 1万円</strong></dd><dd>最低3サイクル（1サイクル50本〜）</dd></div><div><dt>成果報酬</dt><dd><strong>売上の8%</strong></dd></div><div><dt>初期費用</dt><dd><strong>20万円</strong></dd><dd>開設済みは10万円</dd></div></dl><p class="fee-note">※ 税別。販売コミッションと商品サンプル代は別途です。</p></div>
   </div></section>
   <section class="svc-detail"><div class="wrap">
     <div class="sec-head rv"><p class="eyebrow">PROCESS</p><h2>ご相談から<wbr>投稿・<wbr>振り返りまで</h2></div>
@@ -4313,8 +4507,8 @@
     <dl class="co-table" data-stagger>
 <div class="co-row"><dt>クリエイターは自社で選べますか？</dt><dd>はい。候補リストと見積もりを確認し、クリエイター・条件・費用を承認いただいてから、サンプル発送と制作に進みます。</dd></div>
 <div class="co-row"><dt>動画はどのアカウントに投稿されますか？</dt><dd>クリエイター自身のTikTokアカウントに、貴社のTikTok Shopの商品リンクを付けて投稿します。投稿前に日本のTikTok Shopが必要です。</dd></div>
-<div class="co-row"><dt>料金に販売コミッションは含まれますか？</dt><dd>動画は1本10,000円〜、最低50本です。クリエイターの固定報酬とLEAMの管理費を含み、販売に応じたコミッションは別途発生します。</dd></div>
-<div class="co-row"><dt>50本より少ない本数でも依頼できますか？</dt><dd>ご相談いただけます。ただ、本数が少ないと成果が数本の当たり外れで決まりやすく、次の施策に活かせる傾向もつかみにくくなるため、50本からをおすすめしています。</dd></div>
+<div class="co-row"><dt>料金に販売コミッションは含まれますか？</dt><dd>含まれません。動画1本1万円には、クリエイターの固定報酬とLEAMの管理費を含みます。販売コミッションと、LEAMの成果報酬8%は別途です。</dd></div>
+<div class="co-row"><dt>50本より少ない本数でも依頼できますか？</dt><dd>1サイクル50本以上でお受けしています。本数が多いほど、売れる動画の傾向をつかみやすくなります。</dd></div>
 <div class="co-row"><dt>動画データの納品や広告利用も依頼できますか？</dt><dd>動画ファイルの納品や広告利用は、クリエイターごとの許諾条件によります。必要な場合は施策開始前にご相談ください。</dd></div>
 <div class="co-row"><dt>ライブ配信のライバーも起用できますか？</dt><dd>はい。ライブ配信は、直近のTikTok Shopでのライブ販売実績がある配信者を候補にします。すべてのクリエイターがライブ配信に対応しているわけではありません。</dd></div>
 </dl>
@@ -4354,8 +4548,8 @@
 </dl>
   </div></section>
   <section class="svc-detail"><div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">BUDGET</p><h2>費用の目安と<wbr>条件調整</h2></div>
-    <div class="sd-body"><p>ライブ配信の予算目安は<strong>400,000円〜</strong>です。複数の配信者を含む場合もあり、大きなフォロワー基盤を持つ配信者の1回のライブ予算としても目安になります。</p><p>配信者自身のアカウントでは固定報酬・販売コミッション・その組み合わせ、自社アカウントへの出演では固定報酬に、合意した場合はコミッションを加える形です。配信回数・時間・日程とあわせて交渉します。売上やROIを保証するものではありません。</p></div>
+    <div class="sec-head rv"><p class="eyebrow">BUDGET</p><h2>ライブの<wbr>費用の目安</h2></div>
+    <div class="sd-body"><dl class="fee-list"><div><dt>中堅ライバー</dt><dd><strong>1万〜10万円</strong></dd><dd>1時間の目安</dd></div><div><dt>トップライバー</dt><dd><strong>20万〜30万円</strong></dd><dd>1時間の目安</dd></div></dl><p class="fee-note">※ 税別。ライブ全体では40万円〜が目安です。</p></div>
   </div></section>
   <section class="svc-detail"><div class="wrap">
     <div class="sec-head rv"><p class="eyebrow">BEFORE & AFTER</p><h2>配信前の準備から、<wbr>配信後の<wbr>振り返りまで</h2></div>
@@ -4372,7 +4566,7 @@
     <dl class="co-table" data-stagger>
 <div class="co-row"><dt>自社アカウントでも配信できますか？</dt><dd>はい。ブランド・ショップのアカウントにライバーが出演する形に対応します。LIVEが使えるTikTokアカウントと、商品・価格・特典を配信中に操作する担当者が必要です。運営は貴社、または店舗支援の一部としてLEAMが担います。</dd></div>
 <div class="co-row"><dt>どのようなライバーを提案しますか？</dt><dd>商品カテゴリーと価格帯を踏まえ、直近のTikTok Shopでのライブ販売実績がある配信者を探します。条件と日程が確認できた方から候補リストへ追加します。</dd></div>
-<div class="co-row"><dt>ライブ配信の費用はどのように決まりますか？</dt><dd>予算の目安は400,000円〜です。配信者自身のアカウントでは1回の固定報酬・販売コミッション・その組み合わせ、自社アカウントでは1回の固定報酬に、合意した場合はコミッションが加わります。回数と配信時間も含めて条件を調整します。</dd></div>
+<div class="co-row"><dt>ライブ配信の費用はどのように決まりますか？</dt><dd>1時間の目安は、中堅ライバーで1万〜10万円、トップライバーで20万〜30万円です。ライブ全体では40万円〜が目安です（税別）。配信者自身のアカウントでは1回の固定報酬・販売コミッション・その組み合わせ、自社アカウントでは1回の固定報酬に、合意した場合はコミッションが加わります。回数と配信時間も含めて条件を調整します。</dd></div>
 <div class="co-row"><dt>配信までに何を準備しますか？</dt><dd>商品サンプルを配信者へ届け、商品を試してもらいます。出演者・条件・日程を決め、台本と訴求表現、進行表、ショップの商品表示・価格・特典を配信前に確認します。</dd></div>
 <div class="co-row"><dt>売上やROIの保証はありますか？</dt><dd>売上やROIは保証していません。依頼前に配信者自身の直近の販売実績と条件を確認いただき、配信後はTikTok Shopのライブデータを使って振り返ります。</dd></div>
 </dl>
