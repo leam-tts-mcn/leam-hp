@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>スニーカーのTikTok Shop動画｜足幅と試着の伝え方</title>
+<meta name="description" content="スニーカーをTikTok Shopで紹介するときの、足幅と靴の内側の見せ方をまとめます。ひも、かかと、靴下をそろえて試着を撮り、現物の品質表示と出荷・返品の使い分けを説明します。">
+<link rel="canonical" href="https://leam.co.jp/column/sneakers-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="スニーカーのTikTok Shop動画｜足幅と試着の伝え方">
+<meta property="og:description" content="スニーカーをTikTok Shopで紹介するときの、足幅と靴の内側の見せ方をまとめます。ひも、かかと、靴下をそろえて試着を撮り、現物の品質表示と出荷・返品の使い分けを説明します。">
+<meta property="og:url" content="https://leam.co.jp/column/sneakers-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/sneakers-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="スニーカーのTikTok Shop動画｜足幅と試着の伝え方">
+<meta name="twitter:description" content="スニーカーをTikTok Shopで紹介するときの、足幅と靴の内側の見せ方をまとめます。ひも、かかと、靴下をそろえて試着を撮り、現物の品質表示と出荷・返品の使い分けを説明します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/sneakers-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "スニーカーのTikTok Shop動画｜足幅と試着の伝え方", "description": "スニーカーをTikTok Shopで紹介するときの、足幅と靴の内側の見せ方をまとめます。ひも、かかと、靴下をそろえて試着を撮り、現物の品質表示と出荷・返品の使い分けを説明します。", "inLanguage": "ja", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/sneakers-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/sneakers-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_10.html", "name": "靴の品質表示の手引き"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&lang=ja-JP", "name": "TikTok Shopのサプライズ商品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "スニーカーのTikTok Shop動画｜足幅と試着の伝え方", "item": "https://leam.co.jp/column/sneakers-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=sneakers-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › スニーカーのTikTok Shop動画｜足幅と試着の伝え方</p><span class="cat">靴</span><h1>スニーカーのTikTok Shop動画｜足幅と試着の伝え方</h1><div class="meta"><time class="upd" datetime="2026-12-25">更新日：2026年12月25日</time><time datetime="2026-12-25">公開日：2026年12月25日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="ひもを通したスニーカーの厚い靴底と試着する床のイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="20" stroke="none" stroke-width="3" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="485" rx="31" stroke="none" stroke-width="3" width="1060" x="70" y="66"></rect><path d="M237 470h729m-731 18h682m-600 21h574m-489-62v22m143-22v22m151-22v22m140-22v22" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><g transform="translate(256 104) scale(1.75)"><path d="M33 176q61 20 120 15h143l-3 19q-17 17-250 9-16-1-15-11Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M35 179l13-69 36-19q23 23 53 26l26-27q15-13 29 4l42 44q21 18 45 23 22 5 20 26-28 17-96 5H107q-44-4-72-13Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M53 121l24 28 53-1 31-38m-125 69q47 17 85 18m-74 12h231m-160-57 53 20 29-13m6-23 28 20q32 9 49 8" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M162 110l35 10m-41-5 40 12m-44-6 49 15m-56-8 60 15m-68-7 71 16" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M188 111q10-18 18-5-4 7-18 5t-19-8q5-10 19 8l9 28m-9-28-13 15" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></g><path d="M261 489v9m21-9v9m21-9v9m557-9v9m21-9v9m21-9v9" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M381 465q95 13 185 7t178-1m-362 4 151 4m91-1 151-2" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M565 322l12 12m8-6 12 12m-6 66 11 13m12-12 11 13" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M857 441h113m-109-8v16m23-16v16m23-16v16m23-16v16m23-16v16" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M104 511h131m-127-13v13m28-8v8m28-13v13m27-8v8m28-13v13m709 0h118m-115-13v13m28-8v8m28-13v13m27-8v8m28-13v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M997 109h71m-71 16h43" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg><figcaption>ひもを通したスニーカーの厚い靴底と試着する床のイラスト（LEAM作成）</figcaption></figure><p class="lead">スニーカーの試着は、つま先、足幅、かかとの位置を分けて見せます。靴下とひもの結び方も伝えると、買う人が手持ちの靴で比べられます。靴の売上上位100店の直近30日の売上の合計は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約1.5億円でした。スニーカー単体の売れ行きは、この集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">左右の足を測って試すサイズを絞る</a></li><li><a href="#s2">靴下をそろえてひもを調整する</a></li><li><a href="#s3">指の付け根からかかとまで当たり方を見る</a></li><li><a href="#s4">どこが当たるかを試着の記録に残す</a></li><li><a href="#s5">大きさが似ていても中敷きを同じ物として扱わない</a></li><li><a href="#s6">足元だけの短い動画で変えた条件を伝える</a></li><li><a href="#s7">商品ページのどこでサイズを迷ったか聞く</a></li><li><a href="#s8">片足の映像を切り出す時に左右を読み直す</a></li><li><a href="#s9">出品の可否と表示の対象を材質で確かめる</a></li><li><a href="#s10">品番と靴底の仕様を注文欄につなぐ</a></li><li><a href="#s11">足に合うかの案内と配送の費用を別に出す</a></li><li><a href="#s12">返品は家での試着と屋外の使用を区別する</a></li><li><a href="#s13">試し履きの後に撮影台で見直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>左右の足を測って試すサイズを絞る</h2>
+<p>スニーカーは、同じサイズ名でも、つま先の形やかかとの深さが違います。買う人がサイズを確かめられるよう、まず足の位置と靴のどこを見たかを示します。裸足で測った足の寸法と、靴下を履いた試着は別に記録します。普段選ぶサイズだけを示すと、人によって基準となる靴が違うことが伝わりません。</p>
+<p>足幅は足の横方向の幅を測る情報です。足囲はその周辺を一周する長さで、別の数値です。計測位置は、販売側が使うサイズ案内や測定用具の表示を確認します。靴の外側から測った幅を、足が入る幅として出さないようにします。中敷きを外せる品でも、中敷きの形が靴内のすべての空間を示すとは限りません。どこを比べるための資料か、写真の横に添えます。</p>
+<p>左右で足の感じ方が異なる場合に備えて、両方で試した画を残します。足を曲げたり浮かせたりすると測り方が変わるため、計測器の手順に従い、測った時にどの姿勢だったかを伝えます。サイズの表には、靴の表示と足の寸法を別の欄にします。幅の表記がメーカーの基準にある場合は、該当する品番の資料を使います。</p>
+<figure data-layout="順番"><svg aria-label="足と靴を比べる順。1．左右の足を見る。長さと幅を確認。2．靴の表示を読む。足幅と足囲を区別。3．靴下をそろえる。履いた状態をそろえる。4．室内で試す。指とかかとを確認。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>1．左右の足を見る。長さと幅を確認。2．靴の表示を読む。足幅と足囲を区別。3．靴下をそろえる。履いた状態をそろえる。4．室内で試す。指とかかとを確認。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><rect fill="#FFFFFF" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><g transform="translate(505 116) scale(1)"><g transform="translate(0 0) scale(0.28)"><path d="M33 176q61 20 120 15h143l-3 19q-17 17-250 9-16-1-15-11Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M35 179l13-69 36-19q23 23 53 26l26-27q15-13 29 4l42 44q21 18 45 23 22 5 20 26-28 17-96 5H107q-44-4-72-13Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M53 121l24 28 53-1 31-38m-125 69q47 17 85 18m-74 12h231m-160-57 53 20 29-13m6-23 28 20q32 9 49 8" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M162 110l35 10m-41-5 40 12m-44-6 49 15m-56-8 60 15m-68-7 71 16" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M188 111q10-18 18-5-4 7-18 5t-19-8q5-10 19 8l9 28m-9-28-13 15" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M115 142l68 21" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></g><circle cx="66" cy="141" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="150">1</text><path d="M320 200v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="144">左右の足を見る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="181">長さと幅を確認</text><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="213"></rect><g transform="translate(505 222) scale(1)"><rect fill="#FFFFFF" height="47" rx="5" stroke="#0B0C10" stroke-width="3" width="62" x="20" y="20"></rect><path d="M31 34h35m-35 11h24m-24 11h35" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></g><circle cx="66" cy="247" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="256">2</text><path d="M320 306v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="250">靴の表示を読む</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="287">足幅と足囲を区別</text><rect fill="#FFFFFF" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="319"></rect><g transform="translate(505 328) scale(1)"><path d="M27 18h27v20q-6 13 13 13t11 15H44Q27 66 27 55Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><circle cx="66" cy="353" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="362">3</text><path d="M320 412v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="356">靴下をそろえる</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="393">履いた状態をそろえる</text><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="425"></rect><g transform="translate(505 434) scale(1)"><path d="M14 64h71M25 48l17-23 18 12 19 5-5 12H29Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><circle cx="66" cy="459" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="468">4</text><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="462">室内で試す</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="499">指とかかとを確認</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">足と靴を比べる順</text></svg><figcaption>図1：足と靴を比べる順（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>靴下をそろえてひもを調整する</h2>
+<p>試着は、ひもをゆるめて足を入れるところから撮ります。足を入れてからかかとを置き、足の甲のどこにひもを渡したかを映します。きつく締めた時とゆるめた時で違いを紹介するなら、同じ靴下を使い、ひもを締める前の状態をそろえます。結んだ回数を強調するより、ひもが渡る位置とかかとの状態が分かる角度を選びます。</p>
+<p>足を入れる口をかかとで踏んだ映像は、通常の履き方を説明する画には使わないようにします。履き口の縁と足首の位置は、正面より後方からの画で伝わります。かかとが浮いて見える場合は、立ち止まった時と歩いた時を分けます。ひもを結び直すと感じ方が変わることもあるため、撮影した条件と、購入者が試す時に確かめる場所を添えます。</p>
+<figure data-layout="順番"><svg aria-label="ひもを結ぶ時に見る位置。1．ひもをゆるめる。足を差し込む口を確認。2．かかとを置く。後ろから履き口を見る。3．甲の上でひもを結ぶ。ひもが渡る位置を映す。4．室内で数歩動く。指とかかとの動きを確認。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>1．ひもをゆるめる。足を差し込む口を確認。2．かかとを置く。後ろから履き口を見る。3．甲の上でひもを結ぶ。ひもが渡る位置を映す。4．室内で数歩動く。指とかかとの動きを確認。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><rect fill="#FFFFFF" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><g transform="translate(505 116) scale(1)"><g transform="translate(0 0) scale(0.28)"><path d="M33 176q61 20 120 15h143l-3 19q-17 17-250 9-16-1-15-11Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M35 179l13-69 36-19q23 23 53 26l26-27q15-13 29 4l42 44q21 18 45 23 22 5 20 26-28 17-96 5H107q-44-4-72-13Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M53 121l24 28 53-1 31-38m-125 69q47 17 85 18m-74 12h231m-160-57 53 20 29-13m6-23 28 20q32 9 49 8" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M162 110l35 10m-41-5 40 12m-44-6 49 15m-56-8 60 15m-68-7 71 16" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M188 111q10-18 18-5-4 7-18 5t-19-8q5-10 19 8l9 28m-9-28-13 15" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M115 142l68 21" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></g><circle cx="66" cy="141" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="150">1</text><path d="M320 200v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="144">ひもをゆるめる</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="181">足を差し込む口を確認</text><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="213"></rect><g transform="translate(505 222) scale(1)"><path d="M20 65 31 26q23 21 40 0l9 39Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><circle cx="66" cy="247" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="256">2</text><path d="M320 306v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="250">かかとを置く</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="287">後ろから履き口を見る</text><rect fill="#FFFFFF" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="319"></rect><g transform="translate(505 328) scale(1)"><path d="M20 64l8-40q23-13 39 0l10 40q-29 13-57 0Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M30 34h36m-35 2 34 13m1-13L31 49m4 4h30m-16-20q-24-17-20-21 7-7 20 21 14-23 21-18 3 7-21 18" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></g><circle cx="66" cy="353" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="362">3</text><path d="M320 412v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="356">甲の上でひもを結ぶ</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="393">ひもが渡る位置を映す</text><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="425"></rect><g transform="translate(505 434) scale(1)"><path d="M34 13h16l-5 24-11 8-9-7zM56 13h15l4 17-8 14-10-7 4-8Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><g transform="translate(4 20) scale(0.18)"><path d="M33 176q61 20 120 15h143l-3 19q-17 17-250 9-16-1-15-11Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M35 179l13-69 36-19q23 23 53 26l26-27q15-13 29 4l42 44q21 18 45 23 22 5 20 26-28 17-96 5H107q-44-4-72-13Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M53 121l24 28 53-1 31-38m-125 69q47 17 85 18m-74 12h231m-160-57 53 20 29-13m6-23 28 20q32 9 49 8" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M162 110l35 10m-41-5 40 12m-44-6 49 15m-56-8 60 15m-68-7 71 16" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M188 111q10-18 18-5-4 7-18 5t-19-8q5-10 19 8l9 28m-9-28-13 15" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></g><g transform="translate(51 28) scale(0.16)"><path d="M33 176q61 20 120 15h143l-3 19q-17 17-250 9-16-1-15-11Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M35 179l13-69 36-19q23 23 53 26l26-27q15-13 29 4l42 44q21 18 45 23 22 5 20 26-28 17-96 5H107q-44-4-72-13Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M53 121l24 28 53-1 31-38m-125 69q47 17 85 18m-74 12h231m-160-57 53 20 29-13m6-23 28 20q32 9 49 8" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M162 110l35 10m-41-5 40 12m-44-6 49 15m-56-8 60 15m-68-7 71 16" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M188 111q10-18 18-5-4 7-18 5t-19-8q5-10 19 8l9 28m-9-28-13 15" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></g><path d="M9 67L91 67" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><circle cx="66" cy="459" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="468">4</text><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="462">室内で数歩動く</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="499">指とかかとの動きを確認</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">ひもを結ぶ時に見る位置</text></svg><figcaption>図2：ひもを結ぶ時に見る位置（LEAM作成）</figcaption></figure>
+<p>予備のひもや中敷きが付く品は、試着で使った組合せと箱に入る物が揃っているかを確かめます。市販の中敷きを追加した状態を撮るなら、標準の構成で試した例と切り分けます。厚みが変わると足が甲へ近づき、かかとの位置も変わり得ます。サイズ表示が同じ場合にも、別の中敷きの画を使って同じ履き心地と案内しません。</p>
+<h2 id="s3"><span class="no en">03</span>指の付け根からかかとまで当たり方を見る</h2>
+<p>靴の先が丸いか細いかは、立った状態の上から撮ります。つま先の余裕を示したい場合は、同じ着用者で前へ押し込まずに立ち、指の位置がどの辺りかを示します。手で強く押した跡を履き心地の証拠にしません。靴の模様で足の輪郭が分かりにくい品なら、外側の輪郭が出る角度で、足の場所を説明します。</p>
+<p>つま先に当たる場合には、長さが足りない、先の形が足に合っていない、前へずれているといった違いがあり得ます。一つの不満からサイズアップを一律に勧めません。幅や足の甲について質問された時は、どの位置に当たり、立った時か歩いた時かを尋ねます。靴下の厚みが違う場合にも、同じサイズで試せるかは現物の状態を見ます。</p>
+<p>L字に曲がる通路などで、ゆっくり向きを変える場面を撮るなら、平らで汚れのない室内を使います。床の種類が変わると動いた時の音や見え方も変わります。靴の「滑りにくさ」などの性能を説明するなら、<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>を参照し、商品と試験の条件を確認します。画面では、体重がかかる位置と靴の曲がる場所を写す程度にとどめます。</p>
+<figure data-layout="順番"><svg aria-label="履いている間に確かめる順。1．つま先を見る。指が当たる位置を確認。2．幅の当たりを確認。測った足幅の位置を示す。3．かかとを見る。止まる時と歩く時を撮る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>1．つま先を見る。指が当たる位置を確認。2．幅の当たりを確認。測った足幅の位置を示す。3．かかとを見る。止まる時と歩く時を撮る。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><rect fill="#FFFFFF" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><g transform="translate(505 127) scale(1)"><g transform="translate(0 0) scale(0.28)"><path d="M33 176q61 20 120 15h143l-3 19q-17 17-250 9-16-1-15-11Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M35 179l13-69 36-19q23 23 53 26l26-27q15-13 29 4l42 44q21 18 45 23 22 5 20 26-28 17-96 5H107q-44-4-72-13Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M53 121l24 28 53-1 31-38m-125 69q47 17 85 18m-74 12h231m-160-57 53 20 29-13m6-23 28 20q32 9 49 8" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M162 110l35 10m-41-5 40 12m-44-6 49 15m-56-8 60 15m-68-7 71 16" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M188 111q10-18 18-5-4 7-18 5t-19-8q5-10 19 8l9 28m-9-28-13 15" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M115 142l68 21" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></g><circle cx="66" cy="141" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="150">1</text><path d="M320 221v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="144">つま先を見る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="181">指が当たる位置を確認</text><rect fill="#EFF1F4" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="241"></rect><g transform="translate(505 261) scale(1)"><path d="M48 13q15 2 17 13 1 10-4 17l-2 17q-3 12-14 9-12-1-12-13l-2-8-4-14q-3-17 8-20Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M28 36L66 36" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M28 30L28 42" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M66 30L66 42" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M37 15q-3-6-10-4-5 3-2 10m44 2 7 2m-6 25 6 3" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><circle cx="66" cy="275" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="284">2</text><path d="M320 355v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="278">幅の当たりを確認</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="315">測った足幅の位置を示す</text><rect fill="#FFFFFF" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="375"></rect><g transform="translate(505 395) scale(1)"><path d="M22 70V27l36 19 25 16v8Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M14 75h73m-65-15 29 5" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><circle cx="66" cy="409" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="418">3</text><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="412">かかとを見る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="449">止まる時と歩く時を撮る</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">履いている間に確かめる順</text></svg><figcaption>図3：履いている間に確かめる順（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>どこが当たるかを試着の記録に残す</h2>
+<div class="tw"><table><thead><tr><th scope="col">当たる場所</th><th scope="col">試着時にそろえる条件</th><th scope="col">撮影・記録する点</th></tr></thead><tbody><tr><td>前の指先</td><td>両足で立ち、続けて数歩動く</td><td>先の形と足が前へずれたか</td></tr><tr><td>横の指の付け根</td><td>左右の足幅を先に測る</td><td>測った位置と靴が触れる位置</td></tr><tr><td>甲の上</td><td>同じ靴下でひもを調整する</td><td>ひもの位置と甲の圧迫</td></tr><tr><td>かかと</td><td>ひもを調整して立つ・歩く</td><td>履き口に対し何が動くか</td></tr></tbody></table></div>
+<p>質問に答える場合は、買う人が使った表示が足の寸法か、注文した靴のサイズ名かを確認します。買い替えの理由が靴下の厚さなら、その靴下で着用した結果を聞きます。足の位置が変わる例を、全ての人へ当てはめないようにします。紐の形が違う商品をまとめて扱う場合も、ひもを留める位置が異なるモデルを同じ映像で説明しません。</p>
+<p>靴から足を抜いた後は、映像でどちらの足を試したか分かるようにします。鏡を使った画が反転している場合は、語りで「右」と呼んだ足が画面に出た側と合っているか確かめます。履き比べに使ったサイズ名を見ながら、表に入れた足幅や足囲の計測跡も画像で照らします。甲やかかとの寄りに人物の顔や個人情報が映らないよう、必要な範囲を決めます。</p>
+<h2 id="s5"><span class="no en">05</span>大きさが似ていても中敷きを同じ物として扱わない</h2>
+<p>取り外せる中敷きは、外した底と中敷きの厚みを分けて撮ります。指が来る側とかかと側の向きが見えるように置き、左右が逆になっていないかを確認します。販売前に中敷きを外せる仕様かが不明な場合は、無理に外して撮る前に説明書を読みます。中敷きの端で測った長さだけで、靴の中で指を動かせる範囲を断定しません。</p>
+<p>交換用の中敷きを用意している品は、もともと入っている物の上に重ねるのか、取り替えるのかを確かめます。同じサイズの靴でも、中敷きが厚いと甲まわりが窮屈に感じられることがあります。販売時には、本体だけの注文でどちらの状態になるかを箱の写真で示します。元の中敷きが入っているかを、返品時の点検でも確認します。</p>
+<h2 id="s6"><span class="no en">06</span>足元だけの短い動画で変えた条件を伝える</h2>
+<p>約四秒で靴のサイズ表示と靴下を映します。約七秒で、かかとを入れてひもを結ぶところまでを撮ります。最後の約六秒で立ち、足先とかかとに寄ります。横の幅を示す動画と、床の上で動く動画は分けます。足がどの方向を向いているかが違うと見え方も変わるため、立ち位置をそろえて撮り直します。</p>
+<p>「長く履いても疲れません」では、買う人自身に同じ結果が起こるかは分かりません。「この靴下と結び方で、歩いた時のかかとはこう動きました」と説明します。履き口の高さを述べる場合は、商品に付く部分のどこを測ったかを先に伝えます。試した人が痛みを感じた場合は撮影を続けず、見本の履き方やサイズの説明を考え直します。</p>
+<p>配信で質問が来た場合は、試着サイズの札を箱と靴で読み、同じ品を手に取ります。サイズ選びの質問を一件ずつ引き受ける時も、別の靴下を使った見本では答えがずれる場合があります。判断できない時は、足長と足幅の見る場所を伝え、商品ページで同じ品の対応資料を参照できるようにします。</p>
+<h2 id="s7"><span class="no en">07</span>商品ページのどこでサイズを迷ったか聞く</h2>
+<p>配信の質問や返品の理由を見直す時は、買う人が試す前に見た画と、注文した選択肢を確認します。足囲と靴の幅を同じ数字として読んだという質問が来た場合は、本文を長くするより、計測の図に起点を追加します。ひもをきつく結ぶ映像だけが残っている時は、緩めた状態の入り口も撮ります。</p>
+<p>サイズ表が更新された場合には、同じ商品の過去の動画にも同じ寸法が残っていないかを確認します。甲の素材が変わったモデルは、表示と履き方をいずれも見直します。全ての説明を新しい画像にする必要はありませんが、どの条件が変わり、どの画に影響したかが追えるようにします。商品ページの写真と、出荷担当が受け取る注文の品番の両方を更新します。</p>
+<p>靴の質問では「厚い靴下でも履けますか」と聞かれることがあります。試着で同じ厚みを試せない場合には、靴下の厚さが足を置く位置へ影響し得ることを伝えます。足の幅だけでサイズを案内せず、普段の靴でかかととつま先にどの程度ゆとりがあるかを尋ねます。使用した靴下と、ひもの設定を示した別の動画を見てもらう形も使えます。</p>
+<h2 id="s8"><span class="no en">08</span>片足の映像を切り出す時に左右を読み直す</h2>
+<p>撮影時は、左を先に履くか右から履くかを決めておきます。正面から撮る人が見た左右と、着用者の左右が違うため、着用者が履いた側を原則にします。両足を並べた画で表示しにくい場合は、片足の近くに右か左かを置いてから寄ります。床へ足を置く場面では、足を傾ける前に止まった状態を撮ります。後で片足の画だけを抜き出しても条件が残ります。</p>
+<p>新しい靴のひもを撮影で付け替えた時は、元のひもを袋に入れて型番と一緒に保管します。色違いを比べる画では、左右でひもの仕様が揃っているかも確認します。「甲を締めやすい」と伝えるなら、どこを手で引いたかを映し、被せる布や留め具がある品では操作の順を見せます。手で引いた結果と、長時間履いた場合の感想を混ぜないようにします。</p>
+<p>床の上で試着した品を戻すときは、靴底をこすって跡を取り除いた画を、新品の状態として使いません。撮影用と発送用を分け、どのサイズを試したかの札を残します。箱に入っていた詰め物は、つま先の向きに合わせて入れ直せるか控えておきます。出荷前にも片足だけ札が違わないかを見ます。</p>
+<h2 id="s9"><span class="no en">09</span>出品の可否と表示の対象を材質で確かめる</h2>
+<p>試着サンプルを取り寄せる前に、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>で当てはまる商品条件を確認します。ブランドの表示が入る品や動物由来の素材を含む品は、仕入れ資料と現物を見ます。制限付き商品に当たる場合は、承認を受けた後に出品します。ひもや中敷きが別売なら、どの素材と商品を取り扱うかも分けて確認します。</p>
+<p>靴の品質表示では<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_10.html" rel="noopener noreferrer" target="_blank">靴の品質表示の手引き</a>を開きます。対象となる靴は、甲に合成皮革を使い、甲と本底を接着剤で接着したものです。本底の材料はゴム、合成樹脂、またはその混合物に限られます。靴の外見や、底が厚いといった特徴だけでは判断できません。仕入れ先に甲と本底の素材、接着方法を聞き、取扱いの資料を現物の表示と照らします。</p>
+<p>該当品では、甲と底の材質、取扱い上の注意、表示者の氏名または名称と、住所または電話番号などを確認します。耐油性を表示できるのは所定の試験に合格した品です。耐油性を表示した品では、油をひいた場所での使用を避ける旨の注意は不要です。天然皮革や布を含むモデルでは、同じ売場のスニーカーとして紹介していても、別の商品と同じ表示項目だと決めつけません。</p>
+<h2 id="s10"><span class="no en">10</span>品番と靴底の仕様を注文欄につなぐ</h2>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿い、同じスニーカーの色やサイズを選択肢にします。靴底の設計やひもの留め方が違う別モデルには、別の商品ページを用意します。靴と替えひもを固定セットで出す場合は、色と付属する品をSKUに書きます。販売者が色などを無作為に組むセットは出せません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>を確認します。</p>
+<p>同じ色に見える靴でも、中敷きや底の素材が変更された場合は、動画の品と注文画面に載せる仕様が一致するかを見ます。生産分が違う場合は、箱のラベル、靴の内側のサイズ表示、同梱される付属品を結び付けます。靴ひもには撮影用の仮の結び方をすることもあります。商品に付かない長さや色のひもを撮った場合は、標準状態の画像と混ぜないようにします。</p>
+<p>厚い底で身長や脚の見え方を強調する時は、撮った高さや体の向きで印象が変わることにも注意します。靴底の外側の厚みを測った場所を示し、履いた人の体の高さが同じ分上がるなどと計算しません。性能の数字は製品資料を確認できる範囲で扱います。厚さだけを示すなら、横からの直線と、かかと側の位置を画面で合わせます。</p>
+<h2 id="s11"><span class="no en">11</span>足に合うかの案内と配送の費用を別に出す</h2>
+<p>靴の仕入れと外箱、左右の間に置く紙、中敷きの袋、出荷作業、配送、戻った靴の点検を見積もります。箱ごと発送する場合は、商品箱と配送箱が一つなのか区別します。重ねて送る注文では、片方ずつの靴の甲や靴ひもが押されないかを確かめます。かかと部分のつぶれを防ぐため、型を守る部材が必要かを現物で確認します。</p>
+<p>撮影の費用には、試着する人、同じ厚みの靴下、清潔な床、サイズごとの履き替え、各サイズの靴をそろえる準備を入れます。背面を撮る場所を確保しておくと、ひもを結んだ画の後に同じ位置でかかとを見せられます。サイズ違いのサンプルを返す前に、箱のラベルと靴の内側の表示が一致するかをつき合わせます。</p>
+<p>履き比べる人数や本数を増やすより、最初は何が分からず注文が止まるかを見ます。幅の質問が多い場合は、ひもの映像だけを増やすより、足幅の計測位置を先に示します。異なる幅型を追加するときは、撮影だけでなく在庫と梱包で見分ける作業が増えます。返品後に左右の組合せを点検する人も、外箱だけで判断しないようにします。</p>
+<h2 id="s12"><span class="no en">12</span>返品は家での試着と屋外の使用を区別する</h2>
+<p>購入者都合の「不要になった」は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>で対象注文の条件を読みます。靴のサイズや色を確かめる試着でも、使用の痕跡がなく、元の包装やタグなどがそろっていることを確認します。舗装の上を歩いた跡や中敷きの汚れがある品に、家で試した品と同じ条件を一律に案内しません。</p>
+<p>靴底がはがれていた、左右でサイズが違う、指定した色や靴底と異なる商品が届いた場合は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>で該当する理由の扱いを読みます。写真では、箱のラベル、靴の左右の表示、違う部分が分かるようにします。購入者が何を確認したかを聞き、破損や誤出荷を包装の状態だけで判断しないようにします。返品の扱いは販売者向けの最新の原文を確かめます。</p>
+<p>よくある失敗は、室内用の撮影見本と出荷できる新品を同じ箱に戻すことです。見本として使った箱には、元のラベルがあっても撮影用の札を追加し、出す箱と区別します。左右を別々の見本から入れ替えた場合は、サイズ表示と色が一致するかを双方で見ます。返品された靴は、底に跡が見える方向と照明で確認します。</p>
+<h2 id="s13"><span class="no en">13</span>試し履きの後に撮影台で見直す</h2>
+<ul>
+<li>どの姿勢で足を測り、幅と足囲をどう区別したかを控えます。</li>
+<li>ひも、靴下、中敷きが違う試着の条件を画面にも示します。</li>
+<li>甲と本底の材質と接着方法を品番ごとに仕入れ先へ確認します。</li>
+<li>選択肢と左右のサイズ表示、箱の品番を照合します。</li>
+<li>購入者都合の条件と、破損や誤配送等があった時の案内を分けます。</li>
+</ul>
+<h2 id="faq"><span class="no en">14</span>よくある質問</h2><div class="faq">
+<details><summary>スニーカーの足幅と足囲はどちらを見ますか？</summary><div class="a">足幅は横方向、足囲は一周する長さの情報です。メーカーのサイズ案内がどちらを参照しているかを確かめます。</div></details>
+<details><summary>ひもを結んだ時の試着はどう撮りますか？</summary><div class="a">ひもを緩めて履き、かかとを置いてから甲で結びます。靴下とひもの条件をそろえ、立ち止まった時と動いた時を写します。</div></details>
+<details><summary>中敷きを入れ替えた試着も紹介できますか？</summary><div class="a">標準状態と入れ替えた状態を分け、使った中敷きを伝えます。甲とかかとの位置の変化も同じ撮影条件で確認します。</div></details>
+<details><summary>スニーカーの品質表示の対象は何で判断しますか？</summary><div class="a">合成皮革の甲、指定の素材の本底、接着で組み立てた靴という範囲を確認します。型番ごとに素材や製造方法を調べます。</div></details>
+<details><summary>靴底の厚さから歩きやすいと言えますか？</summary><div class="a">厚さと歩きやすさは別の情報です。性能を示す資料がある場合は対象品と条件を確認し、実演では撮った動きを伝えます。</div></details>
+<details><summary>室内で試し履きした靴は返品できますか？</summary><div class="a">不要になった場合の対象注文と、未使用・包装・タグなどの条件を確認します。破損やサイズ違いの誤配送は別の理由で確認します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">スニーカーの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。足幅とひも、かかとの確認を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=sneakers-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">15</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_10.html" rel="noopener noreferrer" target="_blank">靴の品質表示の手引き</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">左右の足を測って試すサイズを絞る</a></li><li><a href="#s2">靴下をそろえてひもを調整する</a></li><li><a href="#s3">指の付け根からかかとまで当たり方を見る</a></li><li><a href="#s4">どこが当たるかを試着の記録に残す</a></li><li><a href="#s5">大きさが似ていても中敷きを同じ物として扱わない</a></li><li><a href="#s6">足元だけの短い動画で変えた条件を伝える</a></li><li><a href="#s7">商品ページのどこでサイズを迷ったか聞く</a></li><li><a href="#s8">片足の映像を切り出す時に左右を読み直す</a></li><li><a href="#s9">出品の可否と表示の対象を材質で確かめる</a></li><li><a href="#s10">品番と靴底の仕様を注文欄につなぐ</a></li><li><a href="#s11">足に合うかの案内と配送の費用を別に出す</a></li><li><a href="#s12">返品は家での試着と屋外の使用を区別する</a></li><li><a href="#s13">試し履きの後に撮影台で見直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>スニーカーの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=sneakers-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "スニーカーの足幅と足囲はどちらを見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "足幅は横方向、足囲は一周する長さの情報です。メーカーのサイズ案内がどちらを参照しているかを確かめます。"}}, {"@type": "Question", "name": "ひもを結んだ時の試着はどう撮りますか？", "acceptedAnswer": {"@type": "Answer", "text": "ひもを緩めて履き、かかとを置いてから甲で結びます。靴下とひもの条件をそろえ、立ち止まった時と動いた時を写します。"}}, {"@type": "Question", "name": "中敷きを入れ替えた試着も紹介できますか？", "acceptedAnswer": {"@type": "Answer", "text": "標準状態と入れ替えた状態を分け、使った中敷きを伝えます。甲とかかとの位置の変化も同じ撮影条件で確認します。"}}, {"@type": "Question", "name": "スニーカーの品質表示の対象は何で判断しますか？", "acceptedAnswer": {"@type": "Answer", "text": "合成皮革の甲、指定の素材の本底、接着で組み立てた靴という範囲を確認します。型番ごとに素材や製造方法を調べます。"}}, {"@type": "Question", "name": "靴底の厚さから歩きやすいと言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "厚さと歩きやすさは別の情報です。性能を示す資料がある場合は対象品と条件を確認し、実演では撮った動きを伝えます。"}}, {"@type": "Question", "name": "室内で試し履きした靴は返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "不要になった場合の対象注文と、未使用・包装・タグなどの条件を確認します。破損やサイズ違いの誤配送は別の理由で確認します。"}}]}</script>
+</body>
+</html>

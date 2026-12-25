@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>仕事着のTikTok Shop販売｜動いたときの袖・裾と手入れ</title>
+<meta name="description" content="仕事着をTikTok Shopで販売する前に、腕を伸ばす、かがむ、ポケットから道具を出す場面で服の動きを確かめます。作業服の表示、洗濯の説明、梱包と購入者都合の返品も整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/workwear-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="仕事着のTikTok Shop販売｜動いたときの袖・裾と手入れ">
+<meta property="og:description" content="仕事着をTikTok Shopで販売する前に、腕を伸ばす、かがむ、ポケットから道具を出す場面で服の動きを確かめます。作業服の表示、洗濯の説明、梱包と購入者都合の返品も整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/workwear-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/workwear-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="仕事着のTikTok Shop販売｜動いたときの袖・裾と手入れ">
+<meta name="twitter:description" content="仕事着をTikTok Shopで販売する前に、腕を伸ばす、かがむ、ポケットから道具を出す場面で服の動きを確かめます。作業服の表示、洗濯の説明、梱包と購入者都合の返品も整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/workwear-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "仕事着のTikTok Shop販売｜動いたときの袖・裾と手入れ", "description": "仕事着をTikTok Shopで販売する前に、腕を伸ばす、かがむ、ポケットから道具を出す場面で服の動きを確かめます。作業服の表示、洗濯の説明、梱包と購入者都合の返品も整理します。", "inLanguage": "ja", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/workwear-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/workwear-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_37.html", "name": "事務服・作業服の品質表示の手引き"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&lang=ja-JP", "name": "TikTok Shopのサプライズ商品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shopの注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "仕事着のTikTok Shop販売｜動いたときの袖・裾と手入れ", "item": "https://leam.co.jp/column/workwear-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=workwear-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 仕事着のTikTok Shop販売｜動いたときの袖・裾と手入れ</p><span class="cat">メンズ</span><h1>仕事着のTikTok Shop販売｜動いたときの袖・裾と手入れ</h1><div class="meta"><time class="upd" datetime="2026-12-25">更新日：2026年12月25日</time><time datetime="2026-12-25">公開日：2026年12月25日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="胸にふた付きのポケットがある長袖の仕事着と作業手順の記録用紙のイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="20" stroke="none" stroke-width="3" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="485" rx="31" stroke="none" stroke-width="3" width="1060" x="70" y="66"></rect><rect fill="#FFFFFF" height="180" rx="9" stroke="#5E6064" stroke-width="4" width="145" x="850" y="234"></rect><path d="M870 261h102m-102 24h102m-102 24h102m-102 24h102m-102 24h102m-102 24h62" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><g transform="translate(256 104) scale(1.75)"><path d="M121 40l22-17h43l22 17 45 29 34 105-27 10-42-73v109H111V111l-42 73-27-10L76 69Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M145 26l19 27 22-27m-23 28v160m-45-48h89m-76-64h29v36h-29zm40 0h29v36h-29zm-40 0 14 12 15-12m-105 54 27 10m177-10-27 10m-113 34h87" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M118 62l6 155m89-155-6 155" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><path d="M888 209h69v26h-69z" fill="#FFFFFF" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#FFFFFF" height="16" rx="2" stroke="#5E6064" stroke-width="2" width="16" x="865" y="253"></rect><rect fill="#FFFFFF" height="16" rx="2" stroke="#5E6064" stroke-width="2" width="16" x="865" y="301"></rect><path d="M868 260l4 5 8-9m-12 52 4 5 8-9" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M887 262h92m-92 48h92" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M104 511h131m-127-13v13m28-8v8m28-13v13m27-8v8m28-13v13m709 0h118m-115-13v13m28-8v8m28-13v13m27-8v8m28-13v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M997 109h71m-71 16h43" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg><figcaption>胸にふた付きのポケットがある長袖の仕事着と作業手順の記録用紙のイラスト（LEAM作成）</figcaption></figure><p class="lead">仕事着は、腕を伸ばす、かがむ、道具を出すという動きを見せます。動いた後の袖や裾の位置と洗濯の表示を添えると、着用者と発注者が確認しやすくなります。仕事着を含むメンズファッション・インナー区分全体の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約8億円でした。仕事着単体の売れ行きは、この集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">用途を決めてから見本を用意する</a></li><li><a href="#s2">商品登録の前に対象品目を確かめる</a></li><li><a href="#s3">腕を伸ばしてから元の姿勢へ戻る</a></li><li><a href="#s4">道具が出せる向きはポケットから読む</a></li><li><a href="#s5">洗う人と発注する人に別々の情報を渡す</a></li><li><a href="#s6">人が困る動きから注文表を作る</a></li><li><a href="#s7">腕の動きに合わせて動画を切り替える</a></li><li><a href="#s8">配付の費用と一着の費用を分ける</a></li><li><a href="#s9">使用していない試着と、届いた品の不具合を区別する</a></li><li><a href="#s10">よくある撮り直しを出品の前に減らす</a></li><li><a href="#s11">現場に渡す動画と注文欄の情報を分ける</a></li><li><a href="#s12">品替えを決める前に試着の理由を聞く</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>用途を決めてから見本を用意する</h2>
+<p>仕事着は、服の形が似ていても、どこで何をするかで必要な情報が変わります。座って受付をする人は、机と袖口の関係を確認します。棚から備品を取る人は、腕を伸ばしたときに裾が上がる場所を見ます。荷物をかがんで取る人には、前合わせや脇がどのように動くかが参考になります。何通りも撮る前に、購入の判断に使う動きから選びます。</p>
+<p>撮影用の場所に作業機器がある場合は機器を動かさず、動作だけが確認できる場所へ移します。服を着て撮れたことを、働く場所の安全性に結び付けません。この記事では、普段の仕事で着る衣類を扱います。帯電防止や難燃をうたう場合は、<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>を参照します。販売する品番の規格や試験資料を読み、どの使用条件まで裏付けられるかを確認します。資料のない場合は、動いたときの布の位置を映します。</p>
+<p>仕事内容を聞く際は、普段の服装、仕事着の下に着る服、動かす腕の方向を確かめます。手袋や前掛けと組み合わせる作業なら、その品を持っている人に同じ状態を作ってもらいます。借りた道具が販売セットに含まれるように見えない画を選びます。制服の規格を指定されている会社には、映像から適合を判断できるとは案内しません。販売する品番の資料を先に確認します。</p>
+<h2 id="s2"><span class="no en">02</span>商品登録の前に対象品目を確かめる</h2>
+<p>仕事着の販売を始める前に、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>で素材と使い方を確認します。付属する道具や装飾も、服と一緒に売る場合は含めて確認します。制限付き商品に当たるときは、必要な承認を得てから出品します。仕入れた見本の写真が使えるかは、ブランド名や意匠が映る場所も含めて確認します。</p>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_37.html" rel="noopener noreferrer" target="_blank">事務服・作業服の品質表示の手引き</a>は、事務服や一般消費者が通常の生活で使う可能性のある作業服の範囲を確認する資料です。園芸などで使われる作業服を検討する際にも、対象品かを本文で読みます。特殊な用途の保護用衣類へ規定をそのまま当てはめないようにします。対象の品は、繊維の組成、家庭での取扱い方法、表示者の氏名または名称と、住所または電話番号を現物で確認します。</p>
+<p>上下をそろえて使う品は、上着だけ、ズボンだけ、固定の上下セットを注文欄で区別します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿い、同じ仕事着の色とサイズは選択肢で管理します。留め具の仕様や型が違う別モデルは、別の商品ページにします。固定セットはSKUに上下や付属品を明記します。色や品を販売者が無作為に組むセットは出品できません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>で該当規定を確認します。</p>
+<h2 id="s3"><span class="no en">03</span>腕を伸ばしてから元の姿勢へ戻る</h2>
+<p>試着者に腕を前へ出してもらい、体の横から肩、ひじ、袖口までを映します。袖口を手で引いて位置を調整した後は、その動きも残します。その場で気になったことが、映像では一度止まった手の位置に表れる場合があります。同じ動きを正面からも撮るなら、腕の高さをそろえます。広い場所で、伸ばした腕が他の人や物に当たらないことを確かめます。</p>
+<p>かがむ動きは、ゆっくり行い、床から物を持ち上げる演出は必要な範囲にとどめます。上着がズボンの外へ出るか、前合わせが浮くかを横と後ろで見ます。映す品がつなぎなら、膝を曲げたときに股や背中の布が緩む位置も映ります。戻った姿勢を切らずに撮ると、袖や裾が元の位置へ戻るかを見せられます。</p>
+<figure data-layout="順番"><svg aria-label="伸ばす動きと裾を追う。1．普段の服に重ねる。中の服とサイズを映す。2．腕を前へ伸ばして戻す。袖口と肩を横から撮る。3．ゆっくりかがむ。脇と背中の布を見る。4．立って位置を確認。戻した時の裾を撮る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>1．普段の服に重ねる。中の服とサイズを映す。2．腕を前へ伸ばして戻す。袖口と肩を横から撮る。3．ゆっくりかがむ。脇と背中の布を見る。4．立って位置を確認。戻した時の裾を撮る。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><rect fill="#FFFFFF" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><g transform="translate(505 116) scale(1)"><g transform="translate(0 0) scale(0.28)"><path d="M121 40l22-17h43l22 17 45 29 34 105-27 10-42-73v109H111V111l-42 73-27-10L76 69Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M145 26l19 27 22-27m-23 28v160m-45-48h89m-76-64h29v36h-29zm40 0h29v36h-29zm-40 0 14 12 15-12m-105 54 27 10m177-10-27 10m-113 34h87" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M118 62l6 155m89-155-6 155" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M48 135l45-35m164 35-43-35" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></g><circle cx="66" cy="141" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="150">1</text><path d="M320 200v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="144">普段の服に重ねる</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="181">中の服とサイズを映す</text><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="213"></rect><g transform="translate(505 222) scale(1)"><circle cx="28" cy="22" fill="#FFFFFF" r="10" stroke="#0B0C10" stroke-width="2.5"></circle><path d="M20 34h21l14 9h20l10 12H50l-12-6-2 21H16Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path><path d="M72 43v12m13 0 8-3m-68 7 8-5" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></g><circle cx="66" cy="247" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="256">2</text><path d="M320 306v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="250">腕を前へ伸ばして戻す</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="287">袖口と肩を横から撮る</text><rect fill="#FFFFFF" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="319"></rect><g transform="translate(505 328) scale(1)"><path d="M27 48q12-27 42-24l5 12-29 13-8 13-17-4z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><circle cx="80" cy="25" fill="#FFFFFF" r="8" stroke="#0B0C10" stroke-width="2.5"></circle><path d="M71 42l2 17m-37 3-4 10m16-37q12-2 22 0" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path><path d="M22 45q5-14 15-20" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><circle cx="66" cy="353" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="362">3</text><path d="M320 412v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="356">ゆっくりかがむ</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="393">脇と背中の布を見る</text><rect fill="#EFF1F4" height="91" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="425"></rect><g transform="translate(505 434) scale(1)"><path d="M23 13h53v56H23zM34 31h30m-30 13h22" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><circle cx="66" cy="459" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="468">4</text><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="462">立って位置を確認</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="499">戻した時の裾を撮る</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">伸ばす動きと裾を追う</text></svg><figcaption>図1：伸ばす動きと裾を追う（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>道具が出せる向きはポケットから読む</h2>
+<p>ポケットの数と、仕事で使う位置は別の情報です。机の横で使う人なら、座ったまま手が届くかが気になります。前掛けを重ねる人には、前掛けのひもとポケットが当たらないかを見せます。袖に小さなポケットがある場合は、入口がどちらに向き、留め具を開けられるかを腕の横から撮ります。</p>
+<p>道具を入れる実演では、重さへの耐性を示すような撮り方を避けます。筆記具やメモなど、想定した物で出し入れの向きを確認します。実演に使った道具の大きさや形が視聴者に分かれば、自分の品を入れた状態と比べられます。鋭い道具がむき出しで入るような例は使わず、配置を説明する見本を選びます。</p>
+<figure data-layout="チェック"><svg aria-label="ポケットを使う前の点検。入口の向き。手が入る方向を見る。ふたと留め具。閉め方を手元で確認。前掛けとの位置。ひもが重なるかを見る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>入口の向き。手が入る方向を見る。ふたと留め具。閉め方を手元で確認。前掛けとの位置。ひもが重なるかを見る。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><rect fill="#FFFFFF" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><g transform="translate(505 127) scale(1)"><g transform="translate(0 0) scale(0.28)"><path d="M121 40l22-17h43l22 17 45 29 34 105-27 10-42-73v109H111V111l-42 73-27-10L76 69Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M145 26l19 27 22-27m-23 28v160m-45-48h89m-76-64h29v36h-29zm40 0h29v36h-29zm-40 0 14 12 15-12m-105 54 27 10m177-10-27 10m-113 34h87" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M118 62l6 155m89-155-6 155" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M48 135l45-35m164 35-43-35" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></g><path d="M47 128h31v31H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M53 144l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="144">入口の向き</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="181">手が入る方向を見る</text><rect fill="#EFF1F4" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="241"></rect><g transform="translate(505 261) scale(1)"><path d="M28 24h42v47H28zm0 0 21 18 21-18" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M47 262h31v31H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M53 278l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="278">ふたと留め具</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="315">閉め方を手元で確認</text><rect fill="#FFFFFF" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="375"></rect><g transform="translate(505 395) scale(1)"><path d="M18 24h58L68 73H26zM19 32h56m-27 3v27" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M47 396h31v31H47Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M53 412l7 8 13-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="412">前掛けとの位置</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="449">ひもが重なるかを見る</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">ポケットを使う前の点検</text></svg><figcaption>図2：ポケットを使う前の点検（LEAM作成）</figcaption></figure>
+<p>位置を見比べる場面では、利き手によって同じポケットの使い方が変わります。右側と左側を撮る順を決めておき、鏡に映したカットを使う場合は左右が逆になることが伝わるようにします。スマートフォンの前面カメラで撮った画は、動画へ入れる前にボタンの向きと照合します。服の横に入れた「右」の文字が映像と逆になっていないかを確認します。</p>
+<h2 id="s5"><span class="no en">05</span>洗う人と発注する人に別々の情報を渡す</h2>
+<p>着用者が自宅で手入れをする場合は、吊り干しと乾燥機を区別できる説明にします。表示に従うのが前提です。実際に洗濯した品を映す場合は、洗濯した品と新品の品を分け、処理の条件を記録します。水をかけるだけの実演から洗いやすさや汚れの落ちやすさを判断しません。汚れが落ちる性能の表示は、対象の資料がある範囲までです。</p>
+<p>会社で回収・洗濯を担当する場合は、色移り、留め具、名札など運用に関わる箇所を先に確認してもらいます。ポケットに物が入ったままになりやすい服は、ポケットの位置と、手入れ前に確認する箇所を写真で共有します。替えの服を補充する際には、同じシリーズ名でも仕様が変わっていないかを製造元の資料と照らします。洗濯方法を案内するときは、前に扱った型番の記録をそのまま送らないようにします。</p>
+<p>毎日入れ替えて使う仕事着では、現物のタグを確認しづらい場面があります。洗濯の記号を商品ページの説明に載せるなら、実際のラベルを読んで取り違えないようにします。上着とズボンの手入れが異なる場合は、別々の写真を用意します。映像内で分かりやすく言い換える場合にも、対応する表示と並べて確認します。</p>
+<figure data-layout="順番"><svg aria-label="表示から手入れの順を確認。1．現物の表示を読む。上下で内容を分ける。2．ポケットを空にする。留め具と名札を確認。3．指示に沿って扱う。乾かし方も読み取る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>1．現物の表示を読む。上下で内容を分ける。2．ポケットを空にする。留め具と名札を確認。3．指示に沿って扱う。乾かし方も読み取る。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><rect fill="#FFFFFF" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="107"></rect><g transform="translate(505 127) scale(1)"><g transform="translate(0 0) scale(0.28)"><path d="M121 40l22-17h43l22 17 45 29 34 105-27 10-42-73v109H111V111l-42 73-27-10L76 69Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M145 26l19 27 22-27m-23 28v160m-45-48h89m-76-64h29v36h-29zm40 0h29v36h-29zm-40 0 14 12 15-12m-105 54 27 10m177-10-27 10m-113 34h87" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M118 62l6 155m89-155-6 155" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M48 135l45-35m164 35-43-35" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></g><circle cx="66" cy="141" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="150">1</text><path d="M320 221v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="144">現物の表示を読む</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="181">上下で内容を分ける</text><rect fill="#EFF1F4" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="241"></rect><g transform="translate(505 261) scale(1)"><path d="M25 54h51V25H25zm14-64v68m-6-19h13" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><circle cx="66" cy="275" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="284">2</text><path d="M320 355v11m-6-5 6 6 6-6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="278">ポケットを空にする</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="315">留め具と名札を確認</text><rect fill="#FFFFFF" height="112" rx="13" stroke="#0B0C10" stroke-width="1.5" width="582" x="29" y="375"></rect><g transform="translate(505 395) scale(1)"><path d="M14 27h72L78 68H22zM25 42q14-13 27 0t24 0" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><circle cx="66" cy="409" fill="#25F4EE" r="23" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="66" y="418">3</text><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="412">指示に沿って扱う</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="449">乾かし方も読み取る</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">表示から手入れの順を確認</text></svg><figcaption>図3：表示から手入れの順を確認（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>人が困る動きから注文表を作る</h2>
+<div class="tw"><table><thead><tr><th scope="col">使用する場面</th><th scope="col">動作の確認</th><th scope="col">注文前に渡す情報</th><th scope="col">担当者が保管する記録</th></tr></thead><tbody><tr><td>窓口で筆記する</td><td>机と袖口が当たるか</td><td>袖口の留め方</td><td>試着者の着用サイズ</td></tr><tr><td>棚へ手を伸ばす</td><td>背中の布が突っ張るか</td><td>試着時の重ね着</td><td>腕を出した向き</td></tr><tr><td>低い位置の物を取る</td><td>裾がどこまで上がるか</td><td>上着とズボンの組合せ</td><td>腰と裾を撮った映像</td></tr><tr><td>前掛けを付ける</td><td>留めひもが口をふさぐか</td><td>ポケットの向き</td><td>合わせた前掛けの形</td></tr><tr><td>複数の着用者へ配る</td><td>中の服の厚さが異なるか</td><td>各サイズの実寸</td><td>配付用の品番控え</td></tr></tbody></table></div>
+<p>同じサイズの仕事着が必要でも、下に着込む人と薄手で使う人では動きが違います。部署や服の用途によって、尋ねる項目を分けた方が作業者の状況を拾えます。「動きやすい」と回答した人に、良かった場面をもう一つ尋ねます。その結果を商品ページに反映するなら、着た人と商品の条件が分かる範囲で、どの位置に余裕があったかを書きます。</p>
+<p>配付用の注文がまとまった場合は、服の外箱と、各袋の品番を受け取り側でも見分けられるか確認します。注文時に担当者がサイズ表を保存していても、商品ページの更新で基準が変わることがあります。どの版の表で選んだのかが分かるように、発注控えと対応する資料を同じ場所に置きます。受注後の欠品で注文を履行できないときは、代替品を送らず、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>に従って注文をキャンセルします。別の商品を新たに案内する際は、用途や組成、手入れの違いを伝えます。</p>
+<h2 id="s7"><span class="no en">07</span>腕の動きに合わせて動画を切り替える</h2>
+<p>約四秒で前を留めた仕事着と中に着た服を示します。次の約六秒で腕を伸ばし、手が元に戻るまでを入れます。それから約八秒でかがみ、背中と裾を横から見せます。ポケットから物を出す映像は、入口に手を近づける時から留め具を戻す時までを別に撮ります。動画が短くても、動きの前後が入っていれば位置の差が分かります。</p>
+<p>「どんな作業にも使えます」では、動画で示した動きの条件を超えます。「腕を前に伸ばすと、この着用者は袖口がここまで上がります」と見えた位置を説明します。「乾きやすい」と書く場合は、使った品の資料を先に確かめます。実演後は、注文欄で同じ型番を開き、タグの写真と実演で使った品を担当者が読み合わせます。</p>
+<p>LIVEで質問が来た場合は、すぐに同じ動きを再現できるよう試着者と服を決めておきます。「棚の上まで届きますか」と聞かれても、服が原因か棚の位置が原因かを画面だけで判断できません。腕を出した例を見せて、買う人の仕事場で違いを確認できるようにします。手入れの記号に関する質問は、外から見えない部分を映す用のサンプルを手元に置いて答えます。</p>
+<h2 id="s8"><span class="no en">08</span>配付の費用と一着の費用を分ける</h2>
+<p>注文単位では、服の仕入れ、袋、配送、返品の受け取りと確認にかかる作業を見積もります。部署ごとに分けて配付する注文では、仕分けの札や箱、注文控えと納品書の突合せが増えます。名入れのある注文は、加工の有無と誤字の確認が必要になります。通常在庫と同じ費用で扱えるかは、加工を行う工程と受け取り時の検品を比べて考えます。</p>
+<p>撮影用の費用では、動作する場所、同じ動きができる試着者、着替えに必要な服、手元を映す撮影を分けます。一着の袖が合わなかっただけで別のサイズを全て撮り直す必要がないように、用途別の共通映像とサイズ別の映像を分けて管理します。着用者へ配られた後の質問にも使える画を、最初にどこまで撮るか決めます。</p>
+<p>作業服の型を替える時は、個人ごとの寸法を全て取り直す場合と、旧品との違いだけ確認する場合があります。見積書には、どのサイズの試着を行い、誰が着用結果を取りまとめるかを記します。色を合わせる間に展示の品を使用する場合も、在庫から抜く品番や返却の時間を確かめます。撮影契約の費用に含まれる範囲は、現場で使う資料と切り分けます。</p>
+<h2 id="s9"><span class="no en">09</span>使用していない試着と、届いた品の不具合を区別する</h2>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>で「不要になった」の対象注文を調べます。衣料の試着が認められる場合でも、使用の痕跡がなく、元の包装とタグなどがそろっている条件を確認します。仕事で使った後に既定の条件で返品できると一律に書きません。購入者の指定で名入れした品など、カスタマイズ商品に該当する場合は扱いが異なります。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>では、注文確定後は購入者都合でキャンセルや返品ができないと定めています。名入れが指定と違ったり、不良があったりする場合は、該当する理由で申請します。</p>
+<p>縫い目が裂けている、発注した部署向けと違う品番が入っている、説明された留め具と異なる場合は、購入者都合とは分けます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>で該当する理由を確認し、注文の選択肢、袋の表示、違った箇所を照らします。箱によって混入が起きた場合は、外箱に付けた札を受取側と共有します。最新の扱いは公式原文で確認します。</p>
+<h2 id="s10"><span class="no en">10</span>よくある撮り直しを出品の前に減らす</h2>
+<p>試着者ごとに動きを変えた映像では、どの違いが服から生じたか判断しにくくなります。動かす方向と位置に目印を置き、先に上着のサイズを読み上げます。洗った後の服を新品の見本棚に戻すと、同じ状態の品として写真に入ることがあります。撮影した日と洗った品の札を分けて保管します。</p>
+<p>仕事着の棚に上着だけを置き、動画では上下を合わせて見せると、受け取る中身が分かりにくくなります。最後に入っている品を並べる場面を撮り、その組合せを注文欄で選べるかを確認します。個人に貸した見本を使った映像も、現行在庫の品番と照らします。似た品に撮り替える場合は、ポケットや留め具だけを入れ替えた字幕を使わず、全体のカットを更新します。</p>
+<ul>
+<li>使う作業の動きを決め、着用した下の服とサイズを映します。</li>
+<li>道具の出し入れは前掛けと重ねた状態も見ます。</li>
+<li>上着・ズボンの表示と洗濯の説明が同じ品のものか確認します。</li>
+<li>名入れや仕分けがある注文は、どこまで費用に含まれるか整理します。</li>
+<li>返品理由を購入者都合と破損や誤配送に分けて案内します。</li>
+</ul>
+<h2 id="s11"><span class="no en">11</span>現場に渡す動画と注文欄の情報を分ける</h2>
+<p>注文前に試着する時間が取れない場合は、職場にある服を基準として動画を見てもらいます。腕を下ろした状態と上げた状態が分かる場面を指定し、今の服のどこが困るかを尋ねます。袖が長いという声でも、袖口が机に付くのか、留め具が作業に当たるのかで見直す品が変わります。店頭に見本を置けない時は、手元の服を測る位置を届けると質問しやすくなります。</p>
+<p>企業の購入担当者へは、試着動画と色の候補を並べただけでは、発注の判断ができません。今の服との違い、測った実寸、交換が必要な場面を表に置きます。現場の着用者へは、選び方に加え、届いた時のタグがどこにあるかと、試着の条件を短い案内にします。型番と部署、注文数が同じ表に並ぶ場合は、見本と配付品の行を間違えないようにします。</p>
+<p>作業中に時計や名札が必要な場合は、そのまま腕を動かした例を必要に応じて撮ります。腕時計が袖口へ引っ掛かる時は、袖を折る案だけを試着の答えにしません。時計を着ける位置と袖口の留め方を映し、袖口が締まる服と間口が広い服の形が分かる写真を用意します。服と装着する物が変われば結果も変わるため、動画で使った組合せを商品説明から拾えるようにします。</p>
+<h2 id="s12"><span class="no en">12</span>品替えを決める前に試着の理由を聞く</h2>
+<p>サイズ変更が多くても、サイズ表の数値だけが原因とは限りません。腕を伸ばす画がなく、動いたときの余裕を見込んで上のサイズを選んだ場合もあります。受け取った人から、どの作業で合わなかったかを聞きます。洗濯後に変化があったという声は、洗い方の条件を丁寧に確認し、個別の品が表示と合っていたかを調べます。</p>
+<p>同じ制服を分けて納品した場合は、注文時に想定した配付順と、箱を開けた順が合うかも振り返ります。受け取り担当が入れ替わる職場でも、箱の外の札から中身へたどれるかを見ます。問い合わせが減らない場合は、先に現物と記録を比べて原因を拾い、場面の映像、注文表、仕分けの表示のどこを直すかを決めます。</p>
+<h2 id="faq"><span class="no en">13</span>よくある質問</h2><div class="faq">
+<details><summary>仕事着の動きやすさはどの場面を撮れば伝わりますか？</summary><div class="a">実際の仕事に近い腕の動きやかがむ姿勢を選びます。動く前後で袖や裾の位置を同じ方向から見せます。</div></details>
+<details><summary>ポケットの深さはどう見せますか？</summary><div class="a">入口を手元で撮り、使う物を差し込んだ状態を映します。前掛けを重ねる作業なら、ひもや布の位置も見せます。</div></details>
+<details><summary>上下で洗濯の仕方が違う場合は？</summary><div class="a">上着とズボンのラベルを個別に撮ります。商品ページでも品の名前を付けて掲載し、どちらの表示かを区別します。</div></details>
+<details><summary>仕事着ならすべて同じ品質表示が必要ですか？</summary><div class="a">一般消費者が使う作業服に該当するか、品目別の手引きから確認します。特殊な用途の品は現物の用途と資料を照らします。</div></details>
+<details><summary>試着した仕事着を返品できますか？</summary><div class="a">既製品は対象注文かを調べ、使用の跡や包装・タグを確認します。指定の名入れでカスタマイズ商品に当たる品は、注文確定後の購入者都合キャンセル・返品の対象外です。名入れの誤りや不良は、該当する理由で申請します。</div></details>
+<details><summary>職場へまとめて届ける見積もりで何を確認しますか？</summary><div class="a">服と配送の費用のほか、部署ごとの仕分け、名入れ、配付前の検品が必要かを確認します。試着で借りる品の往復費用も分けて見ます。</div></details>
+</div>
+<div class="ctabox"><div class="ct">仕事着の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。現場に合わせた動きの実演と手入れの案内を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=workwear-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">14</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_37.html" rel="noopener noreferrer" target="_blank">事務服・作業服の品質表示の手引き</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/mens-fashion/">メンズファッションのTikTok Shop｜動画で伝えるサイズと着こなし</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">用途を決めてから見本を用意する</a></li><li><a href="#s2">商品登録の前に対象品目を確かめる</a></li><li><a href="#s3">腕を伸ばしてから元の姿勢へ戻る</a></li><li><a href="#s4">道具が出せる向きはポケットから読む</a></li><li><a href="#s5">洗う人と発注する人に別々の情報を渡す</a></li><li><a href="#s6">人が困る動きから注文表を作る</a></li><li><a href="#s7">腕の動きに合わせて動画を切り替える</a></li><li><a href="#s8">配付の費用と一着の費用を分ける</a></li><li><a href="#s9">使用していない試着と、届いた品の不具合を区別する</a></li><li><a href="#s10">よくある撮り直しを出品の前に減らす</a></li><li><a href="#s11">現場に渡す動画と注文欄の情報を分ける</a></li><li><a href="#s12">品替えを決める前に試着の理由を聞く</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>仕事着の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=workwear-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "仕事着の動きやすさはどの場面を撮れば伝わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "実際の仕事に近い腕の動きやかがむ姿勢を選びます。動く前後で袖や裾の位置を同じ方向から見せます。"}}, {"@type": "Question", "name": "ポケットの深さはどう見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "入口を手元で撮り、使う物を差し込んだ状態を映します。前掛けを重ねる作業なら、ひもや布の位置も見せます。"}}, {"@type": "Question", "name": "上下で洗濯の仕方が違う場合は？", "acceptedAnswer": {"@type": "Answer", "text": "上着とズボンのラベルを個別に撮ります。商品ページでも品の名前を付けて掲載し、どちらの表示かを区別します。"}}, {"@type": "Question", "name": "仕事着ならすべて同じ品質表示が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "一般消費者が使う作業服に該当するか、品目別の手引きから確認します。特殊な用途の品は現物の用途と資料を照らします。"}}, {"@type": "Question", "name": "試着した仕事着を返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "既製品は対象注文かを調べ、使用の跡や包装・タグを確認します。指定の名入れでカスタマイズ商品に当たる品は、注文確定後の購入者都合キャンセル・返品の対象外です。名入れの誤りや不良は、該当する理由で申請します。"}}, {"@type": "Question", "name": "職場へまとめて届ける見積もりで何を確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "服と配送の費用のほか、部署ごとの仕分け、名入れ、配付前の検品が必要かを確認します。試着で借りる品の往復費用も分けて見ます。"}}]}</script>
+</body>
+</html>

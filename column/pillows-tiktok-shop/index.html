@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>枕のTikTok Shop販売｜高さと使い方を動画で伝える</title>
+<meta name="description" content="枕は置いた状態の高さと、実際に使ったときの見え方を分けて撮ります。中心と縁の測り方、カバーの扱い、包装と返品の確認を、商品ページと台本にまとめる手順です。">
+<link rel="canonical" href="https://leam.co.jp/column/pillows-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="枕のTikTok Shop販売｜高さと使い方を動画で伝える">
+<meta property="og:description" content="枕は置いた状態の高さと、実際に使ったときの見え方を分けて撮ります。中心と縁の測り方、カバーの扱い、包装と返品の確認を、商品ページと台本にまとめる手順です。">
+<meta property="og:url" content="https://leam.co.jp/column/pillows-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/pillows-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="枕のTikTok Shop販売｜高さと使い方を動画で伝える">
+<meta name="twitter:description" content="枕は置いた状態の高さと、実際に使ったときの見え方を分けて撮ります。中心と縁の測り方、カバーの扱い、包装と返品の確認を、商品ページと台本にまとめる手順です。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/pillows-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "枕のTikTok Shop販売｜高さと使い方を動画で伝える", "description": "枕は置いた状態の高さと、実際に使ったときの見え方を分けて撮ります。中心と縁の測り方、カバーの扱い、包装と返品の確認を、商品ページと台本にまとめる手順です。", "inLanguage": "ja", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/pillows-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/pillows-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_05.html", "name": "消費者庁の対象外品目一覧"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_29.html", "name": "枕カバーなどの品質表示の手引き"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&lang=ja-JP", "name": "TikTok Shopのサプライズ商品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "枕のTikTok Shop販売｜高さと使い方を動画で伝える", "item": "https://leam.co.jp/column/pillows-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=pillows-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 枕のTikTok Shop販売｜高さと使い方を動画で伝える</p><span class="cat">インテリア</span><h1>枕のTikTok Shop販売｜高さと使い方を動画で伝える</h1><div class="meta"><time class="upd" datetime="2026-12-25">更新日：2026年12月25日</time><time datetime="2026-12-25">公開日：2026年12月25日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="一つの枕のふくらみと縁の縫い目が分かるイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="20" stroke="none" stroke-width="3" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="485" rx="31" stroke="none" stroke-width="3" width="1060" x="70" y="66"></rect><path d="M210 474Q392 520 681 516t325-40M217 489q274 72 634 39" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><g transform="translate(256 104) scale(1.75)"><path d="M42 89q-5-12 13-11L108 76Q186 57 231 79l53-7q13 0 10 16l-10 80 8 20q4 14-16 12l-42-7q-86 22-148 2l-35 4q-19 3-14-11l10-24Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M49 103q29 12 70 1t101-3 64-2m-239 88q57-22 123-2t111-4m-194-49q20 36 82 27m23-1 43-13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><path d="M44 197l26-3m175-2 24 3m-167-93q38 17 89 0" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><path d="M392 339q135 38 305-1m-274 44q116 30 240-2m-260-48 1 12m24-7 1 13m24-9 1 13m24-9 1 13m24-9 1 13m24-9 1 13m24-9 1 13m24-9 1 13m24-9 1 13m24-9 1 13m24-9 1 13m24-9 1 13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M678 362l39-7 13 14-46 9z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M704 366l10-2" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M104 511h131m-127-13v13m28-8v8m28-13v13m27-8v8m28-13v13m709 0h118m-115-13v13m28-8v8m28-13v13m27-8v8m28-13v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M997 109h71m-71 16h43" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg><figcaption>一つの枕のふくらみと縁の縫い目が分かるイラスト（LEAM作成）</figcaption></figure><p class="lead">枕は置いた状態の高さを中心と縁で測り、使用例は沈んだ部分が横から分かるように撮ります。商品ページには、測った状態と、洗える部品や同梱するカバーを分けて示します。枕などを含む日用雑貨の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約7億円でした。枕単体の売れ行きは、この集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">売る枕の構造を取り出し、出品条件を確認する</a></li><li><a href="#s2">輪郭と高さが分かる定位置を舞台に作る</a></li><li><a href="#s3">置いた姿と使用中の姿を同じ角度で比べる</a></li><li><a href="#s4">カバーのファスナーと内袋を別々に説明する</a></li><li><a href="#s5">梱包をほどく映像は、出荷時と同じ袋で撮る</a></li><li><a href="#s6">購入時の選択肢と返品時の写真をつなぐ</a></li><li><a href="#s7">高さの問い合わせを、区別できる言葉で記録する</a></li><li><a href="#s8">出品前に、測った個体と箱の中身を照らす</a></li><li><a href="#s9">調整材の同梱を箱ごとに照合する</a></li><li><a href="#s10">使用中の沈み方に絞った短縮台本</a></li><li><a href="#s11">枕を箱に入れた状態で費用を見積もる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>売る枕の構造を取り出し、出品条件を確認する</h2>
+<p>ページや撮影の準備を始める前に、売る品番の中材、側生地、カバー、調整用の部品を確認します。仕入先に中材の材質と取り出し方を聞き、届いた見本の開け口と照らします。高さを変えられるように見えても、縫いとじた内袋を開ける設計かどうかは外からは判断できません。取り外せる部品だけを作業台へ出し、撮影したい使用例に無理がないかを先に見ます。</p>
+<p>素材、用途、装飾の情報を<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>に照らします。禁止・対象外の商品は掲載しません。制限付きに当たる場合は必要書類を確認し、事前承認後に出品します。商品名が似た別の型で承認されたことを、今回の型の出品可否の根拠にしないようにします。</p>
+<p>開封した見本が量産品と同じ仕様か、仕入先の変更通知を受ける担当も決めます。中材の量や内袋の縫い目が変わると、同じ側生地でも置いたときの盛り上がりが違うことがあります。画像の品番と在庫の品番を一緒に残せば、納品後に測り直す必要がある写真を探しやすくなります。</p>
+<h2 id="s2"><span class="no en">02</span>輪郭と高さが分かる定位置を舞台に作る</h2>
+<p>平らな面に枕を置き、どちらを頭側とするか、メーカーに指定があれば確認します。撮影に使う面は、枕を置いたときに沈まない台を選びます。幅と奥行きを真上から確認するカットを撮ってから、同じ向きでカメラを横へ下げ、高さを測る位置を写します。傾いたカメラで撮ると、台の端が高さの基準として使えなくなります。</p>
+<p>盛り上がる点が左右に移動する品では、置いた直後と表面を整えた後のどちらを比べるかを決めます。枕の中心、頭を載せるくぼみ、縁のいちばん高い所がそれぞれ違う場合は、どの位置の値かを商品ページで示します。手で側生地を引っ張ったり、定規を中材へ押し込んだりすると、測る場所をそろえても状態が変わります。定規を横に置き、目盛りが見える位置から撮ります。</p>
+<p>測った値は販売する型の仕様と照らします。仕様値が出荷時の目安で、撮影は一個の実測なら、その関係が分かる書き方にします。縫い目の幅を測った画像と、中材の厚みを測った画像は、同じ「高さ」の札を付けたままにしません。平置きの位置を線で示し、購入者がいま使っている枕を測るときにも起点を探しやすくします。</p>
+<figure data-layout="比べる"><svg aria-label="枕の幅・奥行きと高さ。真上から。幅と奥行きの起点を示す。横から。中央と縁を台から測る。真上の図は赤い横線が幅、縦線が奥行きです。横の図は台から頂点までの赤線と、台から縁までの灰色線を示します。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>真上から。幅と奥行きの起点を示す。横から。中央と縁を台から測る。真上の図は赤い横線が幅、縦線が奥行きです。横の図は台から頂点までの赤線と、台から縁までの灰色線を示します。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><rect fill="#FFFFFF" height="407" rx="15" stroke="#0B0C10" stroke-width="1.5" width="286" x="27" y="110"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="170" y="151">真上から</text><g transform="translate(27 181) scale(1)"><path d="M44 72q7-8 20-6l29 5q47-6 90 1l30-3q13 0 13 13l-5 29 7 34q0 12-15 11l-33-4q-46 7-86 0l-38 6q-14 0-14-11l4-36Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M56 80q86-10 158 0m-158 64q80 10 157-1" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M44 177L227 177" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M44 171L44 183" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M227 171L227 183" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M248 66L248 158" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M242 66L254 66" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M242 158L254 158" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="170" y="422">幅と奥行きの</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="170" y="456">起点を示す</text><rect fill="#FFFFFF" height="407" rx="15" stroke="#0B0C10" stroke-width="1.5" width="286" x="325" y="110"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="468" y="151">横から</text><g transform="translate(325 181) scale(1)"><g transform="translate(0 39) scale(1)"><path d="M40 152h209" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M39 124q18-5 43-14 67-22 108 0 25 13 43 14l3 13q-3 9-21 9H59q-16 0-20-9Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M44 133q42-14 89-13 48 0 96 12" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path><path d="M138 102L138 150" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M132 102L144 102" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M132 150L144 150" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M248 124L248 150" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M242 124L254 124" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M242 150L254 150" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M232 124L248 124" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></g><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="468" y="422">中央と縁を台から測る</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">枕の幅・奥行きと高さ</text></svg><figcaption>図1：枕の幅・奥行きと高さ（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th scope="col">購入前に確かめたい点</th><th scope="col">測るときの状態</th><th scope="col">ページに残す情報</th></tr></thead><tbody><tr><td>枕カバーが合うか</td><td>枕を押さえず、縁の外側を平置きで測る</td><td>幅・奥行きと、本体用カバーの開け口</td></tr><tr><td>置いた時の高さ</td><td>台を水平にし、中央と縁を別に測る</td><td>どの位置を測った値か</td></tr><tr><td>使用例で沈んだ位置</td><td>頭を載せる前後を同じ台と角度で撮る</td><td>置いた状態の寸法と別の映像にする</td></tr><tr><td>高さを変えられるか</td><td>メーカーが指定する部品を出して照合</td><td>何を着脱できるか、届く部品の一覧</td></tr></tbody></table></div>
+<h2 id="s3"><span class="no en">03</span>置いた姿と使用中の姿を同じ角度で比べる</h2>
+<p>約五秒で横から枕を映し、台の高さと定規が同じ画に入るようにします。続く約六秒で中心と縁を順に映し、「中央の値」と「縁の値」を分けます。ここで枕の向きを変える場合は、どちら側を測り直すかを先に映します。中央にくぼみのある品は、高いところだけを代表として映さないようにします。</p>
+<p>次の約七秒で同じ品を使用する場面を横から撮り、頭を載せる前と後の違いを途切れずに見せます。最後の約六秒は、本体と外せるカバー、販売単位に含まれる部品を台に並べます。付属しない寝具は使用例の画に置く場合でも、最後に商品として並べる物へ入れません。</p>
+<p>言い方の例は「この位置に頭を載せた場面では、中央がこれだけ沈んで見えます」です。「誰が使っても一定の高さになります」は避けます。硬さや復元性などの性能を示す場合は、当該品を対象にした資料があり、どう測った結果かと説明が合う範囲だけです。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>に沿い、動画で確認した形と、試験で確かめられた性能を区別します。</p>
+<p>使用例を撮る前に、撮影者が手で枕をならしたかも控えます。手を置いた場面だけでは、実際に頭を載せたときと沈む場所が違う場合があります。映像で早送りや切替を使うなら、置き直しや角度変更を沈み方の変化に見せないようにします。撮影に使った下の寝具が沈む性質なら、その条件を動画内で言葉にします。</p>
+<figure data-layout="比べる"><svg aria-label="枕の使用前と使用中。使用前。台に置いた枕を横から。使用中。頭を載せた沈み方を横から。二つの枕を同じ高さから横向きに描き、右は頭が載ってへこんだ状態です。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>使用前。台に置いた枕を横から。使用中。頭を載せた沈み方を横から。二つの枕を同じ高さから横向きに描き、右は頭が載ってへこんだ状態です。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><rect fill="#FFFFFF" height="407" rx="15" stroke="#0B0C10" stroke-width="1.5" width="286" x="27" y="110"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="170" y="151">使用前</text><g transform="translate(27 181) scale(1)"><g transform="translate(0 38) scale(1)"><path d="M40 152h209" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M39 124q18-5 43-14 67-22 108 0 25 13 43 14l3 13q-3 9-21 9H59q-16 0-20-9Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M44 133q42-14 89-13 48 0 96 12" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></g></g><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="170" y="422">台に置いた枕を横から</text><rect fill="#FFFFFF" height="407" rx="15" stroke="#0B0C10" stroke-width="1.5" width="286" x="325" y="110"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="468" y="151">使用中</text><g transform="translate(325 181) scale(1)"><g transform="translate(0 38) scale(1)"><path d="M40 152h209" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M39 120q35-14 66-4 21 15 53 10 39-16 76-9l3 22q-12 8-39 6H62q-20 0-23-8Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M134 110q29 0 46 10 20 3 61 14l10 14h-75l-33-15Z" fill="#F6F7F9" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path><path d="M105 124q-13-10-10-27 4-18 21-26 9-4 19-2l12-10 8 5 1 6 11 3 6 7-2 12-9 8-7 20q-22 15-50 4Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M120 93q-7-8-12 1m28-17 8-3m20 9 6 2" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></g></g><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="468" y="422">頭を載せて</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="468" y="456">沈み方を横から</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">枕の使用前と使用中</text></svg><figcaption>図2：枕の使用前と使用中（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>カバーのファスナーと内袋を別々に説明する</h2>
+<p>枕本体とカバーは対象範囲を分けます。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_05.html" rel="noopener noreferrer" target="_blank">消費者庁の対象外品目一覧</a>では枕が家庭用品品質表示法の対象外品目の例に挙がっています。一方、対象になる繊維製の枕カバーには<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_29.html" rel="noopener noreferrer" target="_blank">枕カバーなどの品質表示の手引き</a>があり、繊維の組成、家庭洗濯等取扱方法、表示者の氏名または名称と、住所または電話番号を確認します。カバーを含む場合も、売る組み合わせと表示を一品ずつ確かめます。</p>
+<p>ファスナーが二つある例では、外カバーの開け口と、中材にアクセスする開け口を同じ呼び方にしません。開けたときに中材が出る部分があるなら、閉め直す前に内部の縫い止め方を確認します。動画で分解する場合は、再び組み立てる順まで示して、届いた品を触った人が元に戻せるようにします。</p>
+<p>洗えるものは、取り外したカバー、内袋、本体のどれかを仕入先の案内で照合します。カバーを洗える例は、本体が洗濯可能という説明に切り替えません。本体を水につけない案内がある場合は、包装を外した状態の写真の近くに注意を置きます。洗った後の乾かし方を伝えるなら、素材ごとの条件をメーカー資料と現物の表示で確認します。</p>
+<p>中材の補充品を同梱している場合は、別の袋を見て交換用のカバーだと誤認されないよう、中身を受取時の順に並べます。調整用シートは、外して売る型と付属したまま売る型が別の商品か、同じ商品の選択肢かを先に整理します。使ってよい方法が説明書にないときは、分解の実演は使わず、取り外し可否が分かる外側の写真を案内します。</p>
+<figure data-layout="比べる"><svg aria-label="外カバーと本体を区別。外カバー。開け口と洗濯表示、を確認。枕本体。中材と取扱案内、を照合。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>外カバー。開け口と洗濯表示、を確認。枕本体。中材と取扱案内、を照合。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><rect fill="#FFFFFF" height="407" rx="15" stroke="#0B0C10" stroke-width="1.5" width="286" x="27" y="110"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="170" y="151">外カバー</text><g transform="translate(27 181) scale(1)"><g transform="translate(22 12) scale(0.74)"><path d="M42 89q-5-12 13-11L108 76Q186 57 231 79l53-7q13 0 10 16l-10 80 8 20q4 14-16 12l-42-7q-86 22-148 2l-35 4q-19 3-14-11l10-24Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M49 103q29 12 70 1t101-3 64-2m-239 88q57-22 123-2t111-4m-194-49q20 36 82 27m23-1 43-13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><path d="M44 197l26-3m175-2 24 3m-167-93q38 17 89 0" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><path d="M53 147q84-16 156 0m-151-2 2 9m10-10 2 9m11-10 2 9m11-10 2 9m11-10 2 9m11-10 2 9m11-10 2 9" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect fill="#FFFFFF" height="16" rx="2" stroke="#0B0C10" stroke-width="2" width="28" x="185" y="149"></rect></g><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="170" y="422">開け口と</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="170" y="456">洗濯表示を確認</text><rect fill="#FFFFFF" height="407" rx="15" stroke="#0B0C10" stroke-width="1.5" width="286" x="325" y="110"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="468" y="151">枕本体</text><g transform="translate(325 181) scale(1)"><g transform="translate(22 12) scale(0.74)"><path d="M42 89q-5-12 13-11L108 103Q186 84 231 106l53-7q13 0 10 16l-10 80 8 20q4 14-16 12l-42-7q-86 22-148 2l-35 4q-19 3-14-11l10-24Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M49 103q29 12 70 1t101-3 64-2m-239 88q57-22 123-2t111-4m-194-49q20 36 82 27m23-1 43-13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><path d="M44 197l26-3m175-2 24 3m-167-93q38 17 89 0" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><path d="M63 118q54-29 142 0l-15 36-113 2Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M78 132q18-11 37 1m6-10q15 12 36 4m4 10q19-9 28-3" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="468" y="422">中材と</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="middle" x="468" y="456">取扱案内を照合</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">外カバーと本体を区別</text></svg><figcaption>図3：外カバーと本体を区別（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>梱包をほどく映像は、出荷時と同じ袋で撮る</h2>
+<p>圧縮して送る品の画像は、外袋を開ける前と広げた後の両方を用意します。開封直後の高さと、取扱説明書に従って整えた後の高さを混ぜると、購入時に期待する形が違ってきます。戻るまでにかかる時間を案内するなら、対象製品の資料で条件を確認してから載せます。別の中材に同じ時間を当てはめないようにします。</p>
+<p>梱包の見積もりには、枕の原価のほか、内袋、外装、封をする手間、閉じた状態での配送費、手数料を入れます。見本を開封する費用や、開け方を撮影するために準備する場所は注文ごとの費用と別です。圧縮と通常梱包を比べる場合も、閉じた荷姿の寸法、外装の種類、集荷条件を実物で確認します。空の外袋を測った大きさを出荷の外寸には使いません。</p>
+<p>箱に商品名を貼る前に、横向きと上下の指定があるか確認します。箱に上下の表示を付けても、開けたときに枕自体の向きが分からないことがあります。形が左右非対称で使う向きが決まる品は、袋から取り出したときに見える印と、商品ページに掲載した利用写真を対応させます。色の違うカバーも同梱する場合は、箱を閉める前に開け口とともに撮ります。</p>
+<p>圧縮の試し梱包がうまくいっても、配送中に外装を積み重ねることで縁が折れることがあります。試験では、倉庫で実際に使う箱や袋を用意し、閉じた後にどこが張るか、開け直すときに製品を切りそうな場所がないかを見ます。撮影後は荷姿を置く棚まで運び、箱を立てたときと平らに置いたときに変形しないかを確認します。</p>
+<h2 id="s6"><span class="no en">06</span>購入時の選択肢と返品時の写真をつなぐ</h2>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿い、同一品の色・サイズは同じページの選択肢に置き、形や仕様の異なるモデルはページを分けます。本体を交換せず、外カバーの色だけが違う品は、注文時の色画像を揃えます。中材の種類や調整の構造が違うなら、単なる色違いとして登録しないよう、販売担当が仕様を照合します。</p>
+<p>本体とカバーの固定セットを出すなら、SKUに入る内容をすべて明記します。写真に並べた物は届く品と照合し、在庫切れの色を別色へ黙って差し替えません。販売者が色や構成をランダムに組んだセットは出品できないため、組む前に<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>の条件を確認します。</p>
+<p>購入者都合の返品は、商品詳細ページで対象かを確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>では、寝具・リネン類として扱う品は出荷時の包装が未開封で、ラベルも出荷時のままであることが条件です。商品は未使用・未洗濯である必要があります。破損や誤配送、説明と異なる品は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>に沿って該当する理由で申請します。</p>
+<p>開封した後に「高さが違う」と聞かれたら、測った場所、枕を置いた面、中材や調整部品の有無を確かめます。注文の型番と実物が違っていれば、高さの測り方を説明して終わらせません。箱と中身の記録を読み、どの品が届いたかと掲載画像の差を確認します。購入者から写真を取る際は、枕全体と必要な箇所だけを案内し、個人の生活空間が過度に写り込まないようにします。</p>
+<h2 id="s7"><span class="no en">07</span>高さの問い合わせを、区別できる言葉で記録する</h2>
+<p>よくある失敗は、真ん中の高さをページに出したのに、使用例の横映像は盛り上がった縁だけを写していたことです。実寸が間違っていなくても、購入者は見るべき点が違います。写真を差し替える場合は測り始めの台と定規を両方示し、どの箇所の値なのかを字幕で明記します。</p>
+<p>「いつものカバーに入らなかった」という問い合わせでは、表に出した寸法と開け口の寸法を別に確認します。開け口にファスナーや縫い止まりがあると、平らな横幅が近くても本体の挿入に必要な幅が異なります。縁が当たる場所を動画で見せれば、買う側が自分のカバーと測り比べる手掛かりになります。</p>
+<p>本体とカバーの肌触りを紹介するときは、使った面を明示します。サンプルの片面が別の生地なら、両面で同じ扱いと話さず、表と裏をひっくり返すカットを撮ります。使い方が伝わらないときは、機能を強くうたう言い方を足す前に、枕の向きや内袋の形が見える角度を考えます。</p>
+<p>見本を複数個用意した場合は、台で高さを測ったものと、使用例で沈み方を映したものの品番を控えます。型番が同じでも、中材が偏った状態や、包装から出した直後の状態は条件が違います。開けて整えた個体の写真を基本にするなら、何をした後に撮ったかを撮影記録へ書きます。</p>
+<h2 id="s8"><span class="no en">08</span>出品前に、測った個体と箱の中身を照らす</h2>
+<ul>
+<li>中材、側生地、外せる部品から販売する品の仕様を確かめ、出品の可否を先に判断する。</li>
+<li>枕本体と枕カバーを分け、カバーに該当する表示事項を現物で確認する。</li>
+<li>平らな台で測った外寸と中央・縁の高さの写真を品番ごとに取る。</li>
+<li>使用例は向きと下に敷いた寝具を控え、置いた姿の実測写真とは別にする。</li>
+<li>包装を開けたときの向き、部品の入り方と手入れの注意を購入前の画像に反映する。</li>
+<li>届くカバーや調整用部品をSKUごとに確認し、固定セットを出荷用の袋に入れて試す。</li>
+<li>返品の理由と注文画面を見る担当を決め、破損や別の型が着いた場合の写真の確認先を揃える。</li>
+</ul>
+<p>撮影の台本を知らない担当者に商品ページを見せ、「枕の中央はどこから測ったか」「この注文で外カバーは付くか」を答えてもらいます。分からなければ、使用例を増やす前に平置きの目盛り写真と、選択肢の下に出る同梱一覧を見直します。問い合わせの答えが画像だけにある場合は、文字でも同じ情報を記載します。</p>
+<p>出品後に仕入先から側生地が変わったという連絡があれば、同じ色名で注文できても、ばらした写真に写る開け口が一致しているかを先に調べます。縁の縫い方が変わっただけでも、測った場所を読み替える必要があります。台本の数字を更新する場合は、写真の定規や仕入先の仕様書と同時に確認し、前の型の動画が出品ページに残っていないかを見ます。</p>
+<p>実物を置く棚の場所と、撮影する台の高さも別に管理します。出荷倉庫が変わると梱包直後の状態が違うことがあるため、カバーの折り方、付属品の位置、箱の封をする順を写真で渡します。返品の再検品に使う写真は、撮影用の見本ではなく、販売用の箱が閉じる前に撮った資料を使います。違うロットを見比べるときは、対象注文から製品を識別できる番号も一緒に確認します。</p>
+<h2 id="s9"><span class="no en">09</span>調整材の同梱を箱ごとに照合する</h2>
+<p>調整用の中材が付く品は、枕本体に入った分と袋に入った分を分けて撮ります。出荷用の記録にも、どの袋がどの枕に付くかを残します。補充分を含んだ写真を使うときは、追加の購入が要るかどうかを写真の近くに書きます。洗濯用の替えカバーを別に売る場合も、枕とのセットに見える写真には同梱されるかを書き添えます。</p>
+<p>梱包前の確認では、カバーの開き口、中材を入れる口、調整材の袋を別々に見ます。同じ外箱を使う型番でも、中身の材質やカバーの生地が異なる場合は出荷伝票と照らします。見分けにくい組合せでは、外から分かる位置に型番を置き、箱を開け直さずに確認できるようにします。</p>
+<p>動画に映す現物と梱包する現物は、撮影後に表示の写真で突き合わせます。途中でカバーを交換した場合は、その前後に撮った映像をまとめて見直します。交換前の手触りを説明した字幕や、別の開き口を映したカットだけが残るのを防げます。袋に戻す手元を撮っておけば、購入後に届く状態も伝えやすくなります。</p>
+<h2 id="s10"><span class="no en">10</span>使用中の沈み方に絞った短縮台本</h2>
+<p>冒頭の約四秒で、何も載せていない枕を横から見せます。次の約六秒で使う位置を変え、布が沈んだ場所が見えるところまで撮ります。続く約七秒は、手を離して形が戻るところか、カバーの開き口を扱う場面に使います。中材を出す場合は、その品の手順を飛ばさず別の短い動画にします。実演で伝えるのは、測った高さと、この条件で見えた沈み方です。硬さや復元性を表示する場合は、販売する品番の表示を裏付ける客観的な資料を確認します。</p>
+<h2 id="s11"><span class="no en">11</span>枕を箱に入れた状態で費用を見積もる</h2>
+<p>本体と調整材、替えカバーの原価を分けて控えます。圧縮包装で送る品は、袋と箱を閉じた外寸を測り、開封後に元の箱へ戻せるかも確かめます。圧縮しない品では、箱の大きさで配送費が変わる場合があります。撮影には、開封前後の見本を用意する費用と、使った品やカバーを保管する袋も含めます。戻った品に開封や使用の跡がある場合の確認工数も、通常の発送作業とは分けます。</p>
+<h2 id="faq"><span class="no en">12</span>よくある質問</h2><div class="faq">
+<details><summary>枕の高さはどこを測りますか？</summary><div class="a">平らな台から中心と縁の高さをそれぞれ測り、どの位置かを写真で示します。置いたままの寸法と、使ったときに沈む様子は別に案内します。</div></details>
+<details><summary>カバーだけ洗えますか？</summary><div class="a">外せる部品を現物で確かめ、カバーと本体の取扱情報を別々に読みます。カバーが洗えるという表示を、枕全体の洗濯方法に広げません。</div></details>
+<details><summary>圧縮を開けたらいつ元の高さになりますか？</summary><div class="a">対象品のメーカー資料と開封条件を確認します。撮影中の一例だけでは時間を決めず、どの状態で高さを測ったかを示します。</div></details>
+<details><summary>枕とカバーの品質表示は同じですか？</summary><div class="a">枕本体と、家庭用品品質表示法の対象になる繊維製枕カバーでは扱いが異なります。カバーの組成・取扱表示・表示者の情報は対象品の手引きに照らします。</div></details>
+<details><summary>高さが商品ページと違う場合は？</summary><div class="a">どの品が届いたか、どこを測ったか、台や調整部品の状態を確認します。品番や説明との不一致は購入者都合とは別の申請理由として扱います。</div></details>
+<details><summary>同じ枕のカバー違いはどう登録しますか？</summary><div class="a">同じ商品の色違いならページの選択肢にします。固定セットは付属するカバーや部品を各SKUに明記し、注文した内容を発送します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">枕の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。高さの測り方とカバーの区別を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pillows-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">13</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_05.html" rel="noopener noreferrer" target="_blank">消費者庁の対象外品目一覧</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_29.html" rel="noopener noreferrer" target="_blank">枕カバーなどの品質表示の手引き</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">売る枕の構造を取り出し、出品条件を確認する</a></li><li><a href="#s2">輪郭と高さが分かる定位置を舞台に作る</a></li><li><a href="#s3">置いた姿と使用中の姿を同じ角度で比べる</a></li><li><a href="#s4">カバーのファスナーと内袋を別々に説明する</a></li><li><a href="#s5">梱包をほどく映像は、出荷時と同じ袋で撮る</a></li><li><a href="#s6">購入時の選択肢と返品時の写真をつなぐ</a></li><li><a href="#s7">高さの問い合わせを、区別できる言葉で記録する</a></li><li><a href="#s8">出品前に、測った個体と箱の中身を照らす</a></li><li><a href="#s9">調整材の同梱を箱ごとに照合する</a></li><li><a href="#s10">使用中の沈み方に絞った短縮台本</a></li><li><a href="#s11">枕を箱に入れた状態で費用を見積もる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>枕の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pillows-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "枕の高さはどこを測りますか？", "acceptedAnswer": {"@type": "Answer", "text": "平らな台から中心と縁の高さをそれぞれ測り、どの位置かを写真で示します。置いたままの寸法と、使ったときに沈む様子は別に案内します。"}}, {"@type": "Question", "name": "カバーだけ洗えますか？", "acceptedAnswer": {"@type": "Answer", "text": "外せる部品を現物で確かめ、カバーと本体の取扱情報を別々に読みます。カバーが洗えるという表示を、枕全体の洗濯方法に広げません。"}}, {"@type": "Question", "name": "圧縮を開けたらいつ元の高さになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "対象品のメーカー資料と開封条件を確認します。撮影中の一例だけでは時間を決めず、どの状態で高さを測ったかを示します。"}}, {"@type": "Question", "name": "枕とカバーの品質表示は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "枕本体と、家庭用品品質表示法の対象になる繊維製枕カバーでは扱いが異なります。カバーの組成・取扱表示・表示者の情報は対象品の手引きに照らします。"}}, {"@type": "Question", "name": "高さが商品ページと違う場合は？", "acceptedAnswer": {"@type": "Answer", "text": "どの品が届いたか、どこを測ったか、台や調整部品の状態を確認します。品番や説明との不一致は購入者都合とは別の申請理由として扱います。"}}, {"@type": "Question", "name": "同じ枕のカバー違いはどう登録しますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ商品の色違いならページの選択肢にします。固定セットは付属するカバーや部品を各SKUに明記し、注文した内容を発送します。"}}]}</script>
+</body>
+</html>

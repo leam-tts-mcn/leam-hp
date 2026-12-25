@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>カーテンのTikTok Shop動画｜採寸と光の見せ方</title>
+<meta name="description" content="カーテンのTikTok Shop動画で、レールを起点に幅と丈を測る方法を紹介します。光の条件をそろえた撮り方、フックと枚数の伝え方、出品前の表示と返品の確認もまとめます。">
+<link rel="canonical" href="https://leam.co.jp/column/curtains-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="カーテンのTikTok Shop動画｜採寸と光の見せ方">
+<meta property="og:description" content="カーテンのTikTok Shop動画で、レールを起点に幅と丈を測る方法を紹介します。光の条件をそろえた撮り方、フックと枚数の伝え方、出品前の表示と返品の確認もまとめます。">
+<meta property="og:url" content="https://leam.co.jp/column/curtains-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/curtains-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="カーテンのTikTok Shop動画｜採寸と光の見せ方">
+<meta name="twitter:description" content="カーテンのTikTok Shop動画で、レールを起点に幅と丈を測る方法を紹介します。光の条件をそろえた撮り方、フックと枚数の伝え方、出品前の表示と返品の確認もまとめます。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/curtains-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "カーテンのTikTok Shop動画｜採寸と光の見せ方", "description": "カーテンのTikTok Shop動画で、レールを起点に幅と丈を測る方法を紹介します。光の条件をそろえた撮り方、フックと枚数の伝え方、出品前の表示と返品の確認もまとめます。", "inLanguage": "ja", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/curtains-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/curtains-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_25.html", "name": "カーテンの品質表示の手引き"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://www.fdma.go.jp/relocation/html/life/yobou_contents/fire_retardant/pdf/bouen_01.pdf#page=49", "name": "消防庁が掲載する消防法第8条の3"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&lang=ja-JP", "name": "TikTok Shopのサプライズ商品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "カーテンのTikTok Shop動画｜採寸と光の見せ方", "item": "https://leam.co.jp/column/curtains-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=curtains-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › カーテンのTikTok Shop動画｜採寸と光の見せ方</p><span class="cat">インテリア</span><h1>カーテンのTikTok Shop動画｜採寸と光の見せ方</h1><div class="meta"><time class="upd" datetime="2026-12-25">更新日：2026年12月25日</time><time datetime="2026-12-25">公開日：2026年12月25日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="窓の前のレールに、ひだのあるカーテンを掛けたイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="20" stroke="none" stroke-width="3" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="485" rx="31" stroke="none" stroke-width="3" width="1060" x="70" y="66"></rect><rect fill="#FFFFFF" height="283" rx="6" stroke="#5E6064" stroke-width="6" width="427" x="323" y="179"></rect><rect fill="#F6F7F9" height="244" rx="3" stroke="#5E6064" stroke-width="4" width="385" x="344" y="199"></rect><path d="M536 201v240m-191-121h382m-426 145h466m-456 13h435" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><g transform="translate(256 104) scale(1.75)"><path d="M29 42h269m-263 0v13m257-13v13" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path><path d="M60 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M105 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M150 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M190 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M235 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M273 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M54 61h97l-9 143q-46-9-97 0Z M185 61h94l9 143q-52-10-94 0Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M75 64l-5 134m35-134-6 133m33-133-10 135m84-135 9 134m17-134 9 132m20-132 8 133" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M152 80h33m-17 0v102m-16 0h33" fill="none" stroke="#D8DADE" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M536 227l24 35m-23-16 24 35m-24 72 24 30m-17-38 15 23" fill="none" stroke="#D8DADE" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M104 511h131m-127-13v13m28-8v8m28-13v13m27-8v8m28-13v13m709 0h118m-115-13v13m28-8v8m28-13v13m27-8v8m28-13v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M997 109h71m-71 16h43" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path></svg><figcaption>窓の前のレールに、ひだのあるカーテンを掛けたイラスト（LEAM作成）</figcaption></figure><p class="lead">カーテンは、レールからの採寸と光の入り方を見せると選びやすくなります。生地を閉じる場面では、撮影時の照明や裏地の有無も伝えます。カーテンなどを含む日用雑貨の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約7億円でした。カーテン単体の売れ行きは、この集計からは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">レールとカーテン本体を別々に測る</a></li><li><a href="#s2">出品区分を見てから表示を用意する</a></li><li><a href="#s3">窓辺で見る三つの部位を撮る</a></li><li><a href="#s4">同じ明るさの設定で生地を閉じる</a></li><li><a href="#s5">注文欄で一枚と一組の違いを伝える</a></li><li><a href="#s6">試し掛けを案内する前に返品条件を読む</a></li><li><a href="#s7">撮影で起きやすい食い違いを防ぐ</a></li><li><a href="#s8">商品ページを公開前に照合する</a></li><li><a href="#s9">撮った寸法を問い合わせの回答にも使う</a></li><li><a href="#s10">取り付け位置が違う窓を別々に案内する</a></li><li><a href="#s11">生地が届いてからの扱いを見せる</a></li><li><a href="#s12">使う部屋ごとに問いを選ぶ</a></li><li><a href="#s13">光を見せる動画と採寸の動画を分ける</a></li><li><a href="#s14">見積もりは一枚と一組の荷姿で分ける</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>レールとカーテン本体を別々に測る</h2>
+<p>買う人が知りたい幅は、窓ガラスの寸法だけでは分かりません。左右の固定ランナーがあるレールなら、まず両端の固定ランナー間を測ります。レールの種類が違えば起点も変わるため、売る品が想定する取り付け方を選んで見せます。窓枠に直接付ける品と、ランナーからつるす品の説明は分けます。採寸する人が窓辺で何に定規を当てるかを最初に映します。</p>
+<p>丈は、フックが掛かる位置から、裾を止めたい場所までを測ります。床まで下ろす場合は床の線、窓下で止める場合は窓台の角を映します。丈の調整ができるフックでも、動く幅は品ごとに違います。調整前の位置と調整後の位置を別のカットで示します。生地の上端から測った寸法を掲載するなら、その起点も商品ページに書きます。</p>
+<p>カーテンの販売幅を平らに伸ばした幅で示す場合は、つるした状態の幅と取り違えない写真を添えます。薄手の生地は、引っ張ると端の位置が分かりにくくなります。平らな場所で自然に広げ、左右が入る向きで撮ります。ひだのつまみを伸ばして測るのか、加工後の形で測るのかも、手元の寄りで見せます。</p>
+<figure data-layout="測る"><svg aria-label="レールから幅と丈を測る。レール幅。固定ランナー間を測る。丈の起点。フックを掛ける位置。丈の終点。希望する裾の位置。床の線は布の下です。丈の縦線はフックから希望する裾の位置までです。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>レール幅。固定ランナー間を測る。丈の起点。フックを掛ける位置。丈の終点。希望する裾の位置。床の線は布の下です。丈の縦線はフックから希望する裾の位置までです。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><g transform="translate(170 94) scale(0.94)"><path d="M29 42h269m-263 0v13m257-13v13" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path><path d="M60 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M105 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M150 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M190 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M235 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M273 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M54 61h97l-9 143q-46-9-97 0Z M185 61h94l9 143q-52-10-94 0Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M75 64l-5 134m35-134-6 133m33-133-10 135m84-135 9 134m17-134 9 132m20-132 8 133" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M152 80h33m-17 0v102m-16 0h33" fill="none" stroke="#D8DADE" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M39 232h266m-261 7h254" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M226 112L427 112" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M226 107L226 117" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M251 107L251 117" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M276 107L276 117" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M301 107L301 117" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M326 107L326 117" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M351 107L351 117" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M376 107L376 117" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M401 107L401 117" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M426 107L426 117" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M463 141L463 287" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M457 141L469 141" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M457 287L469 287" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M440 141L465 141" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M435 287L467 287" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="31" y="385">レール幅</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="249" y="385">固定ランナー間を測る</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="31" y="437">丈の起点</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="249" y="437">フックを掛ける位置</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="31" y="489">丈の終点</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="249" y="489">希望する裾の位置</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">レールから幅と丈を測る</text></svg><figcaption>図1：レールから幅と丈を測る（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>出品区分を見てから表示を用意する</h2>
+<p>商品ページを作る前に、素材と種類を整理して<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を開きます。装飾に動物由来の素材を使う品などは、仕入れ先の商品名だけで出品できるかを判断しません。素材の内訳と必要な資料を確認します。制限付き商品に当たる場合は、該当区分の条件を満たして承認を受けてから出品します。普段販売している品でも、付属物が違えばセット全体を見直します。</p>
+<p>製品としてつるして使う繊維製のカーテンは、<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_25.html" rel="noopener noreferrer" target="_blank">カーテンの品質表示の手引き</a>で対象範囲を読みます。縫製などですぐに使える品は、金具が付いていなくてもカーテンに該当します。カーテン用の生地として販売する場合は、織物として扱います。該当する品では、繊維の組成と家庭での取扱い方法を現物の表示と照らします。表示者の氏名または名称と、住所または電話番号も確認します。</p>
+<p>カーテンの丈や幅は、窓に取り付けられるかを買う人が確かめる情報です。法定の品質表示を撮る写真と、レールを基準に採寸する写真は分けます。裏地がある品は、表から見ただけでは生地の構造を判断しにくくなります。仕入れ明細と現物の両方で仕様を照らし、一覧に使う文を決めます。レースと厚手の生地を組み合わせる場合は、生地ごとの表示を撮って管理します。</p>
+<h2 id="s3"><span class="no en">03</span>窓辺で見る三つの部位を撮る</h2>
+<p>フックの取付け位置、ひだが寄る向き、裾の納まりを別々のカットにします。フックは頭の部分だけを拡大すると、取り付けた後に上端がどこへ来るかが伝わりません。ランナーに掛けた状態を横から撮り、レール上部と生地上端を同じ画面に入れます。留め具が付属する品は、その留め具で束ねたときの形も示します。付属しない器具を使う場合は、画面に「撮影用」と書きます。</p>
+<p>ひだは、生地を開いた状態から閉じるところまで映します。途中で引き寄せやすさを演出すると、違うレールでも同じように動くと受け取られます。元の取り付け状態が見える距離で撮り、使ったフックとレールの形を伝えます。引き違い窓では、把手に布が触れないかを現物で確認します。片側に寄せた後の布の厚みは、開けたときに窓をどれだけ使えるかの参考になります。</p>
+<p>裾は、窓台や床と合わせた引きの画に加え、裏に返した縫い目を寄りで撮ります。床すれすれに設置する例だけを映すと、丈が短い品との違いが伝わりません。同じ窓で候補を並べる場合はカメラの高さを変えません。布が折り込まれた量や裏地の端が映ると、光を見る場面で、どの層を撮ったかも識別できます。</p>
+<figure data-layout="部位"><svg aria-label="取り付け後に見る部位。フック。掛ける位置と上端。ひだ。閉じ方と寄る向き。裾。床や窓台との位置。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>フック。掛ける位置と上端。ひだ。閉じ方と寄る向き。裾。床や窓台との位置。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><g transform="translate(170 94) scale(0.94)"><path d="M29 42h269m-263 0v13m257-13v13" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path><path d="M60 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M105 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M150 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M190 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M235 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M273 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M54 61h97l-9 143q-46-9-97 0Z M185 61h94l9 143q-52-10-94 0Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M75 64l-5 134m35-134-6 133m33-133-10 135m84-135 9 134m17-134 9 132m20-132 8 133" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M152 80h33m-17 0v102m-16 0h33" fill="none" stroke="#D8DADE" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="110" y="133">A</text><path d="M133 126L226 142" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path><circle cx="226" cy="142" fill="#FE2C55" r="4" stroke="none" stroke-width="3"></circle><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="506" y="179">B</text><path d="M500 172L431 209" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path><circle cx="431" cy="209" fill="#FE2C55" r="4" stroke="none" stroke-width="3"></circle><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="104" y="309">C</text><path d="M127 302L244 280" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path><circle cx="244" cy="280" fill="#FE2C55" r="4" stroke="none" stroke-width="3"></circle><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="31" y="385">A フック</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="249" y="385">掛ける位置と上端</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="31" y="437">B ひだ</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="249" y="437">閉じ方と寄る向き</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="31" y="489">C 裾</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="249" y="489">床や窓台との位置</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">取り付け後に見る部位</text></svg><figcaption>図2：取り付け後に見る部位（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>同じ明るさの設定で生地を閉じる</h2>
+<p>光を紹介するときは、開いた状態と閉じた状態を同じ場所で続けて撮ります。窓から日光が入る向きと室内照明の有無を控えます。カメラが自動で明るさを上げると、閉じた後の見え方が変わります。可能なら露出を固定し、スマートフォンを動かさずに開閉します。窓の横や上に隙間がある場合も、隠さずに映します。</p>
+<p>室内が暗く映った映像から、遮光の性能や数値は判断できません。遮光と遮熱を伝える場合は、性能ごとに対応する試験資料を確認します。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>を参照し、生地・色・裏地が販売品と合うかを照らします。商品ページにも試験の条件を添えます。資料がない場合は、同じ窓と照明でどう見えたかを伝えます。レース越しの見え方は、昼と室内灯をつけた夜で条件が変わります。どちらも映すなら、撮影した側と照明を画面に記します。</p>
+<p>色を比べる場面では、窓から離れた場所に同じ背景を用意します。表の色、裏の色、折り重なったところを順に撮ります。異なる色の品に替えるときは、型番の札を画面に入れてから布を広げます。生地の一部だけを切り取った小さな見本は、窓一面に掛けた色と印象が異なる場合があります。小片を撮った画と、全体を撮った画をつないで実際の大きさが分かるようにします。</p>
+<figure data-layout="測る"><svg aria-label="窓辺で見直す三つの位置。上端。レールとの間を映す。幅。閉じたときの重なり。裾と床。光が入る隙間を見る。裾の下の灰色の線が床で、短い赤線が裾と床の隙間です。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>上端。レールとの間を映す。幅。閉じたときの重なり。裾と床。光が入る隙間を見る。裾の下の灰色の線が床で、短い赤線が裾と床の隙間です。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="3" width="640" x="0" y="0"></rect><g class="chart-content"><g transform="translate(170 94) scale(0.94)"><path d="M29 42h269m-263 0v13m257-13v13" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path><path d="M60 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M105 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M150 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M190 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M235 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M273 44v17" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M55 61h125l-3 143q-57-9-132 0Zm107 0h117l9 143q-50-10-126 0Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M76 65l-5 133m32-133-6 133m34-133-7 133m74-133 5 133m24-133 5 133m22-133 8 133" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M163 63v138" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M42 229h257m-252 7h246" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M462 286L462 309" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M456 286L468 286" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M456 309L468 309" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M437 286L463 286" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M438 309L463 309" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="31" y="385">上端</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="249" y="385">レールとの間を映す</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="31" y="437">幅</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="249" y="437">閉じたときの重なり</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="31" y="489">裾と床</text><text fill="#5E6064" font-family="sans-serif" font-size="25" font-weight="500" text-anchor="start" x="249" y="489">光が入る隙間を見る</text></g><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="3" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">窓辺で見直す三つの位置</text></svg><figcaption>図3：窓辺で見直す三つの位置（LEAM作成）</figcaption></figure>
+<p>防炎物品として扱うカーテンは、現物の表示も確認します。<a href="https://www.fdma.go.jp/relocation/html/life/yobou_contents/fire_retardant/pdf/bouen_01.pdf#page=49" rel="noopener noreferrer" target="_blank">消防庁が掲載する消防法第8条の3</a>では、防炎物品として売るには、消防法に基づく防炎表示か指定表示が必要です。</p>
+<h2 id="s5"><span class="no en">05</span>注文欄で一枚と一組の違いを伝える</h2>
+<p>動画で窓の左右に生地があっても、商品ページで売る単位が一枚の場合があります。開閉する全体の画に続けて、選択肢を表示し、箱を開けたときに入っている枚数を映します。手前と奥に布が重なる構図では、厚手とレースが付くように見えます。写真の近くで、レースが付くかを説明します。取付け用のフックについても、商品ごとの内容を確認して載せます。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿って、同じ商品の色・サイズ違いは選択肢で区別します。遮光の仕様やフックの取り付け方が異なる別モデルは、別の商品ページを用意します。固定セットを出す場合は、どの組合せにどの生地と付属品が含まれるかをSKUに書きます。販売者が中身を無作為に組むセットは扱えません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>で該当する規定を確認します。</p>
+<p>商品写真を量産するときは、幅と丈を並べる順番を固定します。「幅×丈」と書いた画像に、逆順で入力した注文欄を組み合わせると、測った寸法と違う品を選びやすくなります。片開き・両開きの呼び方だけで済ませず、窓のどの側に寄せるかと、そのときに使う枚数を見せます。ページを開いて最初の写真だけを見た人でも、販売単位が拾えるようにします。</p>
+<div class="tw"><table><thead><tr><th scope="col">販売時の迷い</th><th scope="col">注文欄のそばに置く情報</th><th scope="col">添える写真</th></tr></thead><tbody><tr><td>一枚で届くか</td><td>一枚または一組の区別</td><td>並べた同梱品</td></tr><tr><td>取付け部が合うか</td><td>付属フックと対応するレール</td><td>掛けた側面</td></tr><tr><td>丈を調整できるか</td><td>フック調整の有無と範囲</td><td>変更前後の上端</td></tr><tr><td>裏地が付くか</td><td>裏地の有無と対象の選択肢</td><td>同じ生地の表裏</td></tr><tr><td>柄がつながるか</td><td>柄の向きや片側ずつの違い</td><td>閉じた左右の柄</td></tr></tbody></table></div>
+<h2 id="s6"><span class="no en">06</span>試し掛けを案内する前に返品条件を読む</h2>
+<p>「不要になった」を理由に返品できる品かは、商品詳細ページで確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>では、テキスタイル・ソフト家具に当たる品は、出荷時の包装が未開封で、ラベルが出荷時のままであることが条件です。商品も未使用である必要があります。包装を開けて試し掛けすると、未開封の条件を満たしません。箱の外から確認できる寸法は先に案内します。</p>
+<p>布が裂けていた場合、違うサイズが届いた場合、ページの説明と実物が違う場合は、購入者都合の条件とは別に扱います。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>を参照し、注文欄と梱包の表示、現物が違った箇所を確認します。フックの不足なら、同梱品の一覧と梱包時の写真を見ます。購入者には返品理由に合う手続きを案内し、包装だけで一律に判断しないようにします。最新の条件は販売者向けの原文で確かめます。</p>
+<p>誤配送を減らすため、梱包台では丈から照合する担当と、柄・色を確認する担当の作業が分かるようにします。二人で行う必要はありません。確認した項目を先に記録し、同じ作業を繰り返して見落とさないようにします。たとえば別寸の袋を置き替える時は、袋の色だけで判断せず、注文欄と型番を読み合わせます。返品された品は、再び販売に回す前に生地の折り目や金具の状態も点検します。</p>
+<h2 id="s7"><span class="no en">07</span>撮影で起きやすい食い違いを防ぐ</h2>
+<p>窓ガラスだけを採寸して、レール幅として字幕に入れると、必要な幅を誤ります。採寸動画の冒頭でメジャーの起点に指を置き、そのまま反対の端まで画角を移します。編集で途中を切るときは、起点と終点を同じ品で撮ったことが分かるカットを残します。メジャーがたるんだ画は寸法の裏付けに使わず、水平に当て直します。</p>
+<p>光を抑えたい人への説明で、昼と夜の別カットを順に出すと、布の違いに見えることがあります。同じ時間帯、窓の向き、照明で撮り直します。撮影日が変わった場合は、動画上で条件の違いが分かるようにします。画像の加工で窓だけを暗くした画も、実際の性能を示す場面に混ぜません。</p>
+<p>セットの棚に、付かない留め具を見本として一緒に置くと、同梱品に見えます。撮影を始める前に見本と販売品を別の場所に置きます。撮った後は、映っている道具を一つずつ拾い、商品ページの付属品欄と見比べます。後で同梱品が入れ替わる品は、旧カットを使う場所も一緒に点検します。</p>
+<h2 id="s8"><span class="no en">08</span>商品ページを公開前に照合する</h2>
+<ul>
+<li>レール採寸と布の販売寸法を分け、幅・丈の並びを注文欄とそろえる。</li>
+<li>同梱の生地、フック、留め具を選択肢ごとに数え、撮影用具を区別する。</li>
+<li>カーテンに当たる品の品質表示を、生地の資料と現物で読み合わせる。</li>
+<li>光の見え方を紹介した画に、照明と撮影側の情報を付ける。</li>
+<li>商品の仕様について示した資料が、映した生地と色のものかを見直す。</li>
+<li>返品については、対象注文の「不要になった」と破損などの案内を別々に見る。</li>
+</ul>
+<h2 id="s9"><span class="no en">09</span>撮った寸法を問い合わせの回答にも使う</h2>
+<p>「この窓に合う？」と聞かれたときは、窓の幅だけで判断せず、どこからどこまで測ったかを尋ねます。レールやフックの写真があれば、商品ページの採寸図を基に位置をそろえます。床から浮かせたい幅など、購入者が決める余白も聞き分けます。寸法の回答には選んだ型番を書き、別の丈の品の案内が混ざらないようにします。</p>
+<p>取り付け方の質問が続くときは、文章を増やす前に、どの画像が読み違えられたかを確かめます。フックの寄りだけで方向が分からなければ、レールに掛けるカットを足します。裾の長さを聞かれやすければ、窓台や床との関係が分かる引きの画を先に置きます。購入前の質問と返品理由は分けて記録すると、寸法の案内と梱包の誤りを別々に直せます。</p>
+<h2 id="s10"><span class="no en">10</span>取り付け位置が違う窓を別々に案内する</h2>
+<p>掃き出し窓と腰窓を同じ動画に入れる場合は、床まで届く例と窓台の下に来る例を分けます。画面だけでは窓の高さが伝わりにくいため、測った場所にメジャーを置いたまま、部屋全体が入る距離へカメラを引きます。レールが壁から離れていれば、その奥行きも横から映します。窓の外に張り出した窓台が布に触れる場合は、裾が止まる位置を確認します。</p>
+<p>レールが天井に近いと、フックに掛けた後に上端を動かす余裕が少ない場合があります。取り付け方の案内は、布をつるす位置へ手を入れられるかまで見せます。家具を動かす必要のある窓を映すなら、作業に入る前に通路が確保できるかを確認します。つるした状態での見え方と、取付け時の手の動きは別のカットにすると、どちらの説明かが分かります。</p>
+<p>二重に掛けるレールは、手前と奥のフックに付けた生地を取り違えやすい場所です。画面に手前の布、奥の布と書き、窓を横から映して位置を示します。片側を開けたときに二つの布が互いに引っかからないかも確認します。既存のレースをそのまま使う例では、商品に付く生地だけをいったん前へ出し、今見せている品を識別できるようにします。</p>
+<h2 id="s11"><span class="no en">11</span>生地が届いてからの扱いを見せる</h2>
+<p>袋を開ける撮影では、刃物を生地のそばに入れずに開けられる箇所を選びます。畳み目を伸ばす方法を案内する場合は、品の取扱い表示を先に読みます。アイロンや乾燥方法が品ごとに異なるため、「つるせば消える」「熱を当てれば戻る」と一律に言い切りません。撮影した品で見えた折り目と、購入後の取扱い方法を別に伝えます。</p>
+<p>梱包時にフックを付けたままにする品では、布と金具がこすれやすい場所を見ます。外して送る品なら、固定する袋と生地を並べて撮ります。袋に入っている金具と飾りの留め具を混ぜないように、開封の順に並べる方法もあります。包装を元に戻せるか迷う注文に備えて、畳んだ向きと、表示の札が置かれていた位置を控えます。</p>
+<p>柄の位置が製品ごとに変わり得る場合は、撮影した生地の一部をすべての注文で同じ位置に見せないようにします。手元にある品を二つ広げ、柄の端が違えばどこが違うかを映します。左右の柄を合わせたセットとして売る場合は、布を閉じた状態で中央を確認します。返品された品を開け直すときにも、先に控えた型番と柄の向きが照合に使えます。</p>
+<h2 id="s12"><span class="no en">12</span>使う部屋ごとに問いを選ぶ</h2>
+<p>寝室に掛ける人には、部屋が暗くなるかだけでなく、光が入る上端や裾の位置を案内します。居室に掛ける人には、布を片側へ寄せた後に窓を開けられる範囲を見せます。品の性能を言い切る説明を増やすより、窓辺で困りやすい場所を絵と実物で示す方が、撮影した内容と注文欄を照らしやすくなります。</p>
+<p>窓の数が多い注文では、最初に測った寸法をすべてへ当てはめないように案内します。見た目のそろった窓でも、レールの取り付け位置や床までの距離が違う場合があります。窓ごとに付ける番号を決め、測った位置を添えます。出荷時にもその番号が分かる控えを用意すると、届いた後にどの布をどの窓に掛けるかを確認できます。</p>
+<h2 id="s13"><span class="no en">13</span>光を見せる動画と採寸の動画を分ける</h2>
+<p>約四秒で固定ランナーからの起点を映し、約六秒で反対側までメジャーを渡します。丈を説明する動画では、窓台か床までメジャーを下ろし、フックの位置を同じ映像に残します。光を比べる別の動画では、約十秒を開閉に使い、カメラの設定と照明を維持します。「どの部屋でも暗くなります」ではなく、「この窓と照明で、閉じた直後はこう見えます」と撮影の条件を示します。</p>
+<h2 id="s14"><span class="no en">14</span>見積もりは一枚と一組の荷姿で分ける</h2>
+<p>生地、フックと留め具、織り目を保つ包装、出荷箱、配送、戻った品を点検する作業を費用に分けます。一枚と二枚組を同じ袋に入れた時も、裾の折り目や金具の当たり方が変わるかを確認します。丈が長い生地は短い品と折り方が異なり、箱を替える場合があります。撮影用の窓とレールを借りる費用、光を比べられる時間帯に撮る準備も見積もります。元の包装を確認する人が、注文の単位と同梱物を調べられる控えを用意します。</p>
+<h2 id="faq"><span class="no en">15</span>よくある質問</h2><div class="faq">
+<details><summary>カーテンの幅は窓ガラスを測ればよいですか？</summary><div class="a">レールからつるす品は、商品が指定するレールの起点を先に確認します。固定ランナー間を測る品では、窓ガラスの幅と区別して記録します。</div></details>
+<details><summary>画面が暗くなれば遮光の性能を示せますか？</summary><div class="a">カメラの明るさや窓の向きでも画面は変わります。性能を表示する場合は、対象の生地や色の資料を確かめます。</div></details>
+<details><summary>カーテンの金具も付くと伝えるには？</summary><div class="a">商品に入っている金具だけを生地と並べます。撮影に使ったレールや別売の留め具には、その旨を書き添えます。</div></details>
+<details><summary>カーテンの組成や洗い方はどこで確認しますか？</summary><div class="a">完成品のカーテンに該当するかを品目別の手引きで確認します。該当する品では現物の品質表示と商品ページを照らします。</div></details>
+<details><summary>幅と丈の違いは商品ページを分けますか？</summary><div class="a">同じ商品のサイズ違いは選択肢にします。フックの方式や生地の仕様が別モデルなら、別の商品ページを作ります。</div></details>
+<details><summary>カーテンを試し掛けしてから返品できますか？</summary><div class="a">テキスタイル・ソフト家具に該当する品は、開封して試し掛けすると購入者都合返品の未開封条件を満たしません。対象かどうかは商品詳細ページで確認します。破損や誤配送は該当する理由で申請します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">カーテンの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。レールからの採寸と生地の撮り分けを起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=curtains-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">16</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_25.html" rel="noopener noreferrer" target="_blank">カーテンの品質表示の手引き</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://www.fdma.go.jp/relocation/html/life/yobou_contents/fire_retardant/pdf/bouen_01.pdf#page=49" rel="noopener noreferrer" target="_blank">消防庁が掲載する消防法第8条の3</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">レールとカーテン本体を別々に測る</a></li><li><a href="#s2">出品区分を見てから表示を用意する</a></li><li><a href="#s3">窓辺で見る三つの部位を撮る</a></li><li><a href="#s4">同じ明るさの設定で生地を閉じる</a></li><li><a href="#s5">注文欄で一枚と一組の違いを伝える</a></li><li><a href="#s6">試し掛けを案内する前に返品条件を読む</a></li><li><a href="#s7">撮影で起きやすい食い違いを防ぐ</a></li><li><a href="#s8">商品ページを公開前に照合する</a></li><li><a href="#s9">撮った寸法を問い合わせの回答にも使う</a></li><li><a href="#s10">取り付け位置が違う窓を別々に案内する</a></li><li><a href="#s11">生地が届いてからの扱いを見せる</a></li><li><a href="#s12">使う部屋ごとに問いを選ぶ</a></li><li><a href="#s13">光を見せる動画と採寸の動画を分ける</a></li><li><a href="#s14">見積もりは一枚と一組の荷姿で分ける</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>カーテンの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=curtains-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "カーテンの幅は窓ガラスを測ればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "レールからつるす品は、商品が指定するレールの起点を先に確認します。固定ランナー間を測る品では、窓ガラスの幅と区別して記録します。"}}, {"@type": "Question", "name": "画面が暗くなれば遮光の性能を示せますか？", "acceptedAnswer": {"@type": "Answer", "text": "カメラの明るさや窓の向きでも画面は変わります。性能を表示する場合は、対象の生地や色の資料を確かめます。"}}, {"@type": "Question", "name": "カーテンの金具も付くと伝えるには？", "acceptedAnswer": {"@type": "Answer", "text": "商品に入っている金具だけを生地と並べます。撮影に使ったレールや別売の留め具には、その旨を書き添えます。"}}, {"@type": "Question", "name": "カーテンの組成や洗い方はどこで確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "完成品のカーテンに該当するかを品目別の手引きで確認します。該当する品では現物の品質表示と商品ページを照らします。"}}, {"@type": "Question", "name": "幅と丈の違いは商品ページを分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ商品のサイズ違いは選択肢にします。フックの方式や生地の仕様が別モデルなら、別の商品ページを作ります。"}}, {"@type": "Question", "name": "カーテンを試し掛けしてから返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "テキスタイル・ソフト家具に該当する品は、開封して試し掛けすると購入者都合返品の未開封条件を満たしません。対象かどうかは商品詳細ページで確認します。破損や誤配送は該当する理由で申請します。"}}]}</script>
+</body>
+</html>
