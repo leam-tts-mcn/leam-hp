@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>トレーニング小物のTikTok Shop動画｜準備と使用手順</title>
+<meta name="description" content="トレーニング小物をTikTok Shopで紹介するときに、弾力バンドやダンベルの品番、準備、使う範囲、片付けを撮り分ける方法を解説します。出品区分と返送時の確認も扱います。">
+<link rel="canonical" href="https://leam.co.jp/column/training-accessories-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="トレーニング小物のTikTok Shop動画｜準備と使用手順">
+<meta property="og:description" content="トレーニング小物をTikTok Shopで紹介するときに、弾力バンドやダンベルの品番、準備、使う範囲、片付けを撮り分ける方法を解説します。出品区分と返送時の確認も扱います。">
+<meta property="og:url" content="https://leam.co.jp/column/training-accessories-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/training-accessories-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="トレーニング小物のTikTok Shop動画｜準備と使用手順">
+<meta name="twitter:description" content="トレーニング小物をTikTok Shopで紹介するときに、弾力バンドやダンベルの品番、準備、使う範囲、片付けを撮り分ける方法を解説します。出品区分と返送時の確認も扱います。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/training-accessories-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "トレーニング小物のTikTok Shop動画｜準備と使用手順", "description": "トレーニング小物をTikTok Shopで紹介するときに、弾力バンドやダンベルの品番、準備、使う範囲、片付けを撮り分ける方法を解説します。出品区分と返送時の確認も扱います。", "inLanguage": "ja", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/training-accessories-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/training-accessories-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&lang=ja-JP", "name": "TikTok Shop知的財産ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shopの注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "トレーニング小物のTikTok Shop動画｜準備と使用手順", "item": "https://leam.co.jp/column/training-accessories-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=training-accessories-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › トレーニング小物のTikTok Shop動画｜準備と使用手順</p><span class="cat">スポーツ</span><h1>トレーニング小物のTikTok Shop動画｜準備と使用手順</h1><div class="meta"><time class="upd" datetime="2026-12-26">更新日：2026年12月26日</time><time datetime="2026-12-26">公開日：2026年12月26日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="両端に重りがあるダンベルと輪になった弾力バンドを並べたイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="22" stroke="none" stroke-width="2" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="506" rx="40" stroke="none" stroke-width="2" width="1052" x="74" y="67"></rect><path d="M142 488H1058m-887 0v20m52-20v13m53-13v20m52-20v13m53-13v20m472-20v20m52-20v13m52-13v20m53-20v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M966 114h95m-95 19h67m-912 401h92m-92 16h63" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><g transform="translate(292 109) scale(1.53)"><path d="M18 60l30-15 29 16v30h97V61l29-16 30 15v105l-30 16-29-16v-29H77v29l-29 16-30-16Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M49 46v135m154-135v135M77 102h97m-97 22h97" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M24 65l16 9m-16 74 16 8m173-82 13-8m-13 91 13-8" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><g transform="translate(765 269) scale(0.76)"><path d="M21 123q0-49 104-49t104 49-104 49T21 123Zm21 0q0 26 83 26t83-26-83-26-83 26Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M47 152q80 34 156 0" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M42 137q17 14 40 20m83 0q25-5 42-19" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M66 78l10 22m-17-20 9 22m3-25 11 22m1-24 11 22" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></g></svg><figcaption>両端に重りがあるダンベルと輪になった弾力バンドを並べたイラスト（LEAM作成）</figcaption></figure><p class="lead">トレーニング小物は、使う前の点検から元の場所に戻すところまでを映します。弾力バンドやダンベルの例では、説明書にある使い方を選び、握る位置と用意する場所を伝えます。スポーツ・アウトドアの売上上位100店の直近30日の売上の合計は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約2.1億円でした。この集計からトレーニング小物個別の売れ行きは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">先に器具の型を決めて説明書を手元に置く</a></li><li><a href="#s2">出品する前に用途と付属品を照合する</a></li><li><a href="#s3">足場と器具の動く範囲を先に撮る</a></li><li><a href="#s4">握りと帯の端は別の角度から見せる</a></li><li><a href="#s5">動画に残す画を器具ごとに選ぶ</a></li><li><a href="#s6">短い動画では準備と戻す動きに時間を使う</a></li><li><a href="#s7">片付けるところまで停止せずに撮る</a></li><li><a href="#s8">追加部品の注文では適合を先に見る</a></li><li><a href="#s9">返品の案内では動作の不具合と使用跡を分ける</a></li><li><a href="#s10">重い本体は閉じた荷姿から費用を出す</a></li><li><a href="#s11">撮影に使った品と販売する品を作業台で照合する</a></li><li><a href="#s12">動画への質問を次の種類選びに使う</a></li><li><a href="#s13">同じ色の帯を注文欄と実物で見分ける</a></li><li><a href="#s14">配送の控えと問い合わせの写真を共通にする</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>先に器具の型を決めて説明書を手元に置く</h2>
+<p>輪になったバンドと取っ手の付いたチューブでは、どこを持つか、開始時にどう準備するかが違います。硬い重りは、置き場所と持ち上げる向きを先に決めます。動画の最初に購入する品を台に置き、品番と同梱品を見せます。説明書がある場合は、販売する型番のものを用意します。似た商品で撮った映像へ字幕を付け替えると、形の違う器具でも同じ使い方を勧めることになります。</p>
+<p>入荷時には、ゴムや樹脂の帯の端、取っ手とチューブの継ぎ目、重りの外側と握りに傷がないかを見ます。製品が交換用部品を含む場合は、付く器具と適合する個別の型番を確認します。幅や包装が似ているものは、見た目だけで組み合わせず、仕入れ仕様と品番を使って整理します。どのような場面に使用できるかは、商品の案内が確認できる範囲に絞ります。</p>
+<p>動画では、届いた箱、取り出した中身、握る位置の順で切り替えます。重りやバンドをすでに設置した状態から始めると、買う人が自分で用意する物が分かりません。置くだけで使える品と、取付けや組立が要る品は台の上で分けます。壁や床に固定する品を扱う場合には、メーカーが指定する使い方や器具が分からないまま固定する場面を撮りません。</p>
+<figure data-layout="順番"><svg aria-label="始める前に見る箇所。説明書を開く。品番と使い方を照らす。本体を点検。帯と握りに傷がないか。場所を用意。足元と周囲を見せる。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>説明書を開く。品番と使い方を照らす。本体を点検。帯と握りに傷がないか。場所を用意。足元と周囲を見せる。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="107"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="139">説明書を開く</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="172">品番と使い方を照らす</text><g transform="translate(500 115) scale(0.31)"><path d="M39 35h171v181H39Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M59 57h131v136H59Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 80h94m-94 21h102m-102 21h74m-74 28h91m-90 23h47" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="124"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="154">1</text><path d="M320 216v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#EFF1F4" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="229"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="261">本体を点検</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="294">帯と握りに傷がないか</text><g transform="translate(500 237) scale(0.31)"><path d="M18 60l30-15 29 16v30h97V61l29-16 30 15v105l-30 16-29-16v-29H77v29l-29 16-30-16Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M49 46v135m154-135v135M77 102h97m-97 22h97" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M24 65l16 9m-16 74 16 8m173-82 13-8m-13 91 13-8" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="246"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="276">2</text><path d="M320 338v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="351"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="383">場所を用意</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="416">足元と周囲を見せる</text><g transform="translate(500 359) scale(0.31)"><path d="M18 16h208v202H18Z" fill="#F6F7F9" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M18 60l30-15 29 16v30h97V61l29-16 30 15v105l-30 16-29-16v-29H77v29l-29 16-30-16Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M49 46v135m154-135v135M77 102h97m-97 22h97" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M24 65l16 9m-16 74 16 8m173-82 13-8m-13 91 13-8" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="368"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="398">3</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">始める前に見る箇所</text></svg><figcaption>図1：始める前に見る箇所（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>出品する前に用途と付属品を照合する</h2>
+<p>仕入れ名が「スポーツ用」でも、その呼び名だけでTikTok Shopでの出品可否を決めません。本体に加えて同梱する留め具や補助品も<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>に照らします。制限付き商品に該当する場合は、必要な承認を受けてから登録します。資料から用途が特定できない品は、カテゴリーや商品の安全表示を販売する地域の条件と照らしてから企画します。</p>
+<p>器具の表面にあるロゴを撮る場合は、仕入れ先から受け取った販売資料と現物を確認します。第三者の権利に関わる品は<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>から、必要な許諾や証明書類を照らします。別の商品に付属する部品を実演へ持ち込む場合は、その部品や説明書を商品写真へ転用できるかも確認します。使い方を撮った動画の背景には、販売する器具と関係のある物だけを置きます。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>では一つの商品ページに同一商品の色や仕様上の選択肢をまとめます。構造や使い方が異なる別モデルは、それぞれのページへ分けます。輪の帯と取っ手付きのチューブは、違う形の器具だと写真で分かるようにします。固定セットを扱う場合は、どの帯や取っ手が付くかを対応するSKUに書きます。単品のページに組み合わせの見本を載せる場合は、注文品に付く物を併記します。</p>
+<h2 id="s3"><span class="no en">03</span>足場と器具の動く範囲を先に撮る</h2>
+<p>よく使う部屋を想定して、床が平らか、周りに人や家具がないかを確認します。動画の引きの画では、足元から器具まで映します。バンドを使う距離が分かりづらければ、戻した状態へいったん切り替え、器具を置く位置を示します。撮影用の床の印は、商品の付属品のようには扱いません。説明書の条件と異なる使い方を、画面が映えるからという理由で加えません。</p>
+<p>バンドの動きは、伸ばした側だけへ寄らず、握りや足元など反対の端も映します。人に向かってバンドが戻る画を狙いません。緩めて停止するところまで手元を切らず撮ります。素材の劣化や破断が気になる品では、どの状態なら使用を止めるかを製品資料で読み、点検する場所を画面に残します。無理な引張りや、説明書にない場所への固定を試しません。</p>
+<p>ダンベルを映すときは、片方を持ったときの重さと左右を合わせた表示が混ざらないようにします。長手方向に転がる形と止まりやすい形でも、傾いた床を使って試しません。机に置いて使う演出は、製品の扱いに合う場合に限ります。重りは持ち上げる動きよりも、置く場所と静かに置いた状態を先に用意すると、どこに戻すかまで動画で伝えられます。</p>
+<h2 id="s4"><span class="no en">04</span>握りと帯の端は別の角度から見せる</h2>
+<p>握りの幅が気になる人には、器具を机に置いて、手のどこが触れるかが分かる角度で撮ります。手を開いた状態と握った状態の両方を見せます。滑り止めの模様は寄りで撮りますが、その見た目だけで滑りにくさを保証しません。左右の端に金具がある品は、閉じる向きと、取扱説明書で点検する場所を別に映します。</p>
+<p>帯をつかむ場所が指定されている品は、指を置いた状態から撮ります。動作を早送りにすると、握りが外れたり持ち替えたりしたことが隠れるため、準備と戻す場面は実際の動きが分かる速さにします。道具を画面の外へ外すとどこに置いたかが伝わりません。短い動画でも机や床に戻すところを残します。</p>
+<p>異なる種類の重りを並べる際は、同じ撮影者が同じ角度で握ります。握りが太いかを見せたい場面では、数字だけを読み上げず、測る場所を示します。色付きのカバーが付いていても、色から重さを決めつけません。注文欄に出る色と品番を、納品用のラベルでも確認します。外箱に表示されたセット全体の重さを一個の器具の重さとして載せないようにします。</p>
+<figure data-layout="順番"><svg aria-label="使う向きが分かる手元。置き場に器具を置く。両端と足元を映す。指定の位置を持つ。手と帯の向きを見せる。動きを戻す。手を離す前まで撮る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>置き場に器具を置く。両端と足元を映す。指定の位置を持つ。手と帯の向きを見せる。動きを戻す。手を離す前まで撮る。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="107"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="139">置き場に器具を置く</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="172">両端と足元を映す</text><g transform="translate(500 115) scale(0.31)"><path d="M18 60l30-15 29 16v30h97V61l29-16 30 15v105l-30 16-29-16v-29H77v29l-29 16-30-16Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M49 46v135m154-135v135M77 102h97m-97 22h97" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M24 65l16 9m-16 74 16 8m173-82 13-8m-13 91 13-8" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="124"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="154">1</text><path d="M320 216v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#EFF1F4" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="229"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="261">指定の位置を持つ</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="294">手と帯の向きを見せる</text><g transform="translate(500 237) scale(0.31)"><path d="M21 123q0-49 104-49t104 49-104 49T21 123Zm21 0q0 26 83 26t83-26-83-26-83 26Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M47 152q80 34 156 0" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M42 137q17 14 40 20m83 0q25-5 42-19" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M66 78l10 22m-17-20 9 22m3-25 11 22m1-24 11 22" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><path d="M69 148l-17-31 7-16 12 13 9-29q7-4 8 6l-3 15 16-1 8 17-13 42-10 15-13-8Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M85 111l11 15m-22-7 21 15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="246"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="276">2</text><path d="M320 338v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="351"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="383">動きを戻す</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="416">手を離す前まで撮る</text><g transform="translate(500 359) scale(0.31)"><path d="M21 123q0-49 104-49t104 49-104 49T21 123Zm21 0q0 26 83 26t83-26-83-26-83 26Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M47 152q80 34 156 0" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M42 137q17 14 40 20m83 0q25-5 42-19" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M66 78l10 22m-17-20 9 22m3-25 11 22m1-24 11 22" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="368"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="398">3</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">使う向きが分かる手元</text></svg><figcaption>図2：使う向きが分かる手元（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>動画に残す画を器具ごとに選ぶ</h2>
+<div class="tw"><table><thead><tr><th scope="col">器具</th><th scope="col">買う前に見せたい位置</th><th scope="col">撮影を止めて見る状態</th><th scope="col">販売ページに添える情報</th></tr></thead><tbody><tr><td>輪のバンド</td><td>輪の幅と帯の向き</td><td>裂けや傷、ねじれ</td><td>素材、選んだ型番</td></tr><tr><td>取っ手付きのチューブ</td><td>取っ手と接続部</td><td>緩みや接続部の損傷</td><td>同梱品と説明書</td></tr><tr><td>固定式のダンベル</td><td>握りと床に触れる面</td><td>置いたときの傾き</td><td>一個と組の重さ</td></tr><tr><td>交換できる重り</td><td>重りと本体の固定箇所</td><td>指定どおり固定できない状態</td><td>対応する型番</td></tr><tr><td>収納袋</td><td>口と底</td><td>袋の寸法と中身の不一致</td><td>別売か同梱か</td></tr></tbody></table></div>
+<p>製品の試験資料には、耐久や荷重を測る条件が記されている場合があります。表示するなら<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>を参照し、測った対象と条件を販売する現物へ照らします。撮影で一度使えたことから、使用回数や壊れない条件を言い切りません。商品ページでは、メーカーの用途と注意事項が、実演した動きと食い違わないようにします。</p>
+<p>取っ手のない帯に別製品の金具を足すと、違うセットを売っているように見えます。撮影用の品を使ったときは、その場面の前後でどの付属物が販売品に含まれるかを伝えます。持ち方を替える時は、同じ型なのかを字幕で示します。視聴者から用途を聞かれた場合は、型番と説明書の該当箇所を確かめます。モデルの動きをその人全員が再現できるという言い方は避けます。</p>
+<h2 id="s6"><span class="no en">06</span>短い動画では準備と戻す動きに時間を使う</h2>
+<p>約五秒で器具を置いた状態と手を置く位置を見せます。続く約七秒は説明書の範囲で動かす箇所を撮ります。最後の約五秒は、動きを緩めて床に戻し、箱へ入るものを見せます。足元が隠れる場合は、同じ器具を使って最初の姿勢を別の角度で撮ります。動きの最中に用途の説明を増やすより、説明書の参照箇所をページへ載せます。</p>
+<p>「一回で十分な負荷になる」と感じ方を一律に伝える代わりに、「この例はこの帯と握り方で、始点と終点はここです」と説明します。製品の感触を知らせる場合にも、購入者が別の型番を選んだときに同じ感触とは書きません。動画の最後には、実演した型番と、購入ページの選択肢の名を並べます。</p>
+<p>他の人へ撮影を頼む場合は、道具を設置する床、試す品番、握る場所、しない動作を先に共有します。動画提出後、画面の外で固定する向きが違っていないかを見ます。身近な家具への固定や用途の違う組合せを実演で加えていた場合は、採用する場面を絞ります。販売する本体と付属品を映した写真は、商品の受け取り画面と照らします。</p>
+<h2 id="s7"><span class="no en">07</span>片付けるところまで停止せずに撮る</h2>
+<p>ゴム製の品は、床へ置く前に張りを戻し、絡んでいる箇所がないかを見ます。清掃や保管についてはその品の説明書を読み、どの洗剤や温度でも扱えると案内しません。洗濯など別の処理を見せる場合は、使用した道具と種類を明示します。箱や袋が小さい場合は、押し込む場面を例にせず、終えた状態でどこまで畳めるかを説明します。</p>
+<p>ダンベルは置く面を見て、他の道具が当たらない向きで戻します。説明書に置き方の指示があれば映像にも反映します。包材に戻すときは、どの向きから取り出したかを箱の見本と照らします。日常の置き場所と、返送のため箱へ戻した姿を同じ案内にしません。重りを持ったまま説明を続けず、置いてから手を使う話に切り替えます。</p>
+<figure data-layout="順番"><svg aria-label="片付けの状態を順に見せる。張りを戻す。帯を握ったまま戻す。表面を見る。よごれや傷を確かめる。元の場所へ戻す。付属品と分けて収納。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>張りを戻す。帯を握ったまま戻す。表面を見る。よごれや傷を確かめる。元の場所へ戻す。付属品と分けて収納。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="107"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="139">張りを戻す</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="172">帯を握ったまま戻す</text><g transform="translate(500 115) scale(0.31)"><path d="M21 123q0-49 104-49t104 49-104 49T21 123Zm21 0q0 26 83 26t83-26-83-26-83 26Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M47 152q80 34 156 0" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M42 137q17 14 40 20m83 0q25-5 42-19" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M66 78l10 22m-17-20 9 22m3-25 11 22m1-24 11 22" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><path d="M69 148l-17-31 7-16 12 13 9-29q7-4 8 6l-3 15 16-1 8 17-13 42-10 15-13-8Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M85 111l11 15m-22-7 21 15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="124"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="154">1</text><path d="M320 216v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#EFF1F4" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="229"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="261">表面を見る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="294">よごれや傷を確かめる</text><g transform="translate(500 237) scale(0.31)"><path d="M32 169h190v45H32Z" fill="#F6F7F9" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M21 123q0-49 104-49t104 49-104 49T21 123Zm21 0q0 26 83 26t83-26-83-26-83 26Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M47 152q80 34 156 0" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M42 137q17 14 40 20m83 0q25-5 42-19" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M66 78l10 22m-17-20 9 22m3-25 11 22m1-24 11 22" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="246"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="276">2</text><path d="M320 338v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="351"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="383">元の場所へ戻す</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="416">付属品と分けて収納</text><g transform="translate(500 359) scale(0.31)"><path d="M24 68l69-38 122 33v117l-66 36L24 181Zm0 0 125 36 66-41m-66 41v112M68 44l127 33v33l-26 13V91" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M41 114l75 20v37l-75-21zm10 12 50 14m-50 0 50 14" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="368"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="398">3</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">片付けの状態を順に見せる</text></svg><figcaption>図3：片付けの状態を順に見せる（LEAM作成）</figcaption></figure>
+<h2 id="s8"><span class="no en">08</span>追加部品の注文では適合を先に見る</h2>
+<p>チューブだけを買い足す人に向けて、既存の取っ手と照らす部位を示します。「付くはず」と案内せず、型番が分かる表示とメーカーの適合資料を読みます。接続部の形が似ていても、取り付けると角度が違う品には、装着の手順を流用しません。セットと単品で保管する棚を分けておくと、欠品時に似た部材を入れる誤りを防ぎやすくなります。</p>
+<p>注文どおりの品を手配できなくなったら、違う重さや色の品を代わりに送らず、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>に沿って注文をキャンセルします。倉庫の札で見つけやすいのは、色だけで区別した札よりも本体の型番と同梱物の記録です。発売時に付属品を切り替えた場合は、古い案内を読み直し、商品ページの写真と出荷の控えを一緒に確かめます。</p>
+<h2 id="s9"><span class="no en">09</span>返品の案内では動作の不具合と使用跡を分ける</h2>
+<p>「不要になった」の対象になる注文かは、商品詳細ページの表示と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>を確認します。対象品の未使用、タグや出荷時の包装について、そのカテゴリーに適用される条件を読みます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>の一般の申請期間は配達済みへの更新から30暦日以内です。カテゴリーや注文で適用される扱いを確認し、袋を開けて使った後も返品できると一律に伝えません。</p>
+<p>届いた時から取っ手が外れていた、異なる重さの品が届いた、同梱品が足りないといった場合は、購入者都合と分けます。注文の品番、届いた部品、梱包とラベルの状態を照らします。破損を撮る依頼では、器具を動かして再現してもらう必要があるかを考えます。動かさず位置と状態が分かる画像と、注文記録で該当する理由を確認します。</p>
+<h2 id="s10"><span class="no en">10</span>重い本体は閉じた荷姿から費用を出す</h2>
+<p>梱包の前に、器具が箱の内側で動く場所を確かめます。重いものと小さな部品を近くに入れるなら、仕切りや保護材が必要かを確認します。原価、付属品、箱、緩衝材、配送、受け取り検品と交換にかかる作業を分けます。送料や手数料を見積もる欄には自社契約の金額や適用される公式料金を入れます。</p>
+<p>撮影の見積もりは、製品の種類、動ける場所、機材の回収、使い方の説明を撮る時間を分けます。取り替えの多い部品は、供給元と入荷時期を確かめ、欠品時に同じ動画で別品番を案内しない運用にします。戻った荷物を検品する際に、本体と付属物を撮れる作業台や、再梱包の材料を用意します。</p>
+<h2 id="s11"><span class="no en">11</span>撮影に使った品と販売する品を作業台で照合する</h2>
+<ul>
+<li>器具の品番、色、重さ、説明書を現物とページで読み合わせます。</li>
+<li>握る位置と動く範囲を確認し、説明書の条件に合う映像を選びます。</li>
+<li>固定した状態の見本を出す場合は、同梱品と撮影用の部材を分けます。</li>
+<li>収納前に器具の表面を点検し、包材と返品時の写真を照らします。</li>
+<li>注文品の欠品と、到着後の不具合による返金・返品を別の手順で確認します。</li>
+</ul>
+<h2 id="s12"><span class="no en">12</span>動画への質問を次の種類選びに使う</h2>
+<p>買う人から「どの帯を選んだらよいか」と聞かれたら、体への変化を比べるより、どこでどの動きを行うための品かを尋ねます。使用する広さや収納の条件が合わない場合は、動画で見せた動きから説明を広げません。必要なら、同じ商品ページの取り扱い条件と、使った品番へ戻って確認します。</p>
+<p>「重りだけを交換できるか」という声は、商品説明に何が不足していたかを見直す手掛かりです。交換部品の対応番号を本体と並べ、どの箱に入るかを説明します。着荷時の傷が続くのであれば、発送前後の箱の写真と重りが接触した場所を確認します。写真を差し替えるだけで済むか、包装を見直す必要があるかを切り分けます。</p>
+<h2 id="s13"><span class="no en">13</span>同じ色の帯を注文欄と実物で見分ける</h2>
+<p>仕入れ先が抵抗の区分を色で示す場合は、販売する品に対応した見本を並べます。色と抵抗の組合せは他の製品と共通だと考えず、説明書の表を確認します。動画で帯を取り替えるなら、替える前の品を床へ戻し、次の帯の札を入れてから撮ります。色だけで仕様が伝わりにくい場合は、商品の名称と型番を字幕にも添えます。</p>
+<p>置く場所を見せるときは、定規が器具に重ならず、画面でもどこを測ったか判読できるようにします。輪の長さを説明する場合でも、伸ばさずに置いた長さと、メーカー資料にある寸法を分けます。計測した方向が説明書の表と異なるときは、動画に「平置きで外側を測った」と伝えます。測る場面で張った帯が人に向かうような構図は使いません。</p>
+<h2 id="s14"><span class="no en">14</span>配送の控えと問い合わせの写真を共通にする</h2>
+<p>車輪のない器具でも、重いものは配送中に箱の中で動く場合があります。外箱の面と、触れやすい側の緩衝材の位置を控えます。届いた人から角の傷を指摘されたとき、発送前にもあった傷か、移動して箱の内側に当たったかを判別する材料になります。検品で撮った写真には、個人の送り先が写らないよう置き方を決めます。</p>
+<p>開封した後の部品の質問が増えたら、袋の外から付属品の位置が見えるかを見ます。小物を本体の収納袋に入れる場合は、その袋が本体とは別に届くと受け取られないようにします。注文欄へ付属品の一覧を出すだけでなく、開けた時の並びを短い動画にします。交換部品を単品で扱う場合にも、元のセットとの関係を箱の表示だけで判断しないようにします。</p>
+<h2 id="faq"><span class="no en">15</span>よくある質問</h2><div class="faq">
+<details><summary>トレーニング小物の動画は使用中だけでもよいですか？</summary><div class="a">届く中身、準備、手を置く場所、元に戻す様子まで見せます。使い方は販売する品番の説明書で確かめます。</div></details>
+<details><summary>バンドが伸びる様子をどこから撮りますか？</summary><div class="a">両端や足元を映し、張りを戻すところまで残します。製品の指定を超える伸ばし方では撮りません。</div></details>
+<details><summary>ダンベルの重さはどう伝えますか？</summary><div class="a">一個とセットの重さを明示し、握りの形も映します。外箱込みで測った値は配送用の荷姿として扱います。</div></details>
+<details><summary>取っ手は別の型番にも使えますか？</summary><div class="a">接続部の形だけでは判断しません。メーカーの適合資料と本体の型番を確認します。</div></details>
+<details><summary>箱を開けて試した小物を返品できますか？</summary><div class="a">購入者都合の対象注文かと、未使用・タグ・包装の追加条件を確認します。破損や違う型番の到着は別の申請理由です。</div></details>
+<details><summary>注文後に違う色へ替えて送ってよいですか？</summary><div class="a">注文どおりに出荷できない場合は、販売者向け手順に沿って注文をキャンセルします。別の品を元の注文の代わりに送りません。</div></details>
+</div>
+<div class="ctabox"><div class="ct">トレーニング小物の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。説明書に沿った準備と片付けの実演を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=training-accessories-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">16</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-sports-market/">TikTok Shopのスポーツ用品市場｜売れ筋と売り方</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">先に器具の型を決めて説明書を手元に置く</a></li><li><a href="#s2">出品する前に用途と付属品を照合する</a></li><li><a href="#s3">足場と器具の動く範囲を先に撮る</a></li><li><a href="#s4">握りと帯の端は別の角度から見せる</a></li><li><a href="#s5">動画に残す画を器具ごとに選ぶ</a></li><li><a href="#s6">短い動画では準備と戻す動きに時間を使う</a></li><li><a href="#s7">片付けるところまで停止せずに撮る</a></li><li><a href="#s8">追加部品の注文では適合を先に見る</a></li><li><a href="#s9">返品の案内では動作の不具合と使用跡を分ける</a></li><li><a href="#s10">重い本体は閉じた荷姿から費用を出す</a></li><li><a href="#s11">撮影に使った品と販売する品を作業台で照合する</a></li><li><a href="#s12">動画への質問を次の種類選びに使う</a></li><li><a href="#s13">同じ色の帯を注文欄と実物で見分ける</a></li><li><a href="#s14">配送の控えと問い合わせの写真を共通にする</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>トレーニング小物の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=training-accessories-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "トレーニング小物の動画は使用中だけでもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "届く中身、準備、手を置く場所、元に戻す様子まで見せます。使い方は販売する品番の説明書で確かめます。"}}, {"@type": "Question", "name": "バンドが伸びる様子をどこから撮りますか？", "acceptedAnswer": {"@type": "Answer", "text": "両端や足元を映し、張りを戻すところまで残します。製品の指定を超える伸ばし方では撮りません。"}}, {"@type": "Question", "name": "ダンベルの重さはどう伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "一個とセットの重さを明示し、握りの形も映します。外箱込みで測った値は配送用の荷姿として扱います。"}}, {"@type": "Question", "name": "取っ手は別の型番にも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "接続部の形だけでは判断しません。メーカーの適合資料と本体の型番を確認します。"}}, {"@type": "Question", "name": "箱を開けて試した小物を返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入者都合の対象注文かと、未使用・タグ・包装の追加条件を確認します。破損や違う型番の到着は別の申請理由です。"}}, {"@type": "Question", "name": "注文後に違う色へ替えて送ってよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "注文どおりに出荷できない場合は、販売者向け手順に沿って注文をキャンセルします。別の品を元の注文の代わりに送りません。"}}]}</script>
+</body>
+</html>

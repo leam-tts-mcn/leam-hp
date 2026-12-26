@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>貴金属ジュエリーのTikTok Shop動画｜素材と保証</title>
+<meta name="description" content="貴金属ジュエリーをTikTok Shopで紹介する際の、地金と表面加工、刻印の撮り方を解説します。造幣局の品位証明、鑑別と鑑定、販売店の保証書の役割も分けて確認します。">
+<link rel="canonical" href="https://leam.co.jp/column/precious-metal-jewelry-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="貴金属ジュエリーのTikTok Shop動画｜素材と保証">
+<meta property="og:description" content="貴金属ジュエリーをTikTok Shopで紹介する際の、地金と表面加工、刻印の撮り方を解説します。造幣局の品位証明、鑑別と鑑定、販売店の保証書の役割も分けて確認します。">
+<meta property="og:url" content="https://leam.co.jp/column/precious-metal-jewelry-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/precious-metal-jewelry-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="貴金属ジュエリーのTikTok Shop動画｜素材と保証">
+<meta name="twitter:description" content="貴金属ジュエリーをTikTok Shopで紹介する際の、地金と表面加工、刻印の撮り方を解説します。造幣局の品位証明、鑑別と鑑定、販売店の保証書の役割も分けて確認します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/precious-metal-jewelry-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "貴金属ジュエリーのTikTok Shop動画｜素材と保証", "description": "貴金属ジュエリーをTikTok Shopで紹介する際の、地金と表面加工、刻印の撮り方を解説します。造幣局の品位証明、鑑別と鑑定、販売店の保証書の役割も分けて確認します。", "inLanguage": "ja", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/precious-metal-jewelry-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/precious-metal-jewelry-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.mint.go.jp/media/2023/03/ayumi150.pdf#page=10", "name": "造幣局の品位証明業務"}, {"@type": "WebPage", "url": "https://jja.ne.jp/aboutjewellery/aboutjewellery_inner08/", "name": "日本ジュエリー協会の鑑別書・鑑定書の手引き"}, {"@type": "WebPage", "url": "https://jja.ne.jp/aboutjewellery/jewellery_qa/", "name": "日本ジュエリー協会のジュエリーQ&amp;A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&lang=ja-JP", "name": "TikTok Shop知的財産ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "貴金属ジュエリーのTikTok Shop動画｜素材と保証", "item": "https://leam.co.jp/column/precious-metal-jewelry-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=precious-metal-jewelry-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 貴金属ジュエリーのTikTok Shop動画｜素材と保証</p><span class="cat">ジュエリー</span><h1>貴金属ジュエリーのTikTok Shop動画｜素材と保証</h1><div class="meta"><time class="upd" datetime="2026-12-26">更新日：2026年12月26日</time><time datetime="2026-12-26">公開日：2026年12月26日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="輪の内側と石を留める枠が見える指輪、素材の書面を並べたイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="22" stroke="none" stroke-width="2" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="506" rx="40" stroke="none" stroke-width="2" width="1052" x="74" y="67"></rect><path d="M142 488H1058m-887 0v20m52-20v13m53-13v20m52-20v13m53-13v20m472-20v20m52-20v13m52-13v20m53-20v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M966 114h95m-95 19h67m-912 401h92m-92 16h63" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><g transform="translate(292 109) scale(1.53)"><path d="M35 151q0-44 54-68l-18-29 26-40h59l26 40-18 29q54 24 54 68 0 66-91 73-92-7-92-73Zm28 0q0 43 64 47 63-4 63-47t-63-50q-64 6-64 50Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M71 54h111m-85-40 11 40 19 33 19-33 10-40M97 14l25 40 34-40M94 78l-11-18m76 18 11-18" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M69 173q20 31 70 29m-86-84q8-17 26-28m83 113 22-9" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M201 29v31m-15-15h30M52 22v24m-12-12h24" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><g transform="translate(765 269) scale(0.76)"><path d="M39 35h171v181H39Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M59 57h131v136H59Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 80h94m-94 21h102m-102 21h74m-74 28h91m-90 23h47" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g></svg><figcaption>輪の内側と石を留める枠が見える指輪、素材の書面を並べたイラスト（LEAM作成）</figcaption></figure><p class="lead">貴金属ジュエリーは、素材の資料、実物の刻印、保証で受け付ける内容を結び付けると選びやすくなります。指輪なら、石の付く部分と輪の内側を別々に見せます。ジュエリーの売上上位100店の直近30日の売上の合計は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約2.6億円でした。この集計から貴金属ジュエリー個別の売れ行きは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">素材の言葉を地金と表面の二つに分ける</a></li><li><a href="#s2">刻印があれば種類と発行元を調べる</a></li><li><a href="#s3">石が付く品は書類を種類別に並べる</a></li><li><a href="#s4">指輪は石の高さと輪の幅を別の写真で出す</a></li><li><a href="#s5">出品前に素材表示と権利の資料をそろえる</a></li><li><a href="#s6">保証の受付を動画の説明と分けて伝える</a></li><li><a href="#s7">画面では印から全体へ戻る</a></li><li><a href="#s8">対象の注文を見て返品理由を分ける</a></li><li><a href="#s9">発送と修理にかかる費用を別に出す</a></li><li><a href="#s10">別の品の書面を同梱しないための控え</a></li><li><a href="#s11">受注前に机の上で照合する</a></li><li><a href="#s12">問い合わせでは買う前に知りたかった部位を聞く</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>素材の言葉を地金と表面の二つに分ける</h2>
+<p>仕入れた品で最初に確かめるのは、どの部位にどの材料を使っているかです。指輪は輪と石の枠、ネックレスは鎖と留め具、耳飾りは装飾部と軸を分けて控えます。金色に見える製品でも、金を含む地金と、別の素材の表面を加工した品では説明が異なります。品名や色だけから金の品位を決めません。</p>
+<p>地金と同じ材質の留め具か、違う種類かは、部品を継いだ部分の資料を見ます。表面に加工がある品は、品番ごとに加工の種類と対象部位を確かめます。買う人が肌に触れる場所を知りたいときは、身に着けた全体よりも、裏面と縁の寄りが役に立ちます。すべての部位が写真と同じ色に見えても、素材が共通だと案内しません。</p>
+<p>石の枠に光が当たると、表面の色が変わって見えます。白い背景で全体を撮り、同じ光の下で裏を向け、写り込みが強い場所を確認します。素材の証拠を作るために写真の色を変えたり、別品番の断面を見本として出したりしません。必要な資料がない品は、いったん説明できる情報までに絞り、確認した後に表示へ反映します。</p>
+<figure data-layout="部位"><svg aria-label="指輪の素材を部位別に見る。石と枠。石を留める箇所を映す。表面。加工した部位を区別。輪の内側。地金と刻印を確認。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>石と枠。石を留める箇所を映す。表面。加工した部位を区別。輪の内側。地金と刻印を確認。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><g transform="translate(205 103) scale(0.97)"><path d="M35 151q0-44 54-68l-18-29 26-40h59l26 40-18 29q54 24 54 68 0 66-91 73-92-7-92-73Zm28 0q0 43 64 47 63-4 63-47t-63-50q-64 6-64 50Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M71 54h111m-85-40 11 40 19 33 19-33 10-40M97 14l25 40 34-40M94 78l-11-18m76 18 11-18" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M69 173q20 31 70 29m-86-84q8-17 26-28m83 113 22-9" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M201 29v31m-15-15h30M52 22v24m-12-12h24" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M230 139L277 155" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M274 155a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="206" y="144">A</text><path d="M472 233L403 222" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M400 222a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="479" y="238">B</text><path d="M263 334L289 285" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M286 285a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="239" y="339">C</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="390">A 石と枠</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="390">石を留める箇所を映す</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="437">B 表面</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="437">加工した部位を区別</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="484">C 輪の内側</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="484">地金と刻印を確認</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">指輪の素材を部位別に見る</text></svg><figcaption>図1：指輪の素材を部位別に見る（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>刻印があれば種類と発行元を調べる</h2>
+<p>造幣局のホールマークは、業者からの依頼を受けて品位を試験し、合格品へ打刻する品位証明です。<a href="https://www.mint.go.jp/media/2023/03/ayumi150.pdf#page=10" rel="noopener noreferrer" target="_blank">造幣局の品位証明業務</a>にあるとおり、この証明は依頼して受ける制度です。国内で一般の貴金属ジュエリーを売るときに、一律に造幣局の刻印を入れる制度ではありません。メーカーの品位の刻印と、造幣局のホールマークも同じ扱いにしません。</p>
+<p>一般の品位刻印そのものを、どのジュエリーにも必須の表示として案内しません。刻印がある品は、その印が何を表しているかを仕入れ資料で確かめます。刻印のない品でも、素材を表示する際は発行元の分かる仕様書などを照合します。印が写っていても、写真しか残っていなければ、資料がどの品に対応するかを尋ねます。</p>
+<p>輪の内側は光をまっすぐ当てると印が白く反射しやすいため、光の角度を少しずつ変え、刻字が読めるところで撮ります。実際に印がある位置からカメラを動かし、品物全体へ戻る画を用意します。最初から大きく切り出した画像だけでは、別の品を撮った画像かどうかを買う人が判断できません。刻印の鮮明さを出す編集で、印の形や読み方を変えないようにします。</p>
+<p>チェーンの先だけに印があれば、その印を見せた後で本体の地金を資料で確かめます。金具を修理した品は、交換した側と元のままの側を記録します。印が読めない場合に、近い形の記号を他の画像から付け足しません。購入前に確認できる方法として、部位と資料をつなぐ写真や説明を用意します。</p>
+<h2 id="s3"><span class="no en">03</span>石が付く品は書類を種類別に並べる</h2>
+<p><a href="https://jja.ne.jp/aboutjewellery/aboutjewellery_inner08/" rel="noopener noreferrer" target="_blank">日本ジュエリー協会の鑑別書・鑑定書の手引き</a>に沿って、鑑別書は検査に基づき、石の種類や天然・合成などの由来、処理について記す報告書と説明します。加熱や充填などの処理が資料に記載されている場合は、販売ページで分かる場所に示します。資料の表記が不明な場合に、見た目だけで「未処理」などと説明しません。</p>
+<p>ダイヤモンドの鑑定書は、カットされた石の重量や品質の評価を示す書類として扱います。指輪に付く石すべてに同じ鑑定書が出るようには書きません。鑑別書で石の価値や価格まで分かると案内せず、書面に書かれた範囲を説明します。買い手に画像を見せる際は、商品に付く書面と、書類の見方を説明するための資料が区別できるようにします。</p>
+<p>販売店の保証書については<a href="https://jja.ne.jp/aboutjewellery/jewellery_qa/" rel="noopener noreferrer" target="_blank">日本ジュエリー協会のジュエリーQ&amp;A</a>を参照し、販売品の情報と、店が案内する支援や保証の範囲を確認します。地金の刻印を見せる写真、石についての検査資料、買った後の修理を説明する保証書は役割が異なります。同じ書類を別々の名前で呼ぶと、受け取る書面の数や条件が分かりにくくなります。</p>
+<div class="tw"><table><thead><tr><th scope="col">購入前に確認すること</th><th scope="col">対応する現物や書面</th><th scope="col">どこまで説明するか</th></tr></thead><tbody><tr><td>輪の地金</td><td>仕入れ先の素材資料と輪の内側</td><td>地金の品位と表面加工を区別</td></tr><tr><td>石の種類と処理</td><td>当該品の鑑別結果</td><td>検査に記載された範囲</td></tr><tr><td>ダイヤモンドの評価</td><td>当該石の鑑定書</td><td>書面に示された重量と評価</td></tr><tr><td>購入後のサイズ直し</td><td>販売店の保証案内</td><td>対象、期間、費用負担</td></tr><tr><td>包装と同梱物</td><td>出荷する現物と書類</td><td>箱、手入れの案内、保証書の有無</td></tr></tbody></table></div>
+<h2 id="s4"><span class="no en">04</span>指輪は石の高さと輪の幅を別の写真で出す</h2>
+<p>手に着けた場面は、リングの形を想像するために使います。指の太さや関節で見え方は変わるため、写真の印象から同じサイズを勧めません。輪の幅、輪の内側、石が出る高さは、どこからどこまで測ったかを示します。指の寸法と製品の内寸の数値が取り違えられないよう、商品ページでは表を分けます。</p>
+<p>指輪に石が留まる部分は、真横から撮ると服へ触れそうな形が分かります。この映像だけで引っ掛からないとは伝えません。石と金属の境目や爪がある所に寄った後で、全体の大きさへ戻り、どこを見せたかを伝えます。袖口を合わせて撮る場合には、同梱しないことと、使用した布の厚みが分かる画を使います。</p>
+<p>重さを記載する場合は製品だけか、付属のチェーンやチャームも含むかを確認し、同じ秤で測った条件を控えます。吊り下げて撮るネックレスでは、鎖の端から端までの寸法と、装着した時の下がり方を区別します。留め具の位置で長さを変えられる品は、留める輪の場所を表から見られるようにします。</p>
+<figure data-layout="部位"><svg aria-label="輪と石の実物を照合する。石の枠。真横から高さを見る。輪の外側。身に着けた向きで映す。輪の幅。どこを測るか示す。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>石の枠。真横から高さを見る。輪の外側。身に着けた向きで映す。輪の幅。どこを測るか示す。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><g transform="translate(205 103) scale(0.97)"><path d="M24 158Q34 102 78 113l19-36h54l26 35q42-10 53 45-14 52-106 54-80 0-100-53Zm23-1q7 34 78 35 70 0 82-35-12-31-82-31-71 0-78 31Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M95 78l20-23h28l16 23-36 33Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M81 113h94m-66-58 13 23m24-23-17 23m-37 115 67-2" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M230 139L304 162" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M301 162a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="206" y="144">A</text><path d="M472 233L424 252" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M421 252a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="479" y="238">B</text><path d="M263 334L328 298" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M325 298a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="239" y="339">C</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="390">A 石の枠</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="390">真横から高さを見る</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="437">B 輪の外側</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="437">身に着けた向きで映す</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="484">C 輪の幅</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="484">どこを測るか示す</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">輪と石の実物を照合する</text></svg><figcaption>図2：輪と石の実物を照合する（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>出品前に素材表示と権利の資料をそろえる</h2>
+<p>ジュエリーの区分名から、すべての商品を同じ条件で出品できるとは考えません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を先に確認し、素材、状態、販売区分によって必要な書類があるかを調べます。中古やブランド商品として販売する場合は、該当区分の条件を読んでから画像を撮ります。見本帳の写真しかない品は、どの品が届くのかを実物で確かめます。</p>
+<p>第三者の商標が付く品や、仕入れ先の写真を使う場合は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>を参照し、必要な権利と使用範囲を確認します。販売する品と同じものを写せても、他社が撮影した写真や背景音楽をそのまま使ってよいとは限りません。自社で撮る場合も、装飾の比較に使った別の品が、販売セットに見えない画を選びます。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿い、同一商品の色やサイズと、仕様が別のモデルを分けます。金属の素材、石の種類、製品の作りが異なる場合は、色だけの違いとして処理しません。固定セットに箱や鎖が含まれる場合は、該当するSKUに内容を記載します。価格比較や保証を載せる場合は、比較の条件や期間と、実際の注文欄の表示を照らします。</p>
+<h2 id="s6"><span class="no en">06</span>保証の受付を動画の説明と分けて伝える</h2>
+<p>保証を案内する際は、購入者がどの連絡先で何を申し出る必要があるかを示します。手直しを受けられる品は、サイズの範囲、加工によって変更できない場合、費用と配送の負担を確認します。修理の説明に「ずっと使える」といった一律の言葉を使わず、どの状態なら受付できるかを販売店の資料で示します。</p>
+<p>例えば輪をつなぐ部分の形によっては、同じようなデザインでもサイズを変えられる範囲が違います。石が全周に並ぶ指輪を、地金だけの指輪と同じ手順で調整できるとは案内しません。購入後の支援を説明する画では、保証書の表題を映しただけでなく、対象の条件がどこに書かれているかも伝えます。貸出や試着だけの見本は、販売品の記録と分けます。</p>
+<p>購入時に保証書を同梱する場合、箱に入れる型番が現物と合っているかを出荷前に確認します。注文を受けた人が選んだサイズと、実物の輪の寸法を照らします。紙の書面と電子の案内がある品では、購入者がどこで確認するかを揃えます。買い替えた時にも同じ条件が続くと言い切らず、購入時に示した保証の範囲を案内します。</p>
+<figure data-layout="部位"><svg aria-label="購入後に確認する指輪の部位。石の周り。修理の受付範囲を読む。表面加工。取扱いの資料を確認。輪の内側。サイズ直しを相談。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>石の周り。修理の受付範囲を読む。表面加工。取扱いの資料を確認。輪の内側。サイズ直しを相談。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><g transform="translate(205 103) scale(0.97)"><path d="M25 156q9-57 100-57 93 0 104 57-15 55-104 55-91 0-100-55Zm23 1q11 33 77 35 67-2 79-35-12-36-79-36-66 0-77 36Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M87 104l16-37h45l16 37m-61-37 23 33 22-33m-50 122 37 5" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M158 167q17-17 35-15m-101 29 17 5" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></g><path d="M230 139L307 172" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M304 172a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="206" y="144">A</text><path d="M472 233L420 249" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M417 249a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="479" y="238">B</text><path d="M263 334L309 285" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M306 285a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="239" y="339">C</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="390">A 石の周り</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="390">修理の受付範囲を読む</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="437">B 表面加工</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="437">取扱いの資料を確認</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="484">C 輪の内側</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="484">サイズ直しを相談</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">購入後に確認する指輪の部位</text></svg><figcaption>図3：購入後に確認する指輪の部位（LEAM作成）</figcaption></figure>
+<h2 id="s7"><span class="no en">07</span>画面では印から全体へ戻る</h2>
+<p>冒頭の約五秒で指輪を一周見せ、型番と素材を紹介します。次の約六秒で刻印のある位置へ寄り、同じ品だと分かる角度に戻します。続く約七秒は書類を並べ、何が同梱されるかを映します。画面に書類を大きく映す場合は、購入者情報や管理のためだけの記録が読めないようにします。</p>
+<p>「刻印があるから将来も同じ値段です」とは言わず、「販売する品の資料にはこの地金が記載されています」と説明します。見た目から価値を見積もったり、買取額を約束したりせず、買う人が確かめられる資料の役割を示します。ライトで色が変わって見える場合は、色を補正する前に、正面と横から違う角度で撮って比べます。</p>
+<p>動画を短く切り出す場合は、印だけの画に商品型番を付けます。付属する書面を提示するときも、映した全部の書類が入ると思われないようにします。箱を開ける撮影では、まず出荷用と撮影控えを分けます。紙を置く角度で光が反射して説明が読めなければ、紙を直接カメラに向ける手元を用意します。</p>
+<h2 id="s8"><span class="no en">08</span>対象の注文を見て返品理由を分ける</h2>
+<p>購入者都合の「不要になった」は、商品詳細ページの対象表示を確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>に記載される一般の申請期間は、配達済みへの更新後30暦日以内です。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>では、イヤリングは購入者都合の対象外です。ほかの品は商品詳細と注文を見て、未使用や包装などの条件を確かめます。</p>
+<p>注文と違う素材やサイズで届いた、同梱すると説明した書類がない、石の留め方に不具合があった場合は、購入者都合と分けて該当理由を確認します。購入者が撮った画像は、当該品の品番、書類、箱と照合します。石を外したり曲げたりして不具合の再現を求めず、届いたままの姿が分かる画を案内します。</p>
+<p>購入者の指定で文字を入れたり特注寸法にしたりする場合は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>が示すカスタマイズ商品や購入者の仕様に合わせた品の条件を読みます。該当すると、注文確定後の購入者都合によるキャンセルや返品を受けられない扱いです。ただし、通常在庫を一品だけ売る場合まで同じ条件として案内しません。刻字の誤りや届いた品の不具合は、該当する理由を確認します。</p>
+<h2 id="s9"><span class="no en">09</span>発送と修理にかかる費用を別に出す</h2>
+<p>一注文の見積もりには、品の原価、ケース、書類用の袋、配送梱包、送料、販売手数料を入れます。箱の中で鎖が動く場合は固定材の費用を、石と台座が触れやすい品は保護フィルムや台紙の費用を別に見ます。保証で修理を請けるなら、受付、検品、加工、返送の費用を別の欄に置きます。送料や手数料は契約額や該当する公式条件で見積もります。</p>
+<p>貸出見本を用意するなら、行きと帰りの荷姿、箱や証明書がそろって戻るかの確認、貸出中に見本を出せない期間を含めて考えます。撮影の道具は、接写レンズと光の反射を調整する物などを先に見積もります。撮影当日に刻印が読めなかったとき、書類を読める人が出席できるかも準備に入れます。</p>
+<h2 id="s10"><span class="no en">10</span>別の品の書面を同梱しないための控え</h2>
+<p>よくある失敗は、同じ形の指輪を複数並べて撮り、別の指輪の鑑別書を添えることです。品を机へ出す前に型番の札と書面を組み合わせ、撮影の後も同じ順番で片付けます。サイズ直しをした品は型番だけで照合せず、変更の控えと現物を見ます。容器に入っていた書面が複数ある場合は、どれが購入品のものかを分けて保管します。</p>
+<p>保証書の見本を使う際には、写真の書面が付きそうに見える位置へ置かないようにします。付属する書類は商品説明に名前を書き、見方を示す資料には説明用と添えます。商品ページで「保証あり」と書くなら、期間や条件を確認できる場所へつなぎます。書類を作り直した時は、映像の画像や字幕も同じ条件かを見ます。</p>
+<h2 id="s11"><span class="no en">11</span>受注前に机の上で照合する</h2>
+<ul>
+<li>地金、表面加工、石の種類や処理を部位ごとに確認します。</li>
+<li>刻印の発行元と撮った品番を控え、書面の対象と照らします。</li>
+<li>販売店の保証を、石の鑑別・鑑定や地金の証明と分けて伝えます。</li>
+<li>書類と付属品を出荷するケースに並べ、選択欄を読みます。</li>
+<li>購入者都合の条件と、履行不一致や不具合の申請理由を分けて案内します。</li>
+</ul>
+<h2 id="s12"><span class="no en">12</span>問い合わせでは買う前に知りたかった部位を聞く</h2>
+<p>「金が使われているか」と聞かれた場合は、本体の地金か、肌に触れる軸か、表面の加工かを聞き分けます。表示していなかった材料が分からなければ、似た色の別の品から答えを推測しません。品番の資料を照会し、分かった範囲で回答します。購入者の連絡が複数の窓口へ入った場合も、同じ品番への回答を共有します。</p>
+<p>「磨いてもよいか」と聞かれた時は、金属の仕上げや石への処理、留め方を資料で確かめます。同じ布や薬剤を使えると一律に返答しません。説明が必要な範囲は、届いた商品に付く手入れの案内から探せるようにします。保証期間がある品では、手入れの注意と修理受付の条件も混ざらないように案内します。</p>
+<p>箱を贈答用に替える場合は、箱の差と保証の差を混ぜません。購入する箱の種類が増えても、同じ素材の説明を読む場所は分かるようにします。受け取る人が保証書を目にするまでの順番を箱で確かめ、購入者向けの案内とは別に、外箱の表示を見て品を取り出せるかも点検します。</p>
+<p>返品の受け取り時は、手元に戻った品と箱の型番だけでなく、輪の内側にある印や石の位置も照らします。印のある場所が分かりにくい品は、出荷時に撮った画像を同じ角度で確認します。</p>
+<h2 id="faq"><span class="no en">13</span>よくある質問</h2><div class="faq">
+<details><summary>造幣局のホールマークは必須ですか？</summary><div class="a">造幣局が依頼を受けて試験し、合格品に打刻する品位の証明です。店やメーカーの品位刻印とは発行元と役割を区別します。</div></details>
+<details><summary>金色なら金の品位が分かりますか？</summary><div class="a">色だけでは判断できません。地金と表面加工を分け、品番ごとの素材の根拠と刻印の発行元を照合します。</div></details>
+<details><summary>鑑別書と鑑定書はどちらを確認しますか？</summary><div class="a">石の種類や処理は鑑別書、カットされたダイヤモンドの評価は鑑定書を見ます。販売店の保証条件は保証書や案内に記載します。</div></details>
+<details><summary>保証書にサイズ直しとあれば無償ですか？</summary><div class="a">対象の型番、加工条件、期限、費用と送料の負担を保証案内で確認します。すべてのサイズ変更が同じ条件とは限りません。</div></details>
+<details><summary>名入れした指輪も購入者都合で返品できますか？</summary><div class="a">購入者の指定に合わせたカスタマイズ商品に該当する場合は、注文確定後の購入者都合によるキャンセルや返品に例外があります。刻字の誤りや破損は該当理由を確認します。</div></details>
+<details><summary>動画に出た書面はすべて同梱されますか？</summary><div class="a">その注文の同梱欄を確認します。見方を説明する撮影資料と、購入品に付く書類は、画面や商品説明で区別します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">貴金属ジュエリーの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。地金と書類、購入後の保証の説明を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=precious-metal-jewelry-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">14</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mint.go.jp/media/2023/03/ayumi150.pdf#page=10" rel="noopener noreferrer" target="_blank">造幣局の品位証明業務</a>（2026年12月23日確認）</li><li><a href="https://jja.ne.jp/aboutjewellery/aboutjewellery_inner08/" rel="noopener noreferrer" target="_blank">日本ジュエリー協会の鑑別書・鑑定書の手引き</a>（2026年12月23日確認）</li><li><a href="https://jja.ne.jp/aboutjewellery/jewellery_qa/" rel="noopener noreferrer" target="_blank">日本ジュエリー協会のジュエリーQ&amp;A</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-jewelry-market/">TikTok Shopのジュエリー市場｜素材別の売り方</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">素材の言葉を地金と表面の二つに分ける</a></li><li><a href="#s2">刻印があれば種類と発行元を調べる</a></li><li><a href="#s3">石が付く品は書類を種類別に並べる</a></li><li><a href="#s4">指輪は石の高さと輪の幅を別の写真で出す</a></li><li><a href="#s5">出品前に素材表示と権利の資料をそろえる</a></li><li><a href="#s6">保証の受付を動画の説明と分けて伝える</a></li><li><a href="#s7">画面では印から全体へ戻る</a></li><li><a href="#s8">対象の注文を見て返品理由を分ける</a></li><li><a href="#s9">発送と修理にかかる費用を別に出す</a></li><li><a href="#s10">別の品の書面を同梱しないための控え</a></li><li><a href="#s11">受注前に机の上で照合する</a></li><li><a href="#s12">問い合わせでは買う前に知りたかった部位を聞く</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>貴金属ジュエリーの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=precious-metal-jewelry-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "造幣局のホールマークは必須ですか？", "acceptedAnswer": {"@type": "Answer", "text": "造幣局が依頼を受けて試験し、合格品に打刻する品位の証明です。店やメーカーの品位刻印とは発行元と役割を区別します。"}}, {"@type": "Question", "name": "金色なら金の品位が分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "色だけでは判断できません。地金と表面加工を分け、品番ごとの素材の根拠と刻印の発行元を照合します。"}}, {"@type": "Question", "name": "鑑別書と鑑定書はどちらを確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "石の種類や処理は鑑別書、カットされたダイヤモンドの評価は鑑定書を見ます。販売店の保証条件は保証書や案内に記載します。"}}, {"@type": "Question", "name": "保証書にサイズ直しとあれば無償ですか？", "acceptedAnswer": {"@type": "Answer", "text": "対象の型番、加工条件、期限、費用と送料の負担を保証案内で確認します。すべてのサイズ変更が同じ条件とは限りません。"}}, {"@type": "Question", "name": "名入れした指輪も購入者都合で返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入者の指定に合わせたカスタマイズ商品に該当する場合は、注文確定後の購入者都合によるキャンセルや返品に例外があります。刻字の誤りや破損は該当理由を確認します。"}}, {"@type": "Question", "name": "動画に出た書面はすべて同梱されますか？", "acceptedAnswer": {"@type": "Answer", "text": "その注文の同梱欄を確認します。見方を説明する撮影資料と、購入品に付く書類は、画面や商品説明で区別します。"}}]}</script>
+</body>
+</html>
