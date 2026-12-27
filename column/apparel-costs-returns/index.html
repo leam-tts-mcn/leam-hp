@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>アパレルのTikTok Shop費用｜サイズ返品を見込んだ採算</title>
+<meta name="description" content="アパレルの費用を、返品のない注文とサイズが合わず戻った注文で分けて見積もります。返送時の検品、再販売の可否、サイズ案内の撮影費まで、仮の計算例で説明します。">
+<link rel="canonical" href="https://leam.co.jp/column/apparel-costs-returns/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="アパレルのTikTok Shop費用｜サイズ返品を見込んだ採算">
+<meta property="og:description" content="アパレルの費用を、返品のない注文とサイズが合わず戻った注文で分けて見積もります。返送時の検品、再販売の可否、サイズ案内の撮影費まで、仮の計算例で説明します。">
+<meta property="og:url" content="https://leam.co.jp/column/apparel-costs-returns/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/apparel-costs-returns.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="アパレルのTikTok Shop費用｜サイズ返品を見込んだ採算">
+<meta name="twitter:description" content="アパレルの費用を、返品のない注文とサイズが合わず戻った注文で分けて見積もります。返送時の検品、再販売の可否、サイズ案内の撮影費まで、仮の計算例で説明します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/apparel-costs-returns.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アパレルのTikTok Shop費用｜サイズ返品を見込んだ採算", "description": "アパレルの費用を、返品のない注文とサイズが合わず戻った注文で分けて見積もります。返送時の検品、再販売の可否、サイズ案内の撮影費まで、仮の計算例で説明します。", "inLanguage": "ja", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/apparel-costs-returns/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/apparel-costs-returns.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shopの販売手数料"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/", "name": "消費者庁の繊維製品一覧表"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shopの注文品配送ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "アパレルのTikTok Shop費用｜サイズ返品を見込んだ採算", "item": "https://leam.co.jp/column/apparel-costs-returns/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-costs-returns">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › アパレルのTikTok Shop費用｜サイズ返品を見込んだ採算</p><span class="cat">レディース</span><h1>アパレルのTikTok Shop費用｜サイズ返品を見込んだ採算</h1><div class="meta"><time class="upd" datetime="2026-12-27">更新日：2026年12月27日</time><time datetime="2026-12-27">公開日：2026年12月27日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="試着用の前開きブラウスと、衣料をたたんで送る箱のイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="22" stroke="none" stroke-width="2" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="506" rx="40" stroke="none" stroke-width="2" width="1052" x="74" y="67"></rect><path d="M142 488H1058m-887 0v20m52-20v13m53-13v20m52-20v13m53-13v20m472-20v20m52-20v13m52-13v20m53-20v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M966 114h95m-95 19h67m-912 401h92m-92 16h63" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M630 276l70 12v158l-69-12z" fill="#FFFFFF" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M644 302l42 8m-42 9 42 8m-42 9 42 8m-42 9 42 8m-42 9 42 8m-42 9 42 8m-42 9 42 8" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M643 418l9 9 18-13" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><g transform="translate(292 109) scale(1.53)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><g transform="translate(765 269) scale(0.76)"><path d="M24 68l69-38 122 33v117l-66 36L24 181Zm0 0 125 36 66-41m-66 41v112M68 44l127 33v33l-26 13V91" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M41 114l75 20v37l-75-21zm10 12 50 14m-50 0 50 14" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></svg><figcaption>試着用の前開きブラウスと、衣料をたたんで送る箱のイラスト（LEAM作成）</figcaption></figure><p class="lead">アパレルの採算は、売上が残る注文と、返金して服が戻る注文を分けて見積もります。サイズ説明の費用は、発送・返送・検品に必要な費用と照らします。衣料品などを含むレディースファッション・インナーの売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約16億円でした。この集計から衣料品個別の売れ行きは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">注文を発送したところから三通りに分ける</a></li><li><a href="#s2">返品なしの一件から入力欄を作る</a></li><li><a href="#s3">仮の金額は返品後の残り方を見せるために使う</a></li><li><a href="#s4">返送料は返品理由と手続きから拾う</a></li><li><a href="#s5">寸法の問い合わせを一注文ずつ残す</a></li><li><a href="#s6">サイズ案内の費用は撮り直す内容で見積もる</a></li><li><a href="#s7">撮影の短い台本をサイズの疑問に合わせる</a></li><li><a href="#s8">返品率を置く前に実際の明細をそろえる</a></li><li><a href="#s9">出品に使う価格と注文欄を読み合わせる</a></li><li><a href="#s10">予算表を確定する前に一件の流れを追う</a></li><li><a href="#s11">誤りが出た注文の費用を次の見積もりへ戻す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>注文を発送したところから三通りに分ける</h2>
+<p>採算を見るときは、発送した服が購入者の手元に残る場合、返金後に戻して売り直せる場合、戻っても別の扱いが要る場合を区別します。どれも発送時には袋や配送を使います。返金した注文の売上を元どおりに残して計算したり、返ってきた服をすべて原価から消したりすると、残る金額を誤ります。倉庫で服を受け取った状態まで追うと、費用の入力に使う出来事が分かります。</p>
+<p>サイズが合わない場合にも、購入者が選んだサイズと送った品が一致したかを先に見ます。「サイズが合わなかった」という言葉だけでは、試着して合わなかったのか、違う品が送られたのか分かりません。販売時に出した実寸が誤っていた場合も原因は異なります。理由によって変わる費用を把握できるよう、注文のサイズと検品された商品のサイズを別々に控えます。</p>
+<p>戻った服はすぐに棚へ戻さず、包装、タグ、表面の状態、縫い目の順に確認します。開けた袋を交換するか、アイロンなどが必要か、再販売に回さないかを記録します。作業した人と費用が分かるようにすると、同じ服を再販売した後で、最初の注文の検品費を二重に引くことが減ります。</p>
+<figure data-layout="比べる"><svg aria-label="手元に残る服と戻る服。購入が成立。売上と出荷費を確認。返金して返送。検品と回収額を確認。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>購入が成立。売上と出荷費を確認。返金して返送。検品と回収額を確認。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="405" rx="12" stroke="#0B0C10" stroke-width="2" width="282" x="30" y="109"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="171" y="155">購入が成立</text><g transform="translate(67 183) scale(0.88)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle" x="171" y="423">売上と出荷費を確認</text><rect fill="#FFFFFF" height="405" rx="12" stroke="#0B0C10" stroke-width="2" width="282" x="324" y="109"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="465" y="155">返金して返送</text><g transform="translate(361 183) scale(0.88)"><path d="M24 68l69-38 122 33v117l-66 36L24 181Zm0 0 125 36 66-41m-66 41v112M68 44l127 33v33l-26 13V91" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M41 114l75 20v37l-75-21zm10 12 50 14m-50 0 50 14" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M209 23q-21-18-43-7l-16 11m12 3-12-3 2-12" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle" x="465" y="423">検品と回収額を確認</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">手元に残る服と戻る服</text></svg><figcaption>図1：手元に残る服と戻る服（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>返品なしの一件から入力欄を作る</h2>
+<p>まず、注文の決済額、値引きの負担、商品原価、販売手数料、配送費、包材、倉庫の出荷費を一件ごとに控えます。値引きが入る場合は、購入者が支払った額と販売者が負担した額の関係を精算明細で確認します。決済額がすでに値引き後なら、自社負担の値引きをさらに引かないようにします。入金額を出発点にする場合も、差し引かれている手数料や調整額を先に読みます。</p>
+<p>送料と出荷作業は一つの欄にせず、配送会社に払う料金、袋などの包材、倉庫が服を取り出して梱包する費用に分けます。シャツの襟を守る台紙と、折りたたむだけで送れる服の袋では、荷姿も作業も違います。同じ価格で売る服でも、外装の厚みで契約上の配送区分が変わる場合があります。開いた袋ではなく、閉じた状態を測って見積もりに使います。</p>
+<p>手数料に関する見積もりは、セラーセンターの公式料金と適用条件を確認して入力します。送料と倉庫費用も、見積もりを出す時点の自社契約額を使います。発送方法が複数ある場合は、どの契約が各品番に適用されるかを表に残します。衣料の値段に一定の率を掛けるだけで返送や再梱包の作業まで含めたことにはしません。</p>
+<h2 id="s3"><span class="no en">03</span>仮の金額は返品後の残り方を見せるために使う</h2>
+<p>以下は当社の仮の計算例です。実際の料金や返品率は表していません。販売価格が4,000円、原価が1,500円、出荷時の包材と作業が300円と置きます。通常の注文では、4,000円から1,500円と300円を差し引くと2,200円です。この2,200円から、適用される販売手数料と自社負担の発送送料を引きます。振込明細から計算する場合は、先に差し引かれた項目を重ねて引きません。</p>
+<p>一方、全額を返金し、戻った品を新品在庫へ戻せたと仮定します。返金後に売上は残りません。ただし原価1,500円を丸ごと失ったとは扱わず、在庫に戻した分を別に記録します。包材と作業の300円に加え、仮に受け取りと検品で200円かかった場合は、ここまでで500円の費用が残ります。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>の計算例では、全額返金した商品の販売手数料は0円です。この500円に加える配送費は、返品理由と精算明細から自社負担分を確認します。</p>
+<p>戻っても再販売しない場合は、回収できない原価も別に計上します。同じ仮定なら、1,500円と300円と200円で2,000円です。返送料と手数料の精算が購入者都合か、販売者側の原因かによって異なる場合は、該当する注文の明細で確認します。すべての費用が戻るとも、一切戻らないとも置きません。割引販売へ回す場合は、実際に回収できた金額を新しい販売の明細で見ます。</p>
+<figure data-layout="比べる"><svg aria-label="再販売に回るかで分ける。新品在庫へ戻す。原価は在庫に残す。再販売に回さない。回収できない原価を記録。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>新品在庫へ戻す。原価は在庫に残す。再販売に回さない。回収できない原価を記録。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="405" rx="12" stroke="#0B0C10" stroke-width="2" width="282" x="30" y="109"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="171" y="155">新品在庫へ戻す</text><g transform="translate(67 183) scale(0.88)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M23 232h206" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle" x="171" y="423">原価は在庫に残す</text><rect fill="#FFFFFF" height="405" rx="12" stroke="#0B0C10" stroke-width="2" width="282" x="324" y="109"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="465" y="155">再販売に回さない</text><g transform="translate(361 183) scale(0.88)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M130 142l-8 12 16 6-10 14" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle" x="465" y="423">回収できない原価を記録</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">再販売に回るかで分ける</text></svg><figcaption>図2：再販売に回るかで分ける（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>返送料は返品理由と手続きから拾う</h2>
+<p>販売者向けの<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>では、返品・返金の一般の申請期間を、注文状況が配達済みに更新されてから30暦日以内としています。「不要になった」を理由とする場合は、対象注文かどうかと<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>の追加条件も確認します。肌着やブラ用アクセサリーは「不要になった」返品の対象外です。対象の衣料は、サイズや色などを確かめる試着なら、着用・汚損・加工の跡がないことが条件です。発送時のタグ、ラベル、包装もすべてそろっているか確認します。日時だけを見て返品可否を決めません。</p>
+<p>返送料は「不要になった」の場合は原則購入者負担と販売者向け原文にあります。返品無料の対象ならプラットフォームが負担します。誤出荷、欠品した付属品、説明と異なる商品など、販売者側に原因があると扱われる場合は販売者負担です。実際の負担者は、注文の理由と提出資料に沿って確認します。領収明細と返送ラベルがそろっているかも照らします。</p>
+<p>指定の寸法に加工して出した品は、通常在庫と同じ試着の説明をそのまま使いません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>では、カスタマイズ商品や購入者の仕様に合わせて作られた商品に、注文確定後の購入者都合キャンセル・返品の例外があります。どの注文に該当するかを先に確認し、加工後の不良や指定との違いは別の理由として扱います。</p>
+<h2 id="s5"><span class="no en">05</span>寸法の問い合わせを一注文ずつ残す</h2>
+<div class="tw"><table><thead><tr><th scope="col">見積もる場面</th><th scope="col">記録の手掛かり</th><th scope="col">どの欄に反映するか</th></tr></thead><tbody><tr><td>返品せず購入</td><td>精算明細と梱包記録</td><td>売上、原価、出荷費</td></tr><tr><td>選んだサイズが合わない</td><td>注文欄と試着・タグの状態</td><td>返送負担と検品費</td></tr><tr><td>違うサイズを送った</td><td>注文記録と袋のサイズ札</td><td>再出荷または返金</td></tr><tr><td>実寸の表示が違う</td><td>掲載表の版と現物の採寸写真</td><td>返金と表の更新費</td></tr><tr><td>戻った服を売れない</td><td>汚損や付属品の不足の確認</td><td>回収できない原価</td></tr></tbody></table></div>
+<p>サイズの相談では、買った人が「いつものサイズ」という名前で選んだのか、実寸表を使ったのかを確認します。衣服の平置きの幅と着用者の体の周囲は同じ数値ではありません。画像だけで説明していた場合、どこで測る線が見えなかったかを確かめます。寸法の案内と試着時の感想は分けて残し、何を根拠に選んだかを書きます。</p>
+<p>注文欄のサイズ名がメーカーの表示と異なる場合、倉庫での読み替えを一件ごとに行うと誤出荷の原因になります。注文に表示された選択肢、着用時に使った札、外袋の品番が同じ所へつながる一覧を作ります。色の写真だけが更新された場合も、どのサイズの服を映したかが、動画の前後で分かるようにします。</p>
+<h2 id="s6"><span class="no en">06</span>サイズ案内の費用は撮り直す内容で見積もる</h2>
+<p>身幅の質問が多い服なら、着用者を追加する前に平置きでどの縫い目から測ったかを撮り直します。丈の質問が続く場合は、着用した服のサイズと、どの位置に裾が来たかを示します。袖丈の説明に手を挙げた画しかなければ、腕を下ろした時に比べられる一枚が必要かを見ます。返品の発生が、サイズ表、写真、誤出荷のどこに関係するかを分けます。</p>
+<p>モデルや場所の費用を比較するときは、支援内容の内訳に試着、着替え、採寸、編集、字幕の修正が含まれるかを読みます。サイズ追加のたび、全身の映像まで変更するか、同じ方法で測った画像の追加で済むかを決めます。返品の費用が高い品の映像を増やす前に、誤ったサイズが発送されていないことも確認します。映像で直せる問題だけを撮影の見積もりに入れます。</p>
+<p>衣料の品質表示は<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品一覧表</a>から該当品目を確認します。繊維の組成、家庭での取扱い方法、表示者の氏名または名称と住所または電話番号などは、対象品目の手引きで見ます。試着の用意と一緒に、写真にする表示ラベルが実物と一致するかを調べます。撮り直しの際に古いラベルを写し込んだ場合は、寸法の表だけを差し替えて終わらせません。</p>
+<figure data-layout="比べる"><svg aria-label="費用を出す前に原因を見る。寸法が伝わらない。採寸の写真を直す。違う品が届く。袋と注文欄を照合。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>寸法が伝わらない。採寸の写真を直す。違う品が届く。袋と注文欄を照合。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="405" rx="12" stroke="#0B0C10" stroke-width="2" width="282" x="30" y="109"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="171" y="155">寸法が伝わらない</text><g transform="translate(67 183) scale(0.88)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M83 120h83m-80-7v14m77-14v14" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle" x="171" y="423">採寸の写真を直す</text><rect fill="#FFFFFF" height="405" rx="12" stroke="#0B0C10" stroke-width="2" width="282" x="324" y="109"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="465" y="155">違う品が届く</text><g transform="translate(361 183) scale(0.88)"><path d="M24 68l69-38 122 33v117l-66 36L24 181Zm0 0 125 36 66-41m-66 41v112M68 44l127 33v33l-26 13V91" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M41 114l75 20v37l-75-21zm10 12 50 14m-50 0 50 14" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M48 148l13 13 33-35" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle" x="465" y="423">袋と注文欄を照合</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">費用を出す前に原因を見る</text></svg><figcaption>図3：費用を出す前に原因を見る（LEAM作成）</figcaption></figure>
+<h2 id="s7"><span class="no en">07</span>撮影の短い台本をサイズの疑問に合わせる</h2>
+<p>冒頭の約四秒で服の品番と試着するサイズを示します。次の約七秒は、平置きした服を測る起点と終点に使います。最後の約六秒は、同じサイズの服を着た時に裾や肩が来た位置を見せます。元の映像を再利用するなら、撮影した商品と現在の在庫で測り方や型が変わっていないかを確かめます。</p>
+<p>「いつものサイズなら合います」と一律に案内する代わりに、「この服の身幅は、この縫い目から向こう側までです」と説明します。着用者の条件を載せる場合には、その条件で使った服のサイズと場面を示します。袖口の張りや前身頃の生地の寄りなど、買う人が手持ちの服で比べられる箇所を一つ選びます。</p>
+<p>複数人で同じ服を撮る場合は、サイズの札と商品ページを制作担当が別々に管理しないようにします。旧版の表をダウンロードして使うことがないよう、差し替えた表の版を記録します。撮り直しの際に古い値が字幕だけに残っていれば、出品前に直します。素材の再利用に必要な利用許諾やモデルとの合意の範囲も、見積もりを取る際に確認します。</p>
+<h2 id="s8"><span class="no en">08</span>返品率を置く前に実際の明細をそろえる</h2>
+<p>返品率が分からない段階では、仮定の発生率を利益へ足しません。いくら負担が生じるかを一件ずつ分岐させて見ます。返品の集計がある場合は、注文の処理が終わっている期間か、取り消した注文を分母に入れたかを確認します。サイズが原因の返品だけを扱う表では、誤配送や商品の破損を同じ理由にまとめません。</p>
+<p>データを見る順は、返品理由、誰が送料を負担したか、品が戻ったか、在庫へ戻せたかです。売る前に返品数を予測する必要がない見積もりでは、返品ゼロの注文と返金があった一件の費用を別々に並べます。少しずつ販売した後も、期間を延ばす前に明細で回収できた金額を確認します。別の季節の服や価格を混ぜた集計から、一つの商品のサイズ返品の傾向を決めません。</p>
+<p>運用の改善にかかる費用は、影響する品番の範囲を見て決めます。サイズ表だけを直せばよい場合と、出荷担当に棚の区分を作り直してもらう場合では、作業の場所が異なります。服の入れ替えで測り方が変わる場合は、前の採寸表との比較ができるよう旧表を控えます。入荷日を分けて、どの版の商品説明で購入されたかを見ます。</p>
+<h2 id="s9"><span class="no en">09</span>出品に使う価格と注文欄を読み合わせる</h2>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿い、同じ衣料の色・サイズは選択肢で区別します。採寸や素材が異なる別モデルに同じ商品ページを使うと、返品の理由を調べるときにもどの品か分かりにくくなります。固定セットで合わせ売りをする場合は、色、サイズ、組み合わせをSKUに記します。同じブラウスでも別のスカートを付けた写真を使う場合は、付かない品が分かる説明を添えます。</p>
+<p>販売開始前に、同じ服を一件梱包して外寸と重量を量ります。セットの袋では、どちらのタグが外から読めるかも確かめます。品切れで注文を履行できない場合は、違うサイズを元の注文の代わりに発送せず、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>に沿ってキャンセルします。別のサイズを案内する際にも、購入者が新たに選べる品の実寸を説明します。</p>
+<h2 id="s10"><span class="no en">10</span>予算表を確定する前に一件の流れを追う</h2>
+<ul>
+<li>売上を購入者の実際の決済額か精算明細から取り、値引きの重複を確認します。</li>
+<li>配送、倉庫、販売手数料は適用される公式条件や自社契約額で見積もります。</li>
+<li>対象注文の返品理由、送料の負担、タグと包装の状態を分けて控えます。</li>
+<li>戻った服の原価と、再梱包に追加でかかる費用を別々に見ます。</li>
+<li>サイズ表、撮影素材、出荷札が一つの注文につながることを確認します。</li>
+</ul>
+<h2 id="s11"><span class="no en">11</span>誤りが出た注文の費用を次の見積もりへ戻す</h2>
+<p>よくある失敗は、全額を返金しても、最初の注文の売上を含めて集計することです。返金、在庫戻し、手数料調整を明細で確認します。返金のあとに品を再販売したら、その売上は別の注文と分けます。在庫に戻さなかった服は、理由と保管場所を決め、販売できる在庫数に含めないようにします。</p>
+<p>返送時の検品を衣料そのものの原価へ上乗せするだけだと、同じ服で何度も返品が発生したときに原因を追いにくくなります。通常の送料と、返送時に実際に負担した送料を区別します。検品担当の写真に使用の跡や欠けたタグが写っていると、対象商品かを確認しやすくなります。写真を見る担当と、返品の判断を行う担当が同じ資料を参照するようにします。</p>
+<p>値引きを伴う臨時販売の利益を、通常の価格の利益にそのまま使わないようにします。自社負担の値引きか、購入者が別の仕組みで受けた値引きかを、取引の確定後に明細で照らします。最初に予算で置いた費用が実際の出荷と異なる場合は、条件を更新します。写真を撮り直した後も、誤配送の件数や返品理由に変化が出たかを別々に確かめます。</p>
+<p>繰り返し返品されるサイズを止めるかどうかは、売り直せた数や、出荷後に違うサイズを送り直した件数を分けて考えます。受付と倉庫の記録に同じ注文がある場合、件数を重ねないようにします。まず注文番号ごとに何が起きたかを一行でつなぎ、それを基に撮影、商品ページ、倉庫のどこへ予算を使うかを決めます。</p>
+<p>撮影会社の見積もりに採寸が含まれる場合は、どのサイズを現物で測るかを確認します。初めに全色を撮らなくても、色の違いで生地や寸法が変わる品は共通写真だけで選べません。共通の試着映像を増やすより、違う箇所が分かる画像を優先します。計算例は、実際に使う撮影本数や、資料の差し替えにかかる費用へ置き換えて検討します。</p>
+<p>返送の理由を記録するときは、着用できなかった箇所と、タグや包装を確かめた結果を別にします。</p>
+<h2 id="faq"><span class="no en">12</span>よくある質問</h2><div class="faq">
+<details><summary>送料と手数料はどの額を入れますか？</summary><div class="a">販売手数料の公式条件と、配送・倉庫の自社契約額を使います。仮の計算例の額を、自社の料金として持ち込みません。</div></details>
+<details><summary>サイズが合わない服はすべて購入者負担で返送しますか？</summary><div class="a">注文と届いた品の一致、説明の正確さ、対象条件を確かめます。購入者都合の返品でも、返品無料の対象は扱いが異なります。</div></details>
+<details><summary>返金済みの服を在庫へ戻したら、原価はどう見ますか？</summary><div class="a">売上は返金後の額で記録し、戻した原価は在庫へ戻します。全額返金の公式例では販売手数料は0円です。検品や包材、自社負担の配送費は別の欄で確認します。</div></details>
+<details><summary>タグを外した衣料でも返品できますか？</summary><div class="a">対象の衣料は、試着で着用・汚損・加工の跡がなく、元のタグ、ラベル、包装がそろうことが条件です。肌着やブラ用アクセサリーは購入者都合の対象外です。誤配送や不具合は別の理由で扱います。</div></details>
+<details><summary>試着を増やせば返品は減りますか？</summary><div class="a">理由を見てから撮影する箇所を決めます。実寸の測り方が問題なら採寸の画像、誤配送なら出荷側の照合を先に直します。</div></details>
+<details><summary>仮の返品率は入れた方がよいですか？</summary><div class="a">記録がない段階では、発生率を置かずに通常の注文と返金があった一件を分けます。実績を使う場合は対象期間と返品の理由を確認します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">アパレルの費用と返品の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。サイズ案内と返品時の採算を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-costs-returns">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">13</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品一覧表</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/apparel/">アパレルのTikTok Shop｜試着・サイズ・返品の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">注文を発送したところから三通りに分ける</a></li><li><a href="#s2">返品なしの一件から入力欄を作る</a></li><li><a href="#s3">仮の金額は返品後の残り方を見せるために使う</a></li><li><a href="#s4">返送料は返品理由と手続きから拾う</a></li><li><a href="#s5">寸法の問い合わせを一注文ずつ残す</a></li><li><a href="#s6">サイズ案内の費用は撮り直す内容で見積もる</a></li><li><a href="#s7">撮影の短い台本をサイズの疑問に合わせる</a></li><li><a href="#s8">返品率を置く前に実際の明細をそろえる</a></li><li><a href="#s9">出品に使う価格と注文欄を読み合わせる</a></li><li><a href="#s10">予算表を確定する前に一件の流れを追う</a></li><li><a href="#s11">誤りが出た注文の費用を次の見積もりへ戻す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>アパレルの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-costs-returns">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "送料と手数料はどの額を入れますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売手数料の公式条件と、配送・倉庫の自社契約額を使います。仮の計算例の額を、自社の料金として持ち込みません。"}}, {"@type": "Question", "name": "サイズが合わない服はすべて購入者負担で返送しますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文と届いた品の一致、説明の正確さ、対象条件を確かめます。購入者都合の返品でも、返品無料の対象は扱いが異なります。"}}, {"@type": "Question", "name": "返金済みの服を在庫へ戻したら、原価はどう見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "売上は返金後の額で記録し、戻した原価は在庫へ戻します。全額返金の公式例では販売手数料は0円です。検品や包材、自社負担の配送費は別の欄で確認します。"}}, {"@type": "Question", "name": "タグを外した衣料でも返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "対象の衣料は、試着で着用・汚損・加工の跡がなく、元のタグ、ラベル、包装がそろうことが条件です。肌着やブラ用アクセサリーは購入者都合の対象外です。誤配送や不具合は別の理由で扱います。"}}, {"@type": "Question", "name": "試着を増やせば返品は減りますか？", "acceptedAnswer": {"@type": "Answer", "text": "理由を見てから撮影する箇所を決めます。実寸の測り方が問題なら採寸の画像、誤配送なら出荷側の照合を先に直します。"}}, {"@type": "Question", "name": "仮の返品率は入れた方がよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "記録がない段階では、発生率を置かずに通常の注文と返金があった一件を分けます。実績を使う場合は対象期間と返品の理由を確認します。"}}]}</script>
+</body>
+</html>

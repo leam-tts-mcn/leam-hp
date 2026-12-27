@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ストレス解消グッズはTikTok Shopで売れる？動きと素材の実演</title>
+<meta name="description" content="握るタイプのストレス解消グッズをTikTok Shopで紹介するときに、形の変化や素材、手入れを伝える方法を解説します。磁石の規制、対象年齢、注文と返品の確認も扱います。">
+<link rel="canonical" href="https://leam.co.jp/column/stress-relief-toys-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ストレス解消グッズはTikTok Shopで売れる？動きと素材の実演">
+<meta property="og:description" content="握るタイプのストレス解消グッズをTikTok Shopで紹介するときに、形の変化や素材、手入れを伝える方法を解説します。磁石の規制、対象年齢、注文と返品の確認も扱います。">
+<meta property="og:url" content="https://leam.co.jp/column/stress-relief-toys-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/stress-relief-toys-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ストレス解消グッズはTikTok Shopで売れる？動きと素材の実演">
+<meta name="twitter:description" content="握るタイプのストレス解消グッズをTikTok Shopで紹介するときに、形の変化や素材、手入れを伝える方法を解説します。磁石の規制、対象年齢、注文と返品の確認も扱います。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/stress-relief-toys-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ストレス解消グッズはTikTok Shopで売れる？動きと素材の実演", "description": "握るタイプのストレス解消グッズをTikTok Shopで紹介するときに、形の変化や素材、手入れを伝える方法を解説します。磁石の規制、対象年齢、注文と返品の確認も扱います。", "inLanguage": "ja", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/stress-relief-toys-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/stress-relief-toys-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.meti.go.jp/policy/consumer/seian/shouan/contents/20241127_jisyaku.pdf#page=1", "name": "経済産業省の磁石に関する公式回答"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/policy/consumer/seian/shouan/contents/20230724tsutatsugaiyo.pdf#page=2", "name": "経済産業省の磁石規制の改正概要"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/product_safety/kodomo/pdf/kodomo_seller.pdf#page=1", "name": "経済産業省の小売店向け子供PSC資料"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/topics/bukyoku/iyaku/kigu/dl/20090914-1.pdf#page=2", "name": "厚生労働省の指定おもちゃQ&amp;A"}, {"@type": "WebPage", "url": "https://toys.or.jp/jigyou/st/", "name": "日本玩具協会のSTマーク制度"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&lang=ja-JP", "name": "TikTok Shop知的財産ポリシー"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/", "name": "文化庁の著作物利用案内"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shopの注文品配送ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ストレス解消グッズはTikTok Shopで売れる？動きと素材の実演", "item": "https://leam.co.jp/column/stress-relief-toys-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=stress-relief-toys-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ストレス解消グッズはTikTok Shopで売れる？動きと素材の実演</p><span class="cat">おもちゃ</span><h1>ストレス解消グッズはTikTok Shopで売れる？動きと素材の実演</h1><div class="meta"><time class="upd" datetime="2026-12-27">更新日：2026年12月27日</time><time datetime="2026-12-27">公開日：2026年12月27日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="手のひらで丸い握り小物を包み、親指で表面を押すイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="22" stroke="none" stroke-width="2" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="506" rx="40" stroke="none" stroke-width="2" width="1052" x="74" y="67"></rect><path d="M142 488H1058m-887 0v20m52-20v13m53-13v20m52-20v13m53-13v20m472-20v20m52-20v13m52-13v20m53-20v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M966 114h95m-95 19h67m-912 401h92m-92 16h63" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><g transform="translate(355 90) scale(1.65)"><path d="M74 205l-29-22-22-37q-5-13 5-18 8-4 15 5l12 13-8-54q-1-14 9-16 11-2 14 11l7 30 3-51q1-15 12-15 12 0 13 15v39l9-43q3-12 13-10 9 2 9 14l-3 45 15-30q8-12 17-7 9 6 4 17l-14 43 15 13q7 18-16 41l-19 22v25H85v-24Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M129 85a60 60 0 1 1 0 120 60 60 0 1 1 0-120Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M84 136q10-26 36-33" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M161 189q-17-3-24-16l-12-21q-9-15 2-19 8-4 17 4l13 12 18-28q10-14 21-8 12 6 6 20l-9 29q-7 18-17 30l-12 13" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M139 140l11 12m-37 58h38m-50 9h44" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><g transform="translate(835 285) scale(0.78)"><path d="M126 40a82 82 0 1 1 0 164 82 82 0 1 1 0-164Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M70 105q13-31 49-39" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path></g></svg><figcaption>手のひらで丸い握り小物を包み、親指で表面を押すイラスト（LEAM作成）</figcaption></figure><p class="lead">ストレス解消グッズは、握る前後を同じ角度で見せると形の変化が伝わります。感触は、指を当てる位置と手を離した直後の映像で伝えます。ストレス解消グッズなどを含むおもちゃ・ホビーの売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約9億円でした。この集計からストレス解消グッズ個別の売れ行きは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">手を離した瞬間まで画面に入れる</a></li><li><a href="#s2">磁石がある品は外観から分類しない</a></li><li><a href="#s3">商品として扱えるものと撮影用の見本を区別する</a></li><li><a href="#s4">表面と中身は調べ方を分ける</a></li><li><a href="#s5">よく使う場所に合う見せ方を選ぶ</a></li><li><a href="#s6">撮影では押した時点と戻る時点を切り分ける</a></li><li><a href="#s7">保管と手入れでは袋と本体の説明を混ぜない</a></li><li><a href="#s8">購入者都合と到着した品の違いを分ける</a></li><li><a href="#s9">本体を押し込まない荷姿の費用を見積もる</a></li><li><a href="#s10">画面の速さで感触を作ってしまう失敗を防ぐ</a></li><li><a href="#s11">出品する前に小物の箱と画面を見比べる</a></li><li><a href="#s12">質問を受けてから映す場所を決め直す</a></li><li><a href="#s13">色の違いを撮るときは机に置く位置を決める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>手を離した瞬間まで画面に入れる</h2>
+<p>握るタイプの小物は、机に置いた状態、手の中でへこんだ状態、力を戻したときの動きを前から撮ります。握る手で全部を覆うと変化が見えません。片側が出る向きで手のひらに載せ、親指が触れる位置と本体の輪郭が一緒に入る距離にします。力を加えると見える面と、戻した後にどこが見えるかの両方を残します。</p>
+<p>形の戻り方を見せる場合は、撮影の速さを変えない素材を使います。早送りにするなら、実際に戻る速さの説明とは別に扱います。手でつまんだ時の局所的な変形を、全体を握った後の復元と混ぜません。外から見える動きは、同じ置き方と光で撮ります。初めの画で形と大きさが分かるよう、机の端を映してから寄る方法も使えます。</p>
+<p>感触の説明には、どのように持ち、どこを押したかを入れます。重さや硬さを数値で説明する場合には、その製品の測り方と結果を確認します。手でつぶした映像だけから、体や気持ちへの効果を約束しません。「親指が触れた面がこのようにへこみ、指を離すと形が変わります」と画面で見える動きを伝えます。</p>
+<figure data-layout="部位"><svg aria-label="指で押した球の見え方。押す面。指でへこんだ場所。外側。丸い輪郭を横から見る。底側。押した時の変形を見る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>押す面。指でへこんだ場所。外側。丸い輪郭を横から見る。底側。押した時の変形を見る。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><g transform="translate(185 103) scale(0.97)"><path d="M128 42q19 0 34 10 11 8 1 19-12 14-2 27 12 16 35 5 8-4 11 4 13 70-42 95-51 25-92-12-35-30-29-70 7-65 84-78Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M231 26l-31 56-20-2q-15 0-17-11-1-8 9-15l13-11 17-27Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M69 122q10-31 41-46" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path></g><path d="M294 125L346 181" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M343 181a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="301" y="130">A</text><path d="M136 145L227 231" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M224 231a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="112" y="150">B</text><path d="M162 325L293 303" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M290 303a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="138" y="330">C</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="390">A 押す面</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="390">指でへこんだ場所</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="437">B 外側</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="437">丸い輪郭を横から見る</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="484">C 底側</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="484">押した時の変形を見る</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">指で押した球の見え方</text></svg><figcaption>図1：指で押した球の見え方（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>磁石がある品は外観から分類しない</h2>
+<p>握る小物として売られていても、磁石と磁石を引き合わせて遊ぶ製品なら、呼び名に関係なく磁石製娯楽用品の規制に該当し得ます。<a href="https://www.meti.go.jp/policy/consumer/seian/shouan/contents/20241127_jisyaku.pdf#page=1" rel="noopener noreferrer" target="_blank">経済産業省の磁石に関する公式回答</a>で用途を確認します。大きさや磁石が外れる構造の扱いは、<a href="https://www.meti.go.jp/policy/consumer/seian/shouan/contents/20230724tsutatsugaiyo.pdf#page=2" rel="noopener noreferrer" target="_blank">経済産業省の磁石規制の改正概要</a>を参照します。磁石の色や表面を見ただけで規制の対象かを判断しません。仕様や検査の情報を仕入れ先から得られなければ、動く映像を撮る前に当該品の説明を保留します。</p>
+<p>対象年齢が小さい子どもの品では、遊ぶために設計された3歳未満向けの規制について<a href="https://www.meti.go.jp/product_safety/kodomo/pdf/kodomo_seller.pdf#page=1" rel="noopener noreferrer" target="_blank">経済産業省の小売店向け子供PSC資料</a>を読みます。対象品は製造・輸入時期や子供PSCマーク等の表示を確かめます。また、6歳未満を対象とする品は、<a href="https://www.mhlw.go.jp/topics/bukyoku/iyaku/kigu/dl/20090914-1.pdf#page=2" rel="noopener noreferrer" target="_blank">厚生労働省の指定おもちゃQ&amp;A</a>の指定おもちゃに該当するかを、用途や品目の範囲から確認します。STの制度については日本玩具協会の<a href="https://toys.or.jp/jigyou/st/" rel="noopener noreferrer" target="_blank">日本玩具協会のSTマーク制度</a>を参照し、任意のマークと法令上必要となる表示を区別します。</p>
+<p>握る小物の形が食べ物に似ていても、遊び方を示すために口へ近づける実演はしません。小さな部品や中身が外へ出るおそれのある構造を見つけた場合は、安全表示と取扱いの資料を確認します。その場で強く押し込んだり分解したりして、安全を試してみせることは避けます。対象外に当たる品にも、説明書にある注意や使う場所を確認します。</p>
+<h2 id="s3"><span class="no en">03</span>商品として扱えるものと撮影用の見本を区別する</h2>
+<p>商品ページを用意する前に、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>で本体、装飾、交換用の付属品が当てはまる区分を見ます。制限付き商品に該当する品は、必要な承認を受けてから出品します。商品名に「ストレス解消」とあっても、健康状態が改善するという説明に使いません。商品詳細には、握るときの動きと確かめた素材を記載します。</p>
+<p>他のキャラクターを連想させる品は、似た物が他のショップで売られていることから判断しません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>に沿って自社の権利や許可、必要な証明書類を照らします。商品に付かないキャラクターを比較の見本として動画の背景に置く場合も、何を売る画かが明確になるようにします。写真や音源を持ち込む時は、<a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/" rel="noopener noreferrer" target="_blank">文化庁の著作物利用案内</a>を参照し、その使い方に許諾が要るかを確認します。</p>
+<p>外側が同じ形でも、中に入っている素材が違えば戻り方や押した感触が変わります。使う商品が同じかを<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿って確かめます。同一商品の色・サイズ違いは同じページで選択できるようにし、中身の仕様などが異なる別モデルはページを分けます。固定セットで販売する場合は、色名や付属のケースをSKUに記し、届く内容を明確にします。</p>
+<h2 id="s4"><span class="no en">04</span>表面と中身は調べ方を分ける</h2>
+<p>撮影では、外側の素材について仕入れの資料にある範囲を伝えます。表面に粉や模様がある場合に、見ただけで材質が分かるとは案内しません。中身を映したい時は、メーカーが用意した断面見本や資料を使います。通常の商品を切って中を見せる動画は、その使い方が製品の注意に合わない場合は使いません。比較に使った物が実際の販売品に入っているかも確認します。</p>
+<p>色が変わるように見える小物では、握る前後で画面の明るさをそろえます。光が片側に寄ると、表面の色の違いに見えます。商品側の仕様で変化することを示す場合には、どの条件で動いたかを記録します。温度などで変わると説明したい場面は、製品資料の条件を確かめ、別の商品や異なる環境へ一般化しません。</p>
+<p>表面に継ぎ目が見える品は、指で触れることが多い面と、底になる面を撮り分けます。継ぎ目を引っ張る実演は行わず、置いた時と握った時にどう見えるかを撮ります。見える面が販売品と合わない場合は、材質の説明を書き直す前に、現物の品番を仕入れ先へ確認します。原材料の表示を付ける品では、映した品とラベルがつながる写真を用意します。</p>
+<figure data-layout="部位"><svg aria-label="球の表面と継ぎ目。表面。光で質感が見える位置。継ぎ目。手に当たる位置を確認。底面。向きを替えて確認する。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>表面。光で質感が見える位置。継ぎ目。手に当たる位置を確認。底面。向きを替えて確認する。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><g transform="translate(185 103) scale(0.97)"><path d="M126 40a82 82 0 1 1 0 164 82 82 0 1 1 0-164Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M70 105q13-31 49-39" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path><path d="M44 128q80 35 164 0" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><path d="M132 140L266 165" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M263 165a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="108" y="145">A</text><path d="M499 166L385 227" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M382 227a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="506" y="171">B</text><path d="M162 325L306 299" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M303 299a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="138" y="330">C</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="390">A 表面</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="390">光で質感が見える位置</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="437">B 継ぎ目</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="437">手に当たる位置を確認</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="484">C 底面</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="484">向きを替えて確認する</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">球の表面と継ぎ目</text></svg><figcaption>図2：球の表面と継ぎ目（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>よく使う場所に合う見せ方を選ぶ</h2>
+<div class="tw"><table><thead><tr><th scope="col">購入前の疑問</th><th scope="col">カメラに入れる場面</th><th scope="col">確かめて伝える条件</th></tr></thead><tbody><tr><td>机の上に収まるか</td><td>置いた側面と奥行き</td><td>足元に置く物ではないか</td></tr><tr><td>手で扱える大きさか</td><td>手を開いて載せる</td><td>映した品の寸法と形</td></tr><tr><td>感触を比べたい</td><td>同じ手で一品ずつ握る</td><td>押した場所と光の向き</td></tr><tr><td>触った後の形はどうか</td><td>手を離した直後</td><td>撮影速度と環境</td></tr><tr><td>ケースは付くか</td><td>開封時に中身を広げる</td><td>注文した組合せ</td></tr></tbody></table></div>
+<p>デスク用の撮影では、机に置いたまま手を動かす画を用意します。書類や端末を置く場所にどのくらい余裕があるかを伝えます。持ち運び用のケースがある品は、留め具の形と、閉じた状態が鞄のどの場所を占めるかを映します。演出で使った鞄の中に他社の商品や持ち主の個人情報が出ないようにします。</p>
+<p>色や形の違う物を使い比べる時は、最初に押さない状態で並べます。左右の違う手で強さを変えて同時に握ると、商品の差なのか撮った条件の差なのか伝わりません。どの面を押したかが分かるよう、別の品を同じ場所に置き替えます。色によって中身や表面が変わる場合には、その仕様が分かる名前を付けます。</p>
+<h2 id="s6"><span class="no en">06</span>撮影では押した時点と戻る時点を切り分ける</h2>
+<p>冒頭の約四秒で机に置いた全体と大きさを示します。続く約六秒で親指の位置に寄り、変形した面を映します。次の約七秒で力を戻すところを横から撮り、実際に届く箱と付属物を並べます。撮影の途中で強く絞る画を追加しないよう、どの範囲で押すかを先に決めます。取扱いに注意する点は、字幕を出すだけでなく実物の位置も映します。</p>
+<p>「これなら気分が改善します」といった言い方は使わず、「握るとへこみがこの面まで見えます」と説明します。触感を語る場合も、誰もが同じように感じるとは書きません。動きが見える動画と、材質を読む商品ページを行き来できるようにします。握る前の写真と押した後の写真を別品番にした場合、比較用に二つの型を使ったことを明記します。</p>
+<p>製品に使用上の注意がある時は、小物の周りに置くものから見直します。小さい部品がある品を、幼児が触れるところで使うような画にしません。机の上では、製品の色が背景へ紛れないようにします。鏡や窓で手の位置が反転したように見える場合は、どちらの手で持ったかが分かるカットへ差し替えます。</p>
+<h2 id="s7"><span class="no en">07</span>保管と手入れでは袋と本体の説明を混ぜない</h2>
+<p>包装の袋に書かれた素材と、握る本体の素材は別々に確認します。本体を拭く例は製品の案内で指定された方法に沿って撮ります。水洗いの可否が確認できない品を、洗っていた画だけで手入れできるとは書きません。表面にほこりが付いたことを説明する際にも、撮影用の清掃と購入者が行う手入れを分けます。</p>
+<p>保管箱に戻した状態を撮るときは、ふたと本体がどのように触れるかを見ます。蓋で長く押された状態が撮影用の整った姿と異なる場合は、届いた時にどういう姿かを説明します。中に置いた仕切りが別売のケースなのか、配送のための包材なのかを記録します。小さい物を付ける箱では、中身の一覧が袋を開ける前に確認できる場所へ案内します。</p>
+<figure data-layout="部位"><svg aria-label="透明なケースに入った球。本体。ケース内の球を確認。ケースの口。開ける位置を示す。底面側。球が載る場所を確認。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>本体。ケース内の球を確認。ケースの口。開ける位置を示す。底面側。球が載る場所を確認。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><g transform="translate(185 103) scale(0.97)"><path d="M32 88l33-31h150v137l-29 33H32Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><g transform="translate(25 47) scale(0.81)"><path d="M126 40a82 82 0 1 1 0 164 82 82 0 1 1 0-164Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M70 105q13-31 49-39" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path></g><path d="M32 88h154l29-31m-29 31v139M46 111l28-19m-28 39 40-27m75 106h16" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M132 140L270 225" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M267 225a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="108" y="145">A</text><path d="M499 166L394 158" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M391 158a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="506" y="171">B</text><path d="M162 325L291 323" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M288 323a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" fill="#FE2C55" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="138" y="330">C</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="390">A 本体</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="390">ケース内の球を確認</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="437">B ケースの口</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="437">開ける位置を示す</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="484">C 底面側</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="484">球が載る場所を確認</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">透明なケースに入った球</text></svg><figcaption>図3：透明なケースに入った球（LEAM作成）</figcaption></figure>
+<h2 id="s8"><span class="no en">08</span>購入者都合と到着した品の違いを分ける</h2>
+<p>「不要になった」による返品を案内する際は、商品詳細ページで対象の注文かを確かめます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>における一般の申請期間は、注文状況が配達済みに更新されてから30暦日以内です。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>では、玩具・趣味の対象品を「不要になった」で返品するには、出荷時の包装が未開封であることが条件です。ラベルも出荷時の状態を保ち、商品は完全に未使用である必要があります。</p>
+<p>届いた時点で中身が漏れていた、別の色や材質が届いた、セットの部品が足りなかった場合は、購入者都合とは別に扱います。発送時の箱と品番の写真、注文欄、届いた実物を照らします。中身が出た品を押して動画に撮るよう購入者に頼まないようにします。安全に確認できる外装と状態で、その品に該当する返品理由を調べます。</p>
+<p>交換を案内する場合でも、現在の在庫で同じ型を用意できるかを先に見ます。別の色しかない時に、注文者の了解や注文の手順を飛ばして取り替えません。注文を履行できない場合は<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>に沿ってキャンセルします。別の品を購入候補として提示する場合には、色だけが違うのか、同じ握り方ができる商品かを説明します。</p>
+<h2 id="s9"><span class="no en">09</span>本体を押し込まない荷姿の費用を見積もる</h2>
+<p>仕入れ、個包装、内側で形を支える包材、外箱、発送、戻った品の点検を別々に見積もります。薄い袋で送ることを優先すると、箱の内側での形が維持できない場合があります。閉じた姿で測り、外装を選んでから自社契約の送料を入れます。塗装や表面の加工を傷めない入れ方は、品番の仕様と入荷状態から確かめます。</p>
+<p>撮影費は商品を押す手元を撮る場所、同じ照明で異なる色を映す準備、説明書の画像、一度開ける見本を分けます。動画の提出後に色や素材の字幕を修正できるかも確認します。撮影で使った見本を販売する品と同じ棚へ戻す場合は、外装や表面に使った跡がないかを控えます。出荷する品の状態を満たさない見本は別に管理します。</p>
+<p>同じ形の小物を小さな箱に複数入れる注文では、色の区別がつく包み方にします。箱を開けた購入者が付属品の袋を捨ててしまわないよう、置く位置を決めます。固定セットの注文欄と一緒に中身を見比べる担当も決めます。セットのうち一つだけ納品が遅れる場合は、別の色や形を無作為に入れる案内をしません。</p>
+<h2 id="s10"><span class="no en">10</span>画面の速さで感触を作ってしまう失敗を防ぐ</h2>
+<p>よくある失敗は、手を離した後の状態を、初めに置いた別の品へ切り替えて見せることです。同じ小物の向きと品番を画面に残し、形を戻した手が映像に入るようにします。柔らかく見せる編集で手の動きを短くしても、元の時間を知りたい購入者にはそのままの画を見せます。別モデルなら比較対象の名前を近くに置きます。</p>
+<p>表面の凹凸を強調する照明を使った画像だけを購入ページへ載せると、実際の色に見えない場合があります。質感の寄りと色を比較する全体写真を分けます。選択欄の名前が写真の色と合わない時は、どの品番の画像か先に確認します。届いた物との違いを聞かれた際にも、明るさと実物の資料を両方見て判断します。</p>
+<h2 id="s11"><span class="no en">11</span>出品する前に小物の箱と画面を見比べる</h2>
+<ul>
+<li>磁石、対象年齢、包装の表示と、使う品の分類を確認します。</li>
+<li>握る前と離した後を、同じ品・同じ環境で撮ったかを見ます。</li>
+<li>使用した音源、キャラクター、商品写真の許諾を確かめます。</li>
+<li>本体とは別にケースや袋が付くかをSKUと箱で照合します。</li>
+<li>返品の対象、未使用・包装の条件と、破損などの扱いを分けます。</li>
+</ul>
+<h2 id="s12"><span class="no en">12</span>質問を受けてから映す場所を決め直す</h2>
+<p>形が戻るかを聞かれたら、何を押したとき、どの型番を選んだかを尋ねます。別の品を使って同じ見え方になるとは案内せず、販売した品の資料と撮影した条件を確認します。大きさの問合せでは、外箱の寸法を伝えるのではなく、机に置いたときの幅や奥行きを示します。</p>
+<p>表面に付いた跡の相談では、受け取る前からあったのか、使った後のものかを確認します。押した時の変化を示す動画だけで、正しい手入れができるとは判断できません。どの品とどんな場面の情報が商品ページに不足していたかを聞きます。次に撮る映像は、聞かれたことが別の商品にも当てはまるかを確認してから準備します。</p>
+<h2 id="s13"><span class="no en">13</span>色の違いを撮るときは机に置く位置を決める</h2>
+<p>同じ形で何色か売るなら、色が分かる静止画と形が変わる動画の両方を使います。机にテープで位置を印し、外装と本体を同じ場所へ置きます。白っぽい色は輪郭が背景へ溶けないよう、机や紙の色を調整します。色ごとに背景を変えると違いが比較しにくいため、見分けられる共通の色を試します。</p>
+<p>半透明のモデルを撮るときは、背後に置く物の有無を揃えます。光が透けた位置だけが明るく見えるため、机に置いた状態の画も先に撮ります。商品画像で滑らかに見せた品に成形の継ぎ目がある場合は、寄った画を一緒に用意します。継ぎ目と破れが同じに見えそうなら、正面と横の映像を用意して購入者が違いを確認できるようにします。</p>
+<p>包装の表示を撮るときは、袋のしわが注意書きに掛からないように整えます。撮影用に開封した袋だけを記録すると、実際に届く姿が分からなくなります。入荷時の袋と販売のために付ける外装を分け、それぞれを撮ります。袋から出した後の映像と対応させるため、撮影記録には品番と包装に書かれた色名を残します。</p>
+<h2 id="faq"><span class="no en">14</span>よくある質問</h2><div class="faq">
+<details><summary>ストレス解消グッズは何を実演しますか？</summary><div class="a">机に置いて形を見せ、指の位置が分かる角度で握ります。離してからの動きまで実際の速さで撮ります。</div></details>
+<details><summary>磁石入りならすべて同じ規制ですか？</summary><div class="a">用途や磁石の大きさ、外れやすい構造などから該当性を確認します。インテリアなどの呼び名だけでは判断しません。</div></details>
+<details><summary>触り心地は動画でどう伝えますか？</summary><div class="a">使った商品と触れた面を示し、へこむ位置や表面が動く様子を映します。感じ方や体への変化を一律に約束しません。</div></details>
+<details><summary>手入れで水洗いできますか？</summary><div class="a">洗えるかは販売する品の説明書で確かめます。見た目が似たモデルの手入れ方法をそのまま使いません。</div></details>
+<details><summary>袋を開けて試した小物を返品できますか？</summary><div class="a">玩具・趣味の対象品を「不要になった」で返品するには、出荷時の包装が未開封であることが条件です。ラベルは出荷時の状態を保ち、商品は完全に未使用である必要があります。破損や説明との違いは別の理由で申請します。</div></details>
+<details><summary>小物の色とケースを選べますか？</summary><div class="a">販売ページの選択肢と同梱品を確認します。ケースを撮影だけに使った場合には、届く物と分けて案内します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">ストレス解消グッズの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。握る前後に見える形と取扱いの伝え方を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=stress-relief-toys-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">15</span>参考情報</h2><ul class="source-list"><li><a href="https://www.meti.go.jp/policy/consumer/seian/shouan/contents/20241127_jisyaku.pdf#page=1" rel="noopener noreferrer" target="_blank">経済産業省の磁石に関する公式回答</a>（2026年12月23日確認）</li><li><a href="https://www.meti.go.jp/policy/consumer/seian/shouan/contents/20230724tsutatsugaiyo.pdf#page=2" rel="noopener noreferrer" target="_blank">経済産業省の磁石規制の改正概要</a>（2026年12月23日確認）</li><li><a href="https://www.meti.go.jp/product_safety/kodomo/pdf/kodomo_seller.pdf#page=1" rel="noopener noreferrer" target="_blank">経済産業省の小売店向け子供PSC資料</a>（2026年12月23日確認）</li><li><a href="https://www.mhlw.go.jp/topics/bukyoku/iyaku/kigu/dl/20090914-1.pdf#page=2" rel="noopener noreferrer" target="_blank">厚生労働省の指定おもちゃQ&amp;A</a>（2026年12月23日確認）</li><li><a href="https://toys.or.jp/jigyou/st/" rel="noopener noreferrer" target="_blank">日本玩具協会のSTマーク制度</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>（2026年12月23日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/" rel="noopener noreferrer" target="_blank">文化庁の著作物利用案内</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/toys-hobby/">おもちゃ・ホビーのTikTok Shop｜ライブで売れる理由と準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">手を離した瞬間まで画面に入れる</a></li><li><a href="#s2">磁石がある品は外観から分類しない</a></li><li><a href="#s3">商品として扱えるものと撮影用の見本を区別する</a></li><li><a href="#s4">表面と中身は調べ方を分ける</a></li><li><a href="#s5">よく使う場所に合う見せ方を選ぶ</a></li><li><a href="#s6">撮影では押した時点と戻る時点を切り分ける</a></li><li><a href="#s7">保管と手入れでは袋と本体の説明を混ぜない</a></li><li><a href="#s8">購入者都合と到着した品の違いを分ける</a></li><li><a href="#s9">本体を押し込まない荷姿の費用を見積もる</a></li><li><a href="#s10">画面の速さで感触を作ってしまう失敗を防ぐ</a></li><li><a href="#s11">出品する前に小物の箱と画面を見比べる</a></li><li><a href="#s12">質問を受けてから映す場所を決め直す</a></li><li><a href="#s13">色の違いを撮るときは机に置く位置を決める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>感覚玩具の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=stress-relief-toys-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ストレス解消グッズは何を実演しますか？", "acceptedAnswer": {"@type": "Answer", "text": "机に置いて形を見せ、指の位置が分かる角度で握ります。離してからの動きまで実際の速さで撮ります。"}}, {"@type": "Question", "name": "磁石入りならすべて同じ規制ですか？", "acceptedAnswer": {"@type": "Answer", "text": "用途や磁石の大きさ、外れやすい構造などから該当性を確認します。インテリアなどの呼び名だけでは判断しません。"}}, {"@type": "Question", "name": "触り心地は動画でどう伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使った商品と触れた面を示し、へこむ位置や表面が動く様子を映します。感じ方や体への変化を一律に約束しません。"}}, {"@type": "Question", "name": "手入れで水洗いできますか？", "acceptedAnswer": {"@type": "Answer", "text": "洗えるかは販売する品の説明書で確かめます。見た目が似たモデルの手入れ方法をそのまま使いません。"}}, {"@type": "Question", "name": "袋を開けて試した小物を返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "玩具・趣味の対象品を「不要になった」で返品するには、出荷時の包装が未開封であることが条件です。ラベルは出荷時の状態を保ち、商品は完全に未使用である必要があります。破損や説明との違いは別の理由で申請します。"}}, {"@type": "Question", "name": "小物の色とケースを選べますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売ページの選択肢と同梱品を確認します。ケースを撮影だけに使った場合には、届く物と分けて案内します。"}}]}</script>
+</body>
+</html>
