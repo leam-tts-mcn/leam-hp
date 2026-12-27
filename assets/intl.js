@@ -121,7 +121,7 @@ document.addEventListener('click', e => {
       form.dataset.state = 'fallback';
       try { if (typeof window.gtag==='function') window.gtag('event','contact_submit',evp(config.lang==='zh'?'wechat':'mailto')); } catch (_) {}
       try { window._hmt && window._hmt.push(['_trackEvent','contact','fallback',config.lang]); } catch (_) {}
-      if (config.lang==='zh') location.hash='#wechat';
+      if (config.lang==='zh') status.scrollIntoView({block:'center'});
       else window.location.href = mailto;
     } finally { clearTimeout(timeout); }
   });
