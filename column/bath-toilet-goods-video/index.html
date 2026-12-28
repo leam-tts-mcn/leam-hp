@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>バス・トイレ用品のTikTok Shop動画｜手入れと収納の伝え方</title>
+<meta name="description" content="バス・トイレ用品をTikTok Shopの動画で紹介する時の撮り方を解説。付けられない壁の見せ方、外す・洗う・乾かす手入れの順番、収納の測り方、映してはいけない汚れ、30秒の台本を紹介します。">
+<link rel="canonical" href="https://leam.co.jp/column/bath-toilet-goods-video/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="バス・トイレ用品のTikTok Shop動画｜手入れと収納の伝え方">
+<meta property="og:description" content="バス・トイレ用品をTikTok Shopの動画で紹介する時の撮り方を解説。付けられない壁の見せ方、外す・洗う・乾かす手入れの順番、収納の測り方、映してはいけない汚れ、30秒の台本を紹介します。">
+<meta property="og:url" content="https://leam.co.jp/column/bath-toilet-goods-video/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/bath-toilet-goods-video.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="バス・トイレ用品のTikTok Shop動画｜手入れと収納の伝え方">
+<meta name="twitter:description" content="バス・トイレ用品をTikTok Shopの動画で紹介する時の撮り方を解説。付けられない壁の見せ方、外す・洗う・乾かす手入れの順番、収納の測り方、映してはいけない汚れ、30秒の台本を紹介します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/bath-toilet-goods-video.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "バス・トイレ用品のTikTok Shop動画｜手入れと収納の伝え方", "description": "バス・トイレ用品をTikTok Shopの動画で紹介する時の撮り方を解説。付けられない壁の見せ方、外す・洗う・乾かす手入れの順番、収納の測り方、映してはいけない汚れ、30秒の台本を紹介します。", "inLanguage": "ja", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/bath-toilet-goods-video/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/bath-toilet-goods-video.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品のページ"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "制限付き商品のページ"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/resinous/resinous_01.html", "name": "「浴室用の器具」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/resinous/resinous_08.html", "name": "「便所用の器具」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_21.html", "name": "浴用タオル"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_26.html", "name": "毛足のある繊維製の床敷物"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2716792783259393&lang=ja-JP", "name": "TikTok Shopの決まり"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5075835657242385&lang=ja-JP", "name": "安全性のための禁止コンテンツ"}, {"@type": "WebPage", "url": "https://www.kokusen.go.jp/news/data/n-20160915_2.html", "name": "国民生活センターの入浴用いすの調査"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "返品の条件"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "バス・トイレ用品のTikTok Shop動画｜手入れと収納の伝え方", "item": "https://leam.co.jp/column/bath-toilet-goods-video/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=bath-toilet-goods-video">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › バス・トイレ用品のTikTok Shop動画｜手入れと収納の伝え方</p><span class="cat">日用</span><h1>バス・トイレ用品のTikTok Shop動画｜手入れと収納の伝え方</h1><div class="meta"><time class="upd" datetime="2026-12-28">更新日：2026年12月28日</time><time datetime="2026-12-28">公開日：2026年12月28日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="壁の棚に並べたボトル、湯おけを載せた風呂いす、フックに掛けたブラシとタオルのある浴室のイラスト" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="1200" height="630" rx="22" fill="#F6F7F9" stroke="none"/><rect x="60" y="54" width="1080" height="522" rx="36" fill="#FFFFFF" stroke="none"/><path d="M270 70L270 440" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><path d="M480 70L480 440" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><path d="M690 70L690 440" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><path d="M900 70L900 440" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><path d="M76 160L1124 160" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><path d="M76 250L1124 250" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><path d="M76 340L1124 340" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><path d="M76 440L1124 440" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round"/><rect x="150" y="300" width="300" height="16" rx="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><path d="M170 300V250H430V300" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="180" cy="226" r="15" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><circle cx="420" cy="226" r="15" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M180 241L180 250" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round"/><path d="M420 241L420 250" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round"/><path d="M196 300V206Q196 188 212 188H248Q264 188 264 206V300Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 188V162H238V188M230 162V148H260" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="208" y="226" width="44" height="40" rx="4" fill="#25F4EE" stroke="none"/><path d="M286 300V222Q286 206 300 206H334Q348 206 348 222V300Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="304" y="180" width="26" height="26" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><rect x="300" y="240" width="34" height="30" rx="4" fill="#FFFFFF" stroke="none"/><rect x="366" y="272" width="58" height="28" rx="13" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M380 286H410" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M210 342Q197 360 210 368Q223 360 210 342Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 366Q287 384 300 392Q313 384 300 366Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M394 340Q381 358 394 366Q407 358 394 340Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M560 146Q560 126 578 126Q596 126 596 146V160" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="568" y="160" width="22" height="150" rx="10" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><circle cx="579" cy="176" r="5" fill="#0B0C10" stroke="none"/><rect x="545" y="306" width="68" height="30" rx="10" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><path d="M553 336V370M565 336V370M578 336V370M591 336V370M604 336V370" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M742 404H1014L1034 520H994L976 440H780L762 520H722Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="728" y="378" width="300" height="30" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><path d="M776 276H980L954 366Q951 378 938 378H818Q805 378 802 366Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="764" y="262" width="228" height="20" rx="10" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M812 322H944" fill="none" stroke="#25F4EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M784 306H972" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M690 120L1010 120" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round"/><path d="M820 120H930V226H820Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M820 200H930M820 212H930" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 536H210M226 536H260M1000 556H1096" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>壁の棚に並べたボトル、湯おけを載せた風呂いす、掛けて乾かすブラシのイラスト（LEAM作成）</figcaption></figure><p class="lead">バス・トイレ用品の動画は、どこに付けて、どう洗い、どう乾かすかを一続きで見せます。使えない壁や床を先に伝えると、届いてからの行き違いも減らせます。バス・トイレ用品などを含む日用雑貨の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約7億円でした。日用雑貨の全体の額なので、バス・トイレ用品だけの売れ行きは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">水のかかり方で、動画に映す所を決める</a></li><li><a href="#s2">撮影の前に、出品の可否と品質表示を見る</a></li><li><a href="#s3">付けられない壁を先に見せる</a></li><li><a href="#s4">手入れは「外す・洗う・乾かす」を続けて撮る</a></li><li><a href="#s5">収納は、置く側の寸法を測る場面から始める</a></li><li><a href="#s6">汚れの映像は、映さない範囲を先に決める</a></li><li><a href="#s7">30秒の台本は、避ける言い方まで書いておく</a></li><li><a href="#s8">脚やバネのある商品は、部品の材質まで聞く</a></li><li><a href="#s9">届く物と返品の条件をページでそろえる</a></li><li><a href="#s10">起きやすい失敗と、直す場所</a></li><li><a href="#s11">撮影の日までにそろえる物</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>水のかかり方で、動画に映す所を決める</h2>
+<p>同じ水まわりの商品でも、毎日お湯をかぶる物と、乾いた床に置く物では見せる所が変わります。初めに「水がかかる」「湿気が届く」「乾いた場所で使う」の3つに分けてください。分けておくと、撮影で水を使うか、乾く様子まで撮るかがすぐに決まります。</p>
+<div class="tw"><table><thead><tr><th scope="col">使う場所</th><th scope="col">商品の例</th><th scope="col">先に映す所</th><th scope="col">ページに書く数字</th></tr></thead><tbody><tr><td>水がかかる</td><td>洗面器、風呂いす、石けん置き</td><td>裏返した底と、水が抜ける穴</td><td>外寸、重さ、水が抜ける穴の大きさ</td></tr><tr><td>湿気が届く</td><td>壁付けの棚、タオル掛け</td><td>壁に付ける面と、外した後の壁</td><td>棚の内寸、載せてよい重さ</td></tr><tr><td>乾いた場所</td><td>紙の収納、掃除用具入れ、布のマット</td><td>便器や扉とのすき間</td><td>幅、奥行き、高さ、入る数</td></tr></tbody></table></div>
+<p>ブラシのように、使う間は水をかぶり、しまう間は湿気の中にある物もあります。この場合は、濡れている時と、掛けて乾かしている時の2場面を撮ります。片方だけでは、しまい方が伝わりません。</p>
+<p>1本の動画で答える質問は1つに絞ります。壁付けの棚なら「うちの壁に付くか」、石けん置きなら「ぬめりをどう洗うか」です。ほかの質問は別の動画か、商品ページの2枚目以降の画像に回します。</p>
+<h2 id="s2"><span class="no en">02</span>撮影の前に、出品の可否と品質表示を見る</h2>
+<p>撮影日を決める前に、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品のページ</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">制限付き商品のページ</a>を開き、本体と付属品が当てはまらないかを確かめます。洗剤や除菌シートを一緒に売る場合は、本体と分けて調べます。制限付き商品のページでは、除菌シートなどは医薬部外品・化粧品に関わるカテゴリーとされています。求められる書類には、商品ラベルの画像と、当てはまる場合の製造・流通のライセンスが挙がっています。</p>
+<p>家庭用品品質表示法では、型で成形した樹脂の風呂いす、石けん置台、バスマット、すのこなどが、<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/resinous/resinous_01.html" rel="noopener noreferrer" target="_blank">「浴室用の器具」</a>に入ります。樹脂の種類、取扱い上の注意、表示者の氏名または名称と、住所または電話番号を表示します。浴槽のふたには、耐熱温度と寸法の表示も加わります。</p>
+<p>トイレの樹脂製品は<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/resinous/resinous_08.html" rel="noopener noreferrer" target="_blank">「便所用の器具」</a>の区分です。トイレカバー、汚物入れ、清掃用具入れなどが例に挙がり、固定式の物は除かれます。こちらは樹脂の種類に加えて、耐熱温度も表示します。</p>
+<p>布の商品は別の決まりを見ます。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_21.html" rel="noopener noreferrer" target="_blank">浴用タオル</a>と、<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_26.html" rel="noopener noreferrer" target="_blank">毛足のある繊維製の床敷物</a>は、繊維の名前と割合を表示する品目です。金属、陶器、珪藻土の商品まで同じ表示が要るとは限りません。素材ごとに消費者庁の一覧で確かめます。</p>
+<p>台本の言葉もこの段階で見直します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>では、根拠のない宣伝文句や絶対的な言い方が、誤解を招く例に入っています。「抗菌」「カビが生えない」は、その商品で試した資料がある時だけ使います。</p>
+<h2 id="s3"><span class="no en">03</span>付けられない壁を先に見せる</h2>
+<p>吸盤や粘着シートの商品は、きれいに付いた場面より先に、付かない壁を見せます。見る人が知りたいのは、自宅の壁が当てはまるかどうかです。図1のように、同じ商品を3種類の壁に当てて並べると違いが分かります。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" role="img" aria-label="吸盤を付ける壁の違い。平らな面では吸盤の全体が触れる。目地の上では溝にすき間が残る。ざらつく壁では面が十分に触れない。" style="width:100%;height:auto;display:block"><desc>吸盤を付ける壁の違い。平らな面では吸盤の全体が触れる。目地の上では溝にすき間が残る。ざらつく壁では面が十分に触れない。</desc><rect x="0" y="0" width="640" height="540" rx="18" fill="#F6F7F9" stroke="none"/><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"/><text x="320" y="59" font-family="sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">吸盤を付ける壁の違い</text><rect x="26" y="104" width="188" height="214" rx="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><circle cx="120" cy="206" r="48" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><circle cx="120" cy="206" r="20" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M120 226V260Q120 276 136 276Q152 276 152 260" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="226" y="104" width="188" height="214" rx="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M236 200H404M320 114V308" fill="none" stroke="#C9CBD0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="320" cy="206" r="48" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><circle cx="320" cy="206" r="20" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M320 226V260Q320 276 336 276Q352 276 352 260" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M272 200H299M341 200H368M320 158V185" fill="none" stroke="#FE2C55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="426" y="104" width="188" height="214" rx="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M442 120Q446 113 451 120" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M449 143Q453 136 458 143" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M442 166Q446 159 451 166" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M449 189Q453 182 458 189" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M442 212Q446 205 451 212" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M449 235Q453 228 458 235" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M442 258Q446 251 451 258" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M449 281Q453 274 458 281" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M442 304Q446 297 451 304" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 120Q466 113 471 120" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M468 143Q472 136 477 143" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 166Q466 159 471 166" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M468 189Q472 182 477 189" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 212Q466 205 471 212" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M468 235Q472 228 477 235" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 258Q466 251 471 258" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M468 281Q472 274 477 281" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 304Q466 297 471 304" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 120Q485 113 490 120" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 143Q492 136 497 143" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 166Q485 159 490 166" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 189Q492 182 497 189" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 212Q485 205 490 212" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 235Q492 228 497 235" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 258Q485 251 490 258" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 281Q492 274 497 281" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 304Q485 297 490 304" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 120Q504 113 509 120" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M508 143Q512 136 517 143" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 166Q504 159 509 166" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M508 189Q512 182 517 189" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 212Q504 205 509 212" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M508 235Q512 228 517 235" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 258Q504 251 509 258" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M508 281Q512 274 517 281" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 304Q504 297 509 304" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M520 120Q524 113 529 120" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M527 143Q531 136 536 143" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M520 166Q524 159 529 166" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M527 189Q531 182 536 189" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M520 212Q524 205 529 212" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M527 235Q531 228 536 235" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M520 258Q524 251 529 258" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M527 281Q531 274 536 281" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M520 304Q524 297 529 304" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 120Q544 113 549 120" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M546 143Q550 136 555 143" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 166Q544 159 549 166" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M546 189Q550 182 555 189" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 212Q544 205 549 212" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M546 235Q550 228 555 235" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 258Q544 251 549 258" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M546 281Q550 274 555 281" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 304Q544 297 549 304" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M559 120Q563 113 568 120" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M566 143Q570 136 575 143" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M559 166Q563 159 568 166" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M566 189Q570 182 575 189" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M559 212Q563 205 568 212" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M566 235Q570 228 575 235" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M559 258Q563 251 568 258" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M566 281Q570 274 575 281" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M559 304Q563 297 568 304" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M578 120Q582 113 587 120" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M586 143Q590 136 595 143" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M578 166Q582 159 587 166" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M586 189Q590 182 595 189" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M578 212Q582 205 587 212" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M586 235Q590 228 595 235" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M578 258Q582 251 587 258" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M586 281Q590 274 595 281" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M578 304Q582 297 587 304" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="520" cy="206" r="48" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><circle cx="520" cy="206" r="20" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M520 226V260Q520 276 536 276Q552 276 552 260" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M480 180Q488 166 500 158M542 160Q555 169 561 182M478 226Q484 239 495 246" fill="none" stroke="#FE2C55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 350L116 361L134 339" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="120" y="402" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10" text-anchor="middle">平らな面</text><text x="120" y="440" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">全体が</text><text x="120" y="472" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">触れる</text><path d="M308 338L332 362M332 338L308 362" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="402" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10" text-anchor="middle">目地の上</text><text x="320" y="440" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">溝に</text><text x="320" y="472" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">すき間が残る</text><path d="M508 338L532 362M532 338L508 362" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="520" y="402" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10" text-anchor="middle">ざらつく壁</text><text x="520" y="440" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">面が十分に</text><text x="520" y="472" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">触れない</text><text x="320" y="518" font-family="sans-serif" font-size="24" font-weight="700" fill="#0B0C10" text-anchor="middle">使える壁は、説明書の一覧でも確かめる</text></svg><figcaption>図1：吸盤を付ける壁の違い（LEAM作成）</figcaption></figure>
+<p>平らな面なら、吸盤の全体が壁に触れます。タイルの目地をまたぐと、溝の所にすき間が残ります。表面がざらついた壁では、面が十分に触れません。実際に使える壁は商品ごとに違うため、説明書の対応一覧と、自分で貼った結果の両方をそろえます。</p>
+<p>磁石で付ける棚は、壁の内側に鋼板があるかどうかで結果が変わります。「お手持ちの磁石が付く壁で使えます」と伝え、磁石を壁に当てる場面を1つ入れてください。浴室なら付く、とまとめて言わないようにします。</p>
+<p>賃貸の部屋に住む人は、はがした後の壁も気にします。貼って一晩置き、外した後の同じ場所を同じ明るさで撮ります。跡が残った時は隠さず、残った壁の種類を字幕に書きます。</p>
+<p>載せてよい重さは、メーカーの資料の数字だけを使います。撮影で重い瓶を載せて落ちなくても、その重さまで使えるという説明にはできません。映すボトルは決められた重さの中に収め、合計の重さを画面に出します。</p>
+<h2 id="s4"><span class="no en">04</span>手入れは「外す・洗う・乾かす」を続けて撮る</h2>
+<p>泡でこすっている場面だけでは、手入れの手間は伝わりません。どの部品が外れるか、何で洗うか、どこに置いて乾かすかまで映して、初めて比べる材料になります。図2は石けん置きの例です。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="石けん置きを洗う順番。1、石けんを載せる皿の下から受け皿を引き出し、水がたまる所を見せる。2、角と穴を洗い、毛先が届くか寄って撮る。3、立てて乾かし、水が落ちる向きを映す。" style="width:100%;height:auto;display:block"><desc>石けん置きを洗う順番。1、石けんを載せる皿の下から受け皿を引き出し、水がたまる所を見せる。2、角と穴を洗い、毛先が届くか寄って撮る。3、立てて乾かし、水が落ちる向きを映す。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none"/><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"/><text x="320" y="59" font-family="sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">石けん置きを洗う順番</text><rect x="20" y="100" width="600" height="138" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="56" cy="169" r="22" fill="#0B0C10" stroke="none"/><text x="56" y="178" font-family="sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text><rect x="20" y="250" width="600" height="138" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="56" cy="319" r="22" fill="#0B0C10" stroke="none"/><text x="56" y="328" font-family="sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text><rect x="20" y="400" width="600" height="138" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="56" cy="469" r="22" fill="#0B0C10" stroke="none"/><text x="56" y="478" font-family="sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text><rect x="156" y="112" width="68" height="24" rx="11" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M174 124H206" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 136H270L256 160H124Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 148H156M170 148H186M200 148H216M230 148H244" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M116 200H264L252 226H128Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 214H244" fill="none" stroke="#25F4EE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 168L190 194M197.3 183.3L190 194L182.7 183.3" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 168Q140 179 148 185Q156 179 148 168Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 168Q224 179 232 185Q240 179 232 168Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 330H250L234 364H120Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 347H152M166 347H182M196 347H212" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 322L286 264L300 280L230 336Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 326L200 339M219 333L207 346M226 340L214 353" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="310" r="9" fill="#FFFFFF" stroke="#5E6064" stroke-width="3"/><circle cx="136" cy="298" r="6" fill="#FFFFFF" stroke="#5E6064" stroke-width="3"/><circle cx="160" cy="312" r="7" fill="#FFFFFF" stroke="#5E6064" stroke-width="3"/><path d="M102 520H290" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 512L196 416L220 427L174 520Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 520V452L218 430" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 470Q118 481 126 487Q134 481 126 470Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 492Q104 503 112 509Q120 503 112 492Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 440Q132 451 140 457Q148 451 140 440Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 440Q256 431 244 422M264 446Q282 431 264 416" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="324" y="160" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">受け皿を外す</text><text x="324" y="200" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">水がたまる所を見せる</text><text x="324" y="310" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">角と穴を洗う</text><text x="324" y="350" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">毛先が届くか寄って撮る</text><text x="324" y="460" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">立てて乾かす</text><text x="324" y="500" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">水が落ちる向きを映す</text></svg><figcaption>図2：石けん置きを洗う順番（LEAM作成）</figcaption></figure>
+<p>最初に受け皿を外し、水がたまる場所を見せます。次に、角や穴に毛先が届くところを寄って撮ります。最後に立てかけ、水が落ちる向きを映します。この順番のまま、商品ページの画像にも3枚並べます。</p>
+<p>使える洗剤は、本体の取扱い上の注意と、洗剤の容器の表示の両方で決めます。漂白剤や酸性の洗剤は、素材によって使えないことがあります。種類の違う洗剤を続けて使う場面は、見た人がまねをするので撮りません。</p>
+<p>乾くまでの時間を見せるなら、測った時間と部屋の様子を字幕にします。窓を開けた昼と、換気扇だけの夜では乾き方が変わります。「すぐ乾く」とは言わず、「換気扇を回して2時間後です」のように、撮った条件をそのまま話します。</p>
+<p>洗えない部分があれば、その場で指さします。木の部分、接着した所、電池が入る物は、水をかけてよいかを説明書で見ておきます。洗えない事を後から知るより、買う前に分かるほうが選びやすくなります。</p>
+<p>替えの部品が買えるかも伝えます。ブラシの頭、粘着シート、排水の受け網は、使ううちに傷みます。部品だけを別に売っているなら、型番と本体の対応を画面に出します。売っていないなら、本体ごと買い替えることになる、と先に話してください。</p>
+<h2 id="s5"><span class="no en">05</span>収納は、置く側の寸法を測る場面から始める</h2>
+<p>収納用品は、本体の寸法を書くだけでは足りません。見る人が自宅のどこを測ればよいかまで示します。トイレに置く細い収納なら、図3の3か所を同じ順番で映します。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" role="img" aria-label="トイレの収納で測る3か所。Aは壁から便器までの幅。Bは収納の高さ。Cは床から紙巻き器の下までの高さ。" style="width:100%;height:auto;display:block"><desc>トイレの収納で測る3か所。Aは壁から便器までの幅。Bは収納の高さ。Cは床から紙巻き器の下までの高さ。</desc><rect x="0" y="0" width="640" height="600" rx="18" fill="#F6F7F9" stroke="none"/><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"/><text x="320" y="59" font-family="sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">トイレの収納で測る3か所</text><path d="M130 104V430H610" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 180L606 180" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><path d="M134 256L606 256" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><path d="M134 332L606 332" fill="none" stroke="#ECEEF1" stroke-width="3" stroke-linecap="round"/><rect x="132" y="216" width="14" height="44" rx="2" fill="#0B0C10" stroke="none"/><circle cx="170" cy="238" r="25" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><circle cx="170" cy="238" r="8" fill="#C9CBD0" stroke="#0B0C10" stroke-width="3"/><path d="M195 238V274" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="150" y="300" width="86" height="130" rx="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><path d="M150 343H236M150 386H236" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 322H202M184 365H202M184 408H202" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="372" y="150" width="176" height="104" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M446 150V138H474V150" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M520 178H536" fill="none" stroke="#5E6064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M392 254H528Q542 254 542 268V282Q542 336 496 354V430H424V354Q378 336 378 282V268Q378 254 392 254Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="460" cy="284" rx="70" ry="20" fill="#ECEEF1" stroke="#0B0C10" stroke-width="4"/><path d="M132 458H376M132 448V468M376 448V468" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="254" y="496" font-family="sans-serif" font-size="26" font-weight="700" fill="#FE2C55" text-anchor="middle">A</text><path d="M268 300V428M258 300H278M258 428H278" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="284" y="372" font-family="sans-serif" font-size="26" font-weight="700" fill="#FE2C55" text-anchor="start">B</text><path d="M92 274V428M82 274H102M82 428H102" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="360" font-family="sans-serif" font-size="26" font-weight="700" fill="#FE2C55" text-anchor="middle">C</text><path d="M106 274H196" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/><path d="M376 440V350" fill="none" stroke="#FE2C55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/><text x="40" y="540" font-family="sans-serif" font-size="25" font-weight="700" fill="#FE2C55" text-anchor="start">A</text><text x="74" y="540" font-family="sans-serif" font-size="24" font-weight="500" fill="#0B0C10" text-anchor="start">壁から便器まで</text><text x="330" y="540" font-family="sans-serif" font-size="25" font-weight="700" fill="#FE2C55" text-anchor="start">B</text><text x="364" y="540" font-family="sans-serif" font-size="24" font-weight="500" fill="#0B0C10" text-anchor="start">収納の高さ</text><text x="40" y="578" font-family="sans-serif" font-size="25" font-weight="700" fill="#FE2C55" text-anchor="start">C</text><text x="74" y="578" font-family="sans-serif" font-size="24" font-weight="500" fill="#0B0C10" text-anchor="start">床から紙巻き器の下まで</text></svg><figcaption>図3：トイレの収納で測る3か所（LEAM作成）</figcaption></figure>
+<p>Aは壁から便器までの幅です。ここに本体の幅と、手を入れるすき間が入るかを見ます。Bは収納の高さ、Cは床から紙巻き器の下までの高さです。BがCより高いと、紙を取り出す手や紙巻き器に当たります。</p>
+<p>前に扉や引き出しがある物は、開けた時に必要な奥行きも測ります。便器の前に立つ場所が狭い家では、引き出しを最後まで引けないことがあります。閉じた時と開けた時の2つの数字を並べてください。</p>
+<p>入る数を書く時は、入れた物の大きさも添えます。トイレットペーパーは、長巻きと普通の巻きで直径が違います。「直径11cmのロールが8個」のように書けば、手持ちの紙で数え直せます。</p>
+<p>浴室の棚では、濡れた手で片手のままボトルを取れるかを撮ります。ポンプを押した時に棚が揺れるか、ボトルの底に水が残るかも一緒に見えます。中身を詰めたボトルと空のボトルは揺れ方が違うので、使う時と同じ重さで撮影します。</p>
+<p>棚の底に穴や溝がある物は、上から水を少し注ぎ、どこから抜けるかを映します。水が抜けた先に別の棚やタオルがあると、そこが濡れます。取り付ける高さを決める時に、下に何を置くかまで一緒に話すと、買った後の並べ方を想像できます。</p>
+<h2 id="s6"><span class="no en">06</span>汚れの映像は、映さない範囲を先に決める</h2>
+<p>掃除の道具では、汚れが落ちる瞬間を撮りたくなります。ただし<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2716792783259393&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの決まり</a>は、排水口から汚れを取り出す様子や、人や動物の排泄物を、不快な映像の例に挙げています。便器や排水口に寄って汚れを見せる構成は、企画の段階で外します。</p>
+<p>代わりに、新しいタイルや板に水で溶いた絵の具を塗り、ブラシの毛先が届く範囲を見せます。字幕には「絵の具で試しています」と入れます。水あかやカビが同じように落ちるという説明には使いません。</p>
+<p>入浴の場面にも線を引きます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5075835657242385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">安全性のための禁止コンテンツ</a>では、裸や、裸を思わせる映像を商品の宣伝に使うことが禁じられています。風呂いすや、シャンプーを置く棚は、服を着て、袖をまくった手で動かします。</p>
+<p>同じページは、未成年が商品の使い方を説明したり実演したりする内容も、避けるものに挙げています。子ども用の補助便座や踏み台は、大人の手と実物だけで説明します。鏡や蛇口への映り込みは、公開の前に一時停止しながら確かめます。</p>
+<h2 id="s7"><span class="no en">07</span>30秒の台本は、避ける言い方まで書いておく</h2>
+<p>次の表は、受け皿の外れる石けん置きを例にした台本です。秒数は目安で、実際に声に出して読んだ長さに合わせて直します。右の列に避ける言い方を並べておくと、撮影中の言い足しを止められます。</p>
+<div class="tw"><table><thead><tr><th scope="col">秒</th><th scope="col">映す物</th><th scope="col">話す言葉の例</th><th scope="col">避ける言い方</th></tr></thead><tbody><tr><td>0〜4</td><td>裏返した底と、外れる受け皿</td><td>「受け皿が外れる石けん置きです」</td><td>「もうぬめりません」</td></tr><tr><td>4〜12</td><td>付けられる壁と、目地の上</td><td>「平らな面に付きます。目地の上は避けてください」</td><td>「どんな浴室でも使えます」</td></tr><tr><td>12〜22</td><td>角を洗い、立てて乾かす手</td><td>「ここまで外れるので、角に毛先が届きます」</td><td>「カビを防ぎます」</td></tr><tr><td>22〜30</td><td>定規と、届く物の一式</td><td>「本体と受け皿、粘着シート2枚が届きます」</td><td>「これ1つで浴室が片付きます」</td></tr></tbody></table></div>
+<p>浴室は声が響くので、水を流す場面と話す場面を分けて撮ります。水音は別に短く録り、話し声には重ねません。寒い日はレンズが曇るため、カメラを浴室に置いて、曇りが取れてから回します。</p>
+<p>撮る順番は、台本の順番と変えてもかまいません。乾いた壁と新品の一式を先に撮り、水を使う場面は最後に回します。一度濡らすと、水滴が残って「届いた時の姿」を撮り直せなくなるためです。撮影用に同じ物を2つ用意すると、濡れた物と乾いた物を並べられます。</p>
+<h2 id="s8"><span class="no en">08</span>脚やバネのある商品は、部品の材質まで聞く</h2>
+<p>高さを変えられる風呂いすや、突っ張り式の棚は、見えない部品に注意が要ります。<a href="https://www.kokusen.go.jp/news/data/n-20160915_2.html" rel="noopener noreferrer" target="_blank">国民生活センターの入浴用いすの調査</a>では、1年以上使われた入浴用いす34脚のうち7脚で、脚の高さを変える部分のバネにさびがありました。7脚のバネは、どれも鉄製でした。</p>
+<p>2016年の調査ですが、仕入れ先への質問を作る時に役立ちます。バネ、ねじ、脚先のゴムの材質を、部品ごとに聞いてください。「ステンレス製です」という答えなら、本体の枠だけなのか、バネまで含むのかを聞き直します。国民生活センターは、買う時はバネがステンレス製の物を選び、バネにさびが出たら使うのをやめるよう勧めています。</p>
+<p>説明書に点検の仕方があれば、その動作を実物で映します。さびや変形を見つけた時に使うのをやめる案内も、同じ場面に入れます。床で滑らないと言い切ることは避け、使える床と、置く向きを伝えます。</p>
+<h2 id="s9"><span class="no en">09</span>届く物と返品の条件をページでそろえる</h2>
+<p>撮影の小物に置いたボトルやタオルは、付いてくると思われることがあります。「写真の小物は付きません」と書くだけでなく、届く物だけを並べた画像を1枚作ります。替えのブラシや粘着シートが付くセットは、中身と数をSKUに書きます。</p>
+<p>家庭用品を「不要になった」という理由で返せるのは、包装とラベルが未開封で、まったく使っていない時です。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">返品の条件</a>は商品の区分ごとに分かれ、対象の注文かどうかは商品の詳細ページに出ます。壁に貼った吸盤や、水をかけた風呂いすは、この条件に合いません。</p>
+<p>割れて届いた、部品が足りない、寸法が説明と違うという申し出は、別の理由として受け付けます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>では、売り手に原因がある返品の送料は売り手が負担します。出荷の前に、部品を並べた写真を注文ごとに残すと、足りない物をすぐに照らせます。返品の期限や流れは<a href="https://leam.co.jp/column/returns-refunds/">返品・返金の記事</a>にまとめています。</p>
+<p>陶器やガラスの容器は、箱の角に当たらないように周りを埋めます。洗剤や入浴剤と一緒に送るなら、ふたを固定し、漏れても本体が濡れないように袋を分けます。風呂いすのように中が空いた形の商品は、箱が大きくなりがちです。包んだ後の縦、横、高さと重さを測ってから、送料の設定に入れてください。</p>
+<h2 id="s10"><span class="no en">10</span>起きやすい失敗と、直す場所</h2>
+<p>公開した後に届く質問は、動画のどこが足りなかったかを教えてくれます。次の表は、水まわりの商品で起きやすい行き違いを、直す場所と組にした物です。</p>
+<div class="tw"><table><thead><tr><th scope="col">届く声</th><th scope="col">動画で抜けていた所</th><th scope="col">直す場所</th></tr></thead><tbody><tr><td>「思ったより小さい」</td><td>手やボトルと並べた場面が無い</td><td>寸法を書いた画像の前に、手で持った画像を置く</td></tr><tr><td>「棚が落ちた」</td><td>目地や、ざらついた壁の説明が無い</td><td>付けられない壁の画像を2枚目に移す</td></tr><tr><td>「底が洗えない」</td><td>泡の場面だけで終わっている</td><td>受け皿を外す場面と、乾かす向きを足す</td></tr><tr><td>「写真のタオルが無い」</td><td>届く物だけの画像が無い</td><td>届く物の一式を最後の画像に加える</td></tr></tbody></table></div>
+<p>同じ声が2回届いたら、返事の文を作る前に画像を直します。動画を撮り直せない間は、説明欄の1行目に答えを書いておきます。</p>
+<h2 id="s11"><span class="no en">11</span>撮影の日までにそろえる物</h2>
+<ul>
+<li>商品の説明書と、包装にある品質表示の写真</li>
+<li>付けられる壁と、付けられない壁の見本。タイル、鏡、ざらついた板の3つ</li>
+<li>載せてよい重さと、映すボトルの合計の重さを書いた紙</li>
+<li>外せる部品の数と、洗える物・洗えない物の一覧</li>
+<li>水で溶いた絵の具と、汚れに見立てるための新しいタイル</li>
+<li>届く物だけを並べた写真と、小物の一覧</li>
+<li>「抗菌」「落ちない」「どこでも」など、使わない言葉の一覧</li>
+</ul>
+<p>全部がそろわない時は、付けられる壁と載せてよい重さを優先します。この2つが分からないまま公開すると、買った人が自宅で使えるかを判断できません。確かめが終わるまで、壁に付ける商品の撮影は後に回します。</p>
+<h2 id="faq"><span class="no en">12</span>よくある質問</h2><div class="faq">
+<details><summary>バス・トイレ用品の動画は、最初に何を映せばよいですか？</summary><div class="a">裏返した底や、壁に付ける面のように、使える場所が分かる所から映します。飾った完成の場面は後に回します。</div></details>
+<details><summary>吸盤の商品は「どの壁にも付く」と言えますか？</summary><div class="a">言えません。目地の上やざらついた壁では、吸盤の面が十分に触れないことがあります。説明書の対応一覧に沿って、使える壁と避ける壁を並べて見せます。</div></details>
+<details><summary>排水口や便器の汚れを映してもよいですか？</summary><div class="a">避けます。排水口から汚れを取り出す映像や排泄物の映像は、TikTok Shopの決まりで不快な映像の例に挙がっています。水で溶いた絵の具などを使い、見立てだと字幕に書きます。</div></details>
+<details><summary>浴室用の樹脂製品には、どんな表示が要りますか？</summary><div class="a">家庭用品品質表示法により、型で成形した風呂いすや石けん置台などは、樹脂の種類、取扱い上の注意、表示者の氏名または名称と、住所または電話番号を表示します。浴槽のふたには耐熱温度と寸法も要ります。</div></details>
+<details><summary>お風呂に入りながら使う場面は撮れますか？</summary><div class="a">裸や、裸を思わせる映像は商品の宣伝に使えません。服を着て、袖をまくった手で商品を動かします。</div></details>
+<details><summary>一度壁に貼った商品は、返品できますか？</summary><div class="a">家庭用品の「不要になった」返品は、包装が未開封で、完全に未使用であることが条件です。貼った後の商品はこの条件に合いません。破損や説明との違いは、別の理由として確認します。</div></details>
+<details><summary>収納用品は、本体の寸法だけ書けば足りますか？</summary><div class="a">足りません。壁から便器までの幅や、床から紙巻き器の下までの高さなど、置く側で測る所も示します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">バス・トイレ用品の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用を支援しています。付けられる壁、外して洗える部品、届く物の一覧を一緒に整理し、台本と商品ページの形にします。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=bath-toilet-goods-video">水まわりの商品を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">13</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/resinous/resinous_01.html" rel="noopener noreferrer" target="_blank">消費者庁の「たらい、バケツ、洗面器及び浴室用の器具」</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/resinous/resinous_08.html" rel="noopener noreferrer" target="_blank">消費者庁の「可搬型便器及び便所用の器具」</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_21.html" rel="noopener noreferrer" target="_blank">消費者庁の「タオル及び手拭い」</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_26.html" rel="noopener noreferrer" target="_blank">消費者庁の「床敷物」</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2716792783259393&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの煽情的または衝撃的なコンテンツ</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5075835657242385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの安全性のための禁止コンテンツ</a>（2026年12月26日確認）</li><li><a href="https://www.kokusen.go.jp/news/data/n-20160915_2.html" rel="noopener noreferrer" target="_blank">国民生活センターの入浴用いすの調査</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月26日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/household-goods/">日用雑貨のTikTok Shop｜実演と販売準備</a></b><span>日用雑貨全体の準備から確かめる</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/storage-goods-tiktok-shop/">収納用品はTikTok Shopで売れる？寸法と設置場所を見せる</a></b><span>置き場所の寸法の示し方を詳しく見る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>動画を依頼する時の書き方を見る</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">水のかかり方で、動画に映す所を決める</a></li><li><a href="#s2">撮影の前に、出品の可否と品質表示を見る</a></li><li><a href="#s3">付けられない壁を先に見せる</a></li><li><a href="#s4">手入れは「外す・洗う・乾かす」を続けて撮る</a></li><li><a href="#s5">収納は、置く側の寸法を測る場面から始める</a></li><li><a href="#s6">汚れの映像は、映さない範囲を先に決める</a></li><li><a href="#s7">30秒の台本は、避ける言い方まで書いておく</a></li><li><a href="#s8">脚やバネのある商品は、部品の材質まで聞く</a></li><li><a href="#s9">届く物と返品の条件をページでそろえる</a></li><li><a href="#s10">起きやすい失敗と、直す場所</a></li><li><a href="#s11">撮影の日までにそろえる物</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>バス・トイレ用品の動画を相談</b><p>使える壁と手入れの順番を、撮る場面に落とし込みます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=bath-toilet-goods-video">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "バス・トイレ用品の動画は、最初に何を映せばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "裏返した底や、壁に付ける面のように、使える場所が分かる所から映します。飾った完成の場面は後に回します。"}}, {"@type": "Question", "name": "吸盤の商品は「どの壁にも付く」と言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "言えません。目地の上やざらついた壁では、吸盤の面が十分に触れないことがあります。説明書の対応一覧に沿って、使える壁と避ける壁を並べて見せます。"}}, {"@type": "Question", "name": "排水口や便器の汚れを映してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "避けます。排水口から汚れを取り出す映像や排泄物の映像は、TikTok Shopの決まりで不快な映像の例に挙がっています。水で溶いた絵の具などを使い、見立てだと字幕に書きます。"}}, {"@type": "Question", "name": "浴室用の樹脂製品には、どんな表示が要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "家庭用品品質表示法により、型で成形した風呂いすや石けん置台などは、樹脂の種類、取扱い上の注意、表示者の氏名または名称と、住所または電話番号を表示します。浴槽のふたには耐熱温度と寸法も要ります。"}}, {"@type": "Question", "name": "お風呂に入りながら使う場面は撮れますか？", "acceptedAnswer": {"@type": "Answer", "text": "裸や、裸を思わせる映像は商品の宣伝に使えません。服を着て、袖をまくった手で商品を動かします。"}}, {"@type": "Question", "name": "一度壁に貼った商品は、返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "家庭用品の「不要になった」返品は、包装が未開封で、完全に未使用であることが条件です。貼った後の商品はこの条件に合いません。破損や説明との違いは、別の理由として確認します。"}}, {"@type": "Question", "name": "収納用品は、本体の寸法だけ書けば足りますか？", "acceptedAnswer": {"@type": "Answer", "text": "足りません。壁から便器までの幅や、床から紙巻き器の下までの高さなど、置く側で測る所も示します。"}}]}</script>
+</body>
+</html>

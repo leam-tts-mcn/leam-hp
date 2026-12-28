@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>知育玩具のTikTok Shop販売｜対象年齢と遊び方の確認</title>
+<meta name="description" content="知育玩具をTikTok Shopで売る前に、箱の対象年齢と注意書き、小さな部品の大きさ、マークの要否を確かめます。親子の遊びを見せる台本と、効果をうたわない言い方も解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/educational-toys-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="知育玩具のTikTok Shop販売｜対象年齢と遊び方の確認">
+<meta property="og:description" content="知育玩具をTikTok Shopで売る前に、箱の対象年齢と注意書き、小さな部品の大きさ、マークの要否を確かめます。親子の遊びを見せる台本と、効果をうたわない言い方も解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/educational-toys-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/educational-toys-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="知育玩具のTikTok Shop販売｜対象年齢と遊び方の確認">
+<meta name="twitter:description" content="知育玩具をTikTok Shopで売る前に、箱の対象年齢と注意書き、小さな部品の大きさ、マークの要否を確かめます。親子の遊びを見せる台本と、効果をうたわない言い方も解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/educational-toys-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "知育玩具のTikTok Shop販売｜対象年齢と遊び方の確認", "description": "知育玩具をTikTok Shopで売る前に、箱の対象年齢と注意書き、小さな部品の大きさ、マークの要否を確かめます。親子の遊びを見せる台本と、効果をうたわない言い方も解説します。", "inLanguage": "ja", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/educational-toys-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/educational-toys-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.mhlw.go.jp/topics/bukyoku/iyaku/kigu/dl/20090914-1.pdf", "name": "厚生労働省の説明"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20260123/", "name": "消費者庁の案内"}, {"@type": "WebPage", "url": "https://toys.or.jp/jigyou/st/", "name": "STマーク"}, {"@type": "WebPage", "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/attention/2023/kigaikiken/documents/documents/kigaikiken_psc1218.pdf", "name": "東京都の注意喚起"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "出品ポリシー"}, {"@type": "WebPage", "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/anzen/kigaikiken/2025/documents/202601_toys.pdf", "name": "東京都の資料"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2707587427927825&lang=ja-JP", "name": "TikTok Shopのコンテンツ・ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "販売者に起因する理由"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shopの販売手数料"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "知育玩具のTikTok Shop販売｜対象年齢と遊び方の確認", "item": "https://leam.co.jp/column/educational-toys-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=educational-toys-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 知育玩具のTikTok Shop販売｜対象年齢と遊び方の確認</p><span class="cat">おもちゃ</span><h1>知育玩具のTikTok Shop販売｜対象年齢と遊び方の確認</h1><div class="meta"><time class="upd" datetime="2026-12-28">更新日：2026年12月28日</time><time datetime="2026-12-28">公開日：2026年12月28日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="門の形に積んだ積み木、丸と三角と四角の穴がある型はめの箱、パズルの一片と星の部品を並べたイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1200" height="630" rx="22" fill="#F6F7F9" stroke="none"></rect><rect x="74" y="67" width="1052" height="506" rx="40" fill="#FFFFFF" stroke="none"></rect><path d="M120 506H1080" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="160" y="368.4" width="96.3" height="137.6" rx="5.5" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></rect><rect x="393.9" y="368.4" width="96.3" height="137.6" rx="5.5" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></rect><path d="M160 368.4V285.8H490.2V368.4H393.9C393.9 329.9 360.9 310.6 325.1 310.6C289.3 310.6 256.3 329.9 256.3 368.4Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M228.8 285.8L325.1 181.3L421.4 285.8Z" fill="#FE2C55" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="286.6" y="445.5" width="77.1" height="60.5" rx="5.5" fill="#EFF1F4" stroke="#0B0C10" stroke-width="4"></rect><path d="M566 350L614 290H902L854 350Z" fill="#EFF1F4" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M854 350L902 290V446L854 506Z" fill="#EFF1F4" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="566" y="350" width="288" height="156" rx="7.2" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></rect><ellipse cx="628.4" cy="426.8" rx="32.4" ry="32.4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><path d="M710 393.2L743.6 458H676.4Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="765.2" y="395.6" width="60" height="60" rx="3.6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></rect><path d="M944 395H985.8C974.8 370.8 1023.2 370.8 1012.2 395H1054V436.8C1078.2 425.8 1078.2 474.2 1054 463.2V505H1012.2C1023.2 480.8 974.8 480.8 985.8 505H944V463.2C968.2 474.2 968.2 425.8 944 436.8Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><ellipse cx="640" cy="238" rx="32" ry="32" fill="#FE2C55" stroke="#0B0C10" stroke-width="4"></ellipse><path d="M744 206L782 272H706Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="826" y="212" width="58" height="58" rx="4" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></rect><path d="M1004 248L1014.6 273.4L1042 275.6L1021.1 293.6L1027.5 320.4L1004 306L980.5 320.4L986.9 293.6L966 275.6L993.4 273.4Z" fill="#FE2C55" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M846 116C900 176 1000 176 1062 112" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><ellipse cx="882" cy="146" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="924" cy="160" rx="17" ry="17" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="968" cy="161" rx="17" ry="17" fill="#FE2C55" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="1012" cy="148" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></ellipse><path d="M846 116L832 98M1062 112L1076 92" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path><ellipse cx="208" cy="440" rx="12" ry="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="442" cy="440" rx="12" ry="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></ellipse><path d="M182 312H232M418 312H468" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><ellipse cx="325" cy="244" rx="13" ry="13" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></ellipse></svg><figcaption>積み木の門、型はめの箱、パズルの一片のイラスト（LEAM作成）</figcaption></figure><p class="lead">知育玩具を選ぶ親が知りたいのは、「賢くなるか」の約束より、うちの子が今この遊びをできるか、口に入れて危なくないかです。箱の対象年齢を最初に映し、最初の1手をどう遊ぶかを見せます。知育玩具などを含むおもちゃ・ホビーの売上は、約9億円でした（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。模型や遊び道具も入った区分全体の額なので、知育玩具に絞った売れ行きはここからは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">「知育」の意味を、遊びの動作に置き換える</a></li><li><a href="#s2">対象年齢は箱から写し、動画の中で下げない</a></li><li><a href="#s3">3歳未満向けは、作られた時期とマークを一緒に見る</a></li><li><a href="#s4">部品の大きさは、「小さめ」ではなく測って見せる</a></li><li><a href="#s5">遊びの種類ごとに、最初の1手を撮る</a></li><li><a href="#s6">親子の40秒は、子どもの手を待つ時間を残す</a></li><li><a href="#s7">成績や発達を約束しない言い方に直す</a></li><li><a href="#s8">子どもが映る動画は、買う大人に向けて話す</a></li><li><a href="#s9">動く・光るおもちゃは、部品の点検まで見せる</a></li><li><a href="#s10">部品の数と、箱を開けた後の返品を先に伝える</a></li><li><a href="#s11">費用は、箱の大きさと検品の時間で差が出る</a></li><li><a href="#s12">公開する前に、親の目で一度止めて見る</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>「知育」の意味を、遊びの動作に置き換える</h2>
+<p>「知育玩具」という言葉だけでは、何ができるようになるのかが分かりません。<a href="https://www.mhlw.go.jp/topics/bukyoku/iyaku/kigu/dl/20090914-1.pdf" rel="noopener noreferrer" target="_blank">厚生労働省の説明</a>では、知育がん具を、乳幼児の知的能力を中心に心身の発育を促す目的の物、またはそれに役立つと考えられる物としています。難しくないパズル、ひも通し、数字や文字の木のブロック、玉を落とす物、積んで組み立てる物などが例です。これは食品衛生法で扱うおもちゃの分け方で、効果を認めた一覧ではありません。</p>
+<p>動画では、「知育によい」という言葉を動作に置き換えます。「同じ形の穴を探す」「2つの数を合わせて5にする」「崩れない順に積む」。動作で話すと、見ている親は、わが子がもうできる事か、少し先の事かを自分で決められます。</p>
+<h2 id="s2"><span class="no en">02</span>対象年齢は箱から写し、動画の中で下げない</h2>
+<p>最初に読むのは箱です。対象年齢は、遊びの難しさだけでなく、部品の大きさやひもの長さなど、安全の理由でも決まっています。「3歳以上」と書かれた商品を、「2歳のうちの子も夢中です」と紹介すると、箱の注意を打ち消してしまいます。図1の4つは、台本を書き始める前に箱から書き写します。</p>
+<figure data-layout="チェック"><svg aria-label="箱で最初に読む四つ。対象年齢、小さな部品やひもの注意書き、子供PSCやSTなどの安全のマーク、電池の種類と本数を見る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 562" xmlns="http://www.w3.org/2000/svg"><desc>対象年齢、小さな部品やひもの注意書き、子供PSCやSTなどの安全のマーク、電池の種類と本数を見る。</desc><rect x="0" y="0" width="640" height="562" rx="18" fill="#F6F7F9" stroke="none"></rect><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"></rect><text x="320" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle">箱で最初に読む四つ</text><path d="M150 144L190 104H500L460 144Z" fill="#EFF1F4" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M460 144L500 104V274L460 314Z" fill="#EFF1F4" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="150" y="144" width="310" height="170" rx="4" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></rect><rect x="170" y="164" width="150" height="130" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></rect><rect x="344" y="166" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M356 186H428" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><rect x="344" y="220" width="96" height="74" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M356 238H428M356 256H428M356 274H402" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="196" y="245" width="29.4" height="42" rx="1.7" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></rect><rect x="267.4" y="245" width="29.4" height="42" rx="1.7" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></rect><path d="M196 245V219.8H296.8V245H267.4C267.4 233.2 257.3 227.4 246.4 227.4C235.5 227.4 225.4 233.2 225.4 245Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M217 219.8L246.4 187.9L275.8 219.8Z" fill="#FE2C55" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="234.6" y="268.5" width="23.5" height="18.5" rx="1.7" fill="#EFF1F4" stroke="#0B0C10" stroke-width="4"></rect><rect x="24" y="338" width="292" height="98" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><rect x="38" y="368" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M43 389.3L51.6 397.9L68.8 375.6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><text x="90" y="380" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">対象年齢</text><text x="90" y="414" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">「3歳以上」など</text><rect x="324" y="338" width="292" height="98" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"></rect><rect x="338" y="368" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M343 389.3L351.6 397.9L368.8 375.6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><text x="390" y="380" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">注意書き</text><text x="390" y="414" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">小さな部品・ひも</text><rect x="24" y="446" width="292" height="98" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"></rect><rect x="38" y="476" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M43 497.3L51.6 505.9L68.8 483.6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><text x="90" y="488" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">安全のマーク</text><text x="90" y="522" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">子供PSC・ST</text><rect x="324" y="446" width="292" height="98" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><rect x="338" y="476" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M343 497.3L351.6 505.9L368.8 483.6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><text x="390" y="488" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">電池</text><text x="390" y="522" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">種類と本数・有無</text></svg><figcaption>図1：箱で最初に読む四つ（LEAM作成）</figcaption></figure>
+<p>出演する子どもは、対象年齢に入っている子に頼みます。上の子と下の子が一緒に映る家庭では、下の子が部品に手を伸ばす場面が入りやすいので、撮影の間は別の部屋で過ごしてもらいます。箱に「お子様から目を離さないでください」とある商品は、大人の手か声が必ず入る構図にします。</p>
+<p>箱の日本語が見当たらない輸入品は、ページを作る前に止めます。対象年齢の数字だけを訳して載せるのでは足りず、注意書き、材料、輸入した会社の名前と連絡先もそろえます。</p>
+<p>商品ページの1枚目の画像にも、対象年齢を読める大きさで入れます。動画を見ずに検索から来た人は、箱の写真だけで決めることがあるからです。画像の数字、商品説明の数字、届く箱の数字の3か所を、出品する人とは別の人が読み合わせます。</p>
+<h2 id="s3"><span class="no en">03</span>3歳未満向けは、作られた時期とマークを一緒に見る</h2>
+<p>3歳未満の子どもに向けたおもちゃは、制度が変わりました。<a href="https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20260123/" rel="noopener noreferrer" target="_blank">消費者庁の案内</a>によると、2025年12月25日以降に製造または輸入された物は、国の技術基準への適合と、対象年齢や使用上の注意の表示が義務になり、「子供PSCマーク」が要ります。それより前の物は、マークが無くても販売できます。</p>
+<div class="tw"><table><thead><tr><th scope="col">仕入れる商品</th><th scope="col">見る物</th><th scope="col">分からない時</th></tr></thead><tbody><tr><td>3歳未満向け・2025年12月25日以降の製造や輸入</td><td>子供PSCマーク、対象年齢、使用上の注意</td><td>出品しない。仕入れ先に適合の書類をもらう</td></tr><tr><td>3歳未満向け・それより前の製造や輸入</td><td>製造や輸入の時期が分かる書類、STマークの有無</td><td>時期が示せない在庫は止めておく</td></tr><tr><td>3歳以上向け</td><td>箱の対象年齢、小さな部品の注意、STマークの有無</td><td>注意書きを商品画像にも載せる</td></tr><tr><td>磁石で遊ぶ物・水で大きくふくらむ物</td><td>規制の対象かどうかと、PSCマーク</td><td>対象か判断できない間は扱わない</td></tr></tbody></table></div>
+<p><a href="https://toys.or.jp/jigyou/st/" rel="noopener noreferrer" target="_blank">STマーク</a>は、業界の基準で行う検査に合格したおもちゃに付くマークで、国の子供PSCマークとは別の制度です。任意の制度なので、付いていないおもちゃがすべて売れなくなるわけではありません。反対に、STマークがあるからといって、3歳未満向けの新しい表示が要らなくなるわけでもありません。<a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/attention/2023/kigaikiken/documents/documents/kigaikiken_psc1218.pdf" rel="noopener noreferrer" target="_blank">東京都の注意喚起</a>では、強い磁石で遊ぶ物と、水を吸って大きくふくらむ樹脂のおもちゃについて、2023年12月19日以降、PSCマークの無い物は販売できないと伝えています。</p>
+<p>TikTok Shopの側の確認もあります。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">出品ポリシー</a>は、PSCなどの対象になる商品は法律の要件を満たすよう求め、資格の情報を出して管理する機能を、2025年12月からセラーセンターで順に始めると案内しています。出した情報を定期的に確かめるとも書かれています。仕入れ先から書類が届いたら、出品の前に、自分の店に提出の欄が出ているかを見ます。</p>
+<h2 id="s4"><span class="no en">04</span>部品の大きさは、「小さめ」ではなく測って見せる</h2>
+<p>誤飲の不安には、言葉より寸法が効きます。STの検査では、3歳未満の子が飲み込むおそれのある部品を、直径31.7mmの斜めに切った筒に完全に収まるかどうかで見ます。球は、直径44.5mmを通り抜けるかどうかが目安です。</p>
+<figure data-layout="測る"><svg aria-label="誤飲につながる大きさの目安。小さな部品は直径31.7ミリ、高さ57.1から25.4ミリの斜めの筒に収まる物。小さな球は直径44.5ミリを通り抜ける球。3歳の口の直径は約40ミリで紙の芯と同じ。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 556" xmlns="http://www.w3.org/2000/svg"><desc>小さな部品は直径31.7ミリ、高さ57.1から25.4ミリの斜めの筒に収まる物。小さな球は直径44.5ミリを通り抜ける球。3歳の口の直径は約40ミリで紙の芯と同じ。</desc><rect x="0" y="0" width="640" height="556" rx="18" fill="#F6F7F9" stroke="none"></rect><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"></rect><text x="320" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle">誤飲につながる大きさの目安</text><path d="M110 172V337.6L201.9 245.7V172" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><ellipse cx="156" cy="172" rx="46" ry="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><path d="M110 140H201.9M110 131V149M201.9 131V149" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text x="156" y="124" fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="middle">31.7</text><path d="M94 172V337.6M85 172H103M85 337.6H103" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text x="20" y="280" fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start">57.1</text><path d="M217.9 172V245.7M208.9 172H226.9M208.9 245.7H226.9" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text x="231.9" y="218" fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start">25.4</text><ellipse cx="376" cy="228.5" rx="64.5" ry="64.5" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></ellipse><path d="M342 202C350 186 362 180 376 178" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M311.5 140H440.5M311.5 131V149M440.5 131V149" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text x="376" y="124" fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="middle">44.5</text><path d="M482 172V326C482 344 598 344 598 326V172" fill="#EFF1F4" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><ellipse cx="540" cy="172" rx="58" ry="15" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="540" cy="172" rx="46" ry="9" fill="#5E6064" stroke="#0B0C10" stroke-width="3"></ellipse><path d="M482 140H598M482 131V149M598 131V149" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text x="540" y="124" fill="#FE2C55" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="middle">約40</text><text x="156" y="392" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">小さな部品</text><text x="156" y="428" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">筒に収まる物</text><text x="376" y="392" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">小さな球</text><text x="376" y="428" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">通り抜ける球</text><text x="540" y="392" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">3歳の口</text><text x="540" y="428" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">紙の芯と同じ</text><rect x="24" y="456" width="592" height="76" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><text x="320" y="503" fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="middle">単位はmm。3歳未満の誤飲を見る大きさ</text></svg><figcaption>図2：誤飲につながる大きさの目安（LEAM作成）</figcaption></figure>
+<p><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/anzen/kigaikiken/2025/documents/202601_toys.pdf" rel="noopener noreferrer" target="_blank">東京都の資料</a>は、3歳の子どもの口の直径を約4cm、トイレットペーパーの芯と同じくらいと説明しています。家にある物で比べられるので、動画でも使いやすい目安です。商品のいちばん小さな部品を定規に並べ、次に紙の芯の横に置きます。芯を通る部品がある商品は、「3歳未満の子がいる部屋では、遊び終わったら数を数えてしまいます」と続けます。</p>
+<p>紙の芯を通らなければ安全、とは言いません。角が折れて小さくなる、ひもが首にかかる、といった別の危険があるからです。寸法は、箱の対象年齢を守るための説明として使い、対象年齢より下の子にすすめる材料にはしません。</p>
+<h2 id="s5"><span class="no en">05</span>遊びの種類ごとに、最初の1手を撮る</h2>
+<p>遊び方の説明は、全部の遊びを早送りで並べるより、最初の1手を大きく見せるほうが伝わります。始め方が分かれば、続きは子どもが考えるからです。</p>
+<div class="tw"><table><thead><tr><th scope="col">遊びの種類</th><th scope="col">最初の1手</th><th scope="col">一緒に映す物</th></tr></thead><tbody><tr><td>積み木</td><td>広い面を下にして2個を重ねる</td><td>1個の大きさと重さ、全部の数</td></tr><tr><td>型はめ</td><td>丸を手に取り、穴の上で回してみる</td><td>穴の縁のなめらかさ</td></tr><tr><td>パズル</td><td>角の1枚を枠に置く</td><td>1枚の大きさ、完成の絵、枚数</td></tr><tr><td>ひも通し</td><td>玉の穴の両側から、ひもの先を持つ</td><td>ひもの長さ、先の硬い部分</td></tr><tr><td>数や文字のカード</td><td>3枚だけ並べて読む</td><td>文字の大きさ、裏面の答え</td></tr><tr><td>玉を転がすコース</td><td>1本だけつないで、玉を1つ流す</td><td>玉の直径、組み立てにかかった時間</td></tr></tbody></table></div>
+<p>組み立てが要るおもちゃは、大人が準備する時間も商品の一部です。箱を開けてから遊び始めるまでに何分かかったか、工具が要ったか、シールを貼る作業があったかを、実際に測って字幕に入れます。</p>
+<h2 id="s6"><span class="no en">06</span>親子の40秒は、子どもの手を待つ時間を残す</h2>
+<ul>
+<li>0〜5秒：箱の対象年齢を指でさし、「3歳から、と書いてあります」と読む。</li>
+<li>5〜12秒：いちばん小さな部品を定規に並べ、大きさと数を言う。</li>
+<li>12〜28秒：最初の1手を大人が見せ、次の1手は子どもが考える。迷う間も切らない。</li>
+<li>28〜35秒：できた形、または途中の形を、上から撮る。</li>
+<li>35〜40秒：部品を数えて箱に戻し、しまった大きさを棚で見せる。</li>
+</ul>
+<p>うまくいった場面だけをつなぐと、買った家で「うちの子はできない」という落胆につながります。穴を間違える、積んだ物が崩れる、別の遊びを始める。そういう数秒を1か所残すと、初めて触った時の様子が正直に伝わります。</p>
+<p>子どもに台詞は覚えさせません。「楽しいって言って」と頼んだ声は、見る人にも分かります。大人が「どこに入れる」「次はどれにする」と短く聞き、返事が無ければ手の動きだけを使います。短い時間で区切って休み、嫌がった時点でその日は終えます。</p>
+<h2 id="s7"><span class="no en">07</span>成績や発達を約束しない言い方に直す</h2>
+<p>知育の言葉は、親の期待が大きい分だけ、言い過ぎになりがちです。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>では、効果や性能の表示には、客観的に確かめた資料と、その資料に合った表現が求められます。一部の家庭の感想を集めただけでは、「IQが上がる」「集中力が付く」の裏付けになりません。</p>
+<div class="tw"><table><thead><tr><th scope="col">言い過ぎになる例</th><th scope="col">見た事に直した例</th></tr></thead><tbody><tr><td>「数字が得意な子に育ちます」</td><td>「1から10までの札を、順に並べて遊べます」</td></tr><tr><td>「集中力が続くようになります」</td><td>「この日は、コースを3回組み替えていました」</td></tr><tr><td>「専門家も認めた知育効果」</td><td>「監修した人の名前と担当した範囲は、箱のこの欄にあります」</td></tr><tr><td>「早く始めないと差が付きます」</td><td>「箱の対象年齢になったら、最初はこの4枚から」</td></tr></tbody></table></div>
+<p>最後の例のように、不安をあおって買わせる言い方もやめます。監修者の名前を出すなら、遊び方だけを見たのか、安全も見たのかまで、メーカーの資料で確かめます。受賞歴は、賞の名前、年、対象の商品が、売っている型と同じかを見ます。</p>
+<h2 id="s8"><span class="no en">08</span>子どもが映る動画は、買う大人に向けて話す</h2>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2707587427927825&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのコンテンツ・ポリシー</a>では、おもちゃのような商品は扱えますが、内容や宣伝を特に未成年者へ向けてはいけないと決められています。18歳未満の人が商品を宣伝したり見せたりする動画は、大人が一緒にいる場合に限られます。つまり、おもちゃの動画でも、話しかける相手は子どもではなく、選んで払う大人です。</p>
+<p>「おうちの人に買ってもらおう」「お年玉で買えるよ」という呼びかけは使いません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>も、未成年者に購入を促したり、大人に買ってもらうよう頼ませたりする言葉や画像の商品ページを認めていません。商品名や画像の吹き出しにも同じ言い方が残っていないかを見ます。</p>
+<p>顔を出すか、手だけにするかは、撮る前に保護者と決めて書面に残します。名札、制服、園や学校の名前、窓の外の景色も写さないようにします。途中で「やっぱり出したくない」と言われた時に、どの動画をいつまでに下げるかも、先に約束しておきます。</p>
+<h2 id="s9"><span class="no en">09</span>動く・光るおもちゃは、部品の点検まで見せる</h2>
+<p>車輪、ひも、音の出る部品が付いたおもちゃは、遊ぶ場面の前に点検の場面を入れます。撮影に使う見本は、図2の寸法だけでなく、引っ張る、回す、押す、の3つを大人がやってみて、取れそうな所が無いかを見ます。引いて歩く車のおもちゃなら、図3の4か所です。</p>
+<figure data-layout="部位"><svg aria-label="手に取って点検する四か所。Aは車輪が抜けないか、指を挟まないか。Bはひもの長さと先の玉。Cは積む部品の角と塗り。Dは電池のふたがねじで閉まるか。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 620" xmlns="http://www.w3.org/2000/svg"><desc>Aは車輪が抜けないか、指を挟まないか。Bはひもの長さと先の玉。Cは積む部品の角と塗り。Dは電池のふたがねじで閉まるか。</desc><rect x="0" y="0" width="640" height="620" rx="18" fill="#F6F7F9" stroke="none"></rect><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"></rect><text x="320" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle">手に取って点検する四か所</text><path d="M168 300C120 306 108 356 66 346" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><ellipse cx="56" cy="344" rx="15" ry="15" fill="#FE2C55" stroke="#0B0C10" stroke-width="4"></ellipse><path d="M168 268H470V338H168Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M356 268V158H458V268Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M342 158H472" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><rect x="380" y="180" width="54" height="50" rx="4" fill="#EFF1F4" stroke="#0B0C10" stroke-width="4"></rect><rect x="186" y="208" width="60" height="60" rx="4" fill="#FE2C55" stroke="#0B0C10" stroke-width="4"></rect><rect x="258" y="208" width="60" height="60" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></rect><path d="M192 208L252 150L312 208Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="300" y="284" width="74" height="38" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M312 303H340" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><ellipse cx="222" cy="346" rx="36" ry="36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="222" cy="346" rx="12" ry="12" fill="#FE2C55" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="418" cy="346" rx="36" ry="36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="418" cy="346" rx="12" ry="12" fill="#FE2C55" stroke="#0B0C10" stroke-width="3"></ellipse><path d="M222 346L152 408" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="222" cy="346" r="5" fill="#FE2C55" stroke="none"></circle><text x="138" y="428" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">A</text><path d="M118 326L96 246" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="118" cy="326" r="5" fill="#FE2C55" stroke="none"></circle><text x="92" y="236" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">B</text><path d="M228 178L170 132" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="228" cy="178" r="5" fill="#FE2C55" stroke="none"></circle><text x="158" y="124" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">C</text><path d="M364 298L520 288" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="364" cy="298" r="5" fill="#FE2C55" stroke="none"></circle><text x="538" y="297" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">D</text><text x="36" y="468" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">A</text><text x="70" y="468" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">車輪</text><text x="216" y="468" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">抜けないか、指を挟まないか</text><text x="36" y="510" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">B</text><text x="70" y="510" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">ひも</text><text x="216" y="510" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">長さと、先の玉が取れないか</text><text x="36" y="552" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">C</text><text x="70" y="552" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">積む部品</text><text x="216" y="552" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">角のささくれ、塗りのはがれ</text><text x="36" y="594" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">D</text><text x="70" y="594" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">電池のふた</text><text x="216" y="594" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">ねじで閉まり、手で開かないか</text></svg><figcaption>図3：手に取って点検する四か所（LEAM作成）</figcaption></figure>
+<p>電池を使う商品では、電池が付いているか、種類と本数、ふたの閉め方を声にします。小さな丸い電池は、子どもが飲み込むと大きな事故につながるおそれがあるため、ふたが手で開く見本は撮影に使わず、仕入れ先に戻して確かめます。音の大きさは、携帯電話のアプリの数字だけで「静か」と決めず、同じ部屋でいつもの声と並べて聞かせます。</p>
+<p>木のおもちゃは、角と塗りを近くで撮ります。つるつるに見える映像より、指でなでて引っかかりが無いかを見せるほうが、親の確かめ方に近くなります。塗料やにおいの質問には、感想ではなく、仕入れ先の検査の書類で答えます。口に入れる可能性がある乳幼児向けの物は、食品衛生法の対象になる物があるので、材料の検査の結果も一緒にもらいます。</p>
+<h2 id="s10"><span class="no en">10</span>部品の数と、箱を開けた後の返品を先に伝える</h2>
+<p>部品が多い商品では、「1個足りない」という連絡が起きます。部品の名前と数を商品画像に1枚でまとめ、出荷の前には箱の重さを量ります。1箱だけ軽ければ、封を開けずに気付けます。補充の部品を売っているか、無くした時にどこへ聞けばよいかも書いておきます。</p>
+<p>返品の条件は、おもちゃでは厳しめです。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>では、玩具・趣味の商品について、送った時のラベルと包装が未開封で、完全に使っていない状態が条件になっています。遊んでみて合わなかった、という理由では戻せないことが多くなります。「開ける前に、箱の対象年齢と大きさをもう一度見てください」と、商品ページと購入後の案内に入れておきます。部品の不足や破損は別で、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">販売者に起因する理由</a>として扱い、返送料は店が持ちます。</p>
+<p>色違いは同じ商品ページの選択肢で構いませんが、30ピースと60ピースのように遊び方が変わる物は、説明を分けて選び間違いを防ぎます。セットで売る時は、入っている商品と数をSKUに全部書きます。</p>
+<h2 id="s11"><span class="no en">11</span>費用は、箱の大きさと検品の時間で差が出る</h2>
+<p>知育玩具は、軽いのに箱が大きい商品が多くあります。店の棚で目立つように作られた箱は、送る時には空気も運ぶことになります。外箱に入れた後の三辺を測り、商品ごとに送料の区分を書きます。包装紙やのしを付けるなら、その紙と作業の分も1つの行にします。贈り物に選ばれる商品は、箱の角がつぶれただけで問い合わせになるので、緩衝材の費用を削りすぎないようにします。</p>
+<p>見積もりには、商品の原価、書類の確認と検品の時間、外箱、送料、販売手数料、紹介の報酬、撮影に使う見本、部品不足の時に送り直す費用を並べます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>では、おもちゃ・ホビーの料率は10%です（2026年12月26日に確認）。子どもに出てもらう撮影では、保護者の付き添いと休憩の時間も含めて、大人だけの撮影より長めに時間を取ります。</p>
+<h2 id="s12"><span class="no en">12</span>公開する前に、親の目で一度止めて見る</h2>
+<ol>
+<li>音を消して再生し、対象年齢と注意が字幕だけで分かるか。</li>
+<li>映っている子どもの年齢が、箱の対象年齢に入っているか。</li>
+<li>床や机に、別の商品の小さな部品が残っていないか。</li>
+<li>「できるようになる」「伸びる」という約束の言葉が、字幕・商品名・画像に無いか。</li>
+<li>動画の部品の数と、届く箱の中身が同じか。</li>
+<li>マークや書類の写真が、今の仕入れ分の物か。</li>
+</ol>
+<p>特に見直したいのは、子どもの笑顔が主役になり、何のおもちゃか分からないまま終わる動画です。最初の1手を手元の画に差し替えると、何をする道具なのかが早く伝わります。笑顔の場面は消さず、できた形を見せる所に移します。もう1つは、仕入れの入れ替わりの見落としです。箱の絵は同じでも、仕入れの時期が違うと、部品の色やマークの有無が変わることがあります。入荷のたびに1箱を開け、動画と並べて確かめます。</p>
+<h2 id="faq"><span class="no en">13</span>よくある質問</h2><div class="faq">
+<details><summary>「3歳以上」のおもちゃを、2歳の子が遊ぶ動画に使ってもよいですか？</summary><div class="a">使いません。対象年齢は安全の理由でも決められています。対象年齢に入る子どもに出てもらい、箱の表示を動画の最初に映します。</div></details>
+<details><summary>子供PSCマークが無い3歳未満向けのおもちゃは売れますか？</summary><div class="a">2025年12月25日より前に製造または輸入された物は、マークが無くても販売できると消費者庁が案内しています。それ以降の物はマークが必要です。時期を示す書類が無い在庫は、確かめるまで出品しません。</div></details>
+<details><summary>STマークが付いていれば、子供PSCマークは要りませんか？</summary><div class="a">別の制度なので、代わりにはなりません。STマークは業界の基準の検査に合格した印で、子供PSCマークは国の技術基準に関わる表示です。3歳未満向けの物は、製造や輸入の時期と両方のマークを見ます。</div></details>
+<details><summary>「脳の発達によい」と説明してもよいですか？</summary><div class="a">客観的に確かめた資料が無ければ書きません。資料がある時も、試した対象と商品が同じか、表現が資料の範囲に収まっているかを見ます。普段は、遊びの動作をそのまま伝えます。</div></details>
+<details><summary>子どもだけが映る動画で紹介できますか？</summary><div class="a">TikTok Shopの決まりでは、18歳未満の人が商品を宣伝したり見せたりする動画は、大人が一緒にいる場合に限られます。保護者の手や声が入る構図にし、出演の範囲を書面で決めます。</div></details>
+<details><summary>遊んだ後のおもちゃは返品できますか？</summary><div class="a">購入者の都合の返品では、玩具・趣味の商品は、未開封で完全に使っていない状態が条件とされています（2026年12月26日に確認）。部品の不足や破損は別の理由として受け付けます。</div></details>
+<details><summary>磁石のおもちゃを扱う時に気を付けることは何ですか？</summary><div class="a">強い磁石で遊ぶ物には、PSCマークの無い物を販売できない規制があります。対象になる商品かどうかを、仕様書とマークで確かめます。判断できない間は、出品も撮影も始めません。</div></details>
+</div>
+<div class="ctabox"><div class="ct">知育玩具の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。箱の表示と書類の読み合わせ、遊びの最初の1手を見せる台本、親子で撮る日の決まりごとまで、扱うおもちゃに合わせて準備します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=educational-toys-tiktok-shop">表示と台本を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">14</span>参考情報</h2><ul class="source-list"><li><a href="https://www.mhlw.go.jp/topics/bukyoku/iyaku/kigu/dl/20090914-1.pdf" rel="noopener noreferrer" target="_blank">厚生労働省の指定おもちゃのQ&amp;A</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20260123/" rel="noopener noreferrer" target="_blank">消費者庁の子供PSCマークの案内</a>（2026年12月26日確認）</li><li><a href="https://toys.or.jp/jigyou/st/" rel="noopener noreferrer" target="_blank">日本玩具協会のSTマーク</a>（2026年12月26日確認）</li><li><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/attention/2023/kigaikiken/documents/documents/kigaikiken_psc1218.pdf" rel="noopener noreferrer" target="_blank">東京都のPSCマークの注意喚起</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月26日確認）</li><li><a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/anzen/kigaikiken/2025/documents/202601_toys.pdf" rel="noopener noreferrer" target="_blank">東京都の小さな子供のおもちゃの注意喚起</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2707587427927825&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのコンテンツ・ポリシー</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>（2026年12月26日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-toys-market/">【2026年12月版】TikTok Shopのおもちゃ市場と売れ方</a></b><span>おもちゃの区分全体の動きを見る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/plush-toys-tiktok-shop/">ぬいぐるみのTikTok Shop動画｜大きさと手触り</a></b><span>同じおもちゃの区分の撮り方を見る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>撮る人に渡す依頼書を組み立てる</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">「知育」の意味を、遊びの動作に置き換える</a></li><li><a href="#s2">対象年齢は箱から写し、動画の中で下げない</a></li><li><a href="#s3">3歳未満向けは、作られた時期とマークを一緒に見る</a></li><li><a href="#s4">部品の大きさは、「小さめ」ではなく測って見せる</a></li><li><a href="#s5">遊びの種類ごとに、最初の1手を撮る</a></li><li><a href="#s6">親子の40秒は、子どもの手を待つ時間を残す</a></li><li><a href="#s7">成績や発達を約束しない言い方に直す</a></li><li><a href="#s8">子どもが映る動画は、買う大人に向けて話す</a></li><li><a href="#s9">動く・光るおもちゃは、部品の点検まで見せる</a></li><li><a href="#s10">部品の数と、箱を開けた後の返品を先に伝える</a></li><li><a href="#s11">費用は、箱の大きさと検品の時間で差が出る</a></li><li><a href="#s12">公開する前に、親の目で一度止めて見る</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>知育玩具の販売の準備を相談</b><p>対象年齢とマークの確認から始めます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=educational-toys-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "「3歳以上」のおもちゃを、2歳の子が遊ぶ動画に使ってもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "使いません。対象年齢は安全の理由でも決められています。対象年齢に入る子どもに出てもらい、箱の表示を動画の最初に映します。"}}, {"@type": "Question", "name": "子供PSCマークが無い3歳未満向けのおもちゃは売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "2025年12月25日より前に製造または輸入された物は、マークが無くても販売できると消費者庁が案内しています。それ以降の物はマークが必要です。時期を示す書類が無い在庫は、確かめるまで出品しません。"}}, {"@type": "Question", "name": "STマークが付いていれば、子供PSCマークは要りませんか？", "acceptedAnswer": {"@type": "Answer", "text": "別の制度なので、代わりにはなりません。STマークは業界の基準の検査に合格した印で、子供PSCマークは国の技術基準に関わる表示です。3歳未満向けの物は、製造や輸入の時期と両方のマークを見ます。"}}, {"@type": "Question", "name": "「脳の発達によい」と説明してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "客観的に確かめた資料が無ければ書きません。資料がある時も、試した対象と商品が同じか、表現が資料の範囲に収まっているかを見ます。普段は、遊びの動作をそのまま伝えます。"}}, {"@type": "Question", "name": "子どもだけが映る動画で紹介できますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopの決まりでは、18歳未満の人が商品を宣伝したり見せたりする動画は、大人が一緒にいる場合に限られます。保護者の手や声が入る構図にし、出演の範囲を書面で決めます。"}}, {"@type": "Question", "name": "遊んだ後のおもちゃは返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入者の都合の返品では、玩具・趣味の商品は、未開封で完全に使っていない状態が条件とされています（2026年12月26日に確認）。部品の不足や破損は別の理由として受け付けます。"}}, {"@type": "Question", "name": "磁石のおもちゃを扱う時に気を付けることは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "強い磁石で遊ぶ物には、PSCマークの無い物を販売できない規制があります。対象になる商品かどうかを、仕様書とマークで確かめます。判断できない間は、出品も撮影も始めません。"}}]}</script>
+</body>
+</html>

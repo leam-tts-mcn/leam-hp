@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>アパレルのTikTok Shop表示｜素材・原産国・値引きの確認</title>
+<meta name="description" content="TikTok Shopで衣料を出す前に、素材や洗濯表示の対象を品目ごとに確認します。原産国を誤認させない画像、根拠のある価格表示、現物と動画・商品ページを揃える方法を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/apparel-labeling/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="アパレルのTikTok Shop表示｜素材・原産国・値引きの確認">
+<meta property="og:description" content="TikTok Shopで衣料を出す前に、素材や洗濯表示の対象を品目ごとに確認します。原産国を誤認させない画像、根拠のある価格表示、現物と動画・商品ページを揃える方法を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/apparel-labeling/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/apparel-labeling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="アパレルのTikTok Shop表示｜素材・原産国・値引きの確認">
+<meta name="twitter:description" content="TikTok Shopで衣料を出す前に、素材や洗濯表示の対象を品目ごとに確認します。原産国を誤認させない画像、根拠のある価格表示、現物と動画・商品ページを揃える方法を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/apparel-labeling.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アパレルのTikTok Shop表示｜素材・原産国・値引きの確認", "description": "TikTok Shopで衣料を出す前に、素材や洗濯表示の対象を品目ごとに確認します。原産国を誤認させない画像、根拠のある価格表示、現物と動画・商品ページを揃える方法を解説します。", "inLanguage": "ja", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/apparel-labeling/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/apparel-labeling.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/", "name": "消費者庁の繊維製品一覧表"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/pamphlet/assets/representation_cms219_240820_06.pdf#page=9", "name": "消費者庁の繊維製品ガイドブック"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_show.html", "name": "消費者庁の繊維製品の表示方法"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_04.html", "name": "ズボンの品質表示の手引き"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/case_005/", "name": "消費者庁の商品の原産国に関する不当な表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/", "name": "消費者庁の表示に関するQ&amp;A"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_28.pdf", "name": "消費者庁の衣料品の原産国表示の運用細則"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf#page=7", "name": "消費者庁の価格表示ガイドライン"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&lang=ja-JP", "name": "TikTok Shop知的財産ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "アパレルのTikTok Shop表示｜素材・原産国・値引きの確認", "item": "https://leam.co.jp/column/apparel-labeling/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-labeling">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › アパレルのTikTok Shop表示｜素材・原産国・値引きの確認</p><span class="cat">レディース</span><h1>アパレルのTikTok Shop表示｜素材・原産国・値引きの確認</h1><div class="meta"><time class="upd" datetime="2026-12-28">更新日：2026年12月28日</time><time datetime="2026-12-28">公開日：2026年12月28日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="襟のあるシャツと内側に縫い付けた表示ラベル、価格札を並べたイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="22" stroke="none" stroke-width="2" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="506" rx="40" stroke="none" stroke-width="2" width="1052" x="74" y="67"></rect><path d="M142 488H1058m-887 0v20m52-20v13m53-13v20m52-20v13m53-13v20m472-20v20m52-20v13m52-13v20m53-20v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M966 114h95m-95 19h67m-912 401h92m-92 16h63" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M542 374l104-39 15 48-98 34Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M555 385l68-26m-61 37 57-21" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M694 339l25-14m-19 32 23-8" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><g transform="translate(255 102) scale(1.57)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><g transform="translate(735 239) scale(0.76)"><path d="M39 35h171v181H39Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M59 57h131v136H59Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 80h94m-94 21h102m-102 21h74m-74 28h91m-90 23h47" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g></svg><figcaption>襟のあるシャツと内側に縫い付けた表示ラベル、価格札を並べたイラスト（LEAM作成）</figcaption></figure><p class="lead">衣料の表示は、品目ごとに必要な項目を現物のタグで確認します。原産国と値引きは、それぞれ製造工程の資料と販売価格の記録を見てから掲載します。衣料品などを含むレディースファッション・インナーの売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約16億円でした。この区分の売上から、一つの服の売れ行きや値引きの結果は分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">タグを読み写す前に何の衣料かを決める</a></li><li><a href="#s2">形が揃っていても表地と裏地をまとめない</a></li><li><a href="#s3">表示の責任を持つ事業者と作業の記録を残す</a></li><li><a href="#s4">原産国は生地の購入先と分けて記録する</a></li><li><a href="#s5">値引きの前に同じ商品だったかを確かめる</a></li><li><a href="#s6">商品ページ・動画・梱包から別の説明をなくす</a></li><li><a href="#s7">衣料が戻ってきた理由に合わせて確認する</a></li><li><a href="#s8">資料の用意でかかる費用を切り分ける</a></li><li><a href="#s9">表示の写真を保管する時に商品の変更を追えるようにする</a></li><li><a href="#s10">販売前に担当者が照合するもの</a></li><li><a href="#s11">写真で読めない箇所を案内する</a></li><li><a href="#s12">倉庫と撮影担当が同じ服を見られるように渡す</a></li><li><a href="#s13">問い合わせが増えた箇所の案内を見直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>タグを読み写す前に何の衣料かを決める</h2>
+<p>衣料を登録するときは、現物の横に製品仕様書、洗濯などの取扱い案内、仕入れ明細を置きます。見た目でシャツに見えても、規程でその品目として扱うかは製品の構造や使い方で決まります。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品一覧表</a>で品目に当たるかを確認したうえで、素材と手入れの表示事項を一つずつ照らします。</p>
+<p>たとえば<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/pamphlet/assets/representation_cms219_240820_06.pdf#page=9" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品ガイドブック</a>でシャツに挙げられるTシャツには、繊維の種類が二つ以上のものや、なせん加工をしたものという条件があります。一枚の単色の服を見ただけでは確認できません。同じガイドは、外着として単独で用いるズボンと、腰を隠して着ることが前提の製品も区別しています。販売者がサイズ名や流行の呼び方で決めないようにします。</p>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_show.html" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品の表示方法</a>で、品目に応じた繊維の組成や家庭洗濯などの取扱いを確認します。対象の表示には、表示する者の氏名または名称と、住所または電話番号を付記します。組成表示と取扱表示を分ける場合は、表示者情報もそれぞれに付記する条件を確認します。対象品の取扱記号は、製品に直接記載するか、ラベルに記載します。ラベルは見やすい位置に、容易に取れない方法で取り付けます。</p>
+<figure data-layout="チェック"><svg aria-label="製品の品質表示を読むとき。品目の定義。ガイドの対象から調べる。混用率。生地を使う部位を照らす。手入れ。製品上の取扱表示と合うか。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>品目の定義。ガイドの対象から調べる。混用率。生地を使う部位を照らす。手入れ。製品上の取扱表示と合うか。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="107"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="139">品目の定義</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="172">ガイドの対象から調べる</text><g transform="translate(500 115) scale(0.31)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M48 125h35v35H48Z m6 17 7 9 14-17" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#EFF1F4" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="229"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="261">混用率</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="294">生地を使う部位を照らす</text><g transform="translate(500 237) scale(0.31)"><path d="M39 35h171v181H39Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M59 57h131v136H59Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 80h94m-94 21h102m-102 21h74m-74 28h91m-90 23h47" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><path d="M48 247h35v35H48Z m6 17 7 9 14-17" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="351"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="383">手入れ</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="416">製品上の取扱表示と合うか</text><g transform="translate(500 359) scale(0.31)"><path d="M40 50h171v162H40Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M56 109h138v74H56Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M61 140q23-28 41 0 23 28 44 0 20-25 43 0M67 78h43m45 0h31" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><path d="M48 369h35v35H48Z m6 17 7 9 14-17" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">製品の品質表示を読むとき</text></svg><figcaption>図1：製品の品質表示を読むとき（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>形が揃っていても表地と裏地をまとめない</h2>
+<p>表と裏で素材が異なる服は、現物の表示でどこが何の素材かを読みます。使われる繊維の名称と割合は、対象品目の表示方法に沿って確認します。たとえば裏地のあるズボンは、表生地と裏生地の表示を確認します。対象となるズボンの一部に革や合成皮革を使う場合は、使用部位を分かりやすく示し、材料の種類を併記します。材料名は<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_04.html" rel="noopener noreferrer" target="_blank">ズボンの品質表示の手引き</a>で確認します。</p>
+<p>外から見える面が同じでも、色ごとに糸の配合が異なる製品があります。仕入れ先から色別に資料をもらえる場合は、色名と品番を社内の記録で結びつけます。商品ページに共通の素材欄を置くときは、どの選択肢にも当てはまることを確かめます。違う場合には、選ぶ色に対応する情報が見える場所へ載せます。</p>
+<p>動画のために素材を一言で紹介する時も、肌に当たる面はどこか、伸びる部分は生地かゴムかを分けます。生地の見え方は撮影で確認できますが、画面に見える質感で混用率を言い切れません。はっ水性を表示する場合などは、<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_show.html" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品の表示方法</a>の品目・試験・表示の条件を確認します。手で水を掛けた場面を根拠に、製品全体の機能を約束しないようにします。</p>
+<h2 id="s3"><span class="no en">03</span>表示の責任を持つ事業者と作業の記録を残す</h2>
+<p>仕入れ先の名前、輸入した事業者、表示に責任を持つ事業者が異なる場合があります。誰の名称を入れてもよいと考えず、品質の説明に責任を持つ事業者を確認します。タグを縫い直す時は、貼り直したタグと商品の組が一致するかを現物で見ます。印刷を外注する場合は、原稿と納品された表示を照合してから服へ付けます。</p>
+<p>取扱い案内を変更するときは、仕入れ資料と染色や加工後の仕様を比べます。染め直した服に加工前の案内が残ると、洗濯中の扱いが製品と合わないことがあります。加工していない別の色や以前の型の表示と区別し、今回の品に対して確認した記録を残します。説明が変わった日には、既存在庫にも当てはまるかを考えます。</p>
+<p>取り付けたラベルの写真は、触れた面のアップだけでなく、内側のどこにあるか分かる写真も撮ります。袋入りで販売する服は、開封前に見られる情報も確認します。衣料であることが同じでも、すべてに同じ取扱いの表示が必要になるとは限りません。対象をピンポイントで確かめれば、該当しない品を同じテンプレートで誤って説明することを防げます。</p>
+<h2 id="s4"><span class="no en">04</span>原産国は生地の購入先と分けて記録する</h2>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/case_005/" rel="noopener noreferrer" target="_blank">消費者庁の商品の原産国に関する不当な表示</a>による原産国とは、商品の内容を実質的に変える工程を行った国です。生地を購入した国、縫製を行った国、最終包装をした国を仕入れ記録で分けます。消費者庁の<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/" rel="noopener noreferrer" target="_blank">消費者庁の表示に関するQ&amp;A</a>では、単なる包装が実質的変更に当たらないと説明しています。原産国表示の要否も、別の法令の有無と告示の誤認防止を分けて確認します。</p>
+<p>外国の地名や旗を使った商品画像は、どこで作ったのか購入者が見分けられるかを考えます。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_28.pdf" rel="noopener noreferrer" target="_blank">消費者庁の衣料品の原産国表示の運用細則</a>には、国産品を外国産のように見せる場合などの扱いが示されています。日本語の札を付けた輸入品も、日本語の紹介だけで実際の原産国を判別できるとは限りません。縫製地が未確認の時は、企画した場所を「製造した国」のようには示しません。</p>
+<div class="tw"><table><thead><tr><th scope="col">出そうとする情報</th><th scope="col">見る記録</th><th scope="col">表示で確かめること</th></tr></thead><tbody><tr><td>表地と裏地の素材</td><td>色別の仕様と現物</td><td>何の部位の混用率か</td></tr><tr><td>家庭での手入れ</td><td>品目と加工後の資料</td><td>品番に合う表示か</td></tr><tr><td>原産国</td><td>製造工程と仕入れ記録</td><td>企画地や包装地と区別できるか</td></tr><tr><td>値引き前の価格</td><td>同じ商品の提示履歴</td><td>期間と対象が現在の条件と一致するか</td></tr></tbody></table></div>
+<figure data-layout="チェック"><svg aria-label="原産国を出す前の照合。工程記録。縫製と包装を区別する。出品画像。地名や旗の使い方を見る。商品説明。企画地と製造地を照らす。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>工程記録。縫製と包装を区別する。出品画像。地名や旗の使い方を見る。商品説明。企画地と製造地を照らす。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="107"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="139">工程記録</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="172">縫製と包装を区別する</text><g transform="translate(500 115) scale(0.31)"><path d="M35 46h154v152H35Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M50 58h151v155H50Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 92h99m-99 23h77m-77 23h94m-94 23h58m-58 24h62" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><path d="M48 125h35v35H48Z m6 17 7 9 14-17" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#EFF1F4" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="229"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="261">出品画像</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="294">地名や旗の使い方を見る</text><g transform="translate(500 237) scale(0.31)"><path d="M30 44h194v160H30Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M48 247h35v35H48Z m6 17 7 9 14-17" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="351"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="383">商品説明</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="416">企画地と製造地を照らす</text><g transform="translate(500 359) scale(0.31)"><path d="M39 35h171v181H39Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M59 57h131v136H59Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 80h94m-94 21h102m-102 21h74m-74 28h91m-90 23h47" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><path d="M48 369h35v35H48Z m6 17 7 9 14-17" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">原産国を出す前の照合</text></svg><figcaption>図2：原産国を出す前の照合（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>値引きの前に同じ商品だったかを確かめる</h2>
+<p><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf#page=7" rel="noopener noreferrer" target="_blank">消費者庁の価格表示ガイドライン</a>は、通常価格などを併記する場合、比較の根拠が事実に基づき、何の価格かが正確であることを求めています。過去の価格を用いる時は、同じ商品をいつ、どれだけの期間その価格で販売したかを確認します。実際の販売期間が短い場合や、一時的な価格だった場合には、通常価格とする扱いを安易に決めません。</p>
+<p>カラーとサイズだけが異なり、同じ価格で売っていた衣料が同じ商品とみられる場合があります。生地や縫い方が違う旧型の価格を、見た目が近いからと現在の服の値引き前価格に使いません。価格を出す担当は、商品登録の履歴だけでなく、購入画面から実際に注文できた期間も確認します。販売終了した服との比較は、価格の差と商品の差が一緒になるので扱いに注意します。</p>
+<p>特定のサイズや対象者だけに使える値引きでは、適用する条件を商品画像とも照らします。全部の色に使える印象を与える画像と、注文欄で選べる色を揃えます。注文画面の自動割引と購入者が持つクーポンを混ぜないようにします。金額が条件によって異なる場合は、配信の日時だけを理由に一律の値段として声に出しません。</p>
+<figure data-layout="チェック"><svg aria-label="値引き表示の確認。販売した品。現在と規格が同じか。比較する額。価格の履歴を控える。対象の範囲。色や購入者の条件を見る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>販売した品。現在と規格が同じか。比較する額。価格の履歴を控える。対象の範囲。色や購入者の条件を見る。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="107"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="139">販売した品</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="172">現在と規格が同じか</text><g transform="translate(500 115) scale(0.31)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M48 125h35v35H48Z m6 17 7 9 14-17" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#EFF1F4" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="229"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="261">比較する額</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="294">価格の履歴を控える</text><g transform="translate(500 237) scale(0.31)"><path d="M35 46h154v152H35Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M50 58h151v155H50Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 92h99m-99 23h77m-77 23h94m-94 23h58m-58 24h62" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><path d="M48 247h35v35H48Z m6 17 7 9 14-17" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="351"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="383">対象の範囲</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="416">色や購入者の条件を見る</text><g transform="translate(500 359) scale(0.31)"><path d="M34 72h87l50 50-88 102-63-55Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M39 95a11 11 0 1 0 22 0 11 11 0 1 0-22 0Zm31 35 34 28m-9-44 35 24" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M48 369h35v35H48Z m6 17 7 9 14-17" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">値引き表示の確認</text></svg><figcaption>図3：値引き表示の確認（LEAM作成）</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>商品ページ・動画・梱包から別の説明をなくす</h2>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を商品ページの作成より先に読みます。第三者のマークがある商品を扱う時は、権利と許可を確認し、必要書類を<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>で確認します。出品可能と確認できた商品は、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿って色・サイズ違いを同じページの選択肢にします。素材や型が異なる別モデルは分けられるよう、仕入れ先からモデルを識別する番号を得ます。</p>
+<p>まず約四秒で服全体と型番を画面に入れます。次の約八秒でタグを映し、表に書いた部位と説明を結び付けます。最後の約五秒で色やサイズの注文欄を示し、掲載した素材がどれに当てはまるかを見せます。文字が小さければタグ全体の画と、その後に読む箇所のアップを分けます。</p>
+<p>説明の例は「この色の表地と裏地は、タグの欄を分けて確認できます」です。「服は海外風の生地なので外国産です」とは、企画と加工の場所を混ぜるため表現しません。商品に付くタグと、撮影で文字を読むための大きな見本を並べる時には、後者が同梱物でないことをその場で伝えます。</p>
+<h2 id="s7"><span class="no en">07</span>衣料が戻ってきた理由に合わせて確認する</h2>
+<p>「不要になった」は注文が対象かを商品詳細で見てから案内します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>の一般の申請期間は、配達済みに更新されてから30暦日以内です。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>で未使用、タグ、包装などのファッションに該当する条件を確認します。室内の試着と普段着として使った状態が違うことを確認し、他の区分の品にも同じ条件を当てはめないようにします。</p>
+<p>届いた服のタグに説明と違う組成が書かれていた場合や、別の色が届いた場合は、購入者都合と違う理由です。商品ページを画像で保存し、注文された選択肢と手元の服を照らします。商品を差し替えた後に問い合わせが来たら、注文時の資料を見ます。誤っていた範囲が確認できた時は、同じ表示を使った他の品番があるかも点検します。</p>
+<p>名入れや購入者指定の裾上げは、注文確定後に購入者都合で取り消す際の例外を<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>で確認します。売り手側で納品前に裾を整えて出した完成品まで、同じ例外で一括りにしません。指定された長さと届いた品が違う場合は、購入者が指定した内容、測った場所、現物の状態を別に記録します。</p>
+<h2 id="s8"><span class="no en">08</span>資料の用意でかかる費用を切り分ける</h2>
+<p>表示を作る費用は、規程の確認、タグや台紙の印刷、検品、画像の撮り直しに分けて控えます。仕入れ先の仕様が色ごとに違う場合は、初めに何枚作るかを色別に決めます。去年のタグを使い切るために新しい型へ付け替えると、後で確認する工数が増えます。変更した表示がどの品から適用されるかを納品一覧に記します。</p>
+<p>費用の入力では、納品時にすでに付いている札と、売り手側で用意した物を区別します。印刷会社の見積もりには、少量の追加印刷や文字の修正が別に請求されるかを聞きます。商品登録の作業をまとめて頼む場合も、原産国の根拠や値引きの履歴を誰が確認するかを決めます。表示を変えるだけの作業と、服を確認する作業を一つの金額で見落とさないようにします。</p>
+<h2 id="s9"><span class="no en">09</span>表示の写真を保管する時に商品の変更を追えるようにする</h2>
+<p>よくある失敗は、同じ見た目のため別ロットのタグを元の掲載写真にしてしまうことです。仕様書に日付、品番と色名を付けて保存し、動画の撮影日も添えます。倉庫へ確認を依頼する時は、服本体の表示と袋のラベルの両方を撮ります。服を机に置いて全体を一枚撮り、その後部位を寄って撮れば取り違えに気づきやすくなります。</p>
+<p>資料の変更に気づいた時は、商品説明、表、画像に書いた説明、よくある質問を順に検索します。キャプションだけを変えても、動画で前の素材を話している場合があります。編集した動画を開き、字幕と音声が変更後の品に合うかを見ます。他の色の情報に及ばない修正は、その色の欄だけを直して申込みの見え方を確かめます。</p>
+<h2 id="s10"><span class="no en">10</span>販売前に担当者が照合するもの</h2>
+<ul>
+<li>対象となる品目の定義と例外を、現物を見ながら読みます。</li>
+<li>複数のタグで表示するなら、必要な表示者情報も照らします。</li>
+<li>生地を買った地域と、商品として加工した国を分けます。</li>
+<li>値引き前の価格の対象品、販売期間、比較条件を記録します。</li>
+<li>現物・商品ページ・動画が同じ型と選択肢を指すか見ます。</li>
+</ul>
+<h2 id="s11"><span class="no en">11</span>写真で読めない箇所を案内する</h2>
+<p>商品画像の向きが変わると、前と後ろの表示を取り違えることがあります。服の表から内側にめくる様子を続けて撮り、取扱表示がどこにあるかを示します。内側を写す時に裏地の色や透け方を説明する場合も、同じ光で見えるように置きます。画像が暗くて読めないときは、現物の資料から読み、見えない文字を補って説明しないようにします。</p>
+<p>担当者が品目の判定を受け継ぐ際には、品目名と見る場所だけでなく、判断に使った資料の版を控えます。仕様変更があった品の販売画像には前の表示が残る場合があります。その場合は、注文が入った時点と新しい仕様に切り替えた時点を分けて問い合わせに応じます。表示の不足がどの品番まで共通かは、印刷を依頼した範囲で絞ります。</p>
+<h2 id="s12"><span class="no en">12</span>倉庫と撮影担当が同じ服を見られるように渡す</h2>
+<p>服のタグを取り込む時は、「表地の札」「服の内側の札」「袋の外側の札」と写真の名前を分けます。手書きで写した素材の表だけを渡すと、どこに表示していた情報かが分かりません。社内でタグを作る側は、実際に付ける部位を服の図に記します。販売する服と撮影用の服が別なら、タグの位置や仕様が同じかをお互いに確認します。</p>
+<p>動画を色違いへ流用する場合、同じ内容のタグを色ごとに撮り直すことが必要かを判断します。たとえば、撮影したタグに個別色の素材が記載されている時は、別の色を示す字幕へは使いません。品番の札を外してスタイリングした場合は、服の出入りを記録して別の型の袋に戻すことを防ぎます。</p>
+<p>価格の見本を作る時は、商品の原価を記した資料と、購入者が見る販売価格を記した記録を分けます。仕入れ価格の入力欄を比較対照価格として使うと、値引きの根拠が確認できません。社内の入力表には、販売日の開始と終了、対象の色とサイズを記します。購入者が見た画面が必要になった場合に備え、公開した日の商品の画像を保存します。</p>
+<h2 id="s13"><span class="no en">13</span>問い合わせが増えた箇所の案内を見直す</h2>
+<p>素材の質問でも、知りたいことは肌に当たる裏地、家庭で洗えるか、金具が取り外せるかなどで異なります。返答する時は、求めている情報と対象の部位をまず確認します。体質による反応などは商品画像で判断できません。肌に触れる部位の構造と担当が確認した資料を案内します。袖を折った時に見える裏側と常に肌に触れる裏地も分けます。</p>
+<p>値引きに関する問い合わせは、紹介を見た時間と購入時に選んだ色・サイズを控えます。動画で読んだ金額と注文画面が違う原因を先に切り分けます。再配信や録画の利用では、今も同じ条件で注文できるかを確認します。値段がすでに変わった場合は、映像を編集するか価格を案内する箇所を使い分けます。</p>
+<p>原産国を尋ねられたら、仕入れた場所がどこかという問いか、服を作った場所を尋ねているのかを整理します。仕入れ先の会社名から製造国を判断しません。記録が欠けている時は、不明のまま別の服の資料を当てず、その商品の製造工程を改めて照会します。原産国の説明を変更した時は、包装とページの更新日を控えます。</p>
+<h2 id="faq"><span class="no en">14</span>よくある質問</h2><div class="faq">
+<details><summary>Tシャツはすべて同じ表示が必要ですか？</summary><div class="a">シャツの定義には、繊維の種類やなせん加工などの条件があります。現物の構造と資料を照らし、品目に応じて確認します。</div></details>
+<details><summary>表示者は名前だけでよいですか？</summary><div class="a">対象となる表示には氏名または名称と、住所または電話番号を付記します。表示を分けるときはそれぞれを確認します。</div></details>
+<details><summary>国内で包装すれば原産国は日本ですか？</summary><div class="a">包装だけでは実質的変更とはなりません。商品を実質的に変える工程をどこで行ったかを、製造資料で確認します。</div></details>
+<details><summary>値下げ前の金額をいつでも通常価格にできますか？</summary><div class="a">同じ商品の価格か、その価格での販売時期や期間を確認します。通常価格として示す根拠があるかを判断します。</div></details>
+<details><summary>色違いの素材は一行にまとめられますか？</summary><div class="a">色ごとに組成の資料を確認します。共通の説明が当てはまらない場合は選択した色に対応する情報を示します。</div></details>
+<details><summary>タグとページの素材が異なる品が届いたらどうしますか？</summary><div class="a">商品説明との違いとして、注文時の表示と現物を照らします。不要になった時の条件とは分けて確認します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">アパレルの表示の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。品質表示と販売価格の根拠を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-labeling">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">15</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品一覧表</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/pamphlet/assets/representation_cms219_240820_06.pdf#page=9" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品ガイドブック</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_show.html" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品の表示方法</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_04.html" rel="noopener noreferrer" target="_blank">ズボンの品質表示の手引き</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/case_005/" rel="noopener noreferrer" target="_blank">消費者庁の商品の原産国に関する不当な表示</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/representation/" rel="noopener noreferrer" target="_blank">消費者庁の表示に関するQ&amp;A</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_28.pdf" rel="noopener noreferrer" target="_blank">消費者庁の衣料品の原産国表示の運用細則</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf#page=7" rel="noopener noreferrer" target="_blank">消費者庁の価格表示ガイドライン</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/apparel/">アパレルのTikTok Shop｜試着・サイズ・返品の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">タグを読み写す前に何の衣料かを決める</a></li><li><a href="#s2">形が揃っていても表地と裏地をまとめない</a></li><li><a href="#s3">表示の責任を持つ事業者と作業の記録を残す</a></li><li><a href="#s4">原産国は生地の購入先と分けて記録する</a></li><li><a href="#s5">値引きの前に同じ商品だったかを確かめる</a></li><li><a href="#s6">商品ページ・動画・梱包から別の説明をなくす</a></li><li><a href="#s7">衣料が戻ってきた理由に合わせて確認する</a></li><li><a href="#s8">資料の用意でかかる費用を切り分ける</a></li><li><a href="#s9">表示の写真を保管する時に商品の変更を追えるようにする</a></li><li><a href="#s10">販売前に担当者が照合するもの</a></li><li><a href="#s11">写真で読めない箇所を案内する</a></li><li><a href="#s12">倉庫と撮影担当が同じ服を見られるように渡す</a></li><li><a href="#s13">問い合わせが増えた箇所の案内を見直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>アパレルの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-labeling">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tシャツはすべて同じ表示が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "シャツの定義には、繊維の種類やなせん加工などの条件があります。現物の構造と資料を照らし、品目に応じて確認します。"}}, {"@type": "Question", "name": "表示者は名前だけでよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "対象となる表示には氏名または名称と、住所または電話番号を付記します。表示を分けるときはそれぞれを確認します。"}}, {"@type": "Question", "name": "国内で包装すれば原産国は日本ですか？", "acceptedAnswer": {"@type": "Answer", "text": "包装だけでは実質的変更とはなりません。商品を実質的に変える工程をどこで行ったかを、製造資料で確認します。"}}, {"@type": "Question", "name": "値下げ前の金額をいつでも通常価格にできますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ商品の価格か、その価格での販売時期や期間を確認します。通常価格として示す根拠があるかを判断します。"}}, {"@type": "Question", "name": "色違いの素材は一行にまとめられますか？", "acceptedAnswer": {"@type": "Answer", "text": "色ごとに組成の資料を確認します。共通の説明が当てはまらない場合は選択した色に対応する情報を示します。"}}, {"@type": "Question", "name": "タグとページの素材が異なる品が届いたらどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品説明との違いとして、注文時の表示と現物を照らします。不要になった時の条件とは分けて確認します。"}}]}</script>
+</body>
+</html>
