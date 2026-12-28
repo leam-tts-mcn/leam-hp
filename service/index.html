@@ -120,6 +120,8 @@
 
   /* ---------- routing ---------- */
   .page { display: none; }
+  /* 本文が出る前にフッターだけが一番上に出て、直後に下へ飛ぶのを止める（JS が動かない時は今までどおり出す） */
+  @media (scripting: enabled) { main:not(:has(> .page.act)) ~ .site-foot { display: none; } }
   .page.act { display: block; animation: pgin .45s ease; }
   @keyframes pgin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -2080,6 +2082,13 @@
   @media (max-width: 480px) {
     .btn-contact { padding: 12px 10px; }
   }
+  /* 幅320でメニューが11pxはみ出してページが横に動き、360まではロゴもつぶれていた */
+  @media (max-width: 369px) {
+    .brand { flex-shrink: 0; }
+    .gnav { gap: 3px; }
+    .gnav a[data-r], .gnav a.ext { letter-spacing: 0; padding-left: 2px; padding-right: 2px; }
+    .btn-contact { letter-spacing: .02em; padding: 12px 7px; }
+  }
   /* HOME board-member strip: row1 = CEO/COO 2-up (larger), row2 = 3 outside directors (R1) */
   @media (max-width: 800px) {
     .hive-strip { gap: 4px 14px; }
@@ -3178,7 +3187,7 @@
 <div class="co-row"><dt>自社MCN・直近30日の売上</dt><dd>1億2,400万円+</dd></div>
 <div class="co-row"><dt>自社MCN・累計販売点数</dt><dd>53,000+点</dd></div>
 <div class="co-row"><dt>自社MCN・合計フォロワー</dt><dd>355.8万+人</dd></div>
-</dl><p class="sec-lead">2026年11月時点。売上・販売点数は所属クリエイター自身の販売実績であり、LEAMが受託した案件の成果を示すものではありません。個別案件の売上を保証するものではありません。</p><div class="sd-cta aio-links"><a class="btn btn-ghost" href="/creator-casting/">ブランド向けのクリエイター起用 <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/live/">ライブ配信の支援 <span class="ar" aria-hidden="true">→</span></a></div>
+</dl><p class="sec-lead">2026年11月時点。売上・販売点数は所属クリエイター自身の販売実績であり、LEAMが受託した案件の成果を示すものではありません。</p><div class="sd-cta aio-links"><a class="btn btn-ghost" href="/creator-casting/">ブランド向けのクリエイター起用 <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/live/">ライブ配信の支援 <span class="ar" aria-hidden="true">→</span></a></div>
   </div></section>
 
   <!-- STRUCTURE -->
@@ -3740,7 +3749,7 @@
 <div class="co-row"><dt>自社MCN・直近30日の売上</dt><dd>1億2,400万円+</dd></div>
 <div class="co-row"><dt>自社MCN・累計販売点数</dt><dd>53,000+点</dd></div>
 <div class="co-row"><dt>自社MCN・合計フォロワー</dt><dd>355.8万+人</dd></div>
-</dl><p class="sec-lead">2026年11月時点。売上・販売点数は所属クリエイター自身の販売実績であり、LEAMが受託した案件の成果を示すものではありません。個別案件の売上を保証するものではありません。</p><div class="sd-cta aio-links"><a class="btn btn-ghost" href="/creator-casting/">ブランド向けのクリエイター起用 <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/live/">ライブ配信の支援 <span class="ar" aria-hidden="true">→</span></a></div>
+</dl><p class="sec-lead">2026年11月時点。売上・販売点数は所属クリエイター自身の販売実績であり、LEAMが受託した案件の成果を示すものではありません。</p><div class="sd-cta aio-links"><a class="btn btn-ghost" href="/creator-casting/">ブランド向けのクリエイター起用 <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/live/">ライブ配信の支援 <span class="ar" aria-hidden="true">→</span></a></div>
   </div></section>
 
   <!-- 02 MCN -->
@@ -4192,7 +4201,7 @@
 <div class="co-row"><dt>自社MCN・直近30日の売上</dt><dd>1億2,400万円+</dd></div>
 <div class="co-row"><dt>自社MCN・累計販売点数</dt><dd>53,000+点</dd></div>
 <div class="co-row"><dt>自社MCN・合計フォロワー</dt><dd>355.8万+人</dd></div>
-<div class="co-row"><dt>集計時点・対象</dt><dd>2026年11月時点。売上・販売点数は所属クリエイター自身の販売実績であり、LEAMが受託した案件の成果を示すものではありません。個別案件の売上を保証するものではありません。</dd></div>
+<div class="co-row"><dt>集計時点・対象</dt><dd>2026年11月時点。売上・販売点数は所属クリエイター自身の販売実績であり、LEAMが受託した案件の成果を示すものではありません。</dd></div>
         <div class="co-row"><dt>グループ企業</dt><dd><a href="https://tonepalette.com/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">TONE PALETTE</a><span class="sub">SNS運用代行・インフルエンサーマーケティングを担当</span></dd></div>
         </dl>
       </div>
@@ -4477,7 +4486,7 @@
 <div class="co-row"><dt>自社MCN・直近30日の売上</dt><dd>1億2,400万円+</dd></div>
 <div class="co-row"><dt>自社MCN・累計販売点数</dt><dd>53,000+点</dd></div>
 <div class="co-row"><dt>自社MCN・合計フォロワー</dt><dd>355.8万+人</dd></div>
-</dl><p class="sec-lead">2026年11月時点。売上・販売点数は所属クリエイター自身の販売実績であり、LEAMが受託した案件の成果を示すものではありません。個別案件の売上を保証するものではありません。</p><div class="sd-cta aio-links"><a class="btn btn-ghost" href="/live/">ライブ配信の支援 <span class="ar" aria-hidden="true">→</span></a></div>
+</dl><p class="sec-lead">2026年11月時点。売上・販売点数は所属クリエイター自身の販売実績であり、LEAMが受託した案件の成果を示すものではありません。</p><div class="sd-cta aio-links"><a class="btn btn-ghost" href="/live/">ライブ配信の支援 <span class="ar" aria-hidden="true">→</span></a></div>
   </div></section>
   <section class="svc-detail"><div class="wrap">
     <div class="sec-head rv"><p class="eyebrow">SHORTLIST</p><h2>候補リストで<wbr>確認できること</h2></div>
