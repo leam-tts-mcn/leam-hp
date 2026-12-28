@@ -22,7 +22,7 @@
 <meta property="og:description" content="株式会社LEAMの会社概要。社名・所在地・役員・事業内容をご覧いただけます。">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://leam.co.jp/company/"><!-- home-language-alternates:start --><link rel="alternate" hreflang="ja" href="https://leam.co.jp/company/" data-home-alternate><link rel="alternate" hreflang="en" href="https://leam.co.jp/en/company/" data-home-alternate><link rel="alternate" hreflang="zh-Hans" href="https://leam.co.jp/zh/company/" data-home-alternate><!-- home-language-alternates:end -->
+<link rel="canonical" href="https://leam.co.jp/company/"><!-- home-language-alternates:start --><link rel="alternate" hreflang="ja" href="https://leam.co.jp/company/" data-home-alternate><link rel="alternate" hreflang="en" href="https://leam.co.jp/en/company/" data-home-alternate><link rel="alternate" hreflang="zh-Hans" href="https://leam.co.jp/zh/company/" data-home-alternate><link rel="alternate" hreflang="ko" href="https://leam.co.jp/ko/company/" data-home-alternate><!-- home-language-alternates:end -->
 <meta property="og:url" content="https://leam.co.jp/company/">
 <meta property="og:image" content="https://leam.co.jp/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -111,6 +111,7 @@
   @media (max-width: 480px) {
     .site-head .wrap { padding: 0 12px; }
     .language-switch { right: 12px; }
+    .language-switch a { padding-inline: 6px; }
     .gnav { gap: 8px; }
     .gnav a[data-r], .gnav a.ext { font-size: 10px; letter-spacing: .08em; }
     .btn-contact { font-size: 10px; letter-spacing: .08em; padding: 8px 10px; }
@@ -2481,6 +2482,7 @@
       <a href="/" lang="ja" aria-current="true">日本語</a>
       <a href="/en/" lang="en" hreflang="en">English</a>
       <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
     </nav>
     <nav class="gnav" aria-label="グローバルナビゲーション">
       <a data-r href="/">HOME</a>
@@ -4948,10 +4950,14 @@ try {
     function syncHomeAlternates(path) {
       document.querySelectorAll('link[data-home-alternate]').forEach(function (link) { link.remove(); });
       var groups = {
-        '/': [['ja', '/'], ['en', '/en/'], ['zh-Hans', '/zh/'], ['x-default', '/en/']],
-        '/company': [['ja', '/company/'], ['en', '/en/company/'], ['zh-Hans', '/zh/company/']],
-        '/contact': [['ja', '/contact/'], ['en', '/en/contact/'], ['zh-Hans', '/zh/contact/']]
+        '/': [['ja', '/'], ['en', '/en/'], ['zh-Hans', '/zh/'], ['ko', '/ko/'], ['x-default', '/en/']],
+        '/company': [['ja', '/company/'], ['en', '/en/company/'], ['zh-Hans', '/zh/company/'], ['ko', '/ko/company/']],
+        '/contact': [['ja', '/contact/'], ['en', '/en/contact/'], ['zh-Hans', '/zh/contact/'], ['ko', '/ko/contact/']],
+        '/live': [['ja', '/live/'], ['ko', '/ko/live/']],
+        '/creator-casting': [['ja', '/creator-casting/'], ['ko', '/ko/creator-videos/']]
       };
+      var koLink = document.querySelector('.language-switch a[hreflang="ko"]');
+      if (koLink) koLink.href = path === '/company' || path === '/contact' ? '/ko' + path + '/' : '/ko/';
       (groups[path] || []).forEach(function (item) {
         var link = document.createElement('link');
         link.setAttribute('rel', 'alternate');

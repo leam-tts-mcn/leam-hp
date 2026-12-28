@@ -11,7 +11,7 @@ import datetime, glob, os, subprocess
 
 BASE = 'https://leam.co.jp'
 RESERVED = ('', 'mcn', 'line', 'column', 'ecplus', 'ecplus-2', 'ecplus-3', 'fashion',
-            'present', 'mission', 'lineredirect', 'thanks-2', 'en', 'zh', 'assets', 'figs')  # 実コンテンツ用ディレクトリ。ここへは絶対に出力しない
+            'present', 'mission', 'lineredirect', 'thanks-2', 'en', 'zh', 'ko', 'assets', 'figs')  # 実コンテンツ用ディレクトリ。ここへは絶対に出力しない
 
 # /column/ の記事（build_column.py が生成。追加したらここにも足す）
 # 🔴 ベタ書きにすると記事を足すたびに古くなる（2026-09-07、20本を公開したとき
@@ -76,9 +76,11 @@ assert _SETTINGS['origin'] == BASE
 assert _SETTINGS['x_default_path'] in ('/', '/en/')
 XDEFAULT = BASE + _SETTINGS['x_default_path']
 INTL_ALT = {
- '/': [('ja','/'),('en','/en/'),('zh-Hans','/zh/'),('x-default',None)],
- '/company': [('ja','/company/'),('en','/en/company/'),('zh-Hans','/zh/company/')],
- '/contact': [('ja','/contact/'),('en','/en/contact/'),('zh-Hans','/zh/contact/')],
+ '/': [('ja','/'),('en','/en/'),('zh-Hans','/zh/'),('ko','/ko/'),('x-default',None)],
+ '/company': [('ja','/company/'),('en','/en/company/'),('zh-Hans','/zh/company/'),('ko','/ko/company/')],
+ '/contact': [('ja','/contact/'),('en','/en/contact/'),('zh-Hans','/zh/contact/'),('ko','/ko/contact/')],
+ '/live': [('ja','/live/'),('ko','/ko/live/')],
+ '/creator-casting': [('ja','/creator-casting/'),('ko','/ko/creator-videos/')],
 }
 HREFLANG_RE = r'<!-- home-language-alternates:start -->.*?<!-- home-language-alternates:end -->'
 def intl_ready():
@@ -86,6 +88,7 @@ def intl_ready():
                for lang in ('en','zh') for suffix in ('','/company','/contact'))
 def hreflang_block(path):
     pairs = INTL_ALT.get(path,[]) if intl_ready() else []
+    pairs = [(lang, url) for lang, url in pairs if lang != 'ko' or Path(__file__).parent.joinpath(url.strip('/'), 'index.html').is_file()]
     return '<!-- home-language-alternates:start -->'+''.join('<link rel="alternate" hreflang="%s" href="%s" data-home-alternate>'%(k,XDEFAULT if v is None else BASE+v) for k,v in pairs)+'<!-- home-language-alternates:end -->'
 
 
@@ -137,6 +140,12 @@ def stamp(src, path, meta):
         block = '<script type="application/ld+json" data-brand-schema>' + json.dumps(schemas[path], ensure_ascii=False) + '</script>\n'
         h = sub_once(h, r'<!-- shared SVG defs -->', block + '<!-- shared SVG defs -->', path + ' brand schema')
     return h
+
+
+def build_korean_discovery(preview=False):
+    if Path('ko/index.html').is_file():
+        from build_ko_discovery import build
+        build(Path.cwd(), preview=preview)
 
 
 def main():
@@ -201,10 +210,11 @@ def main():
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 '%s\n</urlset>\n' % items)
+    build_korean_discovery()
     with open('robots.txt', 'w', encoding='utf-8') as f:
         agents = ['*','Googlebot','Bingbot','Applebot','OAI-SearchBot','ChatGPT-User','PerplexityBot','Perplexity-User','Claude-SearchBot','Claude-User','Kimi-SearchBot','Kimi-User','GPTBot','ClaudeBot','Google-Extended','Applebot-Extended','KimiBot','CCBot','Baiduspider','Bytespider','360Spider']
         f.write(''.join('User-agent: %s\n'%a for a in agents)+'Allow: /\n\n')
-        sitemaps = ['sitemap.xml']+['%s/sitemap.xml'%l for l in ('en','zh') if Path(l,'sitemap.xml').is_file()]
+        sitemaps = ['sitemap.xml']+['%s/sitemap.xml'%l for l in ('en','zh','ko') if Path(l,'sitemap.xml').is_file()]
         f.write(''.join('Sitemap: %s/%s\n'%(BASE,p) for p in sitemaps))
     print('generated sitemap.xml (%d urls) / robots.txt' % len(urls))
     with open('404.html', 'w', encoding='utf-8') as f:
@@ -213,4 +223,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if '--ko-only' in sys.argv:
+        build_korean_discovery(preview='--ko-preview' in sys.argv)
+    else:
+        main()

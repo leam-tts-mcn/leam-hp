@@ -1,0 +1,28 @@
+/* 韓国語 /ko/ だけが読む。字体と折り返しだけを英語の版に足す（build/css.py が作る） */
+body.lang-ko{font-family:Inter,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.lang-ko .brand,.lang-ko .arrow,.lang-ko .company-mark>span,body.lang-ko,.lang-ko main details>summary.r14-disclosure::after{font-family:Inter,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.lang-ko .section-number,.lang-ko .shortlist-section .editorial-list li::before,.lang-ko .step-number,.lang-ko summary>span[aria-hidden="true"],.lang-ko .article-toc li::marker,.lang-ko .r8-metrics dd,.lang-ko .r8-legend b{font-family:Archivo,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.lang-ko h1,.lang-ko h2,.lang-ko h3,.lang-ko .micro,.lang-ko .step-number,.lang-ko .section-number,.lang-ko h1,.lang-ko h2,.lang-ko h3,.lang-ko .section-number,.lang-ko .stat-number{font-family:Archivo,Inter,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.lang-ko .r21-price-unit{font-family:Inter,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif!important}
+/* 最初の画面の立方体のまわりの動きで横幅が 375→392px に広がるのを止める（英語の公開中にもある不具合） */
+.lang-ko main{overflow-x:clip}
+/* 数字の単位（명・개・만엔）は英語の million+ と同じ部品。韓国語は字が詰まるので間を足す */
+html body#top.lang-ko .mcn-band .r37-stats dd small{font-size:15px!important;margin-left:2px}
+@media(max-width:359px){html body.lang-ko#top h1{font-size:29px!important}}
+@media(min-width:720px) and (max-width:1100px){html body#top.lang-ko .mcn-band .r37-stats dd small{font-size:12px!important;margin-left:1px}html body#top.lang-ko .mcn-band .r37-stats .mcn-count{font-size:22px!important}}
+/* 言語が4つになっても 320px でロゴと同じ行に収める */
+@media(max-width:359px){html body#top.lang-ko .language-switch a{padding-left:5px!important;padding-right:5px!important;min-width:0!important}html body#top.lang-ko .header-inner{column-gap:4px}html body#top.lang-ko .brand{margin-right:0}}
+
+@media(max-width:359px){html body#top.lang-ko .r8-metrics dd,html body#top.lang-ko .r8-metrics dd .mcn-count{font-size:22px!important}html body#top.lang-ko .r8-metrics dd small{font-size:13px!important}}
+
+/* 記事：図は携帯用の絵を欄の幅に合わせる（横に切れない）。2列の表は1列目を細く */
+.lang-ko .r45-nobr{white-space:nowrap}
+@media(max-width:719px){html body#top.lang-ko .article-figure .figure-scroll img{min-width:0!important;width:100%!important;height:auto!important}
+html body.lang-ko .article-table table:has(thead th:nth-child(2):last-child) th:first-child{width:30%}}
+
+/* 12/28 携帯の表：語の途中で折らない（表の中の切れない空白は HTML 側で普通の空白に戻した） */
+html body.lang-ko .article-table :is(th,td){word-break:keep-all!important}
+@media(max-width:719px){html body.lang-ko .article-table :is(th,td){padding-left:6px!important;padding-right:6px!important}}
+
+/* 12/28 お問い合わせの質問：見出しが貼り付いて、下の答えの字に重なっていた */
+html body#top#top#top#top.lang-ko.page-contact #faq>.section-heading{position:static!important}
