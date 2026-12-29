@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>一点物のTikTok Shop出店｜制作日数と発送予定の決め方</title>
+<meta name="description" content="一点物をTikTok Shopで扱う際に、完成品と注文後に作る品を分けて受付数と発送予定を決める方法を解説します。木工品を例に、乾燥、仕上げ、検品、梱包から引き渡しまでを整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/one-of-a-kind-lead-time/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="一点物のTikTok Shop出店｜制作日数と発送予定の決め方">
+<meta property="og:description" content="一点物をTikTok Shopで扱う際に、完成品と注文後に作る品を分けて受付数と発送予定を決める方法を解説します。木工品を例に、乾燥、仕上げ、検品、梱包から引き渡しまでを整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/one-of-a-kind-lead-time/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/one-of-a-kind-lead-time.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="一点物のTikTok Shop出店｜制作日数と発送予定の決め方">
+<meta name="twitter:description" content="一点物をTikTok Shopで扱う際に、完成品と注文後に作る品を分けて受付数と発送予定を決める方法を解説します。木工品を例に、乾燥、仕上げ、検品、梱包から引き渡しまでを整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/one-of-a-kind-lead-time.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "一点物のTikTok Shop出店｜制作日数と発送予定の決め方", "description": "一点物をTikTok Shopで扱う際に、完成品と注文後に作る品を分けて受付数と発送予定を決める方法を解説します。木工品を例に、乾燥、仕上げ、検品、梱包から引き渡しまでを整理します。", "inLanguage": "ja", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/one-of-a-kind-lead-time/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/one-of-a-kind-lead-time.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&lang=ja-JP", "name": "TikTok Shop知的財産ポリシー"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/", "name": "文化庁の著作物利用案内"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shopの注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "一点物のTikTok Shop出店｜制作日数と発送予定の決め方", "item": "https://leam.co.jp/column/one-of-a-kind-lead-time/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=one-of-a-kind-lead-time">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 一点物のTikTok Shop出店｜制作日数と発送予定の決め方</p><span class="cat">創作アート・工芸</span><h1>一点物のTikTok Shop出店｜制作日数と発送予定の決め方</h1><div class="meta"><time class="upd" datetime="2026-12-29">更新日：2026年12月29日</time><time datetime="2026-12-29">公開日：2026年12月29日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="角の丸い長方形の木製トレーと乾燥を記録する札のイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="22" stroke="none" stroke-width="2" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="506" rx="40" stroke="none" stroke-width="2" width="1052" x="74" y="67"></rect><path d="M142 488H1058m-887 0v20m52-20v13m53-13v20m52-20v13m53-13v20m472-20v20m52-20v13m52-13v20m53-20v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M966 114h95m-95 19h67m-912 401h92m-92 16h63" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M782 286q-12-41 34-57 30-12 43 15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M749 444h232m-208 13h185" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M516 166l65-46m-45 63 58-26m-34 47 43-14" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><g transform="translate(235 100) scale(1.7)"><path d="M20 85Q20 61 46 61H203Q228 61 228 85V168Q228 193 204 197H45Q20 193 20 167Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M33 86Q33 74 47 74H200Q214 74 214 87V155Q214 171 199 172H47Q33 172 33 157Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M20 159Q22 181 46 182H202Q224 181 228 160M50 105q31-9 60-1 27 8 47 0 17-7 40-1M48 128q41-11 63-2 23 8 48-1 13-5 43-1M59 151q34-9 56-1 21 8 47-1 16-6 30-3" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><g transform="translate(777 253) scale(0.64)"><path d="M39 35h171v181H39Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M59 57h131v136H59Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 80h94m-94 21h102m-102 21h74m-74 28h91m-90 23h47" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g></svg><figcaption>角の丸い長方形の木製トレーと乾燥を記録する札のイラスト（LEAM作成）</figcaption></figure><p class="lead">一点物は、完成して発送できる現物と、注文を受けてから仕上げる品を分けて管理します。制作の日数には、手を動かす時間に加えて、乾くまでの待ち時間と検品・梱包に要する日数を見込みます。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">作品が完成してから先に登録するもの</a></li><li><a href="#s2">制作が終わる時点と配送の始まりを分ける</a></li><li><a href="#s3">注文画面で使える日程の設定を確かめる</a></li><li><a href="#s4">購入者の指定を工房へ渡す</a></li><li><a href="#s5">発送できなくなった時の判断を先に決める</a></li><li><a href="#s6">配送と返品の条件を説明欄で混ぜない</a></li><li><a href="#s7">配信前に制作工程と完成品を撮り分ける</a></li><li><a href="#s8">乾燥の待ち時間にも費用が掛かるかを見る</a></li><li><a href="#s9">工房で引き継ぎに使う記録</a></li><li><a href="#s10">現物を売った後に掲載が残る失敗を防ぐ</a></li><li><a href="#s11">出荷の予定を公開する前に手元で試す</a></li><li><a href="#s12">倉庫にない品は営業日で並べて受付する</a></li><li><a href="#s13">購入時の案内と受付後の回答に同じ基準を使う</a></li><li><a href="#s14">作品が戻った時の置き場所を先に用意する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>作品が完成してから先に登録するもの</h2>
+<p>工房で手を加えず出せる完成品は、現物を検品して棚へ置いた後に登録します。展示に使っている品や別の窓口で取り置いている品は、同じものを発注できる状態にしないようにします。木目や細部が一つずつ違うなら、販売する現物の写真と番号を並べます。映像で見せた個体が店の棚にあるか、公開の直前にも見ます。</p>
+<p>受注後に同じ型を加工する品は、材料を確保しただけでは出荷できる在庫に数えません。注文時に指定を聞く箇所、加工に着手する日、塗りや乾きに掛かる時間を決めます。予定どおりできる数が分からない間は、工房ですでに用意できたものから販売を始めます。材料や仕上げが違う場合は、注文を受けられる数をそれぞれ確かめます。</p>
+<p>一点物という呼び方には、すでに完成した現物を一つだけ売る場合と、購入者の指定を受けて作る場合があります。一日の作業を始める前に、箱を閉じて集荷に渡せる品と、工程の途中の品を棚で分けます。作業の当番が変わっても注文が受けられるよう、各棚の品番と最終確認の時刻を記録します。</p>
+<figure data-layout="順番"><svg aria-label="受注前に作品を分類する。完成の確認。現物を棚で見つける。材料を確保。加工前の木の板を分ける。受付を決める。箱を渡せる日を読む。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>完成の確認。現物を棚で見つける。材料を確保。加工前の木の板を分ける。受付を決める。箱を渡せる日を読む。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="107"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="139">完成の確認</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="172">現物を棚で見つける</text><g transform="translate(500 115) scale(0.31)"><path d="M18 37h213v175H18Zm0 88h213m-213 62h213" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M43 89q0-10 13-10h137q13 0 13 10v13q0 9-13 9H56q-13 0-13-9Zm16 57q0-10 13-10h107q13 0 13 10v17q0 10-13 10H72q-13 0-13-10Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M54 96h140m-120 58h99" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="124"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="154">1</text><path d="M320 216v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#EFF1F4" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="229"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="261">材料を確保</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="294">加工前の木の板を分ける</text><g transform="translate(500 237) scale(0.31)"><path d="M17 126l53-54h158v35l-56 60H17Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M17 126h155l56-54m-56 54v41M43 117q23-8 56-4 27 4 62-2m-93-11q27-7 59-4 21 4 50-2m-92-7h107" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="246"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="276">2</text><path d="M320 338v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="351"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="383">受付を決める</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="416">箱を渡せる日を読む</text><g transform="translate(500 359) scale(0.31)"><path d="M39 35h171v181H39Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M59 57h131v136H59Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 80h94m-94 21h102m-102 21h74m-74 28h91m-90 23h47" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="368"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="398">3</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">受注前に作品を分類する</text></svg><figcaption>図1：受注前に作品を分類する（LEAM作成）</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>制作が終わる時点と配送の始まりを分ける</h2>
+<p>木の小物トレーでは、削る工程の後に手触りを整え、塗った表面を乾かします。指で触ってよさそうに見えても、保護材を掛けた時に跡が付くかは、仕上げ材の資料と工房の手順で確かめます。乾燥中の棚が埋まる時期は、新しく作った分を置ける場所が限られます。作業台の空きと仕上げ品を置く棚の空きを別に見ます。</p>
+<p>出荷日を決める時は、乾燥した品を検品し、必要なら外側の箱を替える時間も見込みます。刻んだ文字が意図した位置にあるか、底面にがたつきがないか、包材で縁が押されないかを確認します。予定表の中で、工房の作業が終わる欄と、荷物を集荷に渡す欄を分けます。発送日と配達予定日も別の欄に書きます。</p>
+<p>作業日数を仮置きするなら、最近仕上げた似た大きさの品の記録を見ます。短く済んだ一品の時間だけを使わず、塗り直しがあった日や乾きが遅かった日も振り返ります。作品の材料や仕上げを変えた時は、取った記録のどこまでが新しい作品に当てはまるかを考えます。着手できる人と検品する人が別なら、それぞれの手が空く日を確かめます。</p>
+<div class="tw"><table><thead><tr><th scope="col">区切り</th><th scope="col">確かめる記録</th><th scope="col">予定が変わる場面</th></tr></thead><tbody><tr><td>加工の始まり</td><td>加工指示と材料の棚</td><td>寸法や名入れの確認が終わらない</td></tr><tr><td>乾燥の終わり</td><td>仕上げ材の案内と記録札</td><td>塗り直しや置く棚が必要</td></tr><tr><td>梱包を閉じる</td><td>作品番号と外装の照合</td><td>縁を守る資材が足りない</td></tr><tr><td>発送</td><td>荷物を渡す方法と締切</td><td>連休で契約先の集荷が変わる</td></tr></tbody></table></div>
+<h2 id="s3"><span class="no en">03</span>注文画面で使える日程の設定を確かめる</h2>
+<p>販売する前に<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>で作品の材質や付属品が対象に当たるかを見ます。第三者のロゴや絵、書体、写真を扱う場合は、用途を確かめてから権利と許諾を調べます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>と<a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/" rel="noopener noreferrer" target="_blank">文化庁の著作物利用案内</a>で販売や宣伝の利用範囲を確認します。工房が持っている道具や、材料の写真が使用できるかも、制作を頼んだ先と分けて確かめます。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>は、荷物の用意ができて「集荷待ち」と表示する期限と、「発送済み」にする期限を分けています。通常注文の段取りでは、注文日の翌営業日から起算し、集荷待ちは二営業日目、発送済みは三営業日目の各23:59までを確認します。通常注文の配達完了期限には予約販売・受注生産・取り寄せの注文が含まれないとの注記もあります。</p>
+<p>購入後に時間が必要な品は、使える注文の方式と、その品の実際の出荷期限をセラーセンターで確認します。説明欄に制作予定を書くだけで、注文に設定された期限が延びると考えないようにします。設定が確認できない時は、出来上がってから販売する方法を選べます。出荷と配達の最新条件は、セラーセンターと公式の配送ポリシーで確認します。</p>
+<figure data-layout="順番"><svg aria-label="工房の予定を発送へつなぐ。表面を仕上げる。乾きの時間を別に記録。完成を点検。縁と底の状態を残す。集荷に渡す。使える出荷期限を照らす。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>表面を仕上げる。乾きの時間を別に記録。完成を点検。縁と底の状態を残す。集荷に渡す。使える出荷期限を照らす。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="107"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="139">表面を仕上げる</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="172">乾きの時間を別に記録</text><g transform="translate(500 115) scale(0.31)"><path d="M43 147l95-58 20 25-89 64-51 21Zm95-58 42-62q14-7 24 9l-46 78" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M55 150l19 18m-30-10 19 18" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="124"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="154">1</text><path d="M320 216v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#EFF1F4" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="229"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="261">完成を点検</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="294">縁と底の状態を残す</text><g transform="translate(500 237) scale(0.31)"><path d="M20 85Q20 61 46 61H203Q228 61 228 85V168Q228 193 204 197H45Q20 193 20 167Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M33 86Q33 74 47 74H200Q214 74 214 87V155Q214 171 199 172H47Q33 172 33 157Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M20 159Q22 181 46 182H202Q224 181 228 160M50 105q31-9 60-1 27 8 47 0 17-7 40-1M48 128q41-11 63-2 23 8 48-1 13-5 43-1M59 151q34-9 56-1 21 8 47-1 16-6 30-3" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="246"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="276">2</text><path d="M320 338v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="351"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="383">集荷に渡す</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="416">使える出荷期限を照らす</text><g transform="translate(500 359) scale(0.31)"><path d="M17 110l47-34 168 23v55l-47 28-168-17Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M17 110l168 19 47-30m-47 30v53M49 87l167 24m-166-9 29 3m48 7 38 6" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M39 133l34 4v20l-34-4z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="368"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="398">3</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">工房の予定を発送へつなぐ</text></svg><figcaption>図2：工房の予定を発送へつなぐ（LEAM作成）</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>購入者の指定を工房へ渡す</h2>
+<p>名入れ、向き、仕上げの色などを聞く場合は、字数、場所、対象にできる材質を事前に案内します。書体を変えた時に細い線が残りにくいなら、実物で再現できる範囲で選択肢を用意します。曖昧な指定のまま彫り始めると、工程を最初から戻すことがあります。加工する版と受付した内容を同じ注文番号で控えます。</p>
+<p>模様を見本から一つ選ぶ場合は、木目まで同じ見え方になるかを答えられるようにします。写真を使って木目や節を確認してもらう場合、加工前の面と完成品の見える側が同じかを照らします。個体の模様が特徴なら、その個体の写真として案内します。完成形が似る範囲と素材の違いが残る範囲を、生地や木の正しい説明で短く伝えます。</p>
+<p>受付と加工を別の人が行う場合、次の連絡が必要な注文と、加工へ進める注文を分けます。受付した時刻を記録し、回答が届いた時の制作日程を改めて照らします。配達を急ぐ要望があっても、注文の期限と工房の手順を見ずに出荷日を伝えません。どの日に何を確認したかが残ると、変更した内容の取り違えを防げます。</p>
+<h2 id="s5"><span class="no en">05</span>発送できなくなった時の判断を先に決める</h2>
+<p>完成した現物が他の窓口で先に売れていた、仕上げ直しで発送日に間に合わない、加工に必要な材料がなかった場合は、注文の履行が可能かを確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>では、履行できない場合は販売者が決められた手順でキャンセルします。別の木目の完成品や似た寸法の品を、同じ注文の代わりに送らないようにします。</p>
+<p>配達日が遠いから作り直せると考えると、発送済みへ変える期限を過ぎることがあります。集荷が何時までに受け付けられるかを配送会社で見て、当日の梱包数を判断します。遅れを連絡する時は、作品が完成する予定、荷物を渡す日、配達の予定を区別します。発送済みの表示を入れるのは実際の引き渡しに沿って行います。</p>
+<p>品切れと、注文した物の破損で作り直せない場合の記録を分けます。同じ箱を使った別の注文にも傷が生じていた場合は、資材や固定の方法を確認します。害がないかの判断を購入者に任せて使用を勧めず、どこに傷があるかを安全に見える範囲で確認します。交換に使える完成品がない場合は、案内する手順を販売者向けの原文で確認します。</p>
+<h2 id="s6"><span class="no en">06</span>配送と返品の条件を説明欄で混ぜない</h2>
+<p>「不要になった」が選べる場合は、対象の注文、期間、元の包装、ラベルと使用状態を確認します。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>の一般の申請期間は配達済みから30暦日以内です。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>にある条件は、購入した品の分類や表示に沿って確認します。破損や誤送、合意した加工内容と違う時は、個別の内容を照らします。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>はカスタマイズ品や購入者の仕様に合わせて作った品について、注文確定後の購入者都合のキャンセルや返品に例外を設けています。完成品の一点物や、工房の都合で注文後に順に作る品に対し、同じ例外を機械的に当てはめません。不具合や説明との差がある場合は、指定した内容と届いた品のどこが異なるかを確認します。</p>
+<p>戻った木の品は、使われてできた跡と、受取時に続いていた傷を分けて記録します。開封する前に外装を写真に残し、送った時の箱や緩衝材と照らします。落下で品が欠けた時は塗り直しの時間だけで済むとは限りません。受け取った作品の番号で確認し、別の品へ付けた写真を返品の判断に使わないようにします。</p>
+<h2 id="s7"><span class="no en">07</span>配信前に制作工程と完成品を撮り分ける</h2>
+<p>冒頭の約五秒では、売る状態の完成品と作品番号を示します。次の約八秒は、塗りや乾かす前の見本を映し、どの工程の品かを伝えます。最後の約五秒で、手入れの紙や箱と発送予定を示します。見本を映す時は、そのまま注文者に発送する物と誤解されないようにします。</p>
+<p>言い方の例は「この木目の品は棚で確認済みです。名入れは別の仕上げの予定を確認します」です。「今日申し込めば明日届きます」は集荷と配達を区別せず、工程が確認できない時には使いません。メモを読む場面では、購入者の氏名などを映さず、撮影用の作品番号だけを出します。</p>
+<figure data-layout="順番"><svg aria-label="梱包から引き渡しまでの記録。作品番号を写す。注文の控えと結ぶ。箱の外側を測る。閉じた時の形を記録。受付を確認。渡した荷物を控える。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>作品番号を写す。注文の控えと結ぶ。箱の外側を測る。閉じた時の形を記録。受付を確認。渡した荷物を控える。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="107"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="139">作品番号を写す</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="172">注文の控えと結ぶ</text><g transform="translate(500 115) scale(0.31)"><path d="M20 85Q20 61 46 61H203Q228 61 228 85V168Q228 193 204 197H45Q20 193 20 167Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M33 86Q33 74 47 74H200Q214 74 214 87V155Q214 171 199 172H47Q33 172 33 157Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M20 159Q22 181 46 182H202Q224 181 228 160M50 105q31-9 60-1 27 8 47 0 17-7 40-1M48 128q41-11 63-2 23 8 48-1 13-5 43-1M59 151q34-9 56-1 21 8 47-1 16-6 30-3" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M191 199h39v30h-39z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="124"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="154">1</text><path d="M320 216v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#EFF1F4" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="229"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="261">箱の外側を測る</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="294">閉じた時の形を記録</text><g transform="translate(500 237) scale(0.31)"><path d="M17 110l47-34 168 23v55l-47 28-168-17Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M17 110l168 19 47-30m-47 30v53M49 87l167 24m-166-9 29 3m48 7 38 6" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M39 133l34 4v20l-34-4z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M17 197h215m-215-6v12m215-12v12" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="246"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="276">2</text><path d="M320 338v9m-5-4 5 5 5-5" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect fill="#FFFFFF" height="107" rx="12" stroke="#0B0C10" stroke-width="2" width="582" x="29" y="351"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start" x="103" y="383">受付を確認</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="103" y="416">渡した荷物を控える</text><g transform="translate(500 359) scale(0.31)"><path d="M39 35h171v181H39Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M59 57h131v136H59Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M73 80h94m-94 21h102m-102 21h74m-74 28h91m-90 23h47" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M123 142l16 19 39-45" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path></g><rect fill="#25F4EE" height="42" rx="20" stroke="none" stroke-width="2" width="42" x="45" y="368"></rect><text fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="66" y="398">3</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">梱包から引き渡しまでの記録</text></svg><figcaption>図3：梱包から引き渡しまでの記録（LEAM作成）</figcaption></figure>
+<h2 id="s8"><span class="no en">08</span>乾燥の待ち時間にも費用が掛かるかを見る</h2>
+<p>費用の見積もりでは、材料のほか、加工、表面の仕上げ、作品の撮影、保管する棚、外装と配送の行を作ります。形を整える途中で素材が使えなくなった場合も記録します。乾燥が終わる前に次を作れる工程と、棚が空くまでは進められない工程を分けます。作業をしていない時間を全て人の作業費に入れず、保管と人員で実際に負担するものを確かめます。</p>
+<p>自社で梱包する場合は、別々の品を発送するたびに内箱を選ぶ時間を測ります。受注制作で梱包を外へ頼む場合は、完成した品を運び込む日程が必要です。締切までに工房で出来上がっても、引き渡し先へ移動できなければその日に送れません。倉庫から発送までの費用は、自社の配送契約と今回の荷姿から入力します。</p>
+<h2 id="s9"><span class="no en">09</span>工房で引き継ぎに使う記録</h2>
+<ul>
+<li>現物が棚にある品と、工程を終えていない品を分けます。</li>
+<li>乾きと検品、箱への固定、集荷の予定を別々に数えます。</li>
+<li>受付した加工内容と、現物の品番が揃うかを確かめます。</li>
+<li>注文ごとの発送期限と、欠品の対応手順を確認します。</li>
+<li>返品理由を分け、包装や発送前の作品の記録を残します。</li>
+</ul>
+<h2 id="s10"><span class="no en">10</span>現物を売った後に掲載が残る失敗を防ぐ</h2>
+<p>一点のみ売る作品では、配信や展示の後に撮った写真が残っても、現物がすでに取り置かれている場合があります。棚に現物がない品を再開する前には、引当済みか、制作を始めたのかを確かめます。写真を差し替えて別の木目を販売する場合は、以前の作品を説明した動画のリンクを確認します。同じ注文の売り切れを別の個体で埋めないようにします。</p>
+<p>作品の管理番号が裏側だけに付いていて、作業中に確かめるたびにひっくり返すなら、棚札を一緒に使います。仕上げで札を外す時には、作業の写真と控えを残し、元の番号へ戻します。似た色の品が並ぶ時期は、作品ごとの風合いを説明した写真を番号の近くに置きます。取り違えが起きた時は、どの手順で番号が消えたかを見直します。</p>
+<h2 id="s11"><span class="no en">11</span>出荷の予定を公開する前に手元で試す</h2>
+<p>見本を制作した日には、仕上げが終わるまでに空けた時間、昼までに届いた注文を梱包する場所、配送の締切のずれを控えます。実際に何も入れていない箱で試すと、重さのある品を包んだ時の作業が分かりません。工房の在庫は出来上がった品だけ数え、箱を閉じた品は集荷前の棚に移します。事故の原因を追うため、移した時間と担当を記録します。</p>
+<p>説明欄へ「通常の仕上げの日数」と「今注文した場合の配送の予定」を載せる時は、両方が同じ数字にならない理由を説明できるようにします。休業中の受付などで制作を始める日が後ろになることがあります。発送後に追跡の表示が更新される条件は、配送会社へ確認します。継続して売る品でも、棚の位置や担当が変わった時は日程を見直します。</p>
+<h2 id="s12"><span class="no en">12</span>倉庫にない品は営業日で並べて受付する</h2>
+<p>受注後に手を加える品の予定は、一つの制作日数の欄だけでは管理しにくくなります。注文が入り得る日から、指示が確定する日、工房へ渡す日、集荷が稼働する日を並べます。工房が営業していても集荷が止まる日があります。逆に、工房が閉まっていても倉庫が発送する完成品なら、どこにあるか確認してから販売を続けられます。</p>
+<p>受付の数を決める時は、一度に複数の工程を誰が担当できるかを見ます。加工が済んでも乾燥棚に置く場所が一つしか空いていなければ、その数の予定で調整します。塗り直しのために棚を使う見込みが分かったら、受付を減らした時点を記します。次の注文を増やすのは、先に受付した品を発送へ引き渡したことを確かめてからにします。</p>
+<p>工程の途中に別の仕事が入る工房では、塗りや彫りの道具の準備を共用する場合があります。同じ色を使う品を続けて仕上げることで準備が短くなる一方、個別に注文された色を誤って塗ることがあります。何を同時に加工し、どこを注文ごとに分けるか見えるようにします。共同の作業台に品番を置く場合は、粉などで札が読めなくなる前に控えを残します。</p>
+<h2 id="s13"><span class="no en">13</span>購入時の案内と受付後の回答に同じ基準を使う</h2>
+<p>事前の問い合わせで「贈る日までに届くか」と聞かれたら、その日のうちに作れるかと、配送できるかを別に考えます。名入れの確認が必要なら、内容を聞き取るまで工房の着手日を確定しないようにします。店頭で渡せる日を根拠に、配送で届く日まで約束しないようにします。目安を示す場合は、制作の条件や配送の地域が違えば変わることを添えます。</p>
+<p>注文時に指定した文字を変更したい連絡が来たら、加工を始めたか、やり直す材料を確保できるか、発送期限がどこかを確認します。新しい指示で進めると、変更前の指示が別の資料に残ることがあります。注文担当と工房で同じ版を使い、どちらの内容を加工したか出荷前に照らします。加工した品の写真に購入者の氏名が見える場合、公開する見本には流用しません。</p>
+<p>工房の予定は材料の入荷で変わります。届いた板の木目で仕上がりが変わる時は、寸法や使用目的を変えずに作れるか、説明していた内容と一致するかを確認します。同じ番号で販売した品を、供給が難しくなったという理由で別の材質へ替えず、必要なら受付を見直します。見え方の個体差と仕様そのものの変更を分けて伝えます。</p>
+<h2 id="s14"><span class="no en">14</span>作品が戻った時の置き場所を先に用意する</h2>
+<p>返送品を受け取る場所が工房の場合は、出荷する完成品の棚に置かないようにします。箱に記載された作品番号と注文を照らし、戻った現物の向きと状態を控えます。元の包みが使えない時は、交換した包材や破損の記録を写真で残します。使える状態かの判断が終わっていない作品は、新しい注文で引き当てないようにします。</p>
+<h2 id="faq"><span class="no en">15</span>よくある質問</h2><div class="faq">
+<details><summary>一点物は完成してからでないと販売できませんか？</summary><div class="a">完成在庫と注文後に作る品を分けます。後から作る品は、使える注文方式と、実際に守れる発送期限を先に確認します。</div></details>
+<details><summary>制作日数は削る時間だけを数えればよいですか？</summary><div class="a">乾燥、塗り直し、検品、梱包、集荷の予定も別に数えます。制作の終了と発送は別の時点です。</div></details>
+<details><summary>注文後に同じ形の品を代わりに送れますか？</summary><div class="a">注文した作品と異なる品は同じ荷物に入れません。履行できない場合は配送ポリシーに沿ってキャンセルします。</div></details>
+<details><summary>完成品の一点物も購入者都合で返品できませんか？</summary><div class="a">一点物であることだけでは決めません。対象注文と品目の条件、購入者の仕様へのカスタマイズがあるかを確認します。</div></details>
+<details><summary>制作の予定を説明欄に書けば発送期限が延びますか？</summary><div class="a">説明欄と実際の注文の期限は別に確認します。自店で使える注文方式と注文画面で確認できる期限を照らします。</div></details>
+<details><summary>木目の違いはどう伝えますか？</summary><div class="a">販売する現物と作品番号を一緒に撮ります。見本を使う場合は、注文した品とどこが異なる可能性があるかを示します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">一点物の制作日数の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。作れる日と発送できる日の決め方を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=one-of-a-kind-lead-time">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">16</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>（2026年12月23日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/" rel="noopener noreferrer" target="_blank">文化庁の著作物利用案内</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/household-goods/">日用雑貨のTikTok Shop｜実演と販売準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">作品が完成してから先に登録するもの</a></li><li><a href="#s2">制作が終わる時点と配送の始まりを分ける</a></li><li><a href="#s3">注文画面で使える日程の設定を確かめる</a></li><li><a href="#s4">購入者の指定を工房へ渡す</a></li><li><a href="#s5">発送できなくなった時の判断を先に決める</a></li><li><a href="#s6">配送と返品の条件を説明欄で混ぜない</a></li><li><a href="#s7">配信前に制作工程と完成品を撮り分ける</a></li><li><a href="#s8">乾燥の待ち時間にも費用が掛かるかを見る</a></li><li><a href="#s9">工房で引き継ぎに使う記録</a></li><li><a href="#s10">現物を売った後に掲載が残る失敗を防ぐ</a></li><li><a href="#s11">出荷の予定を公開する前に手元で試す</a></li><li><a href="#s12">倉庫にない品は営業日で並べて受付する</a></li><li><a href="#s13">購入時の案内と受付後の回答に同じ基準を使う</a></li><li><a href="#s14">作品が戻った時の置き場所を先に用意する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>一点物の販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=one-of-a-kind-lead-time">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "一点物は完成してからでないと販売できませんか？", "acceptedAnswer": {"@type": "Answer", "text": "完成在庫と注文後に作る品を分けます。後から作る品は、使える注文方式と、実際に守れる発送期限を先に確認します。"}}, {"@type": "Question", "name": "制作日数は削る時間だけを数えればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "乾燥、塗り直し、検品、梱包、集荷の予定も別に数えます。制作の終了と発送は別の時点です。"}}, {"@type": "Question", "name": "注文後に同じ形の品を代わりに送れますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文した作品と異なる品は同じ荷物に入れません。履行できない場合は配送ポリシーに沿ってキャンセルします。"}}, {"@type": "Question", "name": "完成品の一点物も購入者都合で返品できませんか？", "acceptedAnswer": {"@type": "Answer", "text": "一点物であることだけでは決めません。対象注文と品目の条件、購入者の仕様へのカスタマイズがあるかを確認します。"}}, {"@type": "Question", "name": "制作の予定を説明欄に書けば発送期限が延びますか？", "acceptedAnswer": {"@type": "Answer", "text": "説明欄と実際の注文の期限は別に確認します。自店で使える注文方式と注文画面で確認できる期限を照らします。"}}, {"@type": "Question", "name": "木目の違いはどう伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売する現物と作品番号を一緒に撮ります。見本を使う場合は、注文した品とどこが異なる可能性があるかを示します。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>シルバーアクセサリーのTikTok Shop販売｜手入れと装着の見せ方</title>
+<meta name="description" content="シルバーアクセサリーをTikTok Shopで販売する時の撮り方と準備を解説。SV925などの書き方、磨いた銀・いぶし・めっきの手入れの違い、指輪とチェーンの測り方、35秒の台本を紹介します。">
+<link rel="canonical" href="https://leam.co.jp/column/silver-accessories-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="シルバーアクセサリーのTikTok Shop販売｜手入れと装着の見せ方">
+<meta property="og:description" content="シルバーアクセサリーをTikTok Shopで販売する時の撮り方と準備を解説。SV925などの書き方、磨いた銀・いぶし・めっきの手入れの違い、指輪とチェーンの測り方、35秒の台本を紹介します。">
+<meta property="og:url" content="https://leam.co.jp/column/silver-accessories-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/silver-accessories-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="シルバーアクセサリーのTikTok Shop販売｜手入れと装着の見せ方">
+<meta name="twitter:description" content="シルバーアクセサリーをTikTok Shopで販売する時の撮り方と準備を解説。SV925などの書き方、磨いた銀・いぶし・めっきの手入れの違い、指輪とチェーンの測り方、35秒の台本を紹介します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/silver-accessories-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "シルバーアクセサリーのTikTok Shop販売｜手入れと装着の見せ方", "description": "シルバーアクセサリーをTikTok Shopで販売する時の撮り方と準備を解説。SV925などの書き方、磨いた銀・いぶし・めっきの手入れの違い、指輪とチェーンの測り方、35秒の台本を紹介します。", "inLanguage": "ja", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/silver-accessories-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/silver-accessories-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://jja.ne.jp/aboutjewellery/jewellery_qa/", "name": "日本ジュエリー協会のジュエリーQ&amp;A"}, {"@type": "WebPage", "url": "https://jja.ne.jp/lib/rules/pdf/metalguide.pdf", "name": "日本ジュエリー協会の素材等の表示規定"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&lang=ja-JP", "name": "TikTok Shop知的財産ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "シルバーアクセサリーのTikTok Shop販売｜手入れと装着の見せ方", "item": "https://leam.co.jp/column/silver-accessories-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=silver-accessories-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › シルバーアクセサリーのTikTok Shop販売｜手入れと装着の見せ方</p><span class="cat">ジュエリー</span><h1>シルバーアクセサリーのTikTok Shop販売｜手入れと装着の見せ方</h1><div class="meta"><time class="upd" datetime="2026-12-29">更新日：2026年12月29日</time><time datetime="2026-12-29">公開日：2026年12月29日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="胸像に掛けた丸い銀のペンダント、箱に入った指輪、腕輪、耳飾り、角を折った水色の磨き布と細い指輪を並べたイラスト" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="1200" height="630" rx="22" fill="#F6F7F9" stroke="none"/><rect x="60" y="54" width="1080" height="522" rx="36" fill="#FFFFFF" stroke="none"/><path d="M60 470H1140V540Q1140 576 1104 576H96Q60 576 60 540Z" fill="#ECEEF1" stroke="none"/><path d="M60 470L1140 470" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round"/><path d="M556 96H644V176Q644 206 678 220L744 246Q778 260 778 298V470H422V298Q422 260 456 246L522 220Q556 206 556 176Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="600" cy="96" rx="44" ry="12" fill="#ECEEF1" stroke="#0B0C10" stroke-width="4"/><path d="M548 214Q556 356 600 372Q644 356 652 214" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/><circle cx="600" cy="382" r="9" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><circle cx="600" cy="424" r="36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><circle cx="600" cy="424" r="26" fill="none" stroke="#5E6064" stroke-width="3"/><path d="M588 436Q590 414 612 410Q614 434 588 436ZM584 442L600 424" fill="none" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 330H352V410H150Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 330L176 214H326L352 330Z" fill="#ECEEF1" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="134" y="398" width="234" height="72" rx="10" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><circle cx="251" cy="360" r="46" fill="none" stroke="#0B0C10" stroke-width="20"/><circle cx="251" cy="360" r="46" fill="none" stroke="#FFFFFF" stroke-width="12"/><rect x="217" y="292" width="68" height="34" rx="9" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M230 316L242 302M250 316L262 302" fill="none" stroke="#C9CBD0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="196" y="390" width="110" height="20" rx="8" fill="#0B0C10" stroke="none"/><ellipse cx="896" cy="232" rx="86" ry="56" fill="none" stroke="#0B0C10" stroke-width="30"/><ellipse cx="896" cy="232" rx="86" ry="56" fill="none" stroke="#FFFFFF" stroke-width="20"/><path d="M820 202Q846 174 886 172M838 274Q870 294 916 286" fill="none" stroke="#25F4EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="972" cy="260" r="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><circle cx="949" cy="279" r="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><circle cx="896" cy="197" r="8" fill="#0B0C10" stroke="none"/><path d="M806 344Q828 334 850 344Q872 354 894 344Q916 334 938 344L980 386V470H806Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M938 344V386H980Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M822 362H924M964 402V456H822V362" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/><circle cx="1016" cy="436" r="27" fill="none" stroke="#0B0C10" stroke-width="17"/><circle cx="1016" cy="436" r="27" fill="none" stroke="#FFFFFF" stroke-width="9"/><path d="M1086 150V124M1086 176V202M1060 163H1046M1112 163H1126" fill="none" stroke="#FE2C55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M420 140V116M420 164V188M396 152H384M444 152H456" fill="none" stroke="#FE2C55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M1086 470V292M1046 292H1126M1060 470H1112" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1056 292L1056 322" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round"/><circle cx="1056" cy="338" r="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><circle cx="1056" cy="338" r="6" fill="#25F4EE" stroke="none"/><path d="M1116 292L1116 322" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round"/><circle cx="1116" cy="338" r="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><circle cx="1116" cy="338" r="6" fill="#25F4EE" stroke="none"/></svg><figcaption>胸像に掛けた丸い銀のペンダント、箱に入った指輪、腕輪と耳飾り、磨き布のイラスト（LEAM作成）</figcaption></figure><p class="lead">シルバーアクセサリーの動画は、色が変わることを隠さず、戻し方と着け方を手元で見せます。先に銀の割合と表面の仕上げを確かめると、話してよい言葉が決まります。ジュエリーの売上上位100店の直近30日の売上の合計は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約2.6億円でした。上位100店の合計なので、シルバーアクセサリーだけの売れ行きは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">色が変わることを、最初の10秒で話す</a></li><li><a href="#s2">「925」「Silver」「銀製」を書き分ける</a></li><li><a href="#s3">出品の前に、証明書を求められるかを調べる</a></li><li><a href="#s4">磨いた銀、いぶし、めっきで手入れを変える</a></li><li><a href="#s5">手入れの実演は、同じ光の中で前と後を撮る</a></li><li><a href="#s6">指輪は内側の直径、チェーンは端から端を測る</a></li><li><a href="#s7">装着は、留め具の動きを先に映す</a></li><li><a href="#s8">肌に触れる物の話は、資料のある範囲で止める</a></li><li><a href="#s9">35秒の台本は、手元の動きと画面の文字を分ける</a></li><li><a href="#s10">イヤリングは返品の扱いが違う</a></li><li><a href="#s11">届くまでに黒ずませない包み方を決める</a></li><li><a href="#s12">公開の前に見直す所</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>色が変わることを、最初の10秒で話す</h2>
+<p>銀は、使ううちに黒ずむことがある金属です。届いた時の白い輝きだけを見せると、数か月後に色が変わった時、不良品だと思われます。黒ずんだ私物と新品を横に並べ、「使うとこう変わります」と先に話してください。</p>
+<p>黒ずみの原因も短く添えます。<a href="https://jja.ne.jp/aboutjewellery/jewellery_qa/" rel="noopener noreferrer" target="_blank">日本ジュエリー協会のジュエリーQ&amp;A</a>では、表面の銀は硫化で黒くなると説明され、シルバー製品に温泉などの硫黄分は厳禁とされています。化粧品、薬品、塩素系の洗剤も、変色の原因に挙がっています。</p>
+<p>この説明は、買う気持ちを下げるための注意書きではありません。色が変わっても戻せるのか、戻す手間はどれくらいかを知りたい人への答えです。変わる前、変わった後、拭いた後の3つを、同じ指輪で見せます。</p>
+<p>反対に、変色しないと言い切る説明は避けます。表面に別の金属を重ねた商品でも、こすれた所や留め具の周りは状態が変わることがあります。</p>
+<h2 id="s2"><span class="no en">02</span>「925」「Silver」「銀製」を書き分ける</h2>
+<p>銀の商品は、書き方で伝わる中身が変わります。<a href="https://jja.ne.jp/lib/rules/pdf/metalguide.pdf" rel="noopener noreferrer" target="_blank">日本ジュエリー協会の素材等の表示規定</a>は、銀の割合が千分の800に届かない物を銀製品（シルバージュエリー）と表示しないように定めています。業界団体の決まりなので、商品名を考える時の物差しになります。</p>
+<div class="tw"><table><thead><tr><th scope="col">商品名での書き方</th><th scope="col">使える銀の割合</th><th scope="col">書き方の例</th></tr></thead><tbody><tr><td>SV、Silver、SILVER だけ</td><td>925以上</td><td>できれば数字を付けて「SV925」</td></tr><tr><td>銀 だけ</td><td>925以上</td><td>「銀の指輪（925）」</td></tr><tr><td>銀製</td><td>800以上</td><td>「銀製（800）のブローチ」</td></tr><tr><td>Sterling Silver</td><td>925</td><td>「Sterling Silver（925）」</td></tr></tbody></table></div>
+<p>めっきの商品は、土台の金属と表面の金属を分けて書きます。真ちゅうに銀めっきをした指輪を「シルバーリング」とだけ書くと、銀でできた指輪に見えます。「真ちゅうに銀めっき」と、商品名の近くに置いてください。</p>
+<p>銀の土台にロジウムを重ねた商品は、「銀925にロジウムめっき仕上げ」と書きます。同じ規定では、「ロジウム仕上げ」という言い方は不適切な例に入っています。裏側の刻印が925だけなら、表面のめっきはページの文で補います。</p>
+<p>ペンダントは、飾りとチェーンの素材が違うことがあります。飾りの刻印だけを映すと、チェーンまで銀だと受け取られます。飾り、チェーン、留め具の3つを順に映し、それぞれの素材を字幕に出します。</p>
+<h2 id="s3"><span class="no en">03</span>出品の前に、証明書を求められるかを調べる</h2>
+<p>素材の書き方が決まったら、商品ページを作る前に出品の条件を見ます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>には「貴重な原材料によるジュエリー」の項目があり、販売証明書やテストレポートなどの証明書と、商品とパッケージの写真が出品要件に挙げられています。</p>
+<p>このページには、どの銀製品が当てはまるかまでは書かれていません。販売者センターで選ぶ分類の画面を開き、書類を求められるかを見ます。分からない時は、撮影の費用をかける前に、TikTok Shopの窓口へ商品名と素材を伝えて聞いてください。</p>
+<p>仕入れ先には、銀の割合を調べた書類、めっきの種類、刻印の写真を頼みます。書類の品番と、手元の商品の品番が同じかも見ます。似た形の別の商品の書類では、手元の指輪の説明になりません。</p>
+<p>有名な柄やロゴに似せた物は、素材が本物の銀でも売れません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>では、商標や著作権のある素材を許可なく使った商品が、侵害の例とされています。自社で型を起こしていない柄は、仕入れ先に権利の書類を確かめます。</p>
+<h2 id="s4"><span class="no en">04</span>磨いた銀、いぶし、めっきで手入れを変える</h2>
+<p>同じ銀色でも、表面の作り方で拭き方が変わります。図1のように3つに分け、自社の商品がどれに当たるかを最初に伝えます。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 530" role="img" aria-label="銀の仕上げと拭き方の違い。磨いた銀は布で拭いて輝きを戻す。いぶしは溝の黒を残して表だけ拭く。めっきは強くこすらず汗を拭く。" style="width:100%;height:auto;display:block"><desc>銀の仕上げと拭き方の違い。磨いた銀は布で拭いて輝きを戻す。いぶしは溝の黒を残して表だけ拭く。めっきは強くこすらず汗を拭く。</desc><rect x="0" y="0" width="640" height="530" rx="18" fill="#F6F7F9" stroke="none"/><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"/><text x="320" y="59" font-family="sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">銀の仕上げと拭き方の違い</text><rect x="26" y="102" width="188" height="216" rx="10" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="120" cy="222" r="56" fill="none" stroke="#0B0C10" stroke-width="24"/><circle cx="120" cy="222" r="56" fill="none" stroke="#FFFFFF" stroke-width="15"/><rect x="74" y="140" width="92" height="44" rx="10" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M90 172L106 152M114 172L130 152" fill="none" stroke="#C9CBD0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 132V116M170 124H186" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="120" y="366" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="middle">磨いた銀</text><text x="120" y="406" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">布で拭いて</text><text x="120" y="438" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">輝きを戻す</text><rect x="226" y="102" width="188" height="216" rx="10" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="320" cy="222" r="56" fill="none" stroke="#0B0C10" stroke-width="24"/><circle cx="320" cy="222" r="56" fill="none" stroke="#FFFFFF" stroke-width="15"/><rect x="274" y="140" width="92" height="44" rx="10" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><rect x="286" y="150" width="68" height="24" rx="4" fill="#0B0C10" stroke="none"/><path d="M294 162Q302 150 311 162Q320 174 328 162Q336 150 345 162" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="366" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="middle">いぶし</text><text x="320" y="406" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">溝の黒は残し</text><text x="320" y="438" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">表だけ拭く</text><rect x="426" y="102" width="188" height="216" rx="10" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="520" cy="222" r="56" fill="none" stroke="#0B0C10" stroke-width="24"/><circle cx="520" cy="222" r="56" fill="none" stroke="#25F4EE" stroke-width="15"/><rect x="474" y="140" width="92" height="44" rx="10" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><rect x="486" y="150" width="68" height="24" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><text x="520" y="366" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="middle">めっき</text><text x="520" y="406" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">強くこすらず</text><text x="520" y="438" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">汗を拭く</text><text x="320" y="498" font-family="sans-serif" font-size="24" font-weight="700" fill="#0B0C10" text-anchor="middle">使える布と液は、作り手の案内で決める</text></svg><figcaption>図1：銀の仕上げと拭き方の違い（LEAM作成）</figcaption></figure>
+<p>磨いた銀は、柔らかい布で拭いて輝きを戻します。いぶしは、模様の溝をあえて黒くした仕上げです。磨き粉や液に漬けると、残したい黒まで落ちることがあります。溝は触らず、出っ張った所だけを布で軽くなでる場面を撮ります。</p>
+<p>めっきの商品は、研磨剤の入った布で強くこすると、表面の層が薄くなることがあります。使える布の種類を、作り手の手入れの案内で確かめてください。案内が無い時は、乾いた柔らかい布で汗を拭くところまでに止めます。</p>
+<p>石や革ひもが付く商品は、金属の部分だけを見て手入れを決めないようにします。銀に使える液が、石や接着剤には合わないことがあります。「この商品は水に漬けません」と、手で止めるしぐさと一緒に見せると伝わります。</p>
+<h2 id="s5"><span class="no en">05</span>手入れの実演は、同じ光の中で前と後を撮る</h2>
+<p>銀は周りの物を映すので、光が少し変わるだけで白くも黒くも見えます。拭く前と拭いた後で、照明、カメラの位置、背景の紙を動かさないでください。前だけを暗く撮ると、拭いた効果を大きく見せることになります。</p>
+<p>背景は白い紙と灰色の紙の2種類を試します。白い紙だけだと輪郭が消え、黒い布だけだと全体が黒ずんで見えます。撮る人の服の色も映り込むため、明るい無地の服を選びます。</p>
+<p>刻印を読ませる場面だけは、光の当て方を変えます。真上からの光では文字が白く飛ぶので、横から細い光を当て、彫った溝に影を作ります。指輪を少しずつ回し、「925」が読めた所で2秒止めてください。</p>
+<p>拭く場面は、布が汚れていくところまで映します。何回こすったか、どれくらい時間がかかったかを字幕に出すと、手間の見当が付きます。途中を切った時は「1分ほど拭きました」のように、省いた時間を書いてください。</p>
+<p>保管の仕方も、同じ動画の終わりに入れます。拭いてから、ほかのアクセサリーと重ならないように1つずつ袋に入れます。密閉できる小袋を付けて売るなら、その袋に入れて口を閉じるまでを見せます。</p>
+<h2 id="s6"><span class="no en">06</span>指輪は内側の直径、チェーンは端から端を測る</h2>
+<p>着けた時の行き違いは、数字の測り方がそろっていないと起きます。図2の2か所を、定規やノギスを当てたまま映します。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="指輪とチェーンの測る所。指輪は内側の直径を測り、16.00mmは10号。チェーンは留め具の輪も含めて端から端までを測る。" style="width:100%;height:auto;display:block"><desc>指輪とチェーンの測る所。指輪は内側の直径を測り、16.00mmは10号。チェーンは留め具の輪も含めて端から端までを測る。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none"/><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"/><text x="320" y="59" font-family="sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">指輪とチェーンの測る所</text><rect x="20" y="100" width="600" height="214" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><rect x="20" y="328" width="600" height="212" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="160" cy="208" r="72" fill="none" stroke="#0B0C10" stroke-width="26"/><circle cx="160" cy="208" r="72" fill="none" stroke="#25F4EE" stroke-width="17"/><path d="M100 208H220M100 196V220M220 196V220" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="288" y="176" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">内側の直径</text><text x="288" y="216" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">例：16.00mmは10号</text><text x="288" y="252" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">幅の数字も一緒に書く</text><circle cx="74" cy="386" r="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M60 376L52 366" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="108" cy="386" rx="16" ry="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><ellipse cx="137" cy="386" rx="16" ry="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><ellipse cx="166" cy="386" rx="16" ry="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><ellipse cx="195" cy="386" rx="16" ry="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><ellipse cx="224" cy="386" rx="16" ry="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><ellipse cx="253" cy="386" rx="16" ry="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><ellipse cx="282" cy="386" rx="16" ry="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><ellipse cx="311" cy="386" rx="16" ry="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><ellipse cx="340" cy="386" rx="16" ry="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><ellipse cx="369" cy="386" rx="16" ry="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><ellipse cx="398" cy="386" rx="16" ry="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><ellipse cx="427" cy="386" rx="16" ry="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><ellipse cx="456" cy="386" rx="16" ry="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><ellipse cx="485" cy="386" rx="16" ry="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><ellipse cx="514" cy="386" rx="16" ry="8" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><circle cx="546" cy="386" r="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M58 436H560M58 424V448M560 424V448" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="480" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="middle">端から端まで</text><text x="320" y="518" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">留め具の輪も長さに入れる</text></svg><figcaption>図2：指輪とチェーンの測る所（LEAM作成）</figcaption></figure>
+<p>日本の指輪の号数は、内側の直径で決まります。日本ジュエリー協会の表示規定に載る表では、10号が16.00mm、12号が16.67mm、15号が17.67mmです。海外の仕入れ先の番号は数え方が違うことがあるので、内径のミリの数字を必ず一緒に書きます。</p>
+<p>指の太さは、気温や時間帯でも変わります。協会の案内では、2サイズほど違う場合もあるとされています。「夕方にも測ってください」と一言添え、朝だけの採寸で選ばないように伝えます。</p>
+<p>幅の広い指輪は、同じ号数でもきつく感じる人がいます。幅のミリの数字を書き、細い指輪と広い指輪を同じ指に通した画を並べます。着けている人の号数を字幕に出すと、自分の手と比べられます。</p>
+<p>チェーンの長さは、留め具を含めて端から端まで測ります。40cmと45cmを同じ人が着け、鎖骨との位置を正面から撮ってください。長さを変えられる物は、短く留めた時と長く留めた時の2つの数字を出します。</p>
+<h2 id="s7"><span class="no en">07</span>装着は、留め具の動きを先に映す</h2>
+<p>着けた姿がきれいでも、一人で留められるかは別の疑問です。小さな引き輪は、爪の長い人や手元が見えにくい人には扱いにくいことがあります。図3の順番で、指先を大きく映してください。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="引き輪を留める順番。1、つまみを引いてすき間を開ける。2、反対の端の輪を通す。3、軽く引いて外れないかを見る。" style="width:100%;height:auto;display:block"><desc>引き輪を留める順番。1、つまみを引いてすき間を開ける。2、反対の端の輪を通す。3、軽く引いて外れないかを見る。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none"/><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"/><text x="320" y="59" font-family="sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">引き輪を留める順番</text><rect x="20" y="100" width="600" height="138" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="56" cy="169" r="22" fill="#0B0C10" stroke="none"/><text x="56" y="178" font-family="sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text><rect x="20" y="250" width="600" height="138" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="56" cy="319" r="22" fill="#0B0C10" stroke="none"/><text x="56" y="328" font-family="sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text><rect x="20" y="400" width="600" height="138" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><circle cx="56" cy="469" r="22" fill="#0B0C10" stroke="none"/><text x="56" y="478" font-family="sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text><path d="M227 166A36 36 0 1 0 227 202" fill="none" stroke="#0B0C10" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M227 166A36 36 0 1 0 227 202" fill="none" stroke="#25F4EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 144L182 128" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="184" r="11" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M160 118L130 118M140.7 125.3L130 118L140.7 110.7" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M207 308A36 36 0 1 0 207 344" fill="none" stroke="#0B0C10" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M207 308A36 36 0 1 0 207 344" fill="none" stroke="#25F4EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 286L162 270" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="326" r="11" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M262 326H306" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="242" cy="326" r="18" fill="none" stroke="#0B0C10" stroke-width="13"/><circle cx="242" cy="326" r="18" fill="none" stroke="#FFFFFF" stroke-width="6"/><path d="M296 284L248 284M258.7 291.3L248 284L258.7 276.7" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="186" cy="474" r="36" fill="none" stroke="#0B0C10" stroke-width="20"/><circle cx="186" cy="474" r="36" fill="none" stroke="#25F4EE" stroke-width="11"/><path d="M180 434L172 418" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="474" r="11" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><circle cx="236" cy="474" r="20" fill="none" stroke="#0B0C10" stroke-width="13"/><circle cx="236" cy="474" r="20" fill="none" stroke="#FFFFFF" stroke-width="6"/><path d="M262 474L300 474M289.3 466.7L300 474L289.3 481.3" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="330" y="160" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">つまみを引く</text><text x="330" y="200" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">すき間が開くのを映す</text><text x="330" y="310" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">輪を通す</text><text x="330" y="350" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">反対の端を入れる</text><text x="330" y="460" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">軽く引く</text><text x="330" y="500" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">外れないかを見る</text></svg><figcaption>図3：引き輪を留める順番（LEAM作成）</figcaption></figure>
+<p>首の後ろで留める動きは、正面からは見えません。先に手元で3つの動きを見せ、次に後ろ姿で同じ動きをもう一度映します。前で留めてから後ろへ回す着け方もあるなら、その動きも見せます。</p>
+<p>指輪は、関節を通る時の動きを撮ります。はめる所だけでなく、外す所まで続けて見せると、きつさの見当が付きます。腕輪は、開く向きと、開いてよい幅を示します。銀の腕輪を何度も広げると形が崩れるため、横から滑らせて着ける物はその向きを矢印で見せます。</p>
+<p>引っかかりやすい場所も見せておきます。編んだニットの上で留め具を動かし、糸を拾うかどうかを映します。石の爪や細い鎖が服に当たる位置も、着けた本人の手で確かめます。</p>
+<h2 id="s8"><span class="no en">08</span>肌に触れる物の話は、資料のある範囲で止める</h2>
+<p>「金属アレルギーでも安心」「肌にやさしい」といった言葉は使いません。日本ジュエリー協会は、汗などでわずかに溶けた金属が、かぶれや炎症を起こすことがあると説明しています。症状が出たら使うのをやめ、専門の医師に相談するよう案内しています。</p>
+<p>「ニッケルフリー」と書く時も、安全だという意味の言葉を続けません。表示規定は、ニッケルを含まないから安全だという表現を付けないように定めています。書くのは「ニッケルを使っていません（仕入れ先の試験書で確認）」までです。</p>
+<p>ピアスは、耳に通る軸の素材を飾りと分けて書きます。飾りが銀925でも、軸はほかの金属ということがあります。同じ規定は、体に穴をあけて使う装身具の軸（ポスト）に、ニッケルを含む貴金属を使わないものとしています。仕入れ先に軸の素材を聞き、軸だけを指でつまんで映して、素材の名前を字幕に出します。</p>
+<p>着けたまま避けたい場所も伝えます。協会の案内では、貴金属は熱を伝えやすく、着けたままサウナに入るとやけどの原因になるとされています。温泉は、初めに書いたとおり黒ずみの原因です。「温泉とサウナの前に外します」と、外して箱に入れる画で見せます。</p>
+<p>宝石や真珠が付いた商品には、別の注意が加わります。同じ案内は、宝石の付いたジュエリーは入浴の時に外すこと、真珠は化粧品が付かないようにすることを勧めています。銀だけの指輪と同じ手入れの紙を使い回さず、付いている石に合わせて書き分けます。</p>
+<h2 id="s9"><span class="no en">09</span>35秒の台本は、手元の動きと画面の文字を分ける</h2>
+<p>次は、銀925の指輪を例にした台本です。声と画面の文字に同じ文を並べると、読む量が増えます。声は動きの説明、文字は数字と素材、と役を分けます。</p>
+<div class="tw"><table><thead><tr><th scope="col">秒</th><th scope="col">手元の動き</th><th scope="col">声</th><th scope="col">画面の文字</th></tr></thead><tbody><tr><td>0〜6</td><td>黒ずんだ私物と新品を並べる</td><td>「銀は、使うとこのくらい色が変わります」</td><td>同じ形・約1年使用</td></tr><tr><td>6〜15</td><td>布で拭き、同じ場所を寄って映す</td><td>「柔らかい布で、溝の外側だけを拭きます」</td><td>拭いた時間 約1分</td></tr><tr><td>15〜23</td><td>内側の刻印と、ノギスの目盛り</td><td>「内側の直径は16ミリです」</td><td>銀925・10号・幅4mm</td></tr><tr><td>23〜30</td><td>指にはめ、関節を通して外す</td><td>「着けている人は、ふだん9号です」</td><td>モデル 9号／着用 10号</td></tr><tr><td>30〜35</td><td>小袋に入れて口を閉じる</td><td>「外したら拭いて、1つずつしまいます」</td><td>布と小袋が付きます</td></tr></tbody></table></div>
+<p>黒ずんだ私物を使えない時は、薬品で急に黒くした物を代わりにしません。普通に使った色の変わり方とは違うためです。変色した見本が無いなら、文字で伝えるだけにします。</p>
+<p>「一生使える」「どんな服にも合う」は、確かめようのない言い方です。代わりに「幅4mmなので、別の細い指輪と重ねても関節が曲がります」のように、画で見て分かる事を話します。</p>
+<h2 id="s10"><span class="no en">10</span>イヤリングは返品の扱いが違う</h2>
+<p>耳に着ける物を売る時は、返品の説明を指輪と分けます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>では、イヤリングが「不要になった」という理由で返品できない商品に挙がっています。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>には、破損や説明との違いを受け取りから90日まで申し出られる保証がありますが、イヤリングはこの保証の対象外です。</p>
+<p>ピアスを含め、どの出品がこの扱いになるかは、商品の詳細ページの返品欄に出る表示で見ます。指輪やペンダントも、同じ欄で確かめてから文を書きます。自社の判断で「アクセサリーは返品できません」とまとめて書かないようにします。</p>
+<p>飾りが取れて届いた、号数が違う、925と書いた物に刻印が無いという申し出は、気が変わった場合とは別です。届いた写真、出荷前の写真、注文の号数の3つを並べて見ます。号数違いを防ぐには、袋に入れる前にサイズ棒へ通して撮るのが確実です。</p>
+<h2 id="s11"><span class="no en">11</span>届くまでに黒ずませない包み方を決める</h2>
+<p>小さなアクセサリーは、傷より先に絡まりを防ぎます。チェーンは留め具を閉じ、台紙に掛けてから小袋に入れます。指輪とペンダントを一緒に送る時も、袋を分けます。</p>
+<p>長く置いた在庫は、出荷の日に色を見直します。袋の口が開いたまま棚に置くと、売る前に色が変わることがあります。袋を開けた日を小さな札に書き、古い物から先に出してください。</p>
+<p>輪ゴムやゴムの入った緩衝材は、硫黄を含むことがあるので、銀に直接触れさせません。箱の内側の紙や布も、新しく仕入れた時に端切れと一緒に1週間ほど置いて、色の変化を見ておくと安心して使えます。</p>
+<p>手入れの紙には、この商品の仕上げに合う拭き方だけを書きます。いぶしの指輪に、磨いた銀用の紙を入れると、黒を落とす手入れを勧めることになります。仕上げごとに紙の色を変えると、詰め間違いに気付けます。</p>
+<h2 id="s12"><span class="no en">12</span>公開の前に見直す所</h2>
+<ul>
+<li>商品名の銀の書き方が、割合を調べた書類と合っている</li>
+<li>飾り、チェーン、留め具、ピアスの軸の素材を別々に書いている</li>
+<li>めっきの商品を、銀でできた物のように書いていない</li>
+<li>指輪は号数と内側の直径、チェーンは留め具を含む長さが出ている</li>
+<li>拭く前と拭いた後の光が同じで、省いた時間を字幕に出している</li>
+<li>いぶしやめっきに合わない手入れを、付属の紙で勧めていない</li>
+<li>イヤリングと、それ以外の返品の文を分けている</li>
+</ul>
+<p>公開した後は、質問の多い順に画像の並びを変えます。「サイズが分からない」が続くなら、内側の直径の画像を2枚目へ移します。「黒くなった」という声が届いたら、手入れの動画のリンクを返すだけで終わらせず、最初の10秒に色の話が入っていたかを見直してください。</p>
+<h2 id="faq"><span class="no en">13</span>よくある質問</h2><div class="faq">
+<details><summary>シルバーアクセサリーの動画では、変色の話をしたほうがよいですか？</summary><div class="a">先に話します。銀は硫黄分などで黒くなることがあるため、変わった色と、布で拭いた後の色を同じ光の中で見せます。</div></details>
+<details><summary>「シルバー」とだけ書いてもよいですか？</summary><div class="a">日本ジュエリー協会の表示規定では、Silverだけの表示は銀の割合が925以上の物に限られます。銀めっきの商品は、土台の金属と「銀めっき」を書きます。</div></details>
+<details><summary>出品に証明書は要りますか？</summary><div class="a">TikTok Shopの「貴重な原材料によるジュエリー」には、証明書などの出品要件があります。銀の商品が当てはまるかは、販売者センターの分類の画面で確かめます。</div></details>
+<details><summary>いぶし仕上げの商品は、どう手入れを見せますか？</summary><div class="a">溝の黒は残し、出っ張った所だけを柔らかい布で軽く拭きます。磨き粉や液は黒を落とすことがあるので、作り手の案内で使えるかを見ます。</div></details>
+<details><summary>指輪の号数は何を測りますか？</summary><div class="a">内側の直径を測ります。10号は16.00mm、15号は17.67mmです。海外の番号は数え方が違うことがあるため、ミリの数字も書きます。</div></details>
+<details><summary>「金属アレルギーでも使える」と言えますか？</summary><div class="a">言えません。金属の感じ方は人によって違います。使っている金属の名前を伝え、症状が出たら使用をやめて医師に相談する案内にとどめます。</div></details>
+<details><summary>イヤリングは返品を受け付けますか？</summary><div class="a">「不要になった」という理由の返品では、イヤリングは対象外の商品に挙がっています。破損や、注文と違う物が届いた時は、別の理由として確認します。</div></details>
+</div>
+<div class="ctabox"><div class="ct">シルバーアクセサリーの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用を支援しています。銀の割合の書き方、仕上げごとの手入れ、留め具の見せ方をそろえ、撮る場面と商品ページの文にまとめます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=silver-accessories-tiktok-shop">銀製品の見せ方を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">14</span>参考情報</h2><ul class="source-list"><li><a href="https://jja.ne.jp/aboutjewellery/jewellery_qa/" rel="noopener noreferrer" target="_blank">日本ジュエリー協会のジュエリーQ&amp;A</a>（2026年12月26日確認）</li><li><a href="https://jja.ne.jp/lib/rules/pdf/metalguide.pdf" rel="noopener noreferrer" target="_blank">日本ジュエリー協会の素材等の表示規定</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月26日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-jewelry-market/">【2026年12月版】TikTok Shopのジュエリー市場｜素材別の売り方</a></b><span>ジュエリー全体の売り方を見る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/precious-metal-jewelry-tiktok-shop/">貴金属ジュエリーのTikTok Shop動画｜素材と保証</a></b><span>金やプラチナ、保証の説明を確かめる</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/returns-refunds/">TikTok Shopの返品・返金｜セラーの対応期限と自動承認</a></b><span>返品の期限と対応の流れを見る</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">色が変わることを、最初の10秒で話す</a></li><li><a href="#s2">「925」「Silver」「銀製」を書き分ける</a></li><li><a href="#s3">出品の前に、証明書を求められるかを調べる</a></li><li><a href="#s4">磨いた銀、いぶし、めっきで手入れを変える</a></li><li><a href="#s5">手入れの実演は、同じ光の中で前と後を撮る</a></li><li><a href="#s6">指輪は内側の直径、チェーンは端から端を測る</a></li><li><a href="#s7">装着は、留め具の動きを先に映す</a></li><li><a href="#s8">肌に触れる物の話は、資料のある範囲で止める</a></li><li><a href="#s9">35秒の台本は、手元の動きと画面の文字を分ける</a></li><li><a href="#s10">イヤリングは返品の扱いが違う</a></li><li><a href="#s11">届くまでに黒ずませない包み方を決める</a></li><li><a href="#s12">公開の前に見直す所</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>シルバーアクセサリーの販売を相談</b><p>素材の書き方と手入れの説明を、撮影の前にそろえます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=silver-accessories-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "シルバーアクセサリーの動画では、変色の話をしたほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "先に話します。銀は硫黄分などで黒くなることがあるため、変わった色と、布で拭いた後の色を同じ光の中で見せます。"}}, {"@type": "Question", "name": "「シルバー」とだけ書いてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "日本ジュエリー協会の表示規定では、Silverだけの表示は銀の割合が925以上の物に限られます。銀めっきの商品は、土台の金属と「銀めっき」を書きます。"}}, {"@type": "Question", "name": "出品に証明書は要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopの「貴重な原材料によるジュエリー」には、証明書などの出品要件があります。銀の商品が当てはまるかは、販売者センターの分類の画面で確かめます。"}}, {"@type": "Question", "name": "いぶし仕上げの商品は、どう手入れを見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "溝の黒は残し、出っ張った所だけを柔らかい布で軽く拭きます。磨き粉や液は黒を落とすことがあるので、作り手の案内で使えるかを見ます。"}}, {"@type": "Question", "name": "指輪の号数は何を測りますか？", "acceptedAnswer": {"@type": "Answer", "text": "内側の直径を測ります。10号は16.00mm、15号は17.67mmです。海外の番号は数え方が違うことがあるため、ミリの数字も書きます。"}}, {"@type": "Question", "name": "「金属アレルギーでも使える」と言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "言えません。金属の感じ方は人によって違います。使っている金属の名前を伝え、症状が出たら使用をやめて医師に相談する案内にとどめます。"}}, {"@type": "Question", "name": "イヤリングは返品を受け付けますか？", "acceptedAnswer": {"@type": "Answer", "text": "「不要になった」という理由の返品では、イヤリングは対象外の商品に挙がっています。破損や、注文と違う物が届いた時は、別の理由として確認します。"}}]}</script>
+</body>
+</html>
