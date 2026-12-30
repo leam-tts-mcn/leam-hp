@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>犬の散歩用品のTikTok Shop動画｜装着とサイズの実演</title>
+<meta name="description" content="首輪・ハーネス・リードをTikTok Shopで紹介する動画の作り方です。首回りと胴回りの測り方、金具の見せ方、強さの言い方、サイズ違いの返品までを順に解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/dog-walking-gear-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="犬の散歩用品のTikTok Shop動画｜装着とサイズの実演">
+<meta property="og:description" content="首輪・ハーネス・リードをTikTok Shopで紹介する動画の作り方です。首回りと胴回りの測り方、金具の見せ方、強さの言い方、サイズ違いの返品までを順に解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/dog-walking-gear-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/dog-walking-gear-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="犬の散歩用品のTikTok Shop動画｜装着とサイズの実演">
+<meta name="twitter:description" content="首輪・ハーネス・リードをTikTok Shopで紹介する動画の作り方です。首回りと胴回りの測り方、金具の見せ方、強さの言い方、サイズ違いの返品までを順に解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/dog-walking-gear-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "犬の散歩用品のTikTok Shop動画｜装着とサイズの実演", "description": "首輪・ハーネス・リードをTikTok Shopで紹介する動画の作り方です。首回りと胴回りの測り方、金具の見せ方、強さの言い方、サイズ違いの返品までを順に解説します。", "inLanguage": "ja", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/dog-walking-gear-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/dog-walking-gear-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://www.kokusen.go.jp/news/data/n-20191024_2.html", "name": "国民生活センター"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/", "name": "消費者庁の不実証広告規制"}, {"@type": "WebPage", "url": "https://www.env.go.jp/council/14animal/ref59_2.pdf", "name": "環境省の家庭動物等の飼養及び保管に関する基準"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/attach/pdf/index-8.pdf", "name": "農林水産省の資料"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/", "name": "繊維製品の一覧"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/", "name": "雑貨工業品の一覧"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shopの注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shopの販売手数料"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "犬の散歩用品のTikTok Shop動画｜装着とサイズの実演", "item": "https://leam.co.jp/column/dog-walking-gear-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=dog-walking-gear-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 犬の散歩用品のTikTok Shop動画｜装着とサイズの実演</p><span class="cat">ペット</span><h1>犬の散歩用品のTikTok Shop動画｜装着とサイズの実演</h1><div class="meta"><time class="upd" datetime="2026-12-30">更新日：2026年12月30日</time><time datetime="2026-12-30">公開日：2026年12月30日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="ハーネスを着けた犬が横を向いて立ち、背中の輪から赤いリードが上の手まで伸び、右に巻き尺と首輪を置いたイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1200" height="630" rx="22" fill="#F6F7F9" stroke="none"></rect><rect x="74" y="67" width="1052" height="506" rx="40" fill="#FFFFFF" stroke="none"></rect><path d="M130 508H1070" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M497.3 386.8L510.6 507L477.2 507L457.2 386.8ZM343.6 386.8L393.7 440.2L387.1 507L353.7 507L353.7 443.6L313.6 403.5Z" fill="#EFF1F4" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M276.8 289.9C233.4 273.2 203.4 229.8 220.1 189.7C230.1 173 250.1 183.1 246.8 203.1C243.4 233.2 270.2 256.5 300.2 269.9Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M270.2 289.9C330.3 266.6 440.5 273.2 497.3 276.6C517.3 256.5 527.3 229.8 537.4 209.8C550.7 183.1 580.8 173 607.5 183.1L630.9 206.4L681 216.5C697.7 223.1 694.3 246.5 677.6 253.2L627.5 266.6C614.2 283.3 607.5 296.6 602.5 316.7C597.5 350.1 587.5 373.4 567.4 390.1L567.4 507L530.7 507L520.7 406.8C470.6 416.9 407.1 413.5 367 400.2L347 440.2L350.3 507L313.6 507L306.9 436.9C276.8 403.5 256.8 350.1 270.2 289.9Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M550.7 196.4C524 196.4 504 233.2 517.3 269.9C540.7 276.6 567.4 249.9 570.8 216.5Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path><ellipse cx="610.8" cy="213.1" rx="7.5" ry="8.3" fill="#0B0C10" stroke="none"></ellipse><ellipse cx="686" cy="223.1" rx="10" ry="8.3" fill="#0B0C10" stroke="none"></ellipse><path d="M677.6 246.5C664.3 253.2 647.6 253.2 637.6 246.5" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M470.6 273.2L500.6 274.9L507.3 410.2L480.6 413.5Z" fill="#FE2C55" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M497.3 286.6L590.8 340L582.5 360.1L500.6 316.7Z" fill="#FE2C55" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><ellipse cx="483.9" cy="263.2" rx="11.7" ry="11.7" fill="none" stroke="#0B0C10" stroke-width="3.5"></ellipse><path d="M484 258L543 138" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"></path><path d="M484 258L543 138" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path><path d="M580 96L638 78L650 122L594 140Z" fill="#EFF1F4" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M526 96C530 84 544 82 552 88C562 82 574 86 580 96L594 140C584 152 566 156 550 152C532 152 520 140 522 124C516 116 518 102 526 96Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M524 118H550M528 134H552M530 104H552" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><ellipse cx="920" cy="443" rx="126" ry="57" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="920" cy="434" rx="96" ry="36" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><rect x="881" y="470" width="75" height="36" rx="7.5" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></rect><path d="M920 470V506" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><ellipse cx="1019" cy="479" rx="16.5" ry="16.5" fill="none" stroke="#0B0C10" stroke-width="5"></ellipse><path d="M656 480H760V504H656Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M676 480V492M690 480V492M704 480V496M718 480V492M732 480V492M746 480V496" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><ellipse cx="656" cy="460" rx="44" ry="44" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="656" cy="460" rx="20" ry="20" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><path d="M760 476V508" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path></svg><figcaption>ハーネスを着けた犬と手に持ったリード、巻き尺、首輪のイラスト（LEAM作成）</figcaption></figure><p class="lead">犬の散歩用品は、犬に着けた姿がかわいく撮れても、体に合うかと外れないかが伝わらなければ選べません。首回りと胴回りを測る所から始め、金具を留め、実際に歩いて止まる所までを撮ります。ペット用品の売上上位100店の直近30日の売上の合計は約7,500万円です（2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計）。この額はフードやトイレ用品を含むため、散歩用品の売れ行きは読み取れません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">首輪・ハーネス・リードで、買う人の不安は違う</a></li><li><a href="#s2">首回りと胴回りは、立った犬で測って見せる</a></li><li><a href="#s3">金具とひもは、止まった画で大きく映す</a></li><li><a href="#s4">着ける手順は、犬の後ろではなく横から撮る</a></li><li><a href="#s5">歩く・止まる・すれ違うの3場面で30秒</a></li><li><a href="#s6">撮る人に渡す依頼書は、サイズ表と犬の寸法から書く</a></li><li><a href="#s7">LIVEでは、サイズの相談に順番を付けて答える</a></li><li><a href="#s8">外で撮る日は、場所と持ち方の決まりから作る</a></li><li><a href="#s9">虫よけや健康をうたう商品は、同じ棚に入れない</a></li><li><a href="#s10">サイズが合わなかった時の案内を、買う前に見せる</a></li><li><a href="#s11">見積もりは、サイズの数だけ増える費用から書く</a></li><li><a href="#s12">公開前に見直す4つの場面</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>首輪・ハーネス・リードで、買う人の不安は違う</h2>
+<p>首輪を選ぶ人は、きつくないか、後ろに下がった時に抜けないかを気にします。ハーネスを選ぶ人は、足を通す手順と、わきの下がこすれないかを見ます。リードを選ぶ人が知りたいのは、手に持った時の太さと、金具の重さです。3つを1本の動画に詰めると、どの不安にも答えないまま終わります。1本につき商品は1つ、答える不安も1つに絞ります。</p>
+<p>セットで売る場合も、撮り方は分けます。首輪とリードのセットなら、首輪のサイズ選びで1本、金具の留め方で1本です。セットの中身は<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿ってSKUに書き、色とサイズは同じ商品ページの選択肢にします。首輪とハーネスのように形が違う商品は、1つのページにまとめず別に登録します。</p>
+<h2 id="s2"><span class="no en">02</span>首回りと胴回りは、立った犬で測って見せる</h2>
+<p>サイズの説明は「Sは小型犬用です」だけでは足りません。同じ体重でも、胸が深い犬と丸い犬では胴回りが変わるからです。動画の前半で、やわらかいメジャーを使って2か所を測ります。犬が座ると首も胴も太さが変わるため、立たせた姿で測ります。</p>
+<figure data-layout="測る"><svg aria-label="立った姿で測る二か所。Aの首回りは首の付け根を一周、Bの胴回りは前足のすぐ後ろを一周。余裕を見る指の本数は説明書で確かめる。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 576" xmlns="http://www.w3.org/2000/svg"><desc>Aの首回りは首の付け根を一周、Bの胴回りは前足のすぐ後ろを一周。余裕を見る指の本数は説明書で確かめる。</desc><rect x="0" y="0" width="640" height="576" rx="18" fill="#F6F7F9" stroke="none"></rect><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"></rect><text x="320" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle">立った姿で測る二か所</text><path d="M359.2 310L369.6 403.6L343.6 403.6L328 310ZM239.6 310L278.6 351.6L273.4 403.6L247.4 403.6L247.4 354.2L216.2 323Z" fill="#EFF1F4" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M187.6 234.6C153.8 221.6 130.4 187.8 143.4 156.6C151.2 143.6 166.8 151.4 164.2 167C161.6 190.4 182.4 208.6 205.8 219Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M182.4 234.6C229.2 216.4 315 221.6 359.2 224.2C374.8 208.6 382.6 187.8 390.4 172.2C400.8 151.4 424.2 143.6 445 151.4L463.2 169.6L502.2 177.4C515.2 182.6 512.6 200.8 499.6 206L460.6 216.4C450.2 229.4 445 239.8 441.1 255.4C437.2 281.4 429.4 299.6 413.8 312.6L413.8 403.6L385.2 403.6L377.4 325.6C338.4 333.4 289 330.8 257.8 320.4L242.2 351.6L244.8 403.6L216.2 403.6L211 349C187.6 323 172 281.4 182.4 234.6Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M400.8 161.8C380 161.8 364.4 190.4 374.8 219C393 224.2 413.8 203.4 416.4 177.4Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path><ellipse cx="447.6" cy="174.8" rx="5.9" ry="6.5" fill="#0B0C10" stroke="none"></ellipse><ellipse cx="506.1" cy="182.6" rx="7.8" ry="6.5" fill="#0B0C10" stroke="none"></ellipse><path d="M499.6 200.8C489.2 206 476.2 206 468.4 200.8" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M372.2 213.8C387.8 237.2 416.4 250.2 442.4 247.6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M341 222.9C351.4 258 354 297 354 330.8" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M434 246L508 262" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="434" cy="246" r="5" fill="#FE2C55" stroke="none"></circle><text x="530" y="272" fill="#FE2C55" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle">A</text><path d="M341 222L330 128" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="341" cy="222" r="5" fill="#FE2C55" stroke="none"></circle><text x="328" y="118" fill="#FE2C55" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle">B</text><text x="40" y="462" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="start">A</text><text x="76" y="462" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="start">首回り</text><text x="212" y="462" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">首の付け根を一周</text><text x="40" y="506" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="start">B</text><text x="76" y="506" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="start">胴回り</text><text x="212" y="506" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">前足のすぐ後ろを一周</text><text x="76" y="550" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="start">余裕</text><text x="212" y="550" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">指が入る数は説明書で</text></svg><figcaption>図1：立った姿で測る二か所（LEAM作成）</figcaption></figure>
+<p>首回りは、首輪が落ち着く首の付け根を一周します。胴回りは、前足のすぐ後ろの、胸のいちばん太い所です。図1の赤い線の位置にメジャーを当て、数字を読み上げてから、商品のサイズ表の行を指で示します。毛の長い犬は、毛を押さえた時と押さえない時で数字がずれるので、どちらで測ったかを字幕に書きます。</p>
+<p>サイズ表の数字が何を指しているかも確かめます。「首回り30〜40cm」が、首輪を留められる範囲なのか、合う犬の首の太さなのかで、選ぶサイズが1つ変わります。仕入れ先の仕様書と、手元の商品を最小と最大の穴で留めて測った長さを並べ、商品ページには両方を書きます。子犬に買う人には、いま合う穴と、いちばん外側の穴までの残りも伝えます。成長の早さは犬によって違うので「半年は使えます」とは言わず、首回りを測り直す日を決めておくよう勧めます。余裕を見る時に入れる指の本数は、商品の説明書の指示に合わせます。</p>
+<h2 id="s3"><span class="no en">03</span>金具とひもは、止まった画で大きく映す</h2>
+<p>歩いている場面だけでは、金具の形は見えません。犬に着ける前に、机の上で図2の5か所を1つずつ映します。色を選べる商品でも、金具の形と縫い方が全色で同じかを現物で見ておきます。</p>
+<figure data-layout="部位"><svg aria-label="寄って撮る金具とひもの場所。Aはバックル、Bは首輪側のDカン、Cはナスカンのレバー、Dは縫い目、Eは持ち手。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 634" xmlns="http://www.w3.org/2000/svg"><desc>Aはバックル、Bは首輪側のDカン、Cはナスカンのレバー、Dは縫い目、Eは持ち手。</desc><rect x="0" y="0" width="640" height="634" rx="18" fill="#F6F7F9" stroke="none"></rect><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"></rect><text x="320" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle">寄って撮る金具とひもの場所</text><ellipse cx="112" cy="264" rx="84" ry="60" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="112" cy="254" rx="63" ry="40" fill="#F6F7F9" stroke="#0B0C10" stroke-width="4"></ellipse><rect x="79" y="303" width="66" height="30" rx="5" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></rect><path d="M112 303V333" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M194 236L194 292C258 292 258 236 194 236Z" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M386 262L492 262C540 262 560 236 560 208C560 170 502 170 502 208C502 236 520 262 552 262" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="22"></path><path d="M386 262L492 262C540 262 560 236 560 208C560 170 502 170 502 208C502 236 520 262 552 262" fill="none" stroke="#25F4EE" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"></path><path d="M396 256V268M408 256V268M420 256V268" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M268.8 236.7C241.9 236.7 228.5 252.4 228.5 270.3C228.5 290.5 244.2 303.9 264.3 303.9C277.8 303.9 286.7 297.2 291.2 288.2" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><path d="M268.8 236.7L291.2 243.4L291.2 288.2" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><path d="M291.2 245.7L347.2 250.2L347.2 286L291.2 286Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="304.6" y="232.2" width="20.2" height="17.9" rx="4.5" fill="#FE2C55" stroke="#0B0C10" stroke-width="3"></rect><path d="M347.2 268.1H362.9" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path><path d="M362.9 245.7L387.5 245.7L387.5 290.5L362.9 290.5Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 318L84 372" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="98" cy="318" r="5" fill="#FE2C55" stroke="none"></circle><text x="76" y="398" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">A</text><path d="M217 240L204 170" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="217" cy="240" r="5" fill="#FE2C55" stroke="none"></circle><text x="202" y="158" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">B</text><path d="M315 240L326 170" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="315" cy="240" r="5" fill="#FE2C55" stroke="none"></circle><text x="328" y="158" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">C</text><path d="M408 262L430 340" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="408" cy="262" r="5" fill="#FE2C55" stroke="none"></circle><text x="434" y="368" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">D</text><path d="M531 180L556 138" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="531" cy="180" r="5" fill="#FE2C55" stroke="none"></circle><text x="566" y="128" fill="#FE2C55" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">E</text><text x="40" y="440" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">A</text><text x="76" y="440" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">バックル</text><text x="312" y="440" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">留まる音と手応え</text><text x="40" y="482" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">B</text><text x="76" y="482" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">Dカン</text><text x="312" y="482" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">首輪側の輪</text><text x="40" y="524" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">C</text><text x="76" y="524" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">ナスカンのレバー</text><text x="312" y="524" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">押すと口が開く</text><text x="40" y="566" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">D</text><text x="76" y="566" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">縫い目</text><text x="312" y="566" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">ほつれの有無</text><text x="40" y="608" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">E</text><text x="76" y="608" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">持ち手</text><text x="312" y="608" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">手を通す輪</text></svg><figcaption>図2：寄って撮る金具とひもの場所（LEAM作成）</figcaption></figure>
+<p>リードの金具には、レバーを押すと口が開く「ナスカン」という形の物があります。<a href="https://www.kokusen.go.jp/news/data/n-20191024_2.html" rel="noopener noreferrer" target="_blank">国民生活センター</a>は2019年に、小型犬用リードのナスカンが外れて犬が逃げたという相談を受け、同じ構造の商品も含めて試しました。首を振る動きをまねると、どれもナスカンが首輪のDカンから外れることがあったと公表しています。商品の異常ではなく、首輪の部品にレバーが押されて開いたと考えられる、という結果でした。</p>
+<p>この結果は、動画で隠すより先に伝える材料になります。「この金具はここを押すと開きます。首輪のバックルに当たる向きを避けて留めます」と手元で見せます。レバーが不意に押されないようロックが付いた商品も売られているので、扱うなら、ロックを掛けた時と外した時の指の動きを続けて撮ります。どの商品でも「絶対に外れません」とは言いません。</p>
+<h2 id="s4"><span class="no en">04</span>着ける手順は、犬の後ろではなく横から撮る</h2>
+<p>ハーネスの説明でつまずくのは、どの穴に頭を入れ、どちらの足を通すかです。撮る人の体で手元が隠れないよう、犬の横にカメラを置き、ひざの高さで構えます。最初に床に広げて、頭の輪・胸の帯・背中の留め具を指で示します。その後で犬に着け、留め具がカチッと鳴るまでを切らずに残します。</p>
+<p>嫌がる犬に無理に着ける画は使いません。撮影の前の日までに、においをかがせて、短い時間だけ着ける練習を飼い主にお願いします。当日は、着けた後に耳を伏せる、かゆがる、動かないといった様子があれば外し、机の上の説明に切り替えます。うまく着けられた1匹の動画だけを根拠に「どの犬も嫌がりません」とは書きません。</p>
+<div class="tw"><table><thead><tr><th scope="col">商品</th><th scope="col">最初に置く画</th><th scope="col">着けた後に見る所</th><th scope="col">商品ページに足す数字</th></tr></thead><tbody><tr><td>首輪</td><td>一番内側と外側の穴で留めた2枚</td><td>首の付け根で回るか、頭のほうへ抜けないか</td><td>留められる長さの最小と最大、幅、重さ</td></tr><tr><td>ハーネス</td><td>床に広げ、頭と足を通す輪を指す</td><td>わきの下に食い込みが無いか</td><td>首と胴の調節できる範囲、対応の体重</td></tr><tr><td>リード</td><td>金具から持ち手まで一直線に伸ばす</td><td>手首に通した持ち手の余り</td><td>全体の長さ、ひもの幅、金具の重さ</td></tr><tr><td>伸びるリード</td><td>止めるボタンと本体の持ち方</td><td>止めた時に手が引かれる感じ</td><td>伸びた時の最大の長さ、対応の体重</td></tr></tbody></table></div>
+<h2 id="s5"><span class="no en">05</span>歩く・止まる・すれ違うの3場面で30秒</h2>
+<p>台本は、測る5秒、着ける8秒、歩く12秒、しまいの5秒に分けると作りやすくなります。最初の5秒は、首回りと胴回りにメジャーを当て、合うサイズ表の行を指で示します。着ける場面は手元だけを映します。歩く場面では、まっすぐ歩く、信号で止まる、人とすれ違う、の3つを4秒ずつ入れます。最後は首輪の位置がずれていないかを映して、選んだサイズの名前を読み上げます。図2の金具の5か所は机の上で先に撮り、商品ページの画像か、金具だけを説明する別の動画に使います。</p>
+<p>言い方は、見た事と約束を分けます。「曲がり角で引かれても、首輪は同じ位置でした」は、その場で見えた事です。「引っ張りぐせが直ります」「首に負担がかかりません」は、犬の体やしつけの結果を約束しています。強さも「大型犬が引いても切れない」ではなく、「仕様書では幅20mm、引っ張りの試験は◯kgまで」のように、資料にある数字と条件をそのまま出します。</p>
+<p>性能の数字を載せる時は、資料の中身まで読みます。<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>では、表示した効果や性能と、試験で確かめた内容が対応していることが求められます。ひもだけを引いた試験の結果を、金具や縫い目も含めた商品全体の強さとして見せると、対応しなくなります。</p>
+<h2 id="s6"><span class="no en">06</span>撮る人に渡す依頼書は、サイズ表と犬の寸法から書く</h2>
+<p>クリエイターに頼む時は、最初に商品のサイズ表と、出てくれる犬の体重や寸法を交換します。犬の側からは体重・首回り・胴回り・年齢・引っ張りぐせの有無をもらい、こちらからは商品の札の写真、留め具の向き、試してほしい歩き方を送ります。寸法がサイズの境目にある犬は、2つのサイズを送って両方着けてもらうと、選び方そのものが動画になります。</p>
+<div class="tw"><table><thead><tr><th scope="col">伝える場面</th><th scope="col">言ってよい言い方</th><th scope="col">避ける言い方</th></tr></thead><tbody><tr><td>サイズ</td><td>「首回り34cmで、Mの内側から3つ目の穴です」</td><td>「中型犬なら全員Mです」</td></tr><tr><td>軽さ</td><td>「金具を入れて、はかりで95gでした」</td><td>「着けている事を忘れる軽さです」</td></tr><tr><td>留め具</td><td>「音がしてから、もう一度引いて確かめます」</td><td>「一度留めれば外れません」</td></tr><tr><td>夜の散歩</td><td>「3m離れてライトを当てると、この線が光りました」</td><td>「夜道でも事故に遭いません」</td></tr></tbody></table></div>
+<p>表の数字は書き方の見本です。実際の動画では、撮影の日に測った値に置き換えます。持ち帰った映像は、話した数字とサイズ表を並べて聞き直し、違っていたら字幕だけで直さず、その場面を撮り直してもらいます。</p>
+<h2 id="s7"><span class="no en">07</span>LIVEでは、サイズの相談に順番を付けて答える</h2>
+<p>LIVEのコメントは「チワワです。どれですか」のように、犬の種類だけで届くことがあります。その場で決めずに、首回り、胴回り、普段の散歩の様子の順に聞き返します。測り方が分からない人には、図1と同じ2か所をぬいぐるみに当てて見せます。生きた犬を長い時間台の上に立たせずに済み、何度でも繰り返せます。</p>
+<p>測った数字が2つのサイズの間に来た人には、どちらかを強く勧める前に、調節できる幅の残りを伝えます。子犬は首も胴も変わっていくので、「今の数字で、あと何cm広げられるか」を答えます。配信が終わったら、答えに詰まった質問を3つ選び、商品ページの画像か次の動画の最初の場面に入れます。</p>
+<h2 id="s8"><span class="no en">08</span>外で撮る日は、場所と持ち方の決まりから作る</h2>
+<p><a href="https://www.env.go.jp/council/14animal/ref59_2.pdf" rel="noopener noreferrer" target="_blank">環境省の家庭動物等の飼養及び保管に関する基準</a>は、道路などで犬を運動させる時、犬を制御できる人が引き綱を付けて行うこと、急な動きに備えて引き綱の点検と調節に気を配ることを飼い主に求めています。撮影でも同じです。リードを放して走らせる画、子どもだけに大きな犬を持たせる画、伸びるリードを人通りの多い道で長く伸ばす画は、商品がよく見えても使いません。</p>
+<figure data-layout="チェック"><svg aria-label="出かける前に見る四つ。金具のレバーが戻る。ひもにほつれが無い。首輪が頭を抜けない。ひもの長さを決めておく。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 556" xmlns="http://www.w3.org/2000/svg"><desc>金具のレバーが戻る。ひもにほつれが無い。首輪が頭を抜けない。ひもの長さを決めておく。</desc><rect x="0" y="0" width="640" height="556" rx="18" fill="#F6F7F9" stroke="none"></rect><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"></rect><text x="320" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle">出かける前に見る四つ</text><rect x="24" y="100" width="292" height="214" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><rect x="40" y="116" width="34" height="34" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M44 136.2L52.5 144.7L69.5 122.6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><text x="170" y="260" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">レバーが戻る</text><text x="170" y="294" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">押して離して見る</text><rect x="324" y="100" width="292" height="214" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"></rect><rect x="340" y="116" width="34" height="34" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M344 136.2L352.5 144.7L369.5 122.6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><text x="470" y="260" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">ひもにほつれ無し</text><text x="470" y="294" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">縫い目と持ち手</text><rect x="24" y="326" width="292" height="214" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"></rect><rect x="40" y="342" width="34" height="34" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M44 362.2L52.5 370.7L69.5 348.6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><text x="170" y="486" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">首輪が頭を抜けない</text><text x="170" y="520" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">耳の側へ軽く引く</text><rect x="324" y="326" width="292" height="214" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><rect x="340" y="342" width="34" height="34" rx="6" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M344 362.2L352.5 370.7L369.5 348.6" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><text x="470" y="486" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">長さを決めておく</text><text x="470" y="520" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">狭い道は短く持つ</text><path d="M138 151.7C115.2 151.7 103.8 165 103.8 180.2C103.8 197.3 117.1 208.7 134.2 208.7C145.6 208.7 153.2 203 157 195.4" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><path d="M138 151.7L157 157.4L157 195.4" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><path d="M157 159.3L204.5 163.1L204.5 193.5L157 193.5Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="168.4" y="147.9" width="17.1" height="15.2" rx="3.8" fill="#FE2C55" stroke="#0B0C10" stroke-width="3"></rect><path d="M204.5 178.3H217.8" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path><path d="M217.8 159.3L238.7 159.3L238.7 197.3L217.8 197.3Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M178 116L178 138M182.5 131.4L178 138L173.5 131.4" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M382 184C432 154 482 214 580 174" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></path><path d="M382 184C432 154 482 214 580 174" fill="none" stroke="#25F4EE" stroke-linecap="round" stroke-linejoin="round" stroke-width="17"></path><path d="M464 172L470 192M476 174L482 196M488 176L494 198" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M90 450L98 396C110 384 116 368 122 356C130 340 148 334 164 340L178 354L208 360C218 364 216 378 206 382L176 390C168 400 164 408 161 420L164 450Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M130 348C114 348 102 370 110 392C124 396 140 380 142 360Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path><ellipse cx="166" cy="358" rx="4.5" ry="5" fill="#0B0C10" stroke="none"></ellipse><ellipse cx="211" cy="364" rx="6" ry="5" fill="#0B0C10" stroke="none"></ellipse><path d="M96 414L104 400L164 416L162 432Z" fill="#FE2C55" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M92 400L84 368M81.2 375.5L84 368L90 373.3" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M352 440C420 446 470 420 500 392" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"></path><path d="M352 440C420 446 470 420 500 392" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M543.4 360.8L591 346L600.8 382.1L554.9 396.8Z" fill="#EFF1F4" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M499.1 360.8C502.4 350.9 513.9 349.3 520.4 354.2C528.6 349.3 538.5 352.6 543.4 360.8L554.9 396.8C546.7 406.7 531.9 410 518.8 406.7C504 406.7 494.2 396.8 495.8 383.7C490.9 377.2 492.6 365.7 499.1 360.8Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M497.5 378.8H518.8M500.8 391.9H520.4M502.4 367.3H520.4" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg><figcaption>図3：出かける前に見る四つ（LEAM作成）</figcaption></figure>
+<p>図3の4つは、撮影の前にも、買った人が毎日使う時にも同じように見られます。30秒の動画には全部入らないので、4つを順に確かめる場面は、15秒ほどの別の動画にします。保存しておけば、買った人も出かける前に見返せます。撮影場所は、犬を連れて入れるか、撮影の許可が要るかを先に調べます。ほかの犬や通行人の顔が入らない時間を選び、排せつ物の片付けまで進行表に書きます。</p>
+<h2 id="s9"><span class="no en">09</span>虫よけや健康をうたう商品は、同じ棚に入れない</h2>
+<p>首輪の仕入れ先のカタログには、虫よけの成分を入れた物が混ざることがあります。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>は、ペット用のノミ・ダニ対策用品を、今は扱えない商品の例に挙げています。首輪の形をしていても、散歩用の首輪と同じつもりで登録しません。商品名や画像に「虫よけ」「ノミ」の言葉が残っていないかも見ます。<a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/attach/pdf/index-8.pdf" rel="noopener noreferrer" target="_blank">農林水産省の資料</a>でも、ペットの体に使う用品に「虫よけ」「体臭を防ぐ」「抗菌」と書くと、動物用の医薬部外品や医薬品に当たる表示になり得ると説明しています。「血行がよくなるハーネス」のような体への働きも同じなので、外して素材と形の説明に戻します。</p>
+<p>夜に光る首輪やリードは、電池の種類、交換の仕方、水にぬれた時の注意を説明書から写します。反射する糸を使った商品は、暗い場所でスマートフォンのライトを当てた画と、当てない画を並べると違いが伝わります。撮った距離と明るさを字幕に書き、「車から必ず見えます」とは言いません。</p>
+<p>首輪・ハーネス・リードの名前は、消費者庁の<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" rel="noopener noreferrer" target="_blank">繊維製品の一覧</a>にも<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/" rel="noopener noreferrer" target="_blank">雑貨工業品の一覧</a>にも見当たりませんでした（2026年12月26日に確認）。だからといって、素材を適当に書いてよいことにはなりません。「本革」「ステンレス金具」などは、部位ごとに仕様書で確かめてから書きます。</p>
+<h2 id="s10"><span class="no en">10</span>サイズが合わなかった時の案内を、買う前に見せる</h2>
+<p>散歩用品の返品で先に備えたいのは、着けてみたら合わなかったという相談です。購入者の都合の返品ができるかは、商品の詳細ページの返品の欄に出ます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>では、ほとんどの商品で返品できる一方、返せない区分と、品目ごとの状態の条件があります。ペットフードは返せない区分に入っていますが、散歩用品は一覧に名前がありません。登録した商品のページで、どう表示されているかを必ず見ます。</p>
+<p>毛や汚れが付いた首輪は、未使用の状態とは言えません。そこで「外に出る前に、部屋で首回りと胴回りをもう一度測り、タグを付けたまま当ててみてください」という1文を、商品ページと同梱の紙に入れます。金具が閉じない、違う色が届いた、縫い目がほどけていたという連絡は、購入者の都合とは分けて受けます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>では、欠陥や誤配送の返品の送料は販売者の負担です。</p>
+<p>注文が入った色が倉庫に無い時に、近い色を送ることはしません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>に沿って、用意できない注文はキャンセルの手順に進みます。サイズの選択肢が多い商品ほど、色を絞って在庫を厚くするほうが、欠品の連絡を減らせます。</p>
+<h2 id="s11"><span class="no en">11</span>見積もりは、サイズの数だけ増える費用から書く</h2>
+<p>散歩用品の費用で見落としやすいのは、サイズの数だけ増える作業です。4サイズ×5色なら20種類で、棚の場所、入荷時の検品、画像の差し替えが20回ずつ要ります。見積もりの表には、商品の原価、サイズ見本の購入、測るための道具、検品の時間、袋と送料、販売手数料、返品1件の検品と入れ直しを並べます。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>の表では、ペット用品の料率は12%です（2026年12月26日に確認）。軽い首輪は小さな荷物で送れますが、伸びるリードは本体の重さと厚みで送り方が変わる場合があります。箱に入れて閉じてから測り、契約している運賃の表に当てはめます。</p>
+<p>撮影に出てもらう犬は、最初は1匹で足ります。サイズ表の両端が分かるよう、小さい犬と大きい犬の2匹を次の回で足し、体重・首回り・胴回りを字幕に入れます。同じ商品を3匹に着けた動画があれば、買う人は自分の犬に近い1匹を探せます。犬に払う謝礼、移動の費用、汚れて売れなくなる見本の数も、撮影の行に入れておきます。見本は洗っても販売用の棚に戻さず、別の箱で保管します。</p>
+<h2 id="s12"><span class="no en">12</span>公開前に見直す4つの場面</h2>
+<ul>
+<li>かわいい表情だけで終わる：測る場面を最初の5秒に移し、読んだ数字を字幕で残す。</li>
+<li>着けた直後だけを映す：10歩歩いた後の首輪の位置も撮り、ずれたら調節してもう一度見せる。</li>
+<li>金具が毛に隠れている：着ける前の机の上の画を足し、開く向きを指で示す。</li>
+<li>別の色の映像を使い回す：金具の色や縫い目が違わないか、選択肢ごとの現物で見比べる。</li>
+</ul>
+<p>公開の前には、動画に映ったサイズの名前、サイズ表の行、注文の選択肢、倉庫の札の4つを読み合わせます。商品ページで「中型犬用」、箱で「M」、動画で「2号」と呼んでいる、といったずれが無いようにします。1つでも呼び方が違うと、正しく測った人が違うサイズを買ってしまいます。首輪の穴の数を途中で変えた商品は、古い動画に「旧仕様」と書き足すのではなく、商品のリンクを外して撮り直します。</p>
+<h2 id="faq"><span class="no en">13</span>よくある質問</h2><div class="faq">
+<details><summary>首輪とハーネスは、1つの商品ページにまとめて売れますか？</summary><div class="a">形も使い方も違うため、別のページに分けます。同じ首輪の色違いとサイズ違いは、1つのページの選択肢にします。セットで売る場合は、入っている物をSKUに書きます。</div></details>
+<details><summary>犬の体重だけでサイズを案内してもよいですか？</summary><div class="a">体重だけでは首と胴の太さが分かりません。首回りと胴回りの測り方を動画で見せ、サイズ表の数字が何を測った物かも書きます。体重は、説明書に対応の目安がある時に添えます。</div></details>
+<details><summary>「絶対に外れないリード」と書けますか？</summary><div class="a">書かないほうがよい表現です。国民生活センターのテストでは、異常の無い金具でも、犬の動きを再現すると外れることが確かめられています。金具の開く向き、ロックの有無、毎回の点検を伝えます。</div></details>
+<details><summary>引っ張りに強いことは、どう見せればよいですか？</summary><div class="a">仕様書や試験の資料にある数字と、試した部位・条件を一緒に載せます。撮影で一度引いて切れなかったことを、強さの証明には使いません。</div></details>
+<details><summary>ノミよけの成分が入った首輪も出品できますか？</summary><div class="a">TikTok Shopは、ペット用のノミ・ダニ対策用品を今は扱えない商品の例に挙げています（2026年12月26日に確認）。散歩用の首輪とは分け、出品の対象から外します。</div></details>
+<details><summary>着けてみてサイズが合わない時、返品できますか？</summary><div class="a">商品の詳細ページに出る返品の表示で決まります。購入者の都合の返品では、使っていない状態やタグ・包装が条件になる品目があります。屋外で使う前に室内で当ててもらう案内を、買う前に出しておきます。</div></details>
+</div>
+<div class="ctabox"><div class="ct">犬の散歩用品の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。首回りと胴回りの測り方、金具の見せ方、サイズ表の書き直しまで、手元の商品を見ながら動画の準備を進めます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=dog-walking-gear-tiktok-shop">サイズの見せ方を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">14</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月26日確認）</li><li><a href="https://www.kokusen.go.jp/news/data/n-20191024_2.html" rel="noopener noreferrer" target="_blank">国民生活センターの犬用リードが外れる事故のテスト</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/not_demonstrated_ad/" rel="noopener noreferrer" target="_blank">消費者庁の不実証広告規制</a>（2026年12月26日確認）</li><li><a href="https://www.env.go.jp/council/14animal/ref59_2.pdf" rel="noopener noreferrer" target="_blank">環境省の家庭動物等の飼養及び保管に関する基準</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月26日確認）</li><li><a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/attach/pdf/index-8.pdf" rel="noopener noreferrer" target="_blank">農林水産省のペットフード・用品等の表示の取扱い</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品の一覧</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/" rel="noopener noreferrer" target="_blank">消費者庁の雑貨工業品の一覧</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>（2026年12月26日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-pets-market/">【2026年12月版】TikTok Shopのペット用品市場と出品の条件</a></b><span>ペット用品の区分全体の見方を確かめる</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/returns-refunds/">TikTok Shopの返品・返金｜セラーの対応期限と自動承認</a></b><span>返品の申請が来た後の手順を見る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>撮る人に渡す依頼書を組み立てる</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">首輪・ハーネス・リードで、買う人の不安は違う</a></li><li><a href="#s2">首回りと胴回りは、立った犬で測って見せる</a></li><li><a href="#s3">金具とひもは、止まった画で大きく映す</a></li><li><a href="#s4">着ける手順は、犬の後ろではなく横から撮る</a></li><li><a href="#s5">歩く・止まる・すれ違うの3場面で30秒</a></li><li><a href="#s6">撮る人に渡す依頼書は、サイズ表と犬の寸法から書く</a></li><li><a href="#s7">LIVEでは、サイズの相談に順番を付けて答える</a></li><li><a href="#s8">外で撮る日は、場所と持ち方の決まりから作る</a></li><li><a href="#s9">虫よけや健康をうたう商品は、同じ棚に入れない</a></li><li><a href="#s10">サイズが合わなかった時の案内を、買う前に見せる</a></li><li><a href="#s11">見積もりは、サイズの数だけ増える費用から書く</a></li><li><a href="#s12">公開前に見直す4つの場面</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>散歩用品の撮影の準備を相談</b><p>測る場所と、着ける手順の撮り方から決めます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=dog-walking-gear-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "首輪とハーネスは、1つの商品ページにまとめて売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "形も使い方も違うため、別のページに分けます。同じ首輪の色違いとサイズ違いは、1つのページの選択肢にします。セットで売る場合は、入っている物をSKUに書きます。"}}, {"@type": "Question", "name": "犬の体重だけでサイズを案内してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "体重だけでは首と胴の太さが分かりません。首回りと胴回りの測り方を動画で見せ、サイズ表の数字が何を測った物かも書きます。体重は、説明書に対応の目安がある時に添えます。"}}, {"@type": "Question", "name": "「絶対に外れないリード」と書けますか？", "acceptedAnswer": {"@type": "Answer", "text": "書かないほうがよい表現です。国民生活センターのテストでは、異常の無い金具でも、犬の動きを再現すると外れることが確かめられています。金具の開く向き、ロックの有無、毎回の点検を伝えます。"}}, {"@type": "Question", "name": "引っ張りに強いことは、どう見せればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "仕様書や試験の資料にある数字と、試した部位・条件を一緒に載せます。撮影で一度引いて切れなかったことを、強さの証明には使いません。"}}, {"@type": "Question", "name": "ノミよけの成分が入った首輪も出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopは、ペット用のノミ・ダニ対策用品を今は扱えない商品の例に挙げています（2026年12月26日に確認）。散歩用の首輪とは分け、出品の対象から外します。"}}, {"@type": "Question", "name": "着けてみてサイズが合わない時、返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品の詳細ページに出る返品の表示で決まります。購入者の都合の返品では、使っていない状態やタグ・包装が条件になる品目があります。屋外で使う前に室内で当ててもらう案内を、買う前に出しておきます。"}}]}</script>
+</body>
+</html>

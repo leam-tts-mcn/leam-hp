@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>アパレルのTikTok Shopセット販売｜色・サイズ在庫の分け方</title>
+<meta name="description" content="アパレルをTikTok Shopでセット販売する時に、色とサイズを決めた組み合わせの登録方法を解説します。単品と共有する在庫、セットの検品、欠品や返品への対応も整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/apparel-sets-inventory/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="アパレルのTikTok Shopセット販売｜色・サイズ在庫の分け方">
+<meta property="og:description" content="アパレルをTikTok Shopでセット販売する時に、色とサイズを決めた組み合わせの登録方法を解説します。単品と共有する在庫、セットの検品、欠品や返品への対応も整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/apparel-sets-inventory/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/apparel-sets-inventory.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="アパレルのTikTok Shopセット販売｜色・サイズ在庫の分け方">
+<meta name="twitter:description" content="アパレルをTikTok Shopでセット販売する時に、色とサイズを決めた組み合わせの登録方法を解説します。単品と共有する在庫、セットの検品、欠品や返品への対応も整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/apparel-sets-inventory.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アパレルのTikTok Shopセット販売｜色・サイズ在庫の分け方", "description": "アパレルをTikTok Shopでセット販売する時に、色とサイズを決めた組み合わせの登録方法を解説します。単品と共有する在庫、セットの検品、欠品や返品への対応も整理します。", "inLanguage": "ja", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/apparel-sets-inventory/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/apparel-sets-inventory.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&lang=ja-JP", "name": "TikTok Shop知的財産ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&lang=ja-JP", "name": "TikTok Shopのサプライズ商品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/", "name": "消費者庁の繊維製品一覧表"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/pamphlet/assets/representation_cms219_240820_06.pdf#page=9", "name": "消費者庁の繊維製品ガイドブック"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shopの注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&lang=ja-JP", "name": "TikTok Shopのユーザー向けキャンセル・返品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "アパレルのTikTok Shopセット販売｜色・サイズ在庫の分け方", "item": "https://leam.co.jp/column/apparel-sets-inventory/"}]}</script>
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><g id="leamBadge"><circle cx="50" cy="50" fill="#0B0C10" r="50"></circle><text dy=".35em" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle" x="50" y="50">LEAM</text></g>
+<clippath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"></polygon></clippath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect fill="#dfe0e2" height="116" width="100"></rect>
+<polygon fill="#c2c3c6" points="0,34 50,63 100,34 100,116 0,116"></polygon>
+<polygon fill="#96989c" points="0,46 50,75 100,46 100,116 0,116"></polygon>
+<polygon fill="#5e6064" points="0,58 50,87 100,58 100,116 0,116"></polygon>
+<polygon fill="#111215" points="0,70 50,99 100,70 100,116 0,116"></polygon>
+</g></g></defs></svg>
+<div class="hbar"><a aria-label="株式会社LEAM ホームへ" class="logo" href="https://leam.co.jp/"><svg aria-hidden="true" class="lmk" viewBox="0 0 100 116"><use href="#leamMark"></use></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-sets-inventory">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › アパレルのTikTok Shopセット販売｜色・サイズ在庫の分け方</p><span class="cat">レディース</span><h1>アパレルのTikTok Shopセット販売｜色・サイズ在庫の分け方</h1><div class="meta"><time class="upd" datetime="2026-12-30">更新日：2026年12月30日</time><time datetime="2026-12-30">公開日：2026年12月30日</time><span>執筆：<svg aria-hidden="true" class="lmk" viewBox="0 0 100 100"><use href="#leamBadge"></use></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="トップスと長いパンツ、たたんだ服が透けて見える折り返し付きの袋のイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect fill="#F6F7F9" height="630" rx="22" stroke="none" stroke-width="2" width="1200" x="0" y="0"></rect><rect fill="#FFFFFF" height="506" rx="40" stroke="none" stroke-width="2" width="1052" x="74" y="67"></rect><path d="M142 488H1058m-887 0v20m52-20v13m53-13v20m52-20v13m53-13v20m472-20v20m52-20v13m52-13v20m53-20v13" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M966 114h95m-95 19h67m-912 401h92m-92 16h63" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path><path d="M307 438h173m44 0h174m76 12h201" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><g transform="translate(217 147) scale(1.22)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><g transform="translate(496 154) scale(1.17)"><path d="M50 41h150l18 176-59 5-34-119-34 119-58-5Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M51 61h148m-126 2q0 28-23 35m126-35q0 28 23 35m-74-34v39m-85 98h52m66 0h57" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M119 55h11m-50 24v106m86-108 18 123" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><g transform="translate(808 283) scale(0.76)"><path d="M25 94Q25 80 41 80H207Q225 80 225 94L230 184Q230 198 214 200H38Q20 198 20 183Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M44 126l36-16 19 11 19-11 32 15-20 20-14-6v38H74v-38l-14 6Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M135 130h66l-6 53h-24l-5-27-6 27h-23Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M31 97l188 1-23 18-151-1Z" fill="#F6F7F9" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M22 185q19 5 42 5h142q12 0 23-5M34 126l13-11m151 64 19-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g></svg><figcaption>トップスと長いパンツ、たたんだ服が透けて見える折り返し付きの袋のイラスト（LEAM作成）</figcaption></figure><p class="lead">アパレルのセット販売では、注文する上下の色とサイズ、点数を先に決めます。単品とセットの両方で使う服は、注文を受けた時点でどちらの在庫に引き当てるかを決めます。衣料品などを含むレディースファッション・インナーの売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で約16億円でした。同じ区分の集計でも、特定のセットや組み合わせの売れ行きは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">セットの在庫は共通する服を一着ずつ数える</a></li><li><a href="#s2">同じサイズでも上と下を別に測る</a></li><li><a href="#s3">出品前に組み合わせを選べる範囲を決める</a></li><li><a href="#s4">選択肢の名前はピッキングする人も読めるようにする</a></li><li><a href="#s5">注文から袋詰めまでに照合の場所を置く</a></li><li><a href="#s6">動画では上下の選び方を一画面ずつ示す</a></li><li><a href="#s7">セットの中でサイズ違いがあった時に理由を確かめる</a></li><li><a href="#s8">まとめた時に増える費用を別に計算する</a></li><li><a href="#s9">セットの売り切れ時に単品が残る理由を説明する</a></li><li><a href="#s10">外袋のサイズだけ見て組が決まる失敗を防ぐ</a></li><li><a href="#s11">商品・在庫と袋で照合する項目</a></li><li><a href="#s12">組を変更した時も購入した内容を追えるようにする</a></li><li><a href="#s13">どちらの在庫を優先するか先に決める</a></li><li><a href="#s14">片方の服だけの相談へどう答えるか整理する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>セットの在庫は共通する服を一着ずつ数える</h2>
+<p>上下のセットを売る場合は、まずトップスとボトムスを別の品番として数えます。ある色のトップスだけが単品でも注文できるなら、単品とセットを両方合わせてもその枚数を超えないようにします。セットの用意ができる数は、組み合わせに必要な服のうち、数が少ない方から決まります。</p>
+<p>同じトップスを二種類のボトムスと組める場合は、両方のセットに同じトップスを在庫として重ねて載せません。組み合わせごとに別々の在庫があるように見えるからです。それぞれの注文が入るとどの部品の在庫を減らすかを整理します。倉庫で最初からセットとして袋に入れる場合は、束ねた時点で単品として扱う数を減らします。</p>
+<p>在庫を取り置いていても、検品で傷が見つかって出せなくなることがあります。保留中の品や試着の見本は、在庫として扱える物と別に数えます。袋に入っていても、中の色とサイズを確かめるまでは、販売できる組として戻さないようにします。販売を再開する時は、注文画面で選べる組と倉庫の状態を照らします。</p>
+<h2 id="s2"><span class="no en">02</span>同じサイズでも上と下を別に測る</h2>
+<p>上下同じサイズ名であっても、袖通しや腰回りが同じように合うとは限りません。トップスの身幅や着丈、ボトムスのウエストや股下をそれぞれ確認します。ブランドで用意するサイズ名を、目安の体の寸法と同じ数字の欄に書かないようにします。測った現物の品番と、平らに置いて測ったかを記録します。</p>
+<p>上だけ別サイズを選びたいと聞かれたら、作ってある組の中で選べるかを確認します。注文できない組を、動画に映った服を見て購入できるかのように伝えないようにします。上下を別々に選べる場合と、上下は同じサイズだけのセットの場合は、画面で実際に押せる選択肢を案内します。</p>
+<figure data-layout="測る"><svg aria-label="トップスの幅と長さを測る。身幅。脇の位置を合わせる。着丈。肩から裾の位置を見る。置き方。平らに置いた状態で比較。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>身幅。脇の位置を合わせる。着丈。肩から裾の位置を見る。置き方。平らに置いた状態で比較。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><g transform="translate(185 103) scale(0.97)"><path d="M53 62l45-30 24 17 25-17 45 30 38 53-38 27-24-34v112H80V108l-24 34-37-27Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M98 32q24 45 49 0m-23 19v167m12-82h21v28h-21zm-92-25 15 14m142-14-15 14" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M135 65h35m-35 15h25m-25 15h20M80 202h89" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M263 228L348 228" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M263 222L263 234" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M348 222L348 234" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M430 134L430 317" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M424 134L436 134" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M424 317L436 317" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="390">身幅</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="390">脇の位置を合わせる</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="437">着丈</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="437">肩から裾の位置を見る</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="484">置き方</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="484">平らに置いた状態で比較</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">トップスの幅と長さを測る</text></svg><figcaption>図1：トップスの幅と長さを測る（LEAM作成）</figcaption></figure>
+<h2 id="s3"><span class="no en">03</span>出品前に組み合わせを選べる範囲を決める</h2>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を参照し、それぞれの衣料や付属品が出品できるか確認します。制限付きに当たる品は必要な承認を受けます。第三者のブランドが入る場合は、服のタグだけでなく袋や外箱の商標も確認し、許諾や証明の要否を<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>で照らします。組み合わせたうち片方が出品できなければ、その服だけを取り除いた別の内容を販売品として用意し直します。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>では、同じ商品の色・サイズ違いは同じ商品ページの選択肢にします。型や素材が異なる別のモデルは別ページとします。固定セットなら、何が何点入るか、その色・サイズをSKUに記します。購入者に選択肢を案内する時は、色だけでは上下が分からない場合に、どちらの服の色かも書きます。</p>
+<p>販売者が在庫から服を無作為に選んで組むセットは、出品できません。メーカー製のサプライズ商品は、元の包装と内容を保つなど、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>の条件を確認します。この記事では、買う時に中身が分かる固定の衣料セットを扱います。</p>
+<h2 id="s4"><span class="no en">04</span>選択肢の名前はピッキングする人も読めるようにする</h2>
+<p>同じ名前を上下の色に付けると、たとえば上に紺、下に黒を入れる組を黒のセットとして扱いやすくなります。商品ページの選択肢には、上と下それぞれに掛かる色名を分けて書きます。注文の管理画面に出るSKUには、倉庫が上と下の品番を探せる符号を用意します。文字が長くて一部が省略される表示でも、取り出すべき服が分かるか確認します。</p>
+<p>上と下に違う素材を使う場合は、セットの説明で一つの混用率を示しただけではどちらに当てはまるか分かりません。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品一覧表</a>で品目をそれぞれ判断します。対象品では組成や家庭洗濯などの取扱いの表示を確認し、品目の規定に沿って、表示者の氏名または名称と、住所または電話番号を付記します。対象外の品に同じ表示を求めないようにします。</p>
+<p>たとえば対象のズボンに裏地があるなら、<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/pamphlet/assets/representation_cms219_240820_06.pdf#page=9" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品ガイドブック</a>を参照して表地と裏地の表示を確かめます。シャツの説明で使う洗い方と、ボトムスの扱いに違いがある場合は、セットの紙にも別々に書きます。服の内側に付いたタグと袋の外装を見比べ、同梱する案内を別の組のものに入れ替えないようにします。</p>
+<div class="tw"><table><thead><tr><th scope="col">登録する欄</th><th scope="col">用意する情報</th><th scope="col">倉庫で見ること</th></tr></thead><tbody><tr><td>上下の品番</td><td>型名、色、サイズ</td><td>袋の表示と服の札が揃うか</td></tr><tr><td>外装のSKU</td><td>組み合わせ名と点数</td><td>各部品を置く場所が分かるか</td></tr><tr><td>在庫を減らす時点</td><td>袋詰め時または注文時</td><td>単品の数にも反映したか</td></tr><tr><td>返品を入れる棚</td><td>セット全部や不明点の状態</td><td>部品ごとの再検品が済んだか</td></tr></tbody></table></div>
+<figure data-layout="測る"><svg aria-label="ボトムスの幅と股下を測る。腰の幅。平置きした端を示す。股下。股の縫い目から裾まで。同梱する服。上のサイズと別々に確認。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>腰の幅。平置きした端を示す。股下。股の縫い目から裾まで。同梱する服。上のサイズと別々に確認。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><g transform="translate(185 103) scale(0.97)"><path d="M50 41h150l18 176-59 5-34-119-34 119-58-5Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M51 61h148m-126 2q0 28-23 35m126-35q0 28 23 35m-74-34v39m-85 98h52m66 0h57" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M119 55h11m-50 24v106m86-108 18 123" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M234 128L379 128" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M234 122L234 134" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M379 122L379 134" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M306 203L339 318" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M300 205L312 201" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M333 320L345 316" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="390">腰の幅</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="390">平置きした端を示す</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="437">股下</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="437">股の縫い目から裾まで</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="484">同梱する服</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="484">上のサイズと別々に確認</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">ボトムスの幅と股下を測る</text></svg><figcaption>図2：ボトムスの幅と股下を測る（LEAM作成）</figcaption></figure>
+<h2 id="s5"><span class="no en">05</span>注文から袋詰めまでに照合の場所を置く</h2>
+<p>セットの注文が入ったら、注文者が選んだ組み合わせを控えます。倉庫で上を取った直後に下も確かめ、部品がそろってから外装の札を貼ります。似た色が同じ照明で暗く見える場合は、品番で探します。組み合わせを覚えている人だけができる作業にせず、照合する項目が分かる紙を使います。</p>
+<p>返品や別口で取り置いた服が倉庫に戻る時、すぐにセットとして売れるとは限りません。返ってきた服や取り置きの取り消しを扱う棚を分けます。裸眼で見た色と注文欄の情報を合わせるのが難しい場合は、服の内側のタグを読みます。異なるサイズの袋へ戻した形跡があれば、外装の札も作り直します。</p>
+<p>付属のベルトやボタンがある場合は、何が入るかの一覧を箱の横に置きます。撮影で使った見本のベルトが違うなら、注文者が受け取る内容を選択欄から確認できるようにします。片方だけ納品が遅れた時は、似たモデルや近い色を注文の代わりに入れません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>の履行不能時のキャンセル手順を確認します。</p>
+<h2 id="s6"><span class="no en">06</span>動画では上下の選び方を一画面ずつ示す</h2>
+<p>冒頭約五秒で買う組を並べ、上下の色名と型を画面へ出します。次の約八秒で、上の身幅と下のウエストの位置を映します。終盤の約五秒で、選べる上下のサイズと注文画面を同じ順に案内します。タブレットなどに選択画面を置く時は、目の前に置いた服と同じ型が出ているかを確かめます。</p>
+<p>説明の例は「この組は上がこの色、下がこの色で、どちらもこのサイズです」です。「基本はおまかせで、その時にある色を入れます」は固定セットの説明として扱えません。比較用の別の服を足したコーディネートを示すなら、その服が注文に入るか説明します。片方だけを注文できるページがある場合は、動画でそれが別の注文であることも伝えます。</p>
+<figure data-layout="測る"><svg aria-label="セットの袋を閉じてから測る。外装の幅。両端を最も広い所で測る。外装の厚み。折り目の山まで含める。表示の位置。上下を読める面を出す。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg"><desc>外装の幅。両端を最も広い所で測る。外装の厚み。折り目の山まで含める。表示の位置。上下を読める面を出す。</desc><rect fill="#F6F7F9" height="560" rx="18" stroke="none" stroke-width="2" width="640" x="0" y="0"></rect><g transform="translate(185 103) scale(0.97)"><path d="M25 94Q25 80 41 80H207Q225 80 225 94L230 184Q230 198 214 200H38Q20 198 20 183Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M44 126l36-16 19 11 19-11 32 15-20 20-14-6v38H74v-38l-14 6Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M135 130h66l-6 53h-24l-5-27-6 27h-23Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M31 97l188 1-23 18-151-1Z" fill="#F6F7F9" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M22 185q19 5 42 5h142q12 0 23-5M34 126l13-11m151 64 19-15" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></g><path d="M204 325L408 325" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M204 319L204 331" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M408 319L408 331" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M431 281L431 297" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M425 281L437 281" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M425 297L437 297" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M408 281L431 281" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M408 297L431 297" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="390">外装の幅</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="390">両端を最も広い所で測る</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="437">外装の厚み</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="437">折り目の山まで含める</text><text fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start" x="33" y="484">表示の位置</text><text fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start" x="252" y="484">上下を読める面を出す</text><rect fill="#0B0C10" height="66" rx="12" stroke="none" stroke-width="2" width="608" x="16" y="16"></rect><text fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle" x="320" y="58">セットの袋を閉じてから測る</text></svg><figcaption>図3：セットの袋を閉じてから測る（LEAM作成）</figcaption></figure>
+<h2 id="s7"><span class="no en">07</span>セットの中でサイズ違いがあった時に理由を確かめる</h2>
+<p>「不要になった」を利用できる対象注文かを商品詳細で確認します。一般の申請期間は、配達済みになってから30暦日以内です。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>で、ファッションに当たる品の未使用・試着、タグ、包装などの条件を見ます。セットの一部だけの返品を受け付けられるかは、注文の扱いと商品条件に沿って判断します。</p>
+<p>注文した上下と違う組が届いた場合は、購入者が選んだ色やサイズと、梱包した服の両方を確認します。画像の組み合わせが間違っていて表示と食い違った場合は、出荷時の札が合っているだけで片づけません。リンク先の選択肢も照合し、注文した時に購入者へ見えていた内容を控えます。</p>
+<p>名入れや、購入者の指定に合わせた裾上げをした場合は、注文確定後の購入者都合について<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>の例外を確認します。通常の色・サイズの選択を、指定で加工した品と同じ扱いにしません。縫製や名入れが注文の内容と違う時は、それぞれの理由として確認します。</p>
+<h2 id="s8"><span class="no en">08</span>まとめた時に増える費用を別に計算する</h2>
+<p>セットの費用は、上下それぞれの仕入額に、外装、商品を探す作業、色やサイズを照合する作業、送料を足して見ます。単品を二回送らずに済んでも、外装が厚くなって配送の区分が変わることがあります。閉じた袋の幅と厚さを測り、自社の契約で該当する値段を入力します。サイズ違いの組も同じ外装で送れるかを確認します。</p>
+<p>先に袋詰めする方式では、組を解いて単品へ戻す手間が掛かります。注文が入ってから集める方法では、似た色の組を短い時間で取り違えない仕組みを作ります。返品から戻った品の再検品に要する時間は、通常のピッキングとは分けます。値引きを付ける時は、セットの販売価格と単品の価格をどの条件で示せるかを確認します。</p>
+<h2 id="s9"><span class="no en">09</span>セットの売り切れ時に単品が残る理由を説明する</h2>
+<p>ショップで一方の色が買えるのに同じ色が入るセットは売り切れ、と問い合わせが来ることがあります。数え方を調べ、単品用の袋しかないのか、もう片方が足りないのかを確かめます。残っている単品をリンクで案内する時は、セットの一部として同じ値段で買えるという誤解を避けます。</p>
+<p>在庫を受け取った時には、再販する組を決め、片側だけ納品された品をセットの数へ足さないようにします。単品とセットの両方に振り分ける場合は、どこから何を引き当てたか分かる控えを作ります。体の寸法と合う組を相談されたら、両方の服の測り方を示し、注文欄で選べるものに絞って案内します。</p>
+<h2 id="s10"><span class="no en">10</span>外袋のサイズだけ見て組が決まる失敗を防ぐ</h2>
+<p>よくある失敗は、上下とも同じサイズ名と決めつけ、上の札だけを見て梱包することです。セットの袋に入れる前に、色と型番の札を上下別に確認します。上下別サイズを扱う日は、片方のサイズの札を外から見えるように置きます。袋を閉じた時に見えなくなる表示については、梱包前に照合して記録を残します。</p>
+<p>他の色も含めたセットの画像を作る場合、欲しい色が組めると読める配置は避けます。比較用のモデルに別のボトムスを使うなら、注文できる組を示す画像を別で用意します。注文欄の在庫が変わった時は、販売中の組を開いて選択できるか確かめます。倉庫にあることと注文画面で受け付けられることが一致する範囲を伝えます。</p>
+<h2 id="s11"><span class="no en">11</span>商品・在庫と袋で照合する項目</h2>
+<ul>
+<li>上下それぞれの型番、サイズ、色を注文欄に出します。</li>
+<li>単品と共有する在庫が重複していないかを確かめます。</li>
+<li>入れる付属品と撮影のための見本を分けます。</li>
+<li>欠品があれば別の組を送らず、販売者の手順で処理します。</li>
+<li>返品を受けた組は、上下を確認するまで在庫へ戻しません。</li>
+</ul>
+<h2 id="s12"><span class="no en">12</span>組を変更した時も購入した内容を追えるようにする</h2>
+<p>別の色を使った組を追加する時には、既存の組を上書きすると前に注文した情報まで消えることがあります。いつどの内容で販売したかを控え、古い注文の色やサイズを残します。色が似る組を撮り直す場合には、照明を揃えた写真で服を並べ、画像に使う商品札も同時に書き替えます。注文する時に違う色の写真へ切り替わらないかを確認します。</p>
+<p>袋の材質や印刷する台紙を変更する場合でも、入れる上下の服が同じだと分かる配置にします。着用の案内や手入れの資料を差し替える場合は、両方の服に当てはまるかを見ます。旧版の箱と新しい札を使う期間が重なる時は、混ぜてよい物と照合が必要な物を倉庫の手順に残します。</p>
+<h2 id="s13"><span class="no en">13</span>どちらの在庫を優先するか先に決める</h2>
+<p>単品でもセットでも出している服は、人気がある色の一方だけが予定より早く減る場合があります。更新する人と、更新に使う時点を決め、最後に確認した時刻を控えます。倉庫で先にセット用に袋へ入れる方法なら、袋から取り出して単品へ戻す判断も同じ人が行えるようにします。購入後に服を確保する方法なら、注文を処理する画面から両方の数量を調べます。</p>
+<p>イベント中だけ組を作る場合は、開始前に留め置いた数と、終わった時点で戻す数を別に記録します。販売の途中に単品用として取り分けた服を再使用する時は、出荷に回す服の品番が変わっていないかを見ます。受注の画面へ反映される前に倉庫側で数を増減した時は、どちらの時刻の実物を見ていたか分かるようにします。</p>
+<p>衣料ではサイズ名が同じでも入荷が色ごとにずれることがあります。上下の揃わない組を先に告知していた場合に備え、どの組を公開できるかを早い段階で見直します。組を販売できる状態に変える直前は、写真、倉庫、注文欄を順に開きます。いずれかで情報が違う時は、次の注文を取る前に実物へ戻って照合します。</p>
+<h2 id="s14"><span class="no en">14</span>片方の服だけの相談へどう答えるか整理する</h2>
+<p>上の袖が合わない、下の腰がきついといった相談では、注文のサイズとどこが合わなかったかを聞きます。一方の服だけ別のサイズへ交換できると約束する前に、その注文でできる対応と在庫を調べます。商品ページの実寸と測った箇所が誤っていた場合は、同じ表を載せたほかの組も確認します。</p>
+<p>届いた上下の色が違う場合は、同じ色名でも染め方や生地の違いで見え方が異なるのか、別の色を取り違えたのかを確認します。商品ページでは同じ照明で撮った上下の近くの画像も用意します。色を選ぶ参考として裾や袖の一部分を見せる場合は、どちらの部位を写したか説明します。袋越しに色を撮った画像は、透明の包装で明るく反射しないかを見ます。</p>
+<p>返品の手続きで片方しか戻らない場合に備え、最初の検品でセットに入れた内容を控えます。戻った品に元の台紙がなければ、服の内側のタグと袋の情報を確認します。戻っていない品を受け取ったことにせず、確認できた範囲を記録します。再び販売する組を作る場合は、元のセットの注文と同じ扱いにせず、新しく組んだ品番と状態を確認します。</p>
+<h2 id="faq"><span class="no en">15</span>よくある質問</h2><div class="faq">
+<details><summary>上下の色やサイズを自由に選べますか？</summary><div class="a">組み合わせを登録した範囲で選べます。上と下それぞれに、どの選択肢が当てはまるか確認します。</div></details>
+<details><summary>セットと単品に同じ服を出してよいですか？</summary><div class="a">注文をどちらで受けても、共通する服の在庫から引き当てます。二つの画面で同じ在庫を重ねて数えないようにします。</div></details>
+<details><summary>売り手が在庫から色を組んで発送できますか？</summary><div class="a">固定の衣料セットは、上下の色・サイズと点数をSKUに記載します。販売者が在庫から無作為に組んだセットは出品できません。メーカー製のサプライズ商品は、元の包装と内容を保つなどの別の条件を確認します。</div></details>
+<details><summary>セットでも上下の両方の実寸が必要ですか？</summary><div class="a">上の幅や着丈と、下の腰回りや股下を分けて示すと比較できます。同じサイズ名でも、上下で測る場所は違います。</div></details>
+<details><summary>片方の色だけ欠品したら似た色を送れますか？</summary><div class="a">注文した組み合わせに合うかを確認します。履行できなければ、別の色に替えず、配送ポリシーに沿ってキャンセルします。</div></details>
+<details><summary>片方だけサイズが違って届いた場合は？</summary><div class="a">購入した組と、届いた両方の札を確認します。誤配送と購入者都合を分けて扱います。</div></details>
+</div>
+<div class="ctabox"><div class="ct">アパレルのセット販売の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。セットの商品ページと在庫の数え方を起点に、撮影と商品ページの準備を一緒に整理できます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-sets-inventory">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">16</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shop知的財産ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229648145&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのサプライズ商品ポリシー</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品一覧表</a>（2026年12月23日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/pamphlet/assets/representation_cms219_240820_06.pdf#page=9" rel="noopener noreferrer" target="_blank">消費者庁の繊維製品ガイドブック</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月23日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=5638441161836304&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopのユーザー向けキャンセル・返品ポリシー</a>（2026年12月23日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/apparel/">アパレルのTikTok Shop｜試着・サイズ・返品の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">セットの在庫は共通する服を一着ずつ数える</a></li><li><a href="#s2">同じサイズでも上と下を別に測る</a></li><li><a href="#s3">出品前に組み合わせを選べる範囲を決める</a></li><li><a href="#s4">選択肢の名前はピッキングする人も読めるようにする</a></li><li><a href="#s5">注文から袋詰めまでに照合の場所を置く</a></li><li><a href="#s6">動画では上下の選び方を一画面ずつ示す</a></li><li><a href="#s7">セットの中でサイズ違いがあった時に理由を確かめる</a></li><li><a href="#s8">まとめた時に増える費用を別に計算する</a></li><li><a href="#s9">セットの売り切れ時に単品が残る理由を説明する</a></li><li><a href="#s10">外袋のサイズだけ見て組が決まる失敗を防ぐ</a></li><li><a href="#s11">商品・在庫と袋で照合する項目</a></li><li><a href="#s12">組を変更した時も購入した内容を追えるようにする</a></li><li><a href="#s13">どちらの在庫を優先するか先に決める</a></li><li><a href="#s14">片方の服だけの相談へどう答えるか整理する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>アパレルの販売準備を相談</b><p>現物の仕様と、説明したい使用場面から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=apparel-sets-inventory">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "上下の色やサイズを自由に選べますか？", "acceptedAnswer": {"@type": "Answer", "text": "組み合わせを登録した範囲で選べます。上と下それぞれに、どの選択肢が当てはまるか確認します。"}}, {"@type": "Question", "name": "セットと単品に同じ服を出してよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "注文をどちらで受けても、共通する服の在庫から引き当てます。二つの画面で同じ在庫を重ねて数えないようにします。"}}, {"@type": "Question", "name": "売り手が在庫から色を組んで発送できますか？", "acceptedAnswer": {"@type": "Answer", "text": "固定の衣料セットは、上下の色・サイズと点数をSKUに記載します。販売者が在庫から無作為に組んだセットは出品できません。メーカー製のサプライズ商品は、元の包装と内容を保つなどの別の条件を確認します。"}}, {"@type": "Question", "name": "セットでも上下の両方の実寸が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "上の幅や着丈と、下の腰回りや股下を分けて示すと比較できます。同じサイズ名でも、上下で測る場所は違います。"}}, {"@type": "Question", "name": "片方の色だけ欠品したら似た色を送れますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文した組み合わせに合うかを確認します。履行できなければ、別の色に替えず、配送ポリシーに沿ってキャンセルします。"}}, {"@type": "Question", "name": "片方だけサイズが違って届いた場合は？", "acceptedAnswer": {"@type": "Answer", "text": "購入した組と、届いた両方の札を確認します。誤配送と購入者都合を分けて扱います。"}}]}</script>
+</body>
+</html>

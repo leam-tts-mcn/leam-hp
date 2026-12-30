@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>猫用おやつのTikTok Shop動画｜量と与え方の説明</title>
+<meta name="description" content="猫用おやつをTikTok Shopで紹介するときの撮り方を解説します。1日に与える量の見せ方、袋の表示5項目、出品の前に要る承認と資料、書かない言い方、返品の扱いまでまとめました。">
+<link rel="canonical" href="https://leam.co.jp/column/cat-treats-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="猫用おやつのTikTok Shop動画｜量と与え方の説明">
+<meta property="og:description" content="猫用おやつをTikTok Shopで紹介するときの撮り方を解説します。1日に与える量の見せ方、袋の表示5項目、出品の前に要る承認と資料、書かない言い方、返品の扱いまでまとめました。">
+<meta property="og:url" content="https://leam.co.jp/column/cat-treats-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/cat-treats-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="猫用おやつのTikTok Shop動画｜量と与え方の説明">
+<meta name="twitter:description" content="猫用おやつをTikTok Shopで紹介するときの撮り方を解説します。1日に与える量の見せ方、袋の表示5項目、出品の前に要る承認と資料、書かない言い方、返品の扱いまでまとめました。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/cat-treats-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "猫用おやつのTikTok Shop動画｜量と与え方の説明", "description": "猫用おやつをTikTok Shopで紹介するときの撮り方を解説します。1日に与える量の見せ方、袋の表示5項目、出品の前に要る承認と資料、書かない言い方、返品の扱いまでまとめました。", "inLanguage": "ja", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/cat-treats-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/cat-treats-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide_1808.html", "name": "環境省の飼い主のためのペットフード・ガイドライン"}, {"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/petfood/attach/pdf/index-89.pdf", "name": "ペットフード安全法"}, {"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/petfood/attach/pdf/index-91.pdf", "name": "農林水産省のペットフード安全法 表示チェックシート"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shopの出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shopの注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/", "name": "農林水産省の動物用医薬品等に該当するか否かの考え方"}, {"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/attach/pdf/index-9.pdf", "name": "具体例を示した通知"}, {"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/attach/pdf/index-8.pdf", "name": "表示の取扱いの資料"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shopの販売手数料"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "猫用おやつのTikTok Shop動画｜量と与え方の説明", "item": "https://leam.co.jp/column/cat-treats-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=cat-treats-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 猫用おやつのTikTok Shop動画｜量と与え方の説明</p><span class="cat">ペット</span><h1>猫用おやつのTikTok Shop動画｜量と与え方の説明</h1><div class="meta"><time class="upd" datetime="2026-12-30">更新日：2026年12月30日</time><time datetime="2026-12-30">公開日：2026年12月30日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure><svg aria-label="台の上に座る猫と、猫の顔が付いたおやつの袋、小皿に出した粒と卓上のはかりを並べたイラスト" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1200" height="630" rx="22" fill="#F6F7F9" stroke="none"></rect><rect x="74" y="67" width="1052" height="506" rx="40" fill="#FFFFFF" stroke="none"></rect><path d="M150 500H1050" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M455.1 496.7C516.7 496.7 545.8 451.3 526.4 406C516.7 386.5 494 393 500.5 412.4C510.2 441.6 487.5 464.3 448.6 461Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M276.9 305.5C241.3 357.4 225.1 428.6 234.8 499.9L448.6 499.9C464.8 425.4 442.2 347.6 393.6 305.5Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M241.3 185.6L251 256.9C241.3 292.6 267.2 325 332 325C396.8 325 422.7 292.6 413 256.9L422.7 185.6L370.9 214.8C348.2 208.3 315.8 208.3 293.1 214.8Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M257.5 208.3L264 237.5L283.4 222.9ZM406.5 208.3L400 237.5L380.6 222.9Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><ellipse cx="299.6" cy="263.4" rx="8.1" ry="9.7" fill="#0B0C10" stroke="none"></ellipse><ellipse cx="364.4" cy="263.4" rx="8.1" ry="9.7" fill="#0B0C10" stroke="none"></ellipse><path d="M322.3 282.8L341.7 282.8L332 294.2ZM332 294.2C332 307.1 315.8 308.8 310.9 300.7M332 294.2C332 307.1 348.2 308.8 353.1 300.7" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M276.9 282.8L231.6 276.4M276.9 292.6L234.8 302.3M387.1 282.8L432.4 276.4M387.1 292.6L429.2 302.3" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M296.4 499.9C293.1 467.5 299.6 435.1 309.3 412.4M374.1 499.9C377.4 467.5 370.9 435.1 361.2 412.4" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M276.9 499.9C276.9 480.5 319 480.5 319 499.9M351.4 499.9C351.4 480.5 393.6 480.5 393.6 499.9" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M585.5 191.4L801.8 191.4L814.1 500.4L573.1 500.4Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M582.4 228.5L804.8 228.5M585.5 216.2L801.8 216.2" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M638 284.1L647.2 324.3C644.2 358.3 662.7 376.9 693.6 376.9C724.5 376.9 743 358.3 740 324.3L749.2 284.1L718.3 299.6C706 295 681.2 295 668.9 299.6Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path><ellipse cx="678.1" cy="330.5" rx="5.4" ry="6.2" fill="#0B0C10" stroke="none"></ellipse><ellipse cx="709" cy="330.5" rx="5.4" ry="6.2" fill="#0B0C10" stroke="none"></ellipse><path d="M687.4 345.9L699.8 345.9L693.6 353.7Z" fill="#0B0C10" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M622.5 413.9H764.7M622.5 441.7H764.7M622.5 469.6H712.1" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="850" y="434" width="187" height="66" rx="11" fill="#EFF1F4" stroke="#0B0C10" stroke-width="4"></rect><rect x="863.2" y="416.4" width="160.6" height="17.6" rx="6.6" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></rect><rect x="909.4" y="451.6" width="68.2" height="30.8" rx="4.4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M922.6 467H935.8M944.6 467H964.4" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M862 370L880 408H1004L1022 370Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><ellipse cx="942" cy="370" rx="80" ry="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="910" cy="368" rx="11" ry="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="934" cy="363" rx="11" ry="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="958" cy="368" rx="11" ry="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="980" cy="364" rx="11" ry="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="946" cy="373" rx="11" ry="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse></svg><figcaption>猫と、おやつの袋、小皿に出した1回分とはかりのイラスト（LEAM作成）</figcaption></figure><p class="lead">猫用おやつの動画は、食べる姿だけを撮っても「うちの猫に1日どれだけあげてよいのか」が残ります。袋に書かれた量と回数を読み、1回分を量って皿に出し、残りをしまうところまでを1本に入れます。ペット用品の売上は、2026年11月30日時点・直近30日（11月1日〜11月30日）・当社集計で、売上上位100店の直近30日の売上の合計が約7,500万円でした。売上の上位にある商品はトイレ用品や冬のベッドなどが中心で、フードやおやつは少数でしたが、猫用おやつだけの売れ行きまでは分かりません。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">「1日に何本まで」に答えてから、食べる姿を見せる</a></li><li><a href="#s2">撮影の前に、袋の裏を読み合わせる</a></li><li><a href="#s3">出品の前に要る承認と、求められる資料をそろえる</a></li><li><a href="#s4">乾いた粒・やわらかい物・液状で、寄る場所を変える</a></li><li><a href="#s5">30秒の台本は、量る・出す・しまうで組む</a></li><li><a href="#s6">体への働きを言わず、見えたことだけを話す</a></li><li><a href="#s7">猫に無理をさせない段取りを先に決める</a></li><li><a href="#s8">LIVEでは、袋を手に持って量の質問に答える</a></li><li><a href="#s9">返品の条件は、食器や首輪とは違う前提で案内する</a></li><li><a href="#s10">1袋の安さが、送料と箱でどう変わるかを見る</a></li><li><a href="#s11">公開する前に、この順で見直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>「1日に何本まで」に答えてから、食べる姿を見せる</h2>
+<p>買う人が最後に迷うのは、おいしそうかどうかより、1日にどれだけ与えてよいかです。<a href="https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide_1808.html" rel="noopener noreferrer" target="_blank">環境省の飼い主のためのペットフード・ガイドライン</a>は、おやつを「間食」に分け、ごほうびやコミュニケーションのために与える物と説明しています。欲しがるままに与えて栄養のバランスが崩れないよう、1日に与えてよい量と回数が書かれている、とも案内しています。動画ではこの欄を最初に映します。</p>
+<p>同じガイドラインは、おやつを1日に必要なエネルギー量の20%以内に収めることを目安にし、与えた分だけ主な食事の量を減らすよう勧めています。いつものごはんにそのまま足すと、1日の合計が増えるからです。動画でも「おやつをあげた日は、ごはんを少し減らします」と一言添えます。</p>
+<p>主食の「総合栄養食」と並べて撮る場合は、2つの役割を言葉で分けます。「ごはんの代わりになります」とは言わず、「毎日のごはんとは別の、ごほうび用です」と話します。袋の表に「総合栄養食」と書かれたおやつもあるので、扱う商品がどちらの表示かを仕入れの時点で控えておきます。</p>
+<p>体重や年齢で量が変わる商品は、早見表のように全部を読み上げると伝わりません。動画では1つの体重だけを例に取り、「うちの猫は4kgなので、袋の表ではこの行です」と指で示します。残りの行は商品ページの画像に載せ、子猫やシニアの猫に与えてよいかも袋の文のまま書きます。</p>
+<h2 id="s2"><span class="no en">02</span>撮影の前に、袋の裏を読み合わせる</h2>
+<p>猫用のおやつは、<a href="https://www.maff.go.jp/j/syouan/tikusui/petfood/attach/pdf/index-89.pdf" rel="noopener noreferrer" target="_blank">ペットフード安全法</a>の対象に入ります。<a href="https://www.maff.go.jp/j/syouan/tikusui/petfood/attach/pdf/index-91.pdf" rel="noopener noreferrer" target="_blank">農林水産省のペットフード安全法 表示チェックシート</a>によると、日本語で要る表示は、名称・賞味期限・原材料名・原産国名・事業者名と住所の5つです。名称は猫用と分かることが条件で、「ペット用おやつ」という書き方は不適切な例に挙がっています。英語の商品名しか無い輸入品は、一括表示の欄に「猫用」とあるかを見ます。</p>
+<figure data-layout="部位"><svg aria-label="袋の裏で読む七つの場所。Aは名称と猫用の別、Bは賞味期限、Cは原材料名、Dは原産国名、Eは事業者名と住所、Fは内容量、Gは与え方。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 570" xmlns="http://www.w3.org/2000/svg"><desc>Aは名称と猫用の別、Bは賞味期限、Cは原材料名、Dは原産国名、Eは事業者名と住所、Fは内容量、Gは与え方。</desc><rect x="0" y="0" width="640" height="570" rx="18" fill="#F6F7F9" stroke="none"></rect><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"></rect><text x="320" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle">袋の裏で読む七つの場所</text><path d="M70 110L310 110L322 544L58 544Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M68 144H312" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect x="84" y="164" width="212" height="270" rx="6" fill="#EFF1F4" stroke="#0B0C10" stroke-width="3"></rect><path d="M100 186H156" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M172 186H274" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M84 208H296" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M100 230H156" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M172 230H250" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M84 252H296" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M100 274H156" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M172 274H274" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M84 296H296" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M100 318H156" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M172 318H250" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M84 340H296" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M100 362H156" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M172 362H274" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M84 384H296" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M100 406H156" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M172 406H250" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="84" y="454" width="212" height="66" rx="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></rect><path d="M104 476H260M104 496H220" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M278 186H352" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="278" cy="186" r="5" fill="#FE2C55" stroke="none"></circle><text x="368" y="195" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">A</text><text x="398" y="195" fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start">名称と猫用の別</text><path d="M278 230H352" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="278" cy="230" r="5" fill="#FE2C55" stroke="none"></circle><text x="368" y="239" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">B</text><text x="398" y="239" fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start">賞味期限</text><path d="M278 274H352" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="278" cy="274" r="5" fill="#FE2C55" stroke="none"></circle><text x="368" y="283" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">C</text><text x="398" y="283" fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start">原材料名</text><path d="M278 318H352" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="278" cy="318" r="5" fill="#FE2C55" stroke="none"></circle><text x="368" y="327" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">D</text><text x="398" y="327" fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start">原産国名</text><path d="M278 362H352" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="278" cy="362" r="5" fill="#FE2C55" stroke="none"></circle><text x="368" y="371" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">E</text><text x="398" y="371" fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start">事業者名と住所</text><path d="M278 406H352" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="278" cy="406" r="5" fill="#FE2C55" stroke="none"></circle><text x="368" y="415" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">F</text><text x="398" y="415" fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start">内容量</text><path d="M282 487H352" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="282" cy="487" r="5" fill="#FE2C55" stroke="none"></circle><text x="368" y="483" fill="#FE2C55" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="start">G</text><text x="398" y="483" fill="#0B0C10" font-family="sans-serif" font-size="25" font-weight="700" text-anchor="start">与え方</text><text x="398" y="515" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">1日の量と回数</text></svg><figcaption>図1：袋の裏で読む七つの場所（LEAM作成）</figcaption></figure>
+<p>図1のF（内容量）とG（与え方）は、法律の5項目には入っていません。業界の公正競争規約では目的・内容量・給与方法・成分も表示することになっていて、規約に加わる会社はこれに沿って表示します。加わっていない会社の商品では、与え方の欄が無いことがあります。無い場合は、製造元に1日の量と回数を文書でもらってから台本を作ります。自分たちの感覚で「1日2本くらい」と決めないようにします。</p>
+<p>通信販売の画面に5項目をすべて載せる義務は無い、と農林水産省のQ&amp;Aは答えています。これはペットフード安全法の話で、届く商品の本体には日本語の表示が必要です。TikTok Shopの出品では、次の章で挙げる原材料や有効期限などの情報を別に求められます。袋の裏を真上から撮った1枚を商品画像の後半に入れておくと、買う人も同じ情報を読めます。</p>
+<h2 id="s3"><span class="no en">03</span>出品の前に要る承認と、求められる資料をそろえる</h2>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">制限付き商品</a>とは、出品の前にTikTok Shopの承認が要る商品のことです。ペットフードは「ペット用品」の項目で、この対象に入っています。承認の申請では、必要な情報が入った商品ラベルの画像、原材料、生産者名と原産国、正味の量、有効期限、注意事項を求められます。飼料の事業の届出は「該当する場合」と書かれています。ラベルは文字が読める解像度で、折り目やテープが重ならないように撮ります。動画の公開日は、承認が下りてから決めます。</p>
+<p>ペットフードの製造や輸入をする会社は、事業を始める前に国への届出が必要です。すでに包装された商品を仕入れて売るだけなら、届出は要らないとQ&amp;Aにあります。ただし、大袋を開けて小分けにし、包み直して売ると製造業者に当たります。さらに<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>は、小分けにして再包装した商品を禁止の例に挙げています。「お試し用に3本ずつ袋に詰め直す」という企画は、ここで止まります。</p>
+<p>数種類を試してもらいたいときは、メーカーが包装した商品をそのまま組み合わせます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>に沿って、セットの中身はすべてSKUに書きます。味が選べる商品は1つのページの選択肢にし、別のシリーズの商品は別のページに分けます。おまけのサンプルを箱に足すのも避けます。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>は、購入者が注文していない商品を同梱しないよう求めています。</p>
+<h2 id="s4"><span class="no en">04</span>乾いた粒・やわらかい物・液状で、寄る場所を変える</h2>
+<p>猫用おやつは、乾燥させた粒、ささみやジャーキーのような半生の物、細長い袋から押し出す液状の物に大きく分かれます。どれも「おいしそうに食べる」だけで撮ると違いが出ません。形ごとに、買う人が手元で困る点が違うからです。図2では、寄って見せる所と、開けた後のしまい方を並べました。</p>
+<figure data-layout="比べる"><svg aria-label="形で変わる見せ方としまい方。乾いた粒は粒の大きさと硬さ、やわらかい物は裂ける向きと長さ、液状は出る量と粘りを見せる。開けた後は、乾いた粒は袋を閉じ、やわらかい物は冷蔵が目安、液状は早く使い切る。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 556" xmlns="http://www.w3.org/2000/svg"><desc>乾いた粒は粒の大きさと硬さ、やわらかい物は裂ける向きと長さ、液状は出る量と粘りを見せる。開けた後は、乾いた粒は袋を閉じ、やわらかい物は冷蔵が目安、液状は早く使い切る。</desc><rect x="0" y="0" width="640" height="556" rx="18" fill="#F6F7F9" stroke="none"></rect><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"></rect><text x="320" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle">形で変わる見せ方としまい方</text><rect x="24" y="104" width="188" height="432" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><text x="118" y="146" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">乾いた粒</text><path d="M40 322H196M40 446H196" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text x="118" y="354" fill="#0B0C10" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">見せる所</text><text x="118" y="388" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">粒の大きさ</text><text x="118" y="422" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">割れる硬さ</text><text x="118" y="478" fill="#0B0C10" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">開けた後</text><text x="118" y="512" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">袋を閉じる</text><rect x="226" y="104" width="188" height="432" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><text x="320" y="146" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">やわらかい</text><path d="M242 322H398M242 446H398" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text x="320" y="354" fill="#0B0C10" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">見せる所</text><text x="320" y="388" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">裂ける向き</text><text x="320" y="422" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">1本の長さ</text><text x="320" y="478" fill="#0B0C10" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">開けた後</text><text x="320" y="512" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">冷蔵が目安</text><rect x="428" y="104" width="188" height="432" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><text x="522" y="146" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="middle">液状</text><path d="M444 322H600M444 446H600" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text x="522" y="354" fill="#0B0C10" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">見せる所</text><text x="522" y="388" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">出る量</text><text x="522" y="422" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">粘りと色</text><text x="522" y="478" fill="#0B0C10" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">開けた後</text><text x="522" y="512" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="middle">早く使い切る</text><path d="M40 235.2L57.6 272.4H179.2L196.8 235.2Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><ellipse cx="118.4" cy="235.2" rx="78.4" ry="15.7" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="87" cy="233.2" rx="10.8" ry="5.9" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="110.6" cy="228.3" rx="10.8" ry="5.9" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="134.1" cy="233.2" rx="10.8" ry="5.9" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="155.6" cy="229.3" rx="10.8" ry="5.9" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="122.3" cy="238.1" rx="10.8" ry="5.9" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><path d="M254 182C262 216 246 256 256 302L286 302C278 260 292 220 284 182Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M266 200C270 236 262 266 268 288" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M302 182C310 216 294 256 304 302L334 302C326 260 340 220 332 182Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M314 200C318 236 310 266 316 288" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M350 182C358 216 342 256 352 302L382 302C374 260 388 220 380 182Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M362 200C366 236 358 266 364 288" fill="none" stroke="#5E6064" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="M558 168L588 188L516 274L496 284L490 278L492 260Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M546 182L576 202" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M542 212L524 234M554 220L536 242" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path><path d="M492 282C482 288 486 294 486 298" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path><path d="M450 302L462 314H542L554 302Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path><ellipse cx="502" cy="302" rx="52" ry="8" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3.5"></ellipse><ellipse cx="490" cy="301" rx="18" ry="4.5" fill="#25F4EE" stroke="#0B0C10" stroke-width="2.5"></ellipse></svg><figcaption>図2：形で変わる見せ方としまい方（LEAM作成）</figcaption></figure>
+<div class="tw"><table><thead><tr><th scope="col">形</th><th scope="col">買う人が迷う所</th><th scope="col">寄って撮る場面</th><th scope="col">声に出す説明</th></tr></thead><tbody><tr><td>乾いた粒</td><td>のどに詰まらないか、割れるか</td><td>指先と並べた1粒、指で割った断面</td><td>「1粒は小指の爪より少し小さいくらいです」</td></tr><tr><td>ささみ・ジャーキー</td><td>硬さ、ちぎれる大きさ</td><td>繊維に沿って裂く手元</td><td>「あげる前に、この幅まで裂いています」</td></tr><tr><td>液状の細い袋</td><td>1回に出る量、手の汚れ</td><td>皿に出した1袋の量</td><td>「1袋を全部出すと、この量になります」</td></tr><tr><td>フリーズドライ</td><td>崩れやすさ、戻し方</td><td>袋の底にたまった粉</td><td>「砕けた分は、ごはんに少しかけられます」</td></tr></tbody></table></div>
+<p>開けた後のしまい方も形で変わります。環境省のガイドラインは、フードの目安として、ドライは開封後およそ1か月、半生のセミモイストは冷蔵で2週間ほど、ウェットは開封後1日と案内しています。おやつは商品によって差があるため、袋に書かれた保存方法を優先します。動画の終わりに冷蔵庫へ入れる場面を1秒足すだけで、説明が1つ減ります。</p>
+<h2 id="s5"><span class="no en">05</span>30秒の台本は、量る・出す・しまうで組む</h2>
+<p>最初の5秒は、袋の与え方の欄に指を置いて「体重4kgなら1日にこの量です」と読みます。次の8秒で1回分をはかりに乗せ、数字が読める角度で止めます。続く10秒は皿を床に置き、猫が自分で近づいて食べる様子を引きの画で撮ります。最後の7秒で袋を閉じ、しまう場所を見せながら、内容量と何日分かを伝えます。食べる場面の前と後ろに説明を置くのが、図3の並べ方です。</p>
+<figure data-layout="順番"><svg aria-label="食べる前後まで入れる撮影の順。一、袋の与え方を映す。二、1回分をはかりに乗せる。三、皿に出して置き、猫が来るのを待つ。四、残りの袋を閉じてしまう。" role="img" style="width:100%;height:auto;display:block" viewBox="0 0 640 566" xmlns="http://www.w3.org/2000/svg"><desc>一、袋の与え方を映す。二、1回分をはかりに乗せる。三、皿に出して置き、猫が来るのを待つ。四、残りの袋を閉じてしまう。</desc><rect x="0" y="0" width="640" height="566" rx="18" fill="#F6F7F9" stroke="none"></rect><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"></rect><text x="320" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="29" font-weight="700" text-anchor="middle">食べる前後まで入れる撮影の順</text><rect x="24" y="100" width="592" height="98" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><circle cx="62" cy="149" r="21" fill="#25F4EE" stroke="none"></circle><text x="62" y="158" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">1</text><text x="104" y="142" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="start">袋の与え方を映す</text><text x="104" y="176" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">1日の量と回数を読む</text><path d="M320 200L320 213M323.4 208L320 213L316.6 208" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect x="24" y="216" width="592" height="98" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"></rect><circle cx="62" cy="265" r="21" fill="#25F4EE" stroke="none"></circle><text x="62" y="274" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">2</text><text x="104" y="258" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="start">1回分をはかりに乗せる</text><text x="104" y="292" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">数字が読める角度で</text><path d="M320 316L320 329M323.4 324L320 329L316.6 324" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect x="24" y="332" width="592" height="98" rx="12" fill="#FFFFFF" stroke="#0B0C10" stroke-width="2"></rect><circle cx="62" cy="381" r="21" fill="#25F4EE" stroke="none"></circle><text x="62" y="390" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">3</text><text x="104" y="374" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="start">皿に出して置く</text><text x="104" y="408" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">猫が来るのを待つ</text><path d="M320 432L320 445M323.4 440L320 445L316.6 440" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><rect x="24" y="448" width="592" height="98" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"></rect><circle cx="62" cy="497" r="21" fill="#25F4EE" stroke="none"></circle><text x="62" y="506" fill="#0B0C10" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">4</text><text x="104" y="490" fill="#0B0C10" font-family="sans-serif" font-size="27" font-weight="700" text-anchor="start">残りの袋を閉じる</text><text x="104" y="524" fill="#5E6064" font-family="sans-serif" font-size="24" font-weight="500" text-anchor="start">しまう場所まで映す</text><path d="M523.9 110.9L578.5 110.9L581.6 188.9L520.8 188.9Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><path d="M523.1 120.3L579.3 120.3M523.9 117.1L578.5 117.1" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M537.2 134.3L539.5 144.4C538.7 153 543.4 157.7 551.2 157.7C559 157.7 563.7 153 562.9 144.4L565.2 134.3L557.4 138.2C554.3 137 548.1 137 545 138.2Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path><ellipse cx="547.3" cy="146" rx="1.4" ry="1.6" fill="#0B0C10" stroke="none"></ellipse><ellipse cx="555.1" cy="146" rx="1.4" ry="1.6" fill="#0B0C10" stroke="none"></ellipse><path d="M549.6 149.9L552.8 149.9L551.2 151.8Z" fill="#0B0C10" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M533.3 167.1H569.1M533.3 174.1H569.1M533.3 181.1H555.9" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><rect x="498" y="270" width="102" height="36" rx="6" fill="#EFF1F4" stroke="#0B0C10" stroke-width="4"></rect><rect x="505.2" y="260.4" width="87.6" height="9.6" rx="3.6" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"></rect><rect x="530.4" y="279.6" width="37.2" height="16.8" rx="2.4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"></rect><path d="M537.6 288H544.8M549.6 288H560.4" fill="none" stroke="#FE2C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><ellipse cx="549" cy="252" rx="12" ry="6" fill="#25F4EE" stroke="#0B0C10" stroke-width="2.5"></ellipse><ellipse cx="528" cy="254" rx="10" ry="5" fill="#25F4EE" stroke="#0B0C10" stroke-width="2.5"></ellipse><ellipse cx="570" cy="254" rx="10" ry="5" fill="#25F4EE" stroke="#0B0C10" stroke-width="2.5"></ellipse><path d="M498 370.8L509.2 394.4H586L597.2 370.8Z" fill="#FFFFFF" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><ellipse cx="547.6" cy="370.8" rx="49.6" ry="9.9" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"></ellipse><ellipse cx="527.8" cy="369.6" rx="6.8" ry="3.7" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="542.6" cy="366.5" rx="6.8" ry="3.7" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="557.5" cy="369.6" rx="6.8" ry="3.7" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="571.2" cy="367.1" rx="6.8" ry="3.7" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><ellipse cx="550.1" cy="372.7" rx="6.8" ry="3.7" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"></ellipse><path d="M512 470L590 470L594 536L508 536Z" fill="#25F4EE" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M512 486H590" fill="none" stroke="#0B0C10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><rect x="534" y="462" width="34" height="20" rx="4" fill="#FE2C55" stroke="#0B0C10" stroke-width="2.5"></rect></svg><figcaption>図3：食べる前後まで入れる撮影の順（LEAM作成）</figcaption></figure>
+<p>何日分かは、内容量を1日の量で割れば出せます。たとえば60gの袋で1日の目安が6gと書かれていれば、10日分です。この計算を字幕に入れると、値段だけを比べている人にも量が伝わります。体重の違う猫では日数が変わるので、「4kgの猫の場合」と条件を添えます。</p>
+<p>撮る人に渡す依頼書には、使う袋の品番、読む行、量る重さ、映さない物を書きます。人の食べ物を同じ皿に置かない、ほかの会社のフードの袋を背景に入れない、の2つは毎回入れておきます。クリエイターの家の猫に食べさせる場合は、いつものごはんと持病、食べ慣れない物への反応を飼い主に確かめ、無理なら量る場面までで撮り終えます。</p>
+<h2 id="s6"><span class="no en">06</span>体への働きを言わず、見えたことだけを話す</h2>
+<p>おやつの紹介で特に見直したいのは言葉です。<a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/" rel="noopener noreferrer" target="_blank">農林水産省の動物用医薬品等に該当するか否かの考え方</a>では、病気の予防や、体の構造・機能への影響を思わせる表示をすると、動物用医薬品などに当たると見なされます。<a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/attach/pdf/index-9.pdf" rel="noopener noreferrer" target="_blank">具体例を示した通知</a>では、「毛玉の除去」や口臭を防ぐという言い方が、その例に入っています。食物繊維が多いので毛玉の形成を抑える、と理由まで明示した説明のように、直ちには当たらないとされる例もありますが、短く縮めた字幕にすると理由が消えます。</p>
+<p>動画で特に気を付けたいのは、体験談の形です。2025年2月の<a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/attach/pdf/index-8.pdf" rel="noopener noreferrer" target="_blank">表示の取扱いの資料</a>は、経験談や獣医師の発言の引用、使う前と後を並べた写真でも、病気や症状の改善を思わせれば対象になると示しています。「うちの子はこれで吐かなくなりました」とクリエイターが話せば、個人の感想と書き添えれば済む話ではありません。英語のラベルをそのまま訳した「health」の文も、同じ目で見ます。</p>
+<div class="tw"><table><thead><tr><th scope="col">言ってよい言い方</th><th scope="col">避ける言い方</th><th scope="col">違い</th></tr></thead><tbody><tr><td>「袋を開けたら、すぐ寄ってきました」</td><td>「食欲が戻ります」</td><td>見えた様子か、体の変化か</td></tr><tr><td>「原材料の1番目は鶏ささみです」</td><td>「お腹にやさしい」</td><td>袋の表示か、働きの説明か</td></tr><tr><td>「1本は約14g、水分が多めです」</td><td>「水分補給で腎臓を守る」</td><td>数字か、病気の予防か</td></tr><tr><td>「うちの猫は残さず食べました」</td><td>「どんな猫も食べます」</td><td>1匹の結果か、全部の約束か</td></tr></tbody></table></div>
+<p>メーカーの資料に「歯みがき」や「毛玉」の説明がある商品は、その文をそのまま字幕に写す前に、根拠になる試験の内容と、使ってよい言い方の範囲をメーカーに確かめます。獣医師が勧めている、という見せ方も同じです。誰が、どの商品について、何を述べたのかを示せないときは使いません。</p>
+<h2 id="s7"><span class="no en">07</span>猫に無理をさせない段取りを先に決める</h2>
+<p>撮り直しのたびに食べさせると、1日の量をすぐに超えます。食べる場面は1日1回と決め、量る場面や袋の場面は猫がいない時に先に撮ります。食べない日があれば、その日は商品だけの画に切り替えます。TikTok Shopの出品ポリシーは動物虐待にあたる内容を不快なコンテンツの例に挙げています。抱えたまま口元に押しつける画や、目の前で取り上げて鳴かせる画は撮りません。</p>
+<p>液状のおやつは、袋の先を直接なめさせる画にしたくなります。袋の切り口をかじる猫もいるので、皿に出して与える場面を主にします。手から与える画を入れるときは、袋の注意書きに「皿に出して」とないかを読んでから決めます。照明やシャッター音で落ち着かない猫には、窓の近くで音を切って撮ります。</p>
+<h2 id="s8"><span class="no en">08</span>LIVEでは、袋を手に持って量の質問に答える</h2>
+<p>LIVEの前に、「子猫にもあげられるか」「毎日あげてよいか」「何日もつか」と聞かれた時の答えを用意します。どれも袋の表示を読めば答えられるので、進行表には答えの文ではなく、袋のどこを映すかを書いておきます。袋に書かれていない事を聞かれたら、その場で想像して答えず、「製造元に確かめて、商品ページに書き足します」と返します。</p>
+<p>猫をLIVEに出すと、画面の外へ行ってしまう時間ができます。猫がいない間に話す内容として、味ごとの原材料の違い、1袋の本数、開け口の切り方を用意します。皿に出したおやつは長く置かず、配信の区切りで片付けます。体調の相談が来たときは商品を勧めず、かかりつけの獣医師に聞いてもらうよう伝えます。</p>
+<h2 id="s9"><span class="no en">09</span>返品の条件は、食器や首輪とは違う前提で案内する</h2>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>の一覧では、ペットフードが、購入者の都合で返せない商品の区分に入っています。「猫が食べなかった」という連絡は、商品に問題が無ければこの返品理由の対象になりません。この一覧は変わることがあるため、商品の詳細ページに出る返品の表示も一緒に確かめます。食べなかった時に困らないよう、少ない量の商品から試せることを、買う前の説明に入れておきます。</p>
+<p>袋が破れて届いた、別の味が入っていた、賞味期限が過ぎていた、という連絡は話が別です。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>では、破損や誤配送、説明との違いは販売者に起因する理由として扱われ、返品の送料は販売者の負担です。申請が来たら2営業日以内に答える決まりなので、袋の外観、賞味期限の印字、届いた箱の写真をもらう文面を先に作っておきます。</p>
+<p>賞味期限の問い合わせを減らすには、出荷の順番を決めるのが近道です。入荷ごとに賞味期限を棚に書き、期限の近い物から出します。期限が短い在庫を値下げして売るときは、残りの日数を商品名の近くに書き、1日の量で食べきれる袋数だけを1注文の上限にします。</p>
+<h2 id="s10"><span class="no en">10</span>1袋の安さが、送料と箱でどう変わるかを見る</h2>
+<p>猫用おやつは1袋の単価が低く、送料と箱代の重さが目立ちます。1袋、5袋、10袋の3通りで、商品の原価、箱と緩衝材、送料、販売手数料、紹介の報酬、値引きを1行ずつ並べます。5袋にすると箱が1つ大きくなる、10袋なら重さの区分が変わる、という境目は、実際に箱を閉じて測ると分かります。</p>
+<p><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>では、ペット用品の料率は12%、例外として犬・猫用フードなどは7%と書かれています（2026年12月26日に確認）。おやつをどの小分類で登録するかで料率が変わる可能性があるため、セラーセンターで選んだ分類と、最初の精算の明細を突き合わせます。まとめ買いの企画は、賞味期限までに食べきれる量かも一緒に見ます。1日1本の商品を60本そろえると、1匹の家では2か月分です。</p>
+<p>見本の数も見積もりに入れます。撮影では、袋の外側を撮る分、開けて量る分、撮り直しの分として、1つの味に3袋ほど用意すると、途中で止まりません。開けた見本は販売用の棚へ戻さず、賞味期限と開けた日を書いて別に置きます。クリエイターに送る見本は、届く日から逆算して賞味期限の長い物を選び、いつまでに撮ってもらうかを依頼書に書きます。</p>
+<h2 id="s11"><span class="no en">11</span>公開する前に、この順で見直す</h2>
+<ul>
+<li>TikTok Shopの承認が下りていて、申請に出したラベルの画像が今の袋と同じになっている。</li>
+<li>袋の裏の5項目を日本語で読める。名称で猫用と分かる。</li>
+<li>与え方の欄が無い商品は、1日の量と回数を製造元の文書で確かめた。</li>
+<li>動画の袋、商品ページの画像、倉庫の在庫で、味と内容量と品番が合っている。</li>
+<li>字幕と話した言葉に、病名・毛玉・歯石・口臭を防ぐといった働きが入っていない。</li>
+<li>セットの中身がSKUに全部書かれ、おまけや詰め直しが無い。</li>
+<li>開けた後のしまい方が、袋の保存方法と同じになっている。</li>
+</ul>
+<p>直し方の例を3つ挙げます。1つめは、食べる場面だけが長く、量が分からない動画です。はかりの場面を前に移すだけで直せます。2つめは、味ごとに内容量が違うのに、画像を1枚で済ませているページです。味を選んだ時に内容量が切り替わるよう、選択肢の名前に「ささみ・40g」のように書き足します。3つめは、撮影のあとにパッケージが変わった場合です。原材料や与え方が変わっていれば、動画の該当する場面を撮り直し、古い動画から商品のリンクを外します。</p>
+<h2 id="faq"><span class="no en">12</span>よくある質問</h2><div class="faq">
+<details><summary>猫用おやつの動画に、与える量は必ず入れたほうがよいですか？</summary><div class="a">入れることを勧めます。袋の与え方の欄を映し、体重の例を1つ決めて読みます。欄が無い商品は、製造元に1日の量と回数を文書で確かめてから書きます。</div></details>
+<details><summary>大袋のおやつを小分けにして、お試し用に売れますか？</summary><div class="a">勧めません。開けて包み直すと、ペットフード安全法では製造業者の届出が必要になります。TikTok Shopも、小分けにして再包装した商品を禁止商品の例に挙げています。メーカーが包装した少量の商品を選びます。</div></details>
+<details><summary>商品ページに原材料や原産国を書く義務はありますか？</summary><div class="a">ペットフード安全法では、ネットの画面に5項目を載せる義務は無いと、農林水産省のQ&amp;Aが答えています。届く商品の本体には日本語の表示が必要です。TikTok Shopでは、ラベルの画像や原材料などの情報を出し、承認を受けてから出品します。</div></details>
+<details><summary>「毛玉ケア」と書かれた商品は、そのまま紹介してよいですか？</summary><div class="a">すぐには使いません。毛玉などの言葉は、書き方によって動物用医薬品などに当たる表示と見なされることがあります。メーカーに根拠の資料と使ってよい言い方を確かめ、決まるまでは原材料と量の説明にとどめます。</div></details>
+<details><summary>猫が食べなかったという理由で返品できますか？</summary><div class="a">購入者の都合の返品では、ペットフードは返せない区分の一覧に入っています（2026年12月26日に確認）。破損や誤配送、説明との違いは別の理由として受け付けます。注文の時の商品ページの表示も確かめます。</div></details>
+<details><summary>またたびの粉やおもちゃも、同じ表示が必要ですか？</summary><div class="a">香り付けや遊びに使うまたたびは、ペットフード安全法の対象になりません。ビタミンなどの栄養をとる目的で作られたまたたび製品は対象になります。商品の用途を見て分けます。</div></details>
+<details><summary>クリエイターの家の猫で撮ってもらうとき、何を伝えますか？</summary><div class="a">商品の品番、1日の量、食べる場面は1日1回まで、食べない日は無理に続けないこと、話してはいけない言葉を書いて渡します。持病や食事の制限がある猫では、食べる場面を撮りません。</div></details>
+</div>
+<div class="ctabox"><div class="ct">猫用おやつの撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用支援を行っています。袋の表示の読み合わせから、量と与え方を伝える台本、クリエイターへの依頼書まで、扱う商品に合わせて一緒に準備します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cat-treats-tiktok-shop">商品の表示から相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">13</span>参考情報</h2><ul class="source-list"><li><a href="https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide_1808.html" rel="noopener noreferrer" target="_blank">環境省の飼い主のためのペットフード・ガイドライン</a>（2026年12月26日確認）</li><li><a href="https://www.maff.go.jp/j/syouan/tikusui/petfood/attach/pdf/index-89.pdf" rel="noopener noreferrer" target="_blank">農林水産省のペットフード安全法に関するQ&amp;A</a>（2026年12月26日確認）</li><li><a href="https://www.maff.go.jp/j/syouan/tikusui/petfood/attach/pdf/index-91.pdf" rel="noopener noreferrer" target="_blank">農林水産省のペットフード安全法 表示チェックシート</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの出品ポリシー</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月26日確認）</li><li><a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/" rel="noopener noreferrer" target="_blank">農林水産省の動物用医薬品等に該当するか否かの考え方</a>（2026年12月26日確認）</li><li><a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/attach/pdf/index-9.pdf" rel="noopener noreferrer" target="_blank">農林水産省のペットフード等における医薬品的な表示の通知</a>（2026年12月26日確認）</li><li><a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/attach/pdf/index-8.pdf" rel="noopener noreferrer" target="_blank">農林水産省のペットフード・用品等の表示の取扱い</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>（2026年12月26日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-pets-market/">【2026年12月版】TikTok Shopのペット用品市場と出品の条件</a></b><span>ペット用品の区分全体の見方を確かめる</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>区分ごとの料率と計算の仕方を確かめる</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>撮る人に渡す依頼書を組み立てる</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">「1日に何本まで」に答えてから、食べる姿を見せる</a></li><li><a href="#s2">撮影の前に、袋の裏を読み合わせる</a></li><li><a href="#s3">出品の前に要る承認と、求められる資料をそろえる</a></li><li><a href="#s4">乾いた粒・やわらかい物・液状で、寄る場所を変える</a></li><li><a href="#s5">30秒の台本は、量る・出す・しまうで組む</a></li><li><a href="#s6">体への働きを言わず、見えたことだけを話す</a></li><li><a href="#s7">猫に無理をさせない段取りを先に決める</a></li><li><a href="#s8">LIVEでは、袋を手に持って量の質問に答える</a></li><li><a href="#s9">返品の条件は、食器や首輪とは違う前提で案内する</a></li><li><a href="#s10">1袋の安さが、送料と箱でどう変わるかを見る</a></li><li><a href="#s11">公開する前に、この順で見直す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>猫用おやつの動画の準備を相談</b><p>袋の表示と、1日の量の見せ方から整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=cat-treats-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "猫用おやつの動画に、与える量は必ず入れたほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "入れることを勧めます。袋の与え方の欄を映し、体重の例を1つ決めて読みます。欄が無い商品は、製造元に1日の量と回数を文書で確かめてから書きます。"}}, {"@type": "Question", "name": "大袋のおやつを小分けにして、お試し用に売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "勧めません。開けて包み直すと、ペットフード安全法では製造業者の届出が必要になります。TikTok Shopも、小分けにして再包装した商品を禁止商品の例に挙げています。メーカーが包装した少量の商品を選びます。"}}, {"@type": "Question", "name": "商品ページに原材料や原産国を書く義務はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ペットフード安全法では、ネットの画面に5項目を載せる義務は無いと、農林水産省のQ&Aが答えています。届く商品の本体には日本語の表示が必要です。TikTok Shopでは、ラベルの画像や原材料などの情報を出し、承認を受けてから出品します。"}}, {"@type": "Question", "name": "「毛玉ケア」と書かれた商品は、そのまま紹介してよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "すぐには使いません。毛玉などの言葉は、書き方によって動物用医薬品などに当たる表示と見なされることがあります。メーカーに根拠の資料と使ってよい言い方を確かめ、決まるまでは原材料と量の説明にとどめます。"}}, {"@type": "Question", "name": "猫が食べなかったという理由で返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入者の都合の返品では、ペットフードは返せない区分の一覧に入っています（2026年12月26日に確認）。破損や誤配送、説明との違いは別の理由として受け付けます。注文の時の商品ページの表示も確かめます。"}}, {"@type": "Question", "name": "またたびの粉やおもちゃも、同じ表示が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "香り付けや遊びに使うまたたびは、ペットフード安全法の対象になりません。ビタミンなどの栄養をとる目的で作られたまたたび製品は対象になります。商品の用途を見て分けます。"}}, {"@type": "Question", "name": "クリエイターの家の猫で撮ってもらうとき、何を伝えますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品の品番、1日の量、食べる場面は1日1回まで、食べない日は無理に続けないこと、話してはいけない言葉を書いて渡します。持病や食事の制限がある猫では、食べる場面を撮りません。"}}]}</script>
+</body>
+</html>

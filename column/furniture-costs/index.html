@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>家具のTikTok Shop出店費用｜搬入と返品回収を見積もる</title>
+<meta name="description" content="家具をTikTok Shopで売る費用を、玄関渡し・搬入・組み立ての違い、1件の注文で残る額の仮計算、破損や返品で増える額に分けて解説。搬入経路の測り方と、見積もりの抜けを防ぐ質問も紹介。">
+<link rel="canonical" href="https://leam.co.jp/column/furniture-costs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="家具のTikTok Shop出店費用｜搬入と返品回収を見積もる">
+<meta property="og:description" content="家具をTikTok Shopで売る費用を、玄関渡し・搬入・組み立ての違い、1件の注文で残る額の仮計算、破損や返品で増える額に分けて解説。搬入経路の測り方と、見積もりの抜けを防ぐ質問も紹介。">
+<meta property="og:url" content="https://leam.co.jp/column/furniture-costs/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/furniture-costs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="家具のTikTok Shop出店費用｜搬入と返品回収を見積もる">
+<meta name="twitter:description" content="家具をTikTok Shopで売る費用を、玄関渡し・搬入・組み立ての違い、1件の注文で残る額の仮計算、破損や返品で増える額に分けて解説。搬入経路の測り方と、見積もりの抜けを防ぐ質問も紹介。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/furniture-costs.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<style>@media(max-width:600px){.tw table{width:100%;min-width:0;table-layout:fixed}.tw th,.tw td{white-space:normal;overflow-wrap:anywhere;padding:8px 6px}}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "家具のTikTok Shop出店費用｜搬入と返品回収を見積もる", "description": "家具をTikTok Shopで売る費用を、玄関渡し・搬入・組み立ての違い、1件の注文で残る額の仮計算、破損や返品で増える額に分けて解説。搬入経路の測り方と、見積もりの抜けを防ぐ質問も紹介。", "inLanguage": "ja", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/furniture-costs/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/furniture-costs.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&lang=ja-JP", "name": "TikTok Shopの注文品配送ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shopの禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shopの制限付き商品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_12.html", "name": "机とテーブル"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_13.html"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_14.html"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shopの販売手数料"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shopの「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shopの販売者向け返品・返金ポリシー"}, {"@type": "WebPage", "url": "https://www.mlit.go.jp/jidosha/content/001881514.pdf", "name": "国土交通省の標準宅配便運送約款"}, {"@type": "WebPage", "url": "https://wwwtb.mlit.go.jp/kinki/content/000323766.pdf", "name": "国土交通省の標準貨物自動車運送約款"}, {"@type": "WebPage", "url": "https://www.nite.go.jp/data/000045681.pdf", "name": "NITEの家具と住宅用設備の事故の資料"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "家具のTikTok Shop出店費用｜搬入と返品回収を見積もる", "item": "https://leam.co.jp/column/furniture-costs/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=furniture-costs">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 家具のTikTok Shop出店費用｜搬入と返品回収を見積もる</p><span class="cat">インテリア</span><h1>家具のTikTok Shop出店費用｜搬入と返品回収を見積もる</h1><div class="meta"><time class="upd" datetime="2026-12-30">更新日：2026年12月30日</time><time datetime="2026-12-30">公開日：2026年12月30日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="開いた玄関の前に、台車へ載せた箱入りの棚と、ソファ、置き型の照明が並ぶイラスト" style="width:100%;height:auto;display:block"><rect x="0" y="0" width="1200" height="630" rx="22" fill="#F6F7F9" stroke="none"/><rect x="60" y="54" width="1080" height="522" rx="36" fill="#FFFFFF" stroke="none"/><path d="M60 462H1140V540Q1140 576 1104 576H96Q60 576 60 540Z" fill="#ECEEF1" stroke="none"/><path d="M60 462L1140 462" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round"/><rect x="842" y="120" width="196" height="342" rx="0" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="858" y="136" width="164" height="326" rx="0" fill="#ECEEF1" stroke="#0B0C10" stroke-width="4"/><path d="M858 136L936 168V482L858 462Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="922" cy="322" r="7" fill="#0B0C10" stroke="none"/><path d="M820 120H1060L1040 96H840Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="1066" y="240" width="34" height="48" rx="4" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M1075 256H1091" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M862 520H1018M862 509V531M1018 509V531" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M690 176V430H520" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M690 176H668" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="560" cy="446" r="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6"/><circle cx="660" cy="446" r="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6"/><rect x="536" y="206" width="136" height="216" rx="0" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M536 232H672M604 206V232" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="588" y="206" width="32" height="60" rx="0" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><path d="M556 380H578V402H556ZM638 380V402M630 388L638 379L646 388" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M556 300H616M556 318H596" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M496 208V420M485 208H507M485 420H507" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="158" y="328" width="254" height="84" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M285 334L285 404" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round"/><rect x="166" y="398" width="238" height="34" rx="10" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="140" y="364" width="40" height="82" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="390" y="364" width="40" height="82" rx="14" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M156 446V460M414 446V460" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M446 462V214" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M420 214L432 160H460L472 214Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M424 460H468" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 180H190M206 180H230M150 204H194" fill="none" stroke="#C9CBD0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>開いた玄関の前に、台車に載せた箱入りの棚とソファが並ぶイラスト（LEAM作成）</figcaption></figure><p class="lead">家具の出店費用は、運び方と戻し方で大きく変わります。公式の販売手数料は、家具が7%です（2026年12月26日確認）。LEAMの仮の計算例では、送料込み33,100円の注文から仕入れや運賃などを引いて、残る額は7,503円でした。この記事では、搬入の測り方、この計算の中身、返品と破損で増える費用を順に見ていきます。金額は説明のために置いた物なので、自社の契約の額に置き換えて使ってください。</p><nav aria-label="目次" class="toc-inline"><div class="tt">目次</div><ol><li><a href="#s1">渡す場所を決めないと、見積もりは始まらない</a></li><li><a href="#s2">搬入経路は、箱の寸法と並べて測ってもらう</a></li><li><a href="#s3">出品と表示の確認にも、手間の費用がかかる</a></li><li><a href="#s4">注文1件で残る額を、仮の数字で計算する</a></li><li><a href="#s5">返品と破損の1件分を、別の計算で持つ</a></li><li><a href="#s6">引き取りに行く前に、3つを聞き取る</a></li><li><a href="#s7">傷は、受け取る時にその場で書き残す</a></li><li><a href="#s8">部品の不足は、丸ごと戻さずに直す</a></li><li><a href="#s9">撮影の費用は、家具の置き場まで数える</a></li><li><a href="#s10">動画で先に答え、かかる費用を減らす</a></li><li><a href="#s11">売り始める台数は、置き場と戻りで決める</a></li><li><a href="#s12">見積もりを頼む前に、書き出しておくこと</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>渡す場所を決めないと、見積もりは始まらない</h2>
+<p>同じ棚でも、どこで渡すかで仕事の量が変わります。玄関の前に箱を置く便と、二人で部屋まで運び、組み立てて箱を持ち帰る便では、頼む会社も料金の決まり方も別です。商品ごとに、まず渡し方を1つ選んでください。</p>
+<p>便は自由に選べる訳ではありません。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>では、TikTok Shopが承認した配送業者から選び、追跡できる方法で送る決まりです。搬入や組み立てまで頼む時は、その会社が対象に入るか、追跡番号が出るかを販売者センターで先に確かめます。対象に入らない会社の見積もりは、TikTok Shopの注文には使えません。</p>
+<div class="tw"><table><thead><tr><th scope="col">渡し方</th><th scope="col">運ぶ人がする所</th><th scope="col">見積もりで聞く費用</th><th scope="col">買う人に伝える文</th></tr></thead><tbody><tr><td>玄関渡し</td><td>玄関先で箱を渡す</td><td>3辺の合計と重さごとの運賃</td><td>「お部屋への移動はお客様にお願いします」</td></tr><tr><td>部屋まで搬入</td><td>指定の部屋に箱を置く</td><td>人数、階段、地域ごとの追加</td><td>「廊下と階段の幅を先に測ってください」</td></tr><tr><td>組み立てと片付け</td><td>組み立て、空き箱を持ち帰る</td><td>作業の時間、待ち時間、処分の料金</td><td>「作業の間、2m四方の場所を空けてください」</td></tr></tbody></table></div>
+<p>3つを同じページで選べるようにするなら、選んだ渡し方が注文に残る形にします。備考欄だけに頼ると、倉庫が見落とした時に、組み立てる人のいない便が出てしまいます。</p>
+<p>初めは玄関渡しだけにして、対象の地域も絞る方法があります。階段の上げ下ろしや離島の料金は、注文が来てから調べると赤字になりやすい部分です。受けない条件を先に決めれば、見積もりの幅が狭くなります。</p>
+<h2 id="s2"><span class="no en">02</span>搬入経路は、箱の寸法と並べて測ってもらう</h2>
+<p>部屋に置ける家具でも、玄関や廊下を通らなければ持ち帰りになります。持ち帰りには、もう一度運ぶ料金と、保管の料金がかかることがあります。図1の4か所を、買う前に測ってもらいましょう。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="搬入の前に測る4か所。玄関は、Aが扉を開けた時に通る幅、Bが床から上の枠までの高さ。廊下の角は、Cが手前の幅、Dが曲がった先の幅。" style="width:100%;height:auto;display:block"><desc>搬入の前に測る4か所。玄関は、Aが扉を開けた時に通る幅、Bが床から上の枠までの高さ。廊下の角は、Cが手前の幅、Dが曲がった先の幅。</desc><rect x="0" y="0" width="640" height="560" rx="18" fill="#F6F7F9" stroke="none"/><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"/><text x="320" y="59" font-family="sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">搬入の前に測る4か所</text><rect x="20" y="100" width="292" height="440" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><rect x="328" y="100" width="292" height="440" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><text x="166" y="136" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10" text-anchor="middle">玄関</text><text x="474" y="136" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10" text-anchor="middle">廊下の角（上から）</text><rect x="108" y="166" width="150" height="270" rx="0" fill="#ECEEF1" stroke="#0B0C10" stroke-width="5"/><path d="M108 166L148 184V454L108 436Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="322" r="5" fill="#0B0C10" stroke="none"/><path d="M150 470H256M150 459V481M256 459V481" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="203" y="506" font-family="sans-serif" font-size="28" font-weight="700" fill="#FE2C55" text-anchor="middle">A</text><path d="M76 168V434M65 168H87M65 434H87" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="310" font-family="sans-serif" font-size="28" font-weight="700" fill="#FE2C55" text-anchor="middle">B</text><path d="M352 536V176H604M452 536V276H604" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="372" y="344" width="46" height="150" rx="4" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><path d="M395 330Q395 238 491 226" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/><path d="M480 214L494 225L481 238" fill="none" stroke="#5E6064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M356 316H448M356 306V326M448 306V326" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="478" y="326" font-family="sans-serif" font-size="28" font-weight="700" fill="#FE2C55" text-anchor="middle">C</text><path d="M560 180V272M550 180H570M550 272H570" fill="none" stroke="#FE2C55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="586" y="236" font-family="sans-serif" font-size="28" font-weight="700" fill="#FE2C55" text-anchor="middle">D</text><text x="540" y="420" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">水色は箱</text></svg><figcaption>図1：搬入の前に測る4か所（LEAM作成）</figcaption></figure>
+<p>Aは扉を開けた時に物が通る幅です。壁の幅ではなく、開いた扉の厚みを除いた数字を使います。Bは床から上の枠までの高さです。CとDは廊下の角の手前と先の幅で、長い箱が曲がれるかはこの2つで変わります。</p>
+<p>ページには、家具の寸法と、箱の寸法の両方を書きます。組み立て式の棚は、完成した幅が120cmでも、箱は幅40cmということがあります。反対に、完成品のソファは、脚を外せるかどうかで通れる玄関が変わります。</p>
+<p>エレベーターの扉と奥行き、外階段の踊り場、手すりの出っ張りも聞きます。答えてもらう欄は4つまでに絞り、分からない時に写真を送れる窓口を書きます。全部を測らせると、途中で買うのをやめる人が増えます。</p>
+<h2 id="s3"><span class="no en">03</span>出品と表示の確認にも、手間の費用がかかる</h2>
+<p>商品ページを作る前に、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>と<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>を読み、扱う家具が当てはまらないかを見ます。名前の載っていない商品でも、分類の画面で書類を求められることがあります。新品でない物、使った物、傷のある物は、今は一時的に対象外です。中古として扱えるのは、招待を受けた販売者だけです。招待の無い会社は、展示に使った品をアウトレットとして売る計画を立てられません。</p>
+<p>家具の中には、家庭用品品質表示法で、寸法や材料の表示が決められている物があります。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_12.html" rel="noopener noreferrer" target="_blank">机とテーブル</a>は、幅、奥行き、高さと、天板の表面の材料など。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_13.html" rel="noopener noreferrer" target="_blank">椅子</a>は、座面の高さや、張り材、クッションの材料なども並べます。<a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_14.html" rel="noopener noreferrer" target="_blank">たんす</a>は、引き出しの奥行きも書く対象です。</p>
+<p>たんすで扉を90度開けると幅が増える物は、その幅も表示します。この数字は、置いた後に扉が開くかを買う人が確かめる時にも役立つので、ページの寸法図にそのまま使えます。</p>
+<p>仕入れ先の寸法表が箱の寸法なのか、完成した寸法なのかを、実物で測り直してください。測る人の時間、写真の撮影、表示ラベルの貼り直しは、1点目を出す前にかかる費用です。商品の種類の数だけ増えるので、注文ごとの費用とは別の欄に入れます。</p>
+<h2 id="s4"><span class="no en">04</span>注文1件で残る額を、仮の数字で計算する</h2>
+<p>次の表は、組み立て式の棚を玄関渡しで1台売った場合の、LEAMの仮の計算例です。値段と費用は説明のために置いた数字で、相場ではありません。率だけは、<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>の表にある家具の7%を使っています。</p>
+<div class="tw"><table><thead><tr><th scope="col">項目</th><th scope="col">仮の額</th><th scope="col">自社の数字の出し方</th></tr></thead><tbody><tr><td>買う人が払う額（税込）</td><td>33,100円</td><td>棚29,800円＋送料3,300円</td></tr><tr><td>販売手数料</td><td>2,317円</td><td>33,100円×7%</td></tr><tr><td>仕入れ</td><td>12,500円</td><td>輸入の費用や倉庫までの運賃も足す</td></tr><tr><td>運送会社に払う額</td><td>5,800円</td><td>箱の3辺と重さ、届け先で見積もる</td></tr><tr><td>箱と緩衝材</td><td>1,200円</td><td>角当て、板、テープを1台分で数える</td></tr><tr><td>出荷の作業</td><td>800円</td><td>二人で持つ時間も入れる</td></tr><tr><td>紹介した人への成果報酬</td><td>2,980円</td><td>商品代金の10%と仮定</td></tr><tr><td>残る額</td><td>7,503円</td><td>上の費用を引いた額</td></tr></tbody></table></div>
+<p>手数料は、買う人が払った送料にもかかります。商品代金だけに7%を掛けると、この例では2,086円となり、1台ごとに231円ずれます。割引の一部をTikTok Shopが持つ注文では、その割引額も計算に足します。</p>
+<p>運送会社に払う5,800円のうち、買う人からもらう送料は3,300円です。差の2,500円は、商品の値段の中で持つことになります。全部を送料の欄に入れたいと思っても、同じ配送ポリシーでは、高すぎる送料が認められず、設定できる額にも上限があります。</p>
+<p>ここで残った7,503円から、撮影、広告、倉庫、問い合わせの人件費を払います。残る額がそのまま利益になる訳ではないので、月に何台売れば固定の費用に届くかを次に計算します。</p>
+<h2 id="s5"><span class="no en">05</span>返品と破損の1件分を、別の計算で持つ</h2>
+<p>家具の見積もりでよく抜けるのは、戻ってくる時の費用です。箱が壊れて使えない、組み立てた後で元に戻せない、と条件が増えるので、送る時より高くつくことがあります。</p>
+<p>先ほどの棚が、運ぶ途中で割れて届いた場合を仮に計算します。返金で売上はなくなり、全額を返せば販売手数料も0円です。それでも、行きの運賃5,800円、引き取り6,800円、箱1,200円、作業800円、検品1,000円の合計15,600円が残ります。</p>
+<p>割れた棚を売れないなら、仕入れの12,500円も加わり、28,100円の負担です。残る額が7,503円の注文に直すと、およそ3.7台分になります。引き取りの6,800円と検品の1,000円も、LEAMが仮に置いた額です。</p>
+<p>気が変わったという返品は、計算が別です。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>では、発送と返送の送料を販売者が負担する必要はないとされています。<a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>によると、この返品の返送の料金は買う人の負担で、返品無料の対象になる人の分はTikTok Shop側が持ちます。</p>
+<p>分からないのは、商品の値段に含めた分の運賃です。この例の2,500円がどう精算されるかは、販売者センターの精算の画面で確かめてください。箱、出荷の作業、戻った品を調べる時間は、自社の費用として見ておきます。家具の注文がこの返品の対象か、どの状態なら受けるかは、商品の詳細ページの返品欄で確かめます。</p>
+<p>一方で、説明と寸法が違う、部品が欠けているという申し出は、売り手に原因がある返品として扱います。販売者向けの同じポリシーでは、この場合の返送の料金は売り手の負担です。回収せずに返金する方法もあり、その時は商品の損失を自社で持ちます。</p>
+<p>何台に1台戻るかは、始める前には分かりません。よその会社の割合を借りず、最初の30台は1台ごとに「気が変わった」「運ぶ時の傷」「説明との違い」「部品の不足」の4つに分けて数えてください。</p>
+<h2 id="s6"><span class="no en">06</span>引き取りに行く前に、3つを聞き取る</h2>
+<p>返品の連絡が来たら、すぐに集荷の車を手配せず、状態を聞きます。図2の3つが分かると、必要な人数と箱が決まり、空振りの出張を防げます。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" role="img" aria-label="引き取りの前に聞く3つ。箱は残っているか、無ければ箱を手配する。組み立てた後か、ばらす人を決める。何人で運べるか、重さと階段を聞く。" style="width:100%;height:auto;display:block"><desc>引き取りの前に聞く3つ。箱は残っているか、無ければ箱を手配する。組み立てた後か、ばらす人を決める。何人で運べるか、重さと階段を聞く。</desc><rect x="0" y="0" width="640" height="540" rx="18" fill="#F6F7F9" stroke="none"/><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"/><text x="320" y="59" font-family="sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">引き取りの前に聞く3つ</text><rect x="20" y="102" width="240" height="418" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><rect x="44" y="372" width="116" height="78" rx="4" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><path d="M160 396H200L228 424V450H160Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 408H196L212 424H176Z" fill="#ECEEF1" stroke="#0B0C10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="454" r="15" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6"/><circle cx="196" cy="454" r="15" fill="#FFFFFF" stroke="#0B0C10" stroke-width="6"/><path d="M40 472L240 472" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round"/><rect x="82" y="150" width="116" height="168" rx="3" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M82 206H198M82 262H198" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 318V332M188 318V332" fill="none" stroke="#0B0C10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="98" y="176" width="16" height="28" rx="0" fill="#25F4EE" stroke="#0B0C10" stroke-width="3"/><rect x="118" y="168" width="12" height="36" rx="0" fill="#FFFFFF" stroke="#0B0C10" stroke-width="3"/><path d="M140 336L140 364M146.2 354.9L140 364L133.8 354.9" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="274" y="102" width="346" height="130" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><rect x="292" y="132" width="30" height="30" rx="5" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M294.8 146L302.8 154.8L317.2 137.2" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="340" y="158" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">箱は残っている？</text><text x="340" y="202" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">無ければ箱を手配</text><rect x="274" y="246" width="346" height="130" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><rect x="292" y="276" width="30" height="30" rx="5" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M294.8 290L302.8 298.8L317.2 281.2" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="340" y="302" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">組み立てた後？</text><text x="340" y="346" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">ばらす人を決める</text><rect x="274" y="390" width="346" height="130" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><rect x="292" y="420" width="30" height="30" rx="5" fill="#FFFFFF" stroke="#0B0C10" stroke-width="4"/><path d="M294.8 434L302.8 442.8L317.2 425.2" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="340" y="446" font-family="sans-serif" font-size="27" font-weight="700" fill="#0B0C10" text-anchor="start">何人で運べる？</text><text x="340" y="490" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="start">重さと階段を聞く</text></svg><figcaption>図2：引き取りの前に聞く3つ（LEAM作成）</figcaption></figure>
+<p>箱が残っていない時は、箱を届けてから引き取るか、箱が無くても受ける便を探します。引き取りに使う便も、追跡番号が残る物を選びます。組み立てた後なら、ばらしてもらうのか、そのまま運ぶのかを決めます。ばらす作業を買う人にお願いする場合は、必要な工具と時間を先に伝えてください。</p>
+<p>二人で運ぶ重さなのに一人の便を頼むと、その日は回収できません。聞いた答えは注文番号と一緒に残し、運送会社へ同じ内容を渡します。申し出への返事には期限があるため、聞き取りは受けた日に始めます。期限の数え方は<a href="https://leam.co.jp/column/returns-refunds/">返品・返金の記事</a>で確かめられます。</p>
+<p>壊れた物を捨ててもらうほうが安い場合もあります。ただし、大きな家具は、自治体への申し込みや手数料が買う人の負担になります。頼む前に、手数料を自社が持つかどうかを決めておきましょう。</p>
+<h2 id="s7"><span class="no en">07</span>傷は、受け取る時にその場で書き残す</h2>
+<p>運ぶ途中の傷は、伝えるのが遅れると運送会社に請求できなくなります。いつまでに伝えるかは、頼む便の約款で変わります。<a href="https://www.mlit.go.jp/jidosha/content/001881514.pdf" rel="noopener noreferrer" target="_blank">国土交通省の標準宅配便運送約款</a>では、荷物を引き渡した日から14日以内に知らせないと、傷についての会社の責任が消えます。ただし、これは宅配便の決まりです。</p>
+<p>搬入や専門の便では、一般の貨物の約款が使われることがあります。<a href="https://wwwtb.mlit.go.jp/kinki/content/000323766.pdf" rel="noopener noreferrer" target="_blank">国土交通省の標準貨物自動車運送約款</a>では、受け取る人が傷を伝えないまま受け取ると、会社の責任は消えます。残るのは、すぐに見つけられない傷を2週間以内に知らせた時などに限られます。14日あると思って待つと、間に合わないことがあります。</p>
+<div class="tw"><table><thead><tr><th scope="col">便の種類</th><th scope="col">受け取る時にする事</th><th scope="col">後から見つけた傷</th></tr></thead><tbody><tr><td>宅配便</td><td>箱の傷を見て、当日に写真を残す</td><td>引き渡しの日から14日以内に知らせる</td></tr><tr><td>一般の貨物の便</td><td>その場で傷を伝え、伝票に書いてもらう</td><td>すぐに分からない傷だけ、2週間以内に知らせる</td></tr></tbody></table></div>
+<p>買う人への案内は、箱の外側と発送の知らせの両方に書きます。配達員がいる間に、箱の角と底を見てもらいます。へこみや破れがあれば伝え、伝票に書いてもらってから受け取る流れです。その日のうちに、図3の3か所も撮ってもらいます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" role="img" aria-label="届いた日に撮る3か所。箱を開ける前に箱の角。出した後に天板の縁と、脚の付け根。出荷する側も同じ向きで撮る。" style="width:100%;height:auto;display:block"><desc>届いた日に撮る3か所。箱を開ける前に箱の角。出した後に天板の縁と、脚の付け根。出荷する側も同じ向きで撮る。</desc><rect x="0" y="0" width="640" height="540" rx="18" fill="#F6F7F9" stroke="none"/><rect x="16" y="16" width="608" height="66" rx="12" fill="#0B0C10" stroke="none"/><text x="320" y="59" font-family="sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">届いた日に撮る3か所</text><rect x="20" y="102" width="284" height="418" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><rect x="320" y="102" width="300" height="418" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="3"/><text x="162" y="142" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10" text-anchor="middle">開ける前</text><text x="470" y="142" font-family="sans-serif" font-size="26" font-weight="700" fill="#0B0C10" text-anchor="middle">出した後</text><path d="M64 250L112 214H262L214 250Z" fill="#ECEEF1" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 250L262 214V384L214 424Z" fill="#ECEEF1" stroke="#0B0C10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="64" y="250" width="150" height="174" rx="0" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="126" y="250" width="26" height="52" rx="0" fill="#25F4EE" stroke="#0B0C10" stroke-width="4"/><path d="M64 404L76 410L70 418L84 424" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="422" r="24" fill="none" stroke="#FE2C55" stroke-width="5"/><text x="162" y="490" font-family="sans-serif" font-size="27" font-weight="700" fill="#FE2C55" text-anchor="middle">箱の角</text><path d="M352 262H588V288H352Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="374" y="288" width="20" height="136" rx="0" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="546" y="288" width="20" height="136" rx="0" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M394 312H546" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="588" cy="274" r="22" fill="none" stroke="#FE2C55" stroke-width="5"/><circle cx="384" cy="296" r="24" fill="none" stroke="#FE2C55" stroke-width="5"/><text x="546" y="226" font-family="sans-serif" font-size="27" font-weight="700" fill="#FE2C55" text-anchor="middle">天板の縁</text><text x="430" y="372" font-family="sans-serif" font-size="27" font-weight="700" fill="#FE2C55" text-anchor="start">脚の</text><text x="430" y="404" font-family="sans-serif" font-size="27" font-weight="700" fill="#FE2C55" text-anchor="start">付け根</text><path d="M412 310L434 342" fill="none" stroke="#5E6064" stroke-width="3" stroke-linecap="round"/><text x="470" y="490" font-family="sans-serif" font-size="24" font-weight="500" fill="#5E6064" text-anchor="middle">同じ向きで出荷前も撮る</text></svg><figcaption>図3：届いた日に撮る3か所（LEAM作成）</figcaption></figure>
+<p>組み立てた後の写真だけでは、箱がへこんでいたのか、部屋で当てたのかを分けられません。出荷する側も、同じ場所を同じ向きで撮ります。箱を閉じる前の写真、閉じた後の角の写真、送り状の写真の3枚です。1台につき2分かかるなら、月100台で200分になります。この時間も作業の費用に入れます。</p>
+<p>標準の約款はひな形なので、実際に使う会社の約款で、期限と責任の上限の額を読みます。上限より高い家具は、保険をかけるか、承認された配送業者の中で別の便に変えるかを比べます。保険料は、1台ごとの費用の行に足してください。</p>
+<h2 id="s8"><span class="no en">08</span>部品の不足は、丸ごと戻さずに直す</h2>
+<p>組み立て式の家具では、ねじが1本足りないだけで返品になることがあります。交換用の部品を倉庫に置き、部品だけを送れるようにすると、大きな箱の往復を減らせます。</p>
+<p>部品の袋には番号を付け、説明書の番号とそろえます。問い合わせでは「3番の袋の長いねじが1本ありません」と答えられるので、送る物を間違えません。部品の在庫と小さな封筒の送料を、1か月分の費用として見積もります。</p>
+<p>使い始めた後の緩みも、問い合わせにつながります。<a href="https://www.nite.go.jp/data/000045681.pdf" rel="noopener noreferrer" target="_blank">NITEの家具と住宅用設備の事故の資料</a>では、組み立て式の家具のねじやボルトは使ううちに緩むため、定期的に調べて締め直すよう勧めています。説明書の最後と動画の終わりに、締め直す場所を入れてください。</p>
+<p>棚を壁に留める金具は、付属するのか、別に買うのかを書きます。壁の種類で使えるねじが違うため、「この金具ならどの壁でも倒れません」とは案内しません。</p>
+<h2 id="s9"><span class="no en">09</span>撮影の費用は、家具の置き場まで数える</h2>
+<p>家具は、撮影の前後にも場所を取ります。見本の運賃、撮影する部屋の料金、組み立てる人、撮った後の保管と処分を、動画の制作費と分けて並べます。</p>
+<p>一度組み立てた見本は、新品として売れません。中古としての出品も、招待を受けた販売者に限られます。使い道を先に決め、次の撮影にも使うなら、傷の付いた場所を記録します。色違いを全部組み立てるより、1色は完成した姿、ほかの色は板の見本で見せると、場所と時間を減らせます。</p>
+<p>LEAMに頼む場合の料金は、ショート動画が1本1万円、1サイクル50本以上、最低3サイクルです。成果報酬はGMV（売れた金額の合計）の8%、初期費用は20万円で、TikTok Shopを開設済みなら10万円です。どれも税別で、見本の家具の運賃や撮影する部屋の料金は、分けて考えてください。</p>
+<p>費用を抑えるには、1回の組み立てで撮る場面を増やします。箱を運ぶ所、組み立て、完成、引き出しの動き、掃除の順に撮れば、別の動画に分けて使えます。順番を逆にすると、箱の場面のために2台目が要ります。</p>
+<h2 id="s10"><span class="no en">10</span>動画で先に答え、かかる費用を減らす</h2>
+<p>運ぶ費用は、動画の見せ方でも変わります。次の台本は、届いた後の行き違いを減らすことを目当てに組みました。右の列は、その場面で防ぎたい費用です。</p>
+<div class="tw"><table><thead><tr><th scope="col">秒</th><th scope="col">見せる物</th><th scope="col">話す言葉</th><th scope="col">防ぎたい費用</th></tr></thead><tbody><tr><td>0〜7</td><td>玄関の前の箱と、人の背の高さ</td><td>「この大きさの箱で届きます。重さは24キロです」</td><td>玄関での受け取りの断り</td></tr><tr><td>7〜15</td><td>扉の幅を測る手</td><td>「通る幅が45センチあるかを見てください」</td><td>持ち帰りと、もう一度の配達</td></tr><tr><td>15〜27</td><td>二人で組み立てる様子と時計</td><td>「二人で40分かかりました」</td><td>組み立ての途中での返品</td></tr><tr><td>27〜38</td><td>完成した棚と、開けた扉の幅</td><td>「扉を開けると、前に35センチ要ります」</td><td>置けなかったという返品</td></tr></tbody></table></div>
+<p>「簡単に組み立てられます」とだけ言うと、かかる時間が伝わりません。人数、使った工具、実際の時間をそのまま話します。早送りにする時は、左上に時計を映したままにします。</p>
+<p>LIVEでは、開始から30分ごとに箱の寸法と渡し方を話します。途中から見た人は、初めの説明を聞いていないためです。「うちの玄関に入りますか」という質問には、大丈夫ですと答えず、測る場所と箱の寸法を返します。</p>
+<h2 id="s11"><span class="no en">11</span>売り始める台数は、置き場と戻りで決める</h2>
+<p>倉庫の広さで持てる台数を出し、そこから戻ってくる分の場所を引きます。棚10台分の場所があるなら、10台を仕入れるのでなく、返品と検品のために2台分ほどを空けておきます。空ける台数は、最初の30台の結果で見直してください。</p>
+<p>通常の注文には、発送と配達の期限があります。注文の後に作る家具や、取り寄せる家具を普通の在庫として出すと、間に合わずに取り消しになるおそれがあります。受注生産に当たる商品は、出品の設定を分けてから売り始めます。</p>
+<p>値引きを決める時は、残る額の表に戻ります。棚を3,000円引くと、手数料と成果報酬も少し下がりますが、運賃と箱は変わりません。この例では、残る額が7,503円から5,013円へ減ります。</p>
+<h2 id="s12"><span class="no en">12</span>見積もりを頼む前に、書き出しておくこと</h2>
+<ul>
+<li>商品の完成した寸法、箱の寸法、重さ、箱の数</li>
+<li>承認された配送業者に入るか、追跡番号が出るか</li>
+<li>渡す場所、階段の有無、受けない地域</li>
+<li>不在だった時の保管の日数と、もう一度運ぶ料金</li>
+<li>玄関に入らなかった時に、誰がいくら払うか</li>
+<li>引き取りの料金と、箱が無い時の運び方</li>
+<li>使われる約款の種類、傷を知らせる期限、補償の上限の額</li>
+<li>部品だけを送る時の料金と、部品を置く場所</li>
+<li>見本の家具を運ぶ、しまう、捨てる費用</li>
+</ul>
+<p>同じ条件の紙を2社以上に渡すと、金額の差がどこから来るのかが見えます。「搬入込み」という言葉は会社ごとに中身が違うため、運ぶ人数と置く場所まで書いてもらいましょう。</p>
+<p>見積もりがそろったら、1台ごとの費用、月ごとの費用、始める前の費用の3つに分けます。3つを足してしまうと、売れない月に何が残るのかが分からなくなります。</p>
+<h2 id="faq"><span class="no en">13</span>よくある質問</h2><div class="faq">
+<details><summary>家具の販売手数料は何%ですか？</summary><div class="a">2026年12月26日に確かめた公式の表では、家具は7%です。買う人が払った送料も計算に入り、返金した分は引かれます。</div></details>
+<details><summary>家具の送料は、全部買う人に払ってもらえますか？</summary><div class="a">送料の欄に入れられる額には上限があり、高すぎる送料は認められません。足りない分は、商品の値段の中で持つ計算にします。</div></details>
+<details><summary>玄関に入らなかった場合の費用は、誰が払いますか？</summary><div class="a">運送会社との契約と、ページに書いた条件で変わります。売る前に、持ち帰り、保管、もう一度の配達の料金と、負担する人を決めておきます。</div></details>
+<details><summary>搬入や組み立ての会社は、自由に選べますか？</summary><div class="a">自由には選べません。TikTok Shopの注文は、承認された配送業者の、追跡できる方法で送る決まりです。頼みたい会社が対象に入るかを、販売者センターで先に確かめます。</div></details>
+<details><summary>運ぶ途中で壊れた家具は、いつまでに連絡しますか？</summary><div class="a">受け取る時に、その場で配達員に伝えて伝票に書いてもらいます。国の標準約款では、宅配便は引き渡しから14日以内の通知が要ります。一般の貨物の便は、傷を伝えずに受け取ると会社の責任が消え、すぐに分からない傷だけ2週間以内の通知で残ります。</div></details>
+<details><summary>組み立てた後の家具でも返品できますか？</summary><div class="a">気が変わったという返品は、家具の状態と、注文ごとの返品欄の表示で変わります。壊れていた、説明と違ったという申し出は、別の理由として受け付けます。</div></details>
+<details><summary>動画の撮影に使った家具は、新品として売れますか？</summary><div class="a">組み立てた見本は新品として売れません。中古としての出品も、招待を受けた販売者だけに限られています。次の撮影に使うか、処分するかを先に決め、保管と処分の費用を見積もりに入れます。</div></details>
+<details><summary>家具の動画では、どの寸法を見せますか？</summary><div class="a">完成した寸法に加え、箱の寸法、通るために必要な幅、扉や引き出しを開けた時の寸法を見せます。</div></details>
+</div>
+<div class="ctabox"><div class="ct">家具の撮影と商品ページを相談する</div><p>LEAMはTikTok Shopの運用を支援しています。渡し方ごとの費用、搬入の説明、動画で見せる寸法を表に並べ、販売を始める数の相談から進めます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=furniture-costs">家具の費用を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div>
+<div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">14</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727812995221265&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの注文品配送ポリシー</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの禁止商品と対象外商品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの制限付き商品</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_12.html" rel="noopener noreferrer" target="_blank">消費者庁の「机及びテーブル」</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_13.html" rel="noopener noreferrer" target="_blank">消費者庁の「椅子、腰掛け及び座椅子」</a>（2026年12月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_14.html" rel="noopener noreferrer" target="_blank">消費者庁の「たんす」</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売手数料</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの「不要になった」商品の返品</a>（2026年12月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" rel="noopener noreferrer" target="_blank">TikTok Shopの販売者向け返品・返金ポリシー</a>（2026年12月26日確認）</li><li><a href="https://www.mlit.go.jp/jidosha/content/001881514.pdf" rel="noopener noreferrer" target="_blank">国土交通省の標準宅配便運送約款</a>（2026年12月26日確認）</li><li><a href="https://wwwtb.mlit.go.jp/kinki/content/000323766.pdf" rel="noopener noreferrer" target="_blank">国土交通省の標準貨物自動車運送約款</a>（2026年12月26日確認）</li><li><a href="https://www.nite.go.jp/data/000045681.pdf" rel="noopener noreferrer" target="_blank">NITEの家具と住宅用設備の事故の資料</a>（2026年12月26日確認）</li></ul>
+<div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>カテゴリーごとの率を一覧で見る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-interior-market/">【2026年12月版】TikTok Shopのインテリア市場｜寝具と置物の売り方</a></b><span>家具以外の品目の売り方も見る</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/daily-goods-costs/">日用品のTikTok Shop費用｜単品とまとめ買いの見積もり方</a></b><span>小さな商品の費用と比べる</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">渡す場所を決めないと、見積もりは始まらない</a></li><li><a href="#s2">搬入経路は、箱の寸法と並べて測ってもらう</a></li><li><a href="#s3">出品と表示の確認にも、手間の費用がかかる</a></li><li><a href="#s4">注文1件で残る額を、仮の数字で計算する</a></li><li><a href="#s5">返品と破損の1件分を、別の計算で持つ</a></li><li><a href="#s6">引き取りに行く前に、3つを聞き取る</a></li><li><a href="#s7">傷は、受け取る時にその場で書き残す</a></li><li><a href="#s8">部品の不足は、丸ごと戻さずに直す</a></li><li><a href="#s9">撮影の費用は、家具の置き場まで数える</a></li><li><a href="#s10">動画で先に答え、かかる費用を減らす</a></li><li><a href="#s11">売り始める台数は、置き場と戻りで決める</a></li><li><a href="#s12">見積もりを頼む前に、書き出しておくこと</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>家具の出店費用を相談</b><p>運び方と戻し方を決めて、注文1件の費用を並べます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=furniture-costs">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "家具の販売手数料は何%ですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年12月26日に確かめた公式の表では、家具は7%です。買う人が払った送料も計算に入り、返金した分は引かれます。"}}, {"@type": "Question", "name": "家具の送料は、全部買う人に払ってもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "送料の欄に入れられる額には上限があり、高すぎる送料は認められません。足りない分は、商品の値段の中で持つ計算にします。"}}, {"@type": "Question", "name": "玄関に入らなかった場合の費用は、誰が払いますか？", "acceptedAnswer": {"@type": "Answer", "text": "運送会社との契約と、ページに書いた条件で変わります。売る前に、持ち帰り、保管、もう一度の配達の料金と、負担する人を決めておきます。"}}, {"@type": "Question", "name": "搬入や組み立ての会社は、自由に選べますか？", "acceptedAnswer": {"@type": "Answer", "text": "自由には選べません。TikTok Shopの注文は、承認された配送業者の、追跡できる方法で送る決まりです。頼みたい会社が対象に入るかを、販売者センターで先に確かめます。"}}, {"@type": "Question", "name": "運ぶ途中で壊れた家具は、いつまでに連絡しますか？", "acceptedAnswer": {"@type": "Answer", "text": "受け取る時に、その場で配達員に伝えて伝票に書いてもらいます。国の標準約款では、宅配便は引き渡しから14日以内の通知が要ります。一般の貨物の便は、傷を伝えずに受け取ると会社の責任が消え、すぐに分からない傷だけ2週間以内の通知で残ります。"}}, {"@type": "Question", "name": "組み立てた後の家具でも返品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "気が変わったという返品は、家具の状態と、注文ごとの返品欄の表示で変わります。壊れていた、説明と違ったという申し出は、別の理由として受け付けます。"}}, {"@type": "Question", "name": "動画の撮影に使った家具は、新品として売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "組み立てた見本は新品として売れません。中古としての出品も、招待を受けた販売者だけに限られています。次の撮影に使うか、処分するかを先に決め、保管と処分の費用を見積もりに入れます。"}}, {"@type": "Question", "name": "家具の動画では、どの寸法を見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "完成した寸法に加え、箱の寸法、通るために必要な幅、扉や引き出しを開けた時の寸法を見せます。"}}]}</script>
+</body>
+</html>
