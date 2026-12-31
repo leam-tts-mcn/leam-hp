@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>バッグのTikTok Shop出店費用｜撮影と型崩れ防止の梱包</title>
+<meta name="description" content="バッグをTikTok Shopで売る前に、型崩れを防ぐ詰め物と外箱を試し、梱包の追加費用を計算します。撮影の見積もりと注文ごとの作業も整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/bags-costs-packaging/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="バッグのTikTok Shop出店費用｜撮影と型崩れ防止の梱包">
+<meta property="og:description" content="バッグをTikTok Shopで売る前に、型崩れを防ぐ詰め物と外箱を試し、梱包の追加費用を計算します。撮影の見積もりと注文ごとの作業も整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/bags-costs-packaging/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/bags-costs-packaging.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="バッグのTikTok Shop出店費用｜撮影と型崩れ防止の梱包">
+<meta name="twitter:description" content="バッグをTikTok Shopで売る前に、型崩れを防ぐ詰め物と外箱を試し、梱包の追加費用を計算します。撮影の見積もりと注文ごとの作業も整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/bags-costs-packaging.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "バッグのTikTok Shop出店費用｜撮影と型崩れ防止の梱包", "description": "バッグをTikTok Shopで売る前に、型崩れを防ぐ詰め物と外箱を試し、梱包の追加費用を計算します。撮影の見積もりと注文ごとの作業も整理します。", "inLanguage": "ja", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/bags-costs-packaging/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/bags-costs-packaging.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shopの販売手数料"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_02.html", "name": "消費者庁「製品別品質表示の手引き：かばん」"}, {"@type": "WebPage", "url": "https://seller.tiktok.com/jp", "name": "TikTok Shop日本「販売者向けFAQ」"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "バッグのTikTok Shop出店費用｜撮影と型崩れ防止の梱包", "item": "https://leam.co.jp/column/bags-costs-packaging/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=bags-costs-packaging">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › バッグのTikTok Shop出店費用｜撮影と型崩れ防止の梱包</p><span class="cat">バッグ</span><h1>バッグのTikTok Shop出店費用｜撮影と型崩れ防止の梱包</h1><div class="meta"><time class="upd" datetime="2026-12-31">更新日：2026年12月31日</time><time datetime="2026-12-31">公開日：2026年12月31日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="持ち手が立ったバッグと、詰め紙と保護袋を入れた発送箱"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V427C950 350 708 427 582 413S170 334 0 414Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="600" cy="529" rx="499" ry="54" fill="#EFF1F4" stroke="none" stroke-width="0"/><path d="M86 536h1021" fill="none" stroke="#D8DADE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 178l14 -12m14 46 16 -4M1057 136l19 6m-9 24 20 13M82 473l20 6m1002 -27 17 -8" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="111" cy="105" rx="7" ry="7" fill="#25F4EE" stroke="none" stroke-width="0"/><ellipse cx="1084" cy="239" rx="9" ry="9" fill="#25F4EE" stroke="none" stroke-width="0"/><path d="M144 256l72-45h479l71 45-39 237H185Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 256h623l-41 237H185Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 277l23 187h423l24-187" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 275v-83c0-158 218-159 218 0v83h-36v-83c0-105-147-107-147 0v83Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M317 274h60v51h-60Zm181 0h56v51h-56Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 277h455m-249 36h44m-243 134h466" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M754 328l83-75h201l80 79-87 70H827Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M827 402h204v121H827Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1031 402l87-70v119l-87 72Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M754 328l73 74v121l-73-74Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M795 335l65-56h151l60 52-65 48H864Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M819 336l63-22l49 13 35-28 76 31-45 32-50 1-67 7Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M851 336l26 10 44-19m15 28 30-23 34 9" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M856 431h133v52H856Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M877 450h87m-87 15h66" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M765 328l-33-56 79-72 26 53m200 0 26-56 79 80-24 55" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>バッグの形を撮影で見せ、出荷時も持ち手と底の位置を確かめます。</figcaption></figure>
+<p class="lead">TikTok Shopへの登録時に初期費用はかかりません。バッグを販売するときは、撮影や商品ページ制作、試し梱包にかかる準備費と、資材・作業・送料・販売手数料など注文ごとの費用を分けて見積もります。持ち手、底の角、金具を守るために使う資材は、バッグを実際に箱へ入れ、ふたを閉じてから決めます。外箱が大きくなるときは契約送料も確認します。ここでは形を保ったまま届けたい手提げバッグを例に、資材の一件差、写真の見積もり、売った後に見直す記録を整理します。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">バッグを立てて、どこが変形すると見た目が変わるか見る</a></li><li><a href="#s2">梱包を二案作り、追加する作業だけに印を付ける</a></li><li><a href="#s3">箱の外寸と重さは、ふたを閉じた後に測る</a></li><li><a href="#s4">組み立てる前に撮影の見積もりを作る</a></li><li><a href="#s5">見積もりの項目を、改めて撮る条件と結び付ける</a></li><li><a href="#s6">付属品と素材は、購入する箱の写真を見ながら書く</a></li><li><a href="#s7">型が崩れたという連絡を、写真だけで処理しない</a></li><li><a href="#s8">初回の試験で、箱か写真のどちらに直しが要るか決める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>バッグを立てて、どこが変形すると見た目が変わるか見る</h2>
+<p>マチのあるバッグは、底板を入れたときと、空のまま置いたときで正面の形が違います。まず売る品を机に置き、持ち手の頂点、前後の面、底板の端、ファスナーが曲がる位置を見ます。持ち手を畳んで発送できる仕様であっても、写真と同じ形に戻るか、仕入れの資料と現物を見て確かめます。ひもやストラップが外せる場合は、外したときに押しつぶされる部位がなくなるか、外した物を箱にどう入れるか考えます。</p>
+<p>外箱の規格を選ぶ際は、バッグを入れる方向が変わると詰め物の置き方も変わる点を確認します。立てた持ち手の近くに箱のふたが来る場合には、ふたを閉じたときに先が押されて横へ倒れないかを見ます。底の角は丸い場合でも、外箱の角に重なると一点だけ圧力がかかることがあります。金具に薄い保護材を当てる場合は、表面に擦れるか、資材を外した跡が付かないか、仕入れ先の取り扱いを確認します。詰め紙を多く入れると本体の形が変わるなら、量を増やす前に位置を見直します。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 505" role="img" aria-label="折れやすい位置を横から見る。持ち手、ふたが押さない高さ。底の角、箱の壁に当てない。金具、本体と触れる面を保護。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="505" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">折れやすい位置を横から見る</text><path d="M96 121H554V276H96Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 139h414M118 261h414" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M181 205h249l-12 49H192Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226 205v-22c0-37 128-37 128 0v22h-20v-22c0-20-86-20-86 0v22Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M353 217h23v24h-23Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 254h275v10H172Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">持ち手</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">ふたが押さない高さ</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">底の角</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">箱の壁に当てない</text><rect x="31" y="404" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="437" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">金具</text><text x="238" y="437" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">本体と触れる面を保護</text></svg><figcaption>図1：箱を閉じて、持ち手がふたに押されないか、底の角が箱の壁に当たらないか、金具が本体に触れないかを見ます。</figcaption></figure>
+<p>試しに送る品を作業者が箱から取り出し、開けた直後と詰め物を外した後を撮ります。持ち手がどの向きに折れていたか、ストラップが留め具の下に押し込まれていなかったか、前面に金具の跡が付いていないかを確認します。撮影の日と同じ状態で届くようにするには、荷物の外側だけでなく中の並びも再現できる必要があります。梱包資料には、資材を折る向き、バッグを置く面、口へ差し込む資材の位置を写真にして残します。</p>
+<h2 id="s2"><span class="no en">02</span>梱包を二案作り、追加する作業だけに印を付ける</h2>
+<p>浅い箱と深い箱で試す場合は、どちらも売るバッグを同じ向きに置き、保護袋と同梱物まで入れます。浅い箱では、口元を倒さず入れられるか確かめます。深い箱は持ち手が収まっても、バッグと箱のすき間で揺れる場合があるので、横方向の支えを見ます。その上で、どの資材が増え、どの作業が足されたかを表にします。見積もりの目的は、どちらの案で一注文あたりの負担が増えるかと、形を守るために何をしたかを説明できることです。</p>
+<p>当社の仮の計算例として、売上5,200円で仕入れが2,350円のバッグを考えます。浅い箱では資材170円、梱包の作業を160円と置くと、販売手数料と送料を引く前は2,520円です。深い箱で資材290円と作業230円を使う場合の同じ残額は2,330円です。資材と作業で合わせて190円の差が出ます。実際には、箱の外寸と送り先で契約送料を確かめ、販売手数料にはセラーセンターで確認した適用額を入れます。ここで置く金額は仮のバッグ一件に対するもので、自社の荷姿と契約を確かめて置き換えます。</p>
+<div class="tw" tabindex="0" role="region" aria-label="比較表"><table><thead>
+<tr><th scope="col">深い箱へ変えると増える箇所</th><th scope="col">この例での差</th><th scope="col">実際に確かめること</th></tr>
+</thead><tbody>
+<tr><td>箱、詰め紙、保護材</td><td>290円－170円＝120円</td><td>各資材の購入単価と、一箱で使う量</td></tr>
+<tr><td>梱包の作業</td><td>230円－160円＝70円</td><td>支えを入れる、金具を包む、箱を閉じる時間</td></tr>
+<tr><td>外箱の配送</td><td>自社の契約額で差を出す</td><td>箱を閉じた外寸、総重量、配送する地域</td></tr>
+<tr><td>戻った後の確認</td><td>発生した注文で記録する</td><td>外箱、持ち手、金具、底の写真と対応明細</td></tr>
+</tbody></table></div>
+<p>この仮例では、深い箱に替えると資材費と作業費が合わせて190円増え、販売手数料と送料を引く前の残額は同じ190円だけ減ります。送料の増減は、箱を閉じた外寸と総重量で配送区分を確かめてから、別に計算します。比較するときは、どちらの荷姿でどういう状態で届いたかを同じバッグで確かめます。破損や型崩れの割合が分からない時点で数字を置く必要はありません。型が崩れた状態で届いた場合の作業を一件ずつ記録し、返品対応、再撮影、箱の変更のどれが必要だったかを見返します。箱の条件を変更したら、どの出荷から切り替えたか記しておきます。</p>
+<h2 id="s3"><span class="no en">03</span>箱の外寸と重さは、ふたを閉じた後に測る</h2>
+<p>商品の表示寸法はバッグの幅や高さ、持ち手を入れた場合の高さを示します。配送で使うのは梱包品の寸法と重量です。販売者向けの出品ポリシーでは、梱包品の重量と寸法をセラーセンターの指示に従って正確に示すよう案内しています。同じバッグでも、持ち手を伸ばした状態で立てる箱と、外したストラップを横へ置く箱で測る値は変わります。箱の外に保護材がふくらみ、側面が張り出している場合は、表示寸法だけを入力せず、閉じた外箱を実測します。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" role="img" aria-label="外寸は閉じた箱で測る。外箱、閉じた時の三辺。総重量、袋・詰め紙も含める。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="446" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">外寸は閉じた箱で測る</text><path d="M153 159l68-34h240l50 36-60 38H209Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M209 199h242v48H209Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153 159l56 40v48l-56-42Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M451 199l60-38v49l-60 37Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M209 272h242m-242-9v18m242-18v18" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M532 161v48m-8-48h16m-16 48h16" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146 140l65-32m-69 25 9 14m56-46 8 14" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">外箱</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">閉じた時の三辺</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">総重量</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">袋・詰め紙も含める</text></svg><figcaption>図2：バッグ本体の寸法とは別に、箱の膨らみを含む外側の三辺と重量を確認します。</figcaption></figure>
+<p>重さには、外箱、保護袋、詰め紙、金具を包む材料、同梱する説明書を含めます。棚から取った空の箱の重量にバッグの仕様書の数字を足すだけでは、資材を変えた場合の差を見落とします。配送の契約を見て、外寸または重量がどの区分へ入るかを確認します。荷物の大きさが上がった場合は、区分の違う送り先があるかも見ます。発送の箱を別の仕入れ先へ変える場合、内寸は同じでも箱の素材の厚みで外寸が変わることがあるため、製品サンプルを入れて再度測ります。</p>
+<p>大きい箱を使用するという判断は、保管する場所にも影響します。組み立てる前の箱と、組み立てた状態で当日使う箱は、同じ棚へ積める量が違います。折った後の保護材が箱に入る状態を先に用意するなら、採寸や詰め物の時間が出荷当日より前に移ります。作業費を当日の時間だけで計算せず、資材を折る、袋を開く、片付ける工程を含めます。写真で梱包手順を伝える場合は、資材の版ごとに一枚あれば、違う厚みの紙を使い始めた日に置く向きが分かります。</p>
+<h2 id="s4"><span class="no en">04</span>組み立てる前に撮影の見積もりを作る</h2>
+<p>撮影の仕事は、商品を並べる準備、実物の色と形の撮影、収納する例、付属品と梱包、編集と確認の作業に分けます。最初に正面・横・底を同じバッグで撮影し、ストラップを取り外した状態と付けた状態を必要に応じて準備します。撮影に使う詰め紙は、形を保つためのものか、実際の梱包に入るものかを打ち合わせで区別します。バッグに物を入れた場面を撮るときは、付属する物と、入る量を説明するために使う物を分けて置きます。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 403" role="img" aria-label="撮影の見積もりに入れる画。形を見せる、正面・横・底を撮る。収納口を見せる、開き方と中の仕切り。届く状態を見せる、保護袋・金具・付属品。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="403" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">撮影の見積もりに入れる画</text><rect x="30" y="112" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="151" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="159" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">1</text><text x="105" y="145" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">形を見せる</text><text x="105" y="177" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">正面・横・底を撮る</text><rect x="30" y="208" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="247" rx="17" ry="17" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="66" y="255" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">2</text><text x="105" y="241" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">収納口を見せる</text><text x="105" y="273" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">開き方と中の仕切り</text><rect x="30" y="304" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="343" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="351" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">3</text><text x="105" y="337" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">届く状態を見せる</text><text x="105" y="369" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">保護袋・金具・付属品</text></svg><figcaption>図3：商品ページで答える疑問から必要な画を決め、同じ日に撮れるものをまとめます。</figcaption></figure>
+<p>約35秒の動画は、最初に正面と立てた持ち手を見せ、横からマチと底板の位置に寄ります。次に口を開いて収納の仕切りを映し、最後に保護袋と外したストラップが入った出荷時の形を示します。「この見本では中のポケットに入れています」と言うと、どの場面でどの物が入ったかが伝わります。「何でも入ります」「形が崩れることはありません」など範囲や結果を広げる言い方は使いません。入れ口に厚みのある物を通す場合は、入れる前と閉めた後の画を並べ、無理に押し込んだ場面を容量の説明に使わないようにします。</p>
+<p>撮影費の項目は、開封用のサンプル、色の異なる商品を並べる設備、収納の見本、手元を撮る機材、映像の編集、確認の往復、箱を変更した場合の撮り直しに分けます。全部の色を同じ日に撮る場合は、照明を変えずに色の差を見られることを確かめます。ひとつの色だけ入荷が遅れた場合は、未撮影の色を別の色を編集した画像で補わず、現物を確かめて撮影できる段取りを追加します。写真一枚の変更で済むのか、動画の色表示や素材説明まで変わるのかも見積もっておきます。</p>
+<h2 id="s5"><span class="no en">05</span>見積もりの項目を、改めて撮る条件と結び付ける</h2>
+<p>箱や付属品に変更が入ったら、開封後の状態や同梱物を説明するカットを先に拾います。開口部や金具まで変わった場合は、その部位が写る使用例も見直します。見積書には、現物を取り寄せる作業、追加撮影、差し替える画像と動画の編集を分けて入れます。横幅の説明用に使う物がどのバッグにも同じように入るとは限らないので、色違い・サイズ違いを混ぜて撮る場合は、手元の在庫番号を確認します。</p>
+<p>撮影担当が納品する画像の切り抜きに、持ち手の先や底の角が入る寸法を決めます。同じバッグの一覧写真は商品全体が見えるようにし、詳細画像では金具や内側を別に見せます。写真を追加する費用には、現物をもう一度倉庫から手配する時間、外袋を開けて保護材を外す時間、撮影後に戻す工程も入れます。撮影後に現物を発送する場合は、撮った時の詰め紙が出荷時の手順と一致するか、使える状態かを確認します。撮影のため一時的に取り外した付属品が戻っていることも見ます。</p>
+<p>箱の容量や包装の形を販売ページに詳しく載せるなら、箱を変更しても購入前の案内が古いままにならないようにします。出荷時の箱を常時同じものにできない場合は、現時点の梱包例と、実際に届く付属品を区別して示します。外箱の写真は、ふたを閉じる前と閉じた後の両方があると、どこに力がかかるか後から見直せます。図や写真にある金具の位置と実物が変わった場合は、撮り直しの理由を記録して、使わなくなった版が別の色のページへ流れないようにします。</p>
+<h2 id="s6"><span class="no en">06</span>付属品と素材は、購入する箱の写真を見ながら書く</h2>
+<p>TikTok Shopの出品ポリシーに沿い、バッグと一緒に届く物を、購入する商品ページの情報から確認できるようにします。外せるストラップや底板、保護袋が付く場合は、カメラを引いた状態でバッグと並べ、品番ごとの有無を示します。収納の見本に使ったファイルやボトルは、箱の中身の撮影へ持ち込まないようにします。セットとしてバッグ以外の品を販売する場合は、セットのSKUごとに届く中身が分かるようにします。金具の色や内側の仕切りが同じシリーズの別の型で変わることがあるので、画像は写真を撮った現物に対応させます。</p>
+<p>素材表示については、消費者庁の製品別の手引で対象を確認します。同手引の「かばん」は、牛革、馬革、豚革、羊革、やぎ革を使用した旅行かばん・事務用かばん・ランドセル等を対象とし、ハンドバッグなどの袋物はその対象に含めていません。自社の商品がどの形態と素材かは仕様書で確かめます。法律上の表示の対象と、買い手が選ぶために商品ページで読む情報は、同じ品目に関する場合でも目的が違います。表地、裏地、持ち手、金具について確認できる仕様を整理し、ページに載せる項目を決めます。</p>
+<p>素材の手入れは、品番ごとの説明書にある条件を使います。写真を撮るために表面を拭く場合も、普段の手入れに使える用品として案内するなら実物と資料を照合します。梱包用の詰め紙を保管時にも使えると案内する場合は、長期保管に適した材質と分量か確認します。根拠がないものは撮影時の見本としてだけ扱い、動画に映った物が購入者の取扱いにも適しているとは書きません。紙や袋を使い回す場合は、印字や汚れがバッグに触れる面に残っていないかを見ます。</p>
+<h2 id="s7"><span class="no en">07</span>型が崩れたという連絡を、写真だけで処理しない</h2>
+<p>購入者が受け取った時の写真と、出荷前に撮った箱の中の写真を比べます。持ち手だけ寝ているのか、底が折れて立たないのか、金具が表面を押したのかで、作業へ戻す情報が違います。外箱に大きな傷があれば、発送した梱包の版、注文番号、追跡情報を合わせて確認します。撮影の見本では保形用の紙を多く使ったのに、出荷時には省いていた場合は、写真の差し替えと、梱包の手順の見直しを別に検討します。どちらを先に変えるかは、注文時の説明と届いた状態を照らして判断します。</p>
+<p>販売者向けの返品ポリシーでは、破損・誤配送・説明との相違の扱いと、購入者都合の「不要になった」の条件を分けています。「不要になった」の対象となるキャリーケースやバッグは、使用の痕跡がなく、タグと包装がそろうなどの条件が示されています。適用は対象の注文と商品で確認します。再送する費用や資材を先に採算へ一律で入れず、実際に返送を受けたか、どんな状態で届いたか、費用の負担がどうなったかを明細と倉庫の記録に残します。</p>
+<ul><li>口元、持ち手、底、金具を保護する方法を見本の箱で試した。</li><li>外箱を閉じた外寸と総重量を、使う配送契約の区分に当てた。</li><li>商品ページの写真と届く付属品が、選択するSKUごとに対応した。</li><li>梱包案を変更した日に、使った資材と写真を出荷番号から探せる。</li><li>撮影にかかった費用を初期費用として残し、注文の梱包費と分けた。</li></ul>
+<h2 id="s8"><span class="no en">08</span>初回の試験で、箱か写真のどちらに直しが要るか決める</h2>
+<p>問い合わせでバッグの幅や持ち手の高さが繰り返し尋ねられる場合、最初に該当する寸法がページに載っているかと、どこからどこまで測ったかを読みます。入る物の大きさが分かりにくいなら、実際に口を開いて定規を当てた場面を追加する方法があります。保護袋の中で金具が動いたという連絡なら、使った袋と留め具の位置を出荷分から調べます。写真の追加だけでは梱包の動きは変わらないので、箱の詰め方の確認を一度やり直します。</p>
+<p>販売から時間が経って、仕入れ分の口元や金具が変更された場合は、同じ商品名でも見た目の比較と出荷箱の適合を確認します。担当者が新しい現物を用意したら、撮影した版と出荷の版を並べ、旧版の動画から見られる商品ページも調べます。箱を変更して一件あたりの負担が増えた場合は、その日の資材費と実際の配送費を記録し、販売価格の改定や包装方法の見直しの判断に使います。変更点を商品固有の情報として残すことで、次のバッグの梱包を以前のバッグと比較する際にも条件が分かります。</p>
+<p>事業を始めるための費用は、撮影、商品ページ制作、試送に使う見本、資材の初回発注で計算します。注文ごとの費用は、資材と作業、配送、手数料、発生した対応を記録します。どちらの費用を直したいかを決めるため、写真を増やして解消できる質問と、資材や箱を変更して確かめる事柄を別に書き出します。撮り直しに使える現物が残るか、箱が新しくなる時に同じ場所で撮れるかも予定に入れましょう。</p>
+<h2 id="faq"><span class="no en">09</span>よくある質問</h2>
+<details><summary>バッグを小さな箱に入れると送料を抑えられますか？</summary><div class="a">箱の外寸と総重量を測り、自社の配送契約の区分を確かめます。小さくするために持ち手や底が押される場合は、開封時の形も別に確認します。</div></details>
+<details><summary>型崩れを防ぐために何を詰めますか？</summary><div class="a">バッグの形と仕入れ先の扱いを見て、底の支え、持ち手の位置、金具と表面の接触を確認します。詰める量と位置は箱を閉じた状態で見直します。</div></details>
+<details><summary>撮影費の見積もりには何を入れますか？</summary><div class="a">撮影用のサンプル、角度と色の数、手元の撮影、付属品と箱の撮影、編集、撮り直しを別の項目にします。一回の準備費として注文ごとの費用と分けます。</div></details>
+<details><summary>箱を変えた差はどの金額で比べますか？</summary><div class="a">箱や保護材の実費、梱包に必要な作業、箱を閉じた時の外寸と重さで決まる契約送料を比べます。販売手数料には注文に適用される額を入れます。</div></details>
+<details><summary>付属のストラップは写真のどこに載せますか？</summary><div class="a">バッグと届く付属品を並べた写真で示し、購入する選択肢から中身を確かめられるようにします。収納の見本に使った小物は別の画にします。</div></details>
+<details><summary>型が崩れていたと連絡を受けたら？</summary><div class="a">注文の品、届いた箱の状態、バッグが押された場所、出荷時の梱包の版を照合します。対応は理由と注文条件を販売者向けの案内に当てて確認します。</div></details>
+<div class="ctabox"><div class="ct">バッグの撮影と商品ページを相談する</div><p>LEAMは、バッグの収納口や持ち手、届くときの形が伝わるTikTok Shop向けの撮影と商品ページづくりを支援します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=bags-costs-packaging">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">10</span>参考情報</h2>
+<ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopの販売手数料</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「不要になった」商品の返品</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_02.html" target="_blank" rel="noopener noreferrer">消費者庁「製品別品質表示の手引き：かばん」</a>（2026年12月30日確認）</li><li><a href="https://seller.tiktok.com/jp" target="_blank" rel="noopener noreferrer">TikTok Shop日本「販売者向けFAQ」</a>（2026年12月30日確認）</li></ul><p class="src">掲載条件の最新情報は、販売者向けの案内でご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/bags-luggage/">バッグ・スーツケースのTikTok Shop｜容量と使い方を動画で伝える</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">バッグを立てて、どこが変形すると見た目が変わるか見る</a></li><li><a href="#s2">梱包を二案作り、追加する作業だけに印を付ける</a></li><li><a href="#s3">箱の外寸と重さは、ふたを閉じた後に測る</a></li><li><a href="#s4">組み立てる前に撮影の見積もりを作る</a></li><li><a href="#s5">見積もりの項目を、改めて撮る条件と結び付ける</a></li><li><a href="#s6">付属品と素材は、購入する箱の写真を見ながら書く</a></li><li><a href="#s7">型が崩れたという連絡を、写真だけで処理しない</a></li><li><a href="#s8">初回の試験で、箱か写真のどちらに直しが要るか決める</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>バッグの販売準備</b><p>販売するバッグと撮影見本、試し梱包を見て撮る箇所を決めます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=bags-costs-packaging">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "バッグを小さな箱に入れると送料を抑えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "箱の外寸と総重量を測り、自社の配送契約の区分を確かめます。小さくするために持ち手や底が押される場合は、開封時の形も別に確認します。"}}, {"@type": "Question", "name": "型崩れを防ぐために何を詰めますか？", "acceptedAnswer": {"@type": "Answer", "text": "バッグの形と仕入れ先の扱いを見て、底の支え、持ち手の位置、金具と表面の接触を確認します。詰める量と位置は箱を閉じた状態で見直します。"}}, {"@type": "Question", "name": "撮影費の見積もりには何を入れますか？", "acceptedAnswer": {"@type": "Answer", "text": "撮影用のサンプル、角度と色の数、手元の撮影、付属品と箱の撮影、編集、撮り直しを別の項目にします。一回の準備費として注文ごとの費用と分けます。"}}, {"@type": "Question", "name": "箱を変えた差はどの金額で比べますか？", "acceptedAnswer": {"@type": "Answer", "text": "箱や保護材の実費、梱包に必要な作業、箱を閉じた時の外寸と重さで決まる契約送料を比べます。販売手数料には注文に適用される額を入れます。"}}, {"@type": "Question", "name": "付属のストラップは写真のどこに載せますか？", "acceptedAnswer": {"@type": "Answer", "text": "バッグと届く付属品を並べた写真で示し、購入する選択肢から中身を確かめられるようにします。収納の見本に使った小物は別の画にします。"}}, {"@type": "Question", "name": "型が崩れていたと連絡を受けたら？", "acceptedAnswer": {"@type": "Answer", "text": "注文の品、届いた箱の状態、バッグが押された場所、出荷時の梱包の版を照合します。対応は理由と注文条件を販売者向けの案内に当てて確認します。"}}]}</script>
+</body>
+</html>

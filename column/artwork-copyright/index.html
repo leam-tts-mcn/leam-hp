@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>創作作品のTikTok Shop販売｜著作権と写真利用の確認</title>
+<meta name="description" content="創作作品をTikTok Shopに出す前に、作品、撮影素材、編集の許諾を確認します。商品ページと広告で使う範囲の整理、撮り直しの判断も解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/artwork-copyright/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="創作作品のTikTok Shop販売｜著作権と写真利用の確認">
+<meta property="og:description" content="創作作品をTikTok Shopに出す前に、作品、撮影素材、編集の許諾を確認します。商品ページと広告で使う範囲の整理、撮り直しの判断も解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/artwork-copyright/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/artwork-copyright.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="創作作品のTikTok Shop販売｜著作権と写真利用の確認">
+<meta name="twitter:description" content="創作作品をTikTok Shopに出す前に、作品、撮影素材、編集の許諾を確認します。商品ページと広告で使う範囲の整理、撮り直しの判断も解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/artwork-copyright.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "創作作品のTikTok Shop販売｜著作権と写真利用の確認", "description": "創作作品をTikTok Shopに出す前に、作品、撮影素材、編集の許諾を確認します。商品ページと広告で使う範囲の整理、撮り直しの判断も解説します。", "inLanguage": "ja", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/artwork-copyright/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/artwork-copyright.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/taisetsu/point/", "name": "文化庁「著作権、これってOK？NG？」第5問（二次創作）"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/", "name": "文化庁「他人の著作物を利用したい場合など」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/bunka_gyosei/kibankyoka/faq/index.html", "name": "文化庁「文化芸術活動に関する法的問題についてよくあるご質問」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop「禁止商品と対象外商品」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/h21_hokaisei/", "name": "文化庁「平成21年通常国会 著作権法改正等について」問4"}, {"@type": "WebPage", "url": "https://laws.e-gov.go.jp/law/345AC0000000048?occasion_date=20261122", "name": "e-Gov法令検索「著作権法」第47条の2"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "創作作品のTikTok Shop販売｜著作権と写真利用の確認", "item": "https://leam.co.jp/column/artwork-copyright/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=artwork-copyright">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 創作作品のTikTok Shop販売｜著作権と写真利用の確認</p><span class="cat">創作アート・工芸</span><h1>創作作品のTikTok Shop販売｜著作権と写真利用の確認</h1><div class="meta"><time class="upd" datetime="2026-12-31">更新日：2026年12月31日</time><time datetime="2026-12-31">公開日：2026年12月31日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="木の額に入った版画と、机に置いたカメラ・印刷見本"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V427C950 350 708 427 582 413S170 334 0 414Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="600" cy="529" rx="499" ry="54" fill="#EFF1F4" stroke="none" stroke-width="0"/><path d="M86 536h1021" fill="none" stroke="#D8DADE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 178l14 -12m14 46 16 -4M1057 136l19 6m-9 24 20 13M82 473l20 6m1002 -27 17 -8" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="111" cy="105" rx="7" ry="7" fill="#25F4EE" stroke="none" stroke-width="0"/><ellipse cx="1084" cy="239" rx="9" ry="9" fill="#25F4EE" stroke="none" stroke-width="0"/><path d="M149 84H659V495H149Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174 107H634V471H174Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222 155H586V422H222Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M223 366L311 249L388 320L461 213L585 364V420H223Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222 373l87-25 88 17 74-15 113 29v41H222Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M359 210a31 31 0 1 0 0 1Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 439h175m26 0h50" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M182 119h438v335H182Z" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M743 336l221 36-22 150-221-30Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M757 355l184 29-12 86-185-26Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M753 433l41-38 32 24 37-34 66 56-4 25Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750 475l113 17" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M740 194h83l22-34h87l20 34h67q23 0 23 23v96q0 22-23 22H740q-22 0-22-22v-96q0-23 22-23Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M722 224h316v73H722Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M938 246a48 48 0 1 0 0 1Z" fill="#0B0C10" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M923 246a33 33 0 1 0 0 1Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M911 245a21 21 0 1 0 0 1Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M765 205h32m165 5h32m-217 58h25" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M973 383l58 17-18 76-56-14Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M985 401l27 8m-34 8 27 8m-32 8 26 7" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>販売する版画と、商品ページに使う写真は別々に使用条件を確認します。</figcaption></figure>
+<p class="lead">この記事では、購入者に現物を届ける版画を扱います。作品を販売する条件と、宣伝に使う写真・動画の利用範囲を分けて確認します。データで渡すデジタルアートは、現時点ではTikTok Shopで出品対象外です。作品の現物を預かったときは、誰が売ることに同意しているか、誰が写真を撮ったか、どこまで画像を使えるかを記録します。版画を例に、販売ページ、短い実演動画、広告の利用範囲を分け、許諾の記録と実際の画面を照合する方法を説明します。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">先に「届ける物」と「画面に載せる物」を並べる</a></li><li><a href="#s2">誰に何を確かめるかを、素材ごとに書く</a></li><li><a href="#s3">商品ページ、動画、広告での使い方を確かめる</a></li><li><a href="#s4">既存の絵柄や、背景に写るものを片付ける</a></li><li><a href="#s5">版画の紹介を、届く物の順に撮る</a></li><li><a href="#s6">公開する版を、書面と送り状の手前で照合する</a></li><li><a href="#s7">現物と写真の変更が入ったら、戻る場所を決める</a></li><li><a href="#s8">素材の費用を見積もり、手戻りした時に使う枠を残す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>先に「届ける物」と「画面に載せる物」を並べる</h2>
+<p>額装した版画を扱うとき、商品として届けるのは版画本体と、セットに含まれる額や台紙です。商品ページに載せるのは、作品の正面写真、額の裏側、壁に飾った状態などです。試作時に保管していた印刷見本、新しいレイアウトを作るために借りた画像も、制作フォルダには一緒に入っているかもしれません。撮影する日より前に、届く物の一覧と、公開する画像の一覧を作ります。すでに用意した画像は、どの現物をどの角度から撮ったかまで書くと、額だけ変わったときも調べやすくなります。</p>
+<p>例えば作家から版画と展示用の写真を同時に預かった場合、版画の販売を委託されたことと、展示用の写真を広告に使えることは別の確認事項です。作品の作家と写真の撮影者が異なることもあります。写真に他の作者の作品が大きく写っていたら、その部分はどの条件で使えるかも確かめます。文化庁は、他人の著作物を利用するときは保護の対象や権利者を確認し、著作者人格権や肖像権、利用条件も確認が必要となる場合があると案内しています。写真の利用条件がたどれない場合は、撮影者が判明するまでその写真を候補から外し、販売する作品の撮影に必要な条件を整えます。</p>
+<p>創作の工程を載せる場合は、下絵と完成品で記録を分けておきます。絵柄を検討するときの見本は、完成品を紹介する動画に入り込むことがあります。机全体を撮る前に、今回は扱わない見本、発注書、来場者の名前が載ったカードをどけましょう。後から切って見えなくする場合でも、動画の表紙や縦長に切り出した版に残ることがあります。撮影の最初に画角の四隅を確認すると、差し替える範囲を狭められます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" role="img" aria-label="作品と写真を別の行にする。版画の行、作品を販売する範囲。写真の行、画像を掲載する範囲。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="446" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">作品と写真を別の行にする</text><path d="M83 114H318V272H83Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105 133H296V252H105Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 230l47-54 41 36 44-56 57 66v28H106Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204 164a15 15 0 1 0 0 .5Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M375 153h40l10-17h51l11 17h46q15 0 15 15v78q0 14-15 14H375q-16 0-16-14v-78q0-15 16-15Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M486 203a36 36 0 1 0 0 .5Z" fill="#0B0C10" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M473 203a23 23 0 1 0 0 .5Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">版画の行</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">作品を販売する範囲</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">写真の行</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">画像を掲載する範囲</text></svg><figcaption>図1：版画の販売と写真の掲載を別々に整理し、それぞれの利用を認められる相手と確認した範囲を記録します。</figcaption></figure>
+<h2 id="s2"><span class="no en">02</span>誰に何を確かめるかを、素材ごとに書く</h2>
+<p>作品の販売を担当する会社と、作品を作った人、撮った人、その写真を取引先へ渡せる人は、同じとは限りません。素材ごとに確認先と書面のありかを記録します。作家から使用に同意する返信が来たときは、添付したどの素材に対する返信だったかも残します。録画を切り出して別の写真と組み合わせる予定があるなら、その予定が確認の文面に入っているかを見ます。「掲載してよい」の一言だけが残ると、後から販売担当が配信面を追加してよいか確かめられません。</p>
+<div class="tw" tabindex="0" role="region" aria-label="比較表"><table><thead>
+<tr><th scope="col">素材の例</th><th scope="col">聞く相手を決める手がかり</th><th scope="col">確認する内容</th></tr>
+</thead><tbody>
+<tr><td>販売する版画</td><td>作品の作者、販売を任せた人</td><td>扱う作品、商品として売る範囲、複製品が付くか</td></tr>
+<tr><td>展示会で撮った正面写真</td><td>実際の撮影者、写真の提供条件を持つ人</td><td>商品ページ掲載、切り抜き、氏名の表示</td></tr>
+<tr><td>制作工程の短い映像</td><td>撮影を担当した人、映る作品を管理する人</td><td>映像に入る物、動画への編集、広告配信の可否</td></tr>
+<tr><td>冊子の紹介画像</td><td>画像の受領記録と冊子の利用条件</td><td>使えるページ、掲載できる媒体、配布する範囲</td></tr>
+<tr><td>買い手から届いた飾り方の写真</td><td>投稿した人、撮影者の情報</td><td>画像の再掲載、人物や部屋がわかる部分、公開終了時の連絡</td></tr>
+</tbody></table></div>
+<p>写真の利用を問い合わせるときは、原寸の画像、実際に使う切り抜きの見本、掲載する商品ページの案を用意します。口頭で確認した内容は、画面と対応が分かるように後で書面にまとめます。パソコンで全体の画像を確認しても、スマートフォンのサムネイルでは左右の端が切れる場合があります。作者名が端に入った画像は、商品一覧と動画の表紙でも名前が読めるかを確認し、見せ方を変える必要があれば関係者に相談します。</p>
+<p>写真の外注を見積もるときは、撮影当日の拘束時間、納品データの枚数、色補正、切り抜き、利用範囲の確認、追加編集を分けます。後から広告に展開するかまだ決まっていない場合、初回に必要な範囲と追加する場合の手順を確認しておくと、公開日が迫ってから素材を探し直す手間を抑えられます。動画と静止画を同時に頼むときも、静止画の納品条件が動画の場面の切り出しまで含むとは考えず、使う形を具体的に示します。</p>
+<h2 id="s3"><span class="no en">03</span>商品ページ、動画、広告での使い方を確かめる</h2>
+<p>著作権法第47条の2では、適法に美術作品の原作品や複製物を販売できる人や、その委託を受けた人は、販売の申出に使う画像について所定の措置を満たせば掲載できる場合があります。文化庁は、画像を一定以下の大きさや精度に抑えることなどを例に挙げています。提供された写真自体の利用条件や、動画・広告への転用は、掲載する目的と使う素材ごとに確認します。事業で扱うなら、まず商品ページの写真、短い紹介動画、その動画を広告に転用した版を分けて考えます。使う媒体、開始時期と終了時期、掲載するアカウント、切り抜きや文字入れ、作家名や撮影者名の見せ方を並べましょう。公式アカウントの投稿だけに使える写真を、紹介を依頼する人へ配る場合も、追加の使い方として確認します。</p>
+<p>写真を撮った会社で原本を保管していても、手元に画像データがあることだけで使用できる範囲は判断できません。外注時の契約、提供メール、素材が配布されたページを確認します。明記されていない場合は、契約の相手に目的を説明し、回答と対象画像をひも付けます。利用する期間に終わりがある素材は、広告の終了を決める人と、商品ページから差し替える人も先に決めておきましょう。広告だけ停止しても、アーカイブの動画や固定された投稿に写真が残ることがあります。</p>
+<p>投稿後に作品の説明を変更する場合は、元の確認がどの版に対して行われたかを見ます。販売ページを印刷して確認した日より後に別の額へ変更したなら、写真の正面だけ差し替えて済むか、厚みや背面の写真も変えるかを決めます。使える写真に延長の回答が来なかったときに備え、自社で別に用意した素材に切り替える案も作っておきます。商品の表示内容が変わる場合は、掲載期間の話と、買い手への案内の修正を別の担当に渡します。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-label="使う場所が広がるとき。商品ページ、掲載する写真／掲載期間／作家名の表記。広告への転用、配信する媒体／編集する範囲／配信停止の担当。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="370" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">使う場所が広がるとき</text><rect x="31" y="120" width="278" height="214" rx="14" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="48" y="138" width="244" height="45" rx="8" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="170" y="170" font-size="27" font-weight="800" text-anchor="middle" fill="#0B0C10">商品ページ</text><text x="170" y="225" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">掲載する写真</text><text x="170" y="262" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">掲載期間</text><text x="170" y="299" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">作家名の表記</text><rect x="331" y="120" width="278" height="214" rx="14" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="348" y="138" width="244" height="45" rx="8" fill="#EFF1F4" stroke="none" stroke-width="0"/><text x="470" y="170" font-size="27" font-weight="800" text-anchor="middle" fill="#0B0C10">広告への転用</text><text x="470" y="225" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">配信する媒体</text><text x="470" y="262" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">編集する範囲</text><text x="470" y="299" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">配信停止の担当</text></svg><figcaption>図2：商品ページでの使用条件と、広告などに転用する条件を別に照合します。</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>既存の絵柄や、背景に写るものを片付ける</h2>
+<p>既存の作品を基に作った物を扱う場合、文化庁は、二次的著作物にあたるものでは元の作品の権利者の許諾が原則として必要だと説明しています。権利者が二次創作のガイドラインを出している場合は、頒布を認める条件、通販の扱い、事業として販売する場合の範囲、宣伝用の写真の範囲を読みます。作家名を書いたことや、以前に同種の作品が販売されていたことだけで、自社の販売形態がその条件に入るかは判断しません。複数の絵柄を並べる場合も、一つの回答をシリーズ全体に広げず、どの絵柄について確認したかを残します。</p>
+<p>写真の主役が自社の作品でも、背後に飾った他の作家のポスターがはっきり写る構図があります。サンプルの学校名や依頼者の名前が読み取れるプレートは、完成品の撮影前に交換します。撮影のために用意した人物の手元が映る場合は、顔が写らない予定でも、アクセサリーや服から本人が分かることがあります。本人へ写真と公開先を示して了解を得ておくと、後から別の媒体に載せる場合にも確認の出発点が残ります。背景音が気になる現場では、撮影後の取り扱いを簡単にするため静かな場所を選び、制作の音と説明の声を別に収録します。</p>
+<p>手元に権利を確かめられない写真しかないときは、販売担当がその場でやりくりしようとして画像を転載するより、現物を用意して使用範囲から設計する方が工程を管理しやすくなります。画面端の貼り紙を切るだけで足りるのか、絵柄の一部を変える必要があるのか迷う場合も、最初に何が写っているかを分けましょう。判断が難しい契約や権利関係は、対象画像、使用する画面、契約書、相手からの返信をまとめ、専門家に確認を求めます。</p>
+<h2 id="s5"><span class="no en">05</span>版画の紹介を、届く物の順に撮る</h2>
+<p>35秒ほどの動画なら、冒頭の6秒で白い背景に額装済みの版画を正面から置き、紹介する絵柄と販売の単位を示します。次の9秒で紙の質感を斜めの光で見せます。全体の色は、正面から撮った短い場面を挟んで確認できるようにします。15秒ごろから額の横と裏側を見せ、かけ方や同梱する部品を撮ります。残りは箱を開けた状態に切り替え、版画、額、同梱品が取り出せる順に収録します。撮影に使った花瓶などが一緒に届くと読める画角では、同梱する物がすべて入った別カットを添えます。</p>
+<p>台本で「写真の額を付けてお届けします」と言えるのは、写っている額が実際の販売内容に含まれる場合です。「写真の通りです」という説明だけだと、額の色、金具、飾り用の物のどこまで含むのかが伝わりません。版を重ねて刷った紙作品は、一点ずつ模様の出方が違う場合があります。差がある作品なら、その違いを見せるために用意した複数の実物を並べます。選んだ現物を届ける場合は現物と選択肢を対応させ、同じ絵柄の別刷りを届ける場合は、写真が何を示すか説明します。</p>
+<p>同じ写真の中に手書きの署名が見える場合は、撮影より前に、署名の表示やトリミングについて確認します。作品の全体像と、紙の面の反射を抑えた接写を撮り分ければ、強い画像加工に頼る場面を減らせます。小さい画面で色味が変わって見える場合は、その原因が撮影の照明か画面の設定かを切り分け、色の名前と紙・額の仕様を商品説明にも載せます。色を補正した別版を掲載するなら、公開した写真のファイル名まで記録します。</p>
+<h2 id="s6"><span class="no en">06</span>公開する版を、書面と送り状の手前で照合する</h2>
+<p>購入者が見る画面と倉庫の作業を並べ、商品名、サイズ、写っている物、販売単位、箱の中身を照合します。TikTok Shopの出品ポリシーでは、商品に付随するものを明示して届ける内容を説明するよう求められています。額装済みの版画と、額が付かない版画の写真を混ぜると、違う商品が届いたと受け止められます。説明の段落の奥に書いて済ませず、購入する選択肢と同じ位置から中身を見られるようにしておきます。商品カードだけで開いた画面と、動画から入った場合の両方で確かめます。</p>
+<p>出品前の最終確認では、撮影者や作家への連絡履歴だけを追う必要はありません。公開する現物と素材をセットにして、一つずつ書面と照らします。期間のある許諾は、台帳の終了日と素材を使う全ての画面を結びます。掲載を終える日の作業表にそれぞれのリンクを入れておくと、担当者が変わった場合も外し忘れを見つけられます。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 499" role="img" aria-label="公開前に素材を照合する。作品を照合、届ける作品と撮影物を一致。素材を照合、写真・動画の提供元を確認。編集を照合、切り抜きと作家名を確認。期間を照合、公開後の取り下げ先を記録。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="499" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">公開前に素材を照合する</text><rect x="30" y="112" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="151" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="159" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="145" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">作品を照合</text><text x="105" y="177" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">届ける作品と撮影物を一致</text><rect x="30" y="208" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="247" rx="17" ry="17" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="66" y="255" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="241" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">素材を照合</text><text x="105" y="273" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">写真・動画の提供元を確認</text><rect x="30" y="304" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="343" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="351" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="337" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">編集を照合</text><text x="105" y="369" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">切り抜きと作家名を確認</text><rect x="30" y="400" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="439" rx="17" ry="17" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="66" y="447" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="433" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">期間を照合</text><text x="105" y="465" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">公開後の取り下げ先を記録</text></svg><figcaption>図3：書面に書いた範囲と、購入者が見る写真・動画を公開前に照合します。</figcaption></figure>
+<ul><li>印刷物の管理番号を、正面写真と裏側の写真の両方に対応させた。</li><li>作家名と撮影者名の表記が、縦長の表紙と商品一覧でも見える。</li><li>額や金具の有無を、写真と商品説明と梱包の指示書でそろえた。</li><li>提供素材の広告使用、紹介への再配布、写真の編集の条件を文面で確認した。</li><li>公開後に写真を外す担当と、差し替えに使う画像の置き場を決めた。</li></ul>
+<h2 id="s7"><span class="no en">07</span>現物と写真の変更が入ったら、戻る場所を決める</h2>
+<p>典型的な失敗は、撮影時に借りた展示用の額の写真がそのまま商品ページに残り、購入後に色や縁の幅が違うと問い合わせが入ることです。作品を包装する担当には、商品ページの正面写真と付属品のリストを渡しておきます。見た目が違う品に切り替えるときは、商品ページと販売動画の対応を確かめてから再開します。買い手から到着後の写真が送られてきたら、まず発送した内容と注文画面を照合し、作家の展示写真は照合用の参考として区別します。</p>
+<p>作家が作品を入れ替えたときに、過去の写真や動画の表紙が残っていないかも確認します。動画は撮った順で保管するより、公開先と作品番号を対応させた方が修正範囲を調べやすくなります。同じ名前の写真が複数ある場合、最新版だけを残す運用では古い注文時点の説明が確認できなくなります。公開した版、終了日、差し替えの理由を記録し、閲覧できる担当を決めましょう。停止中の画面を別の担当が再公開するおそれがある場合は、取り下げた素材を制作中のフォルダから移し、もう一度確認が必要であることを記します。</p>
+<p>初回の販売は、現物の管理ができて使用範囲も追える作品から組み立てます。結果を振り返る際に、作品についての質問と、写真の説明が不足して起きた質問を分けます。額の裏側の問い合わせが続くなら次の撮影で取り付け位置を映します。作者のクレジットについて確認が入ったなら、素材台帳と画面の表示を調べます。作品の数を増やす判断は、動画を撮り終えた時点だけでなく、新しい素材を受け取った時にも同じ手順で判断できるかで決めます。</p>
+<h2 id="s8"><span class="no en">08</span>素材の費用を見積もり、手戻りした時に使う枠を残す</h2>
+<p>社内で写真を撮る場合も、物を運ぶ人の時間、撮影場所を確保する手間、額の反射を抑えるための道具、データの保管と掲載確認を見積もりに入れます。外注と比べるときは、どちらも同じ掲載期間と受け取る素材の種類で比べます。外注の見積もりに加工が含まれていて、社内案は加工をする担当が決まっていないなら、両者を同じ作業として比較できません。最初に数点を出す場合は、作品を入れ替えても使える撮影台の費用と、作品のたびにかかる額装・撮影の時間を分けておきます。</p>
+<p>見積もりの段階で、作品を出荷した後に撮り直しが必要になった場合も考えます。一点物なら出荷後に同じ現物を撮影できません。出荷前に必要な向きと背景を決め、購入後の問い合わせで見返せる写真を手元に保管します。再撮影を前提にする場合は、現物の貸し出し条件、返す日、発送中の扱いも先に確認すると、撮影だけ予定に残って作品が手配できない事態を防げます。</p>
+<p>許諾を確かめる作業と撮影日は切り離せません。提供写真を使う想定だった場面が確認待ちになった場合、担当者が同じ役割を果たす素材を仕込めるように、正面、質感、裏面、梱包のどれを差し替えるのかを伝えます。正面の写真だけが不足しているなら、必要な額と紙の版を絞って手配できます。</p>
+<h2 id="faq"><span class="no en">09</span>よくある質問</h2>
+<details><summary>作品を預かれば写真も掲載できますか？</summary><div class="a">作品の販売を任せる取り決めと、提供写真を掲載する取り決めを分けて確認します。自社で撮る販売用写真に著作権法第47条の2を適用できるかは、作品を適法に販売できるか、販売の申出に使う画像か、画像に所定の措置を講じているかを確認します。</div></details>
+<details><summary>自分で撮った写真なら確認は終わりますか？</summary><div class="a">写っている作品、人物、背景にある他の著作物も確認します。例えば依頼者の名前が入った現物は、名前の読める写真を公開する前に、使用目的を伝えて確認します。</div></details>
+<details><summary>ファンアートに作者名を入れれば販売できますか？</summary><div class="a">クレジットの表記と販売に必要な許諾は別の事項です。権利者のガイドラインがある場合は、通販や事業としての頒布が使う範囲に含まれているかを読んでください。</div></details>
+<details><summary>商品ページの写真を広告へ回せますか？</summary><div class="a">許諾や契約に広告での利用が含まれているかを見ます。配信する媒体、掲載期間、切り抜きや文字を入れる編集も確認し、回答を対象の画像と一緒に残します。</div></details>
+<details><summary>一点ずつ違う版画はどの写真を使いますか？</summary><div class="a">選んだ現物が届く場合は、現物と購入する選択肢が対応する写真を使います。別刷りを届ける場合は、写真が一例であることと、どの部分に違いが出るのかを伝えます。</div></details>
+<details><summary>外注の見積もりには何を入れますか？</summary><div class="a">撮影当日、画像選定、色補正、切り抜き、用途追加、差し替えの作業を別々に書きます。見積もりを取るときには、掲載画面と素材の利用期間も伝えます。</div></details>
+<div class="ctabox"><div class="ct">創作作品の撮影と商品ページを相談する</div><p>LEAMは、販売する作品の見せ方と、使用範囲を確認した写真・動画をもとに、TikTok Shopの商品ページづくりと撮影を支援します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=artwork-copyright">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">10</span>参考情報</h2>
+<ul class="source-list"><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/taisetsu/point/" target="_blank" rel="noopener noreferrer">文化庁「著作権、これってOK？NG？」第5問（二次創作）</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/" target="_blank" rel="noopener noreferrer">文化庁「他人の著作物を利用したい場合など」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/bunka_gyosei/kibankyoka/faq/index.html" target="_blank" rel="noopener noreferrer">文化庁「文化芸術活動に関する法的問題についてよくあるご質問」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「禁止商品と対象外商品」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/h21_hokaisei/" target="_blank" rel="noopener noreferrer">文化庁「平成21年通常国会 著作権法改正等について」問4</a>（2026年12月30日確認）</li><li><a href="https://laws.e-gov.go.jp/law/345AC0000000048?occasion_date=20261122" target="_blank" rel="noopener noreferrer">e-Gov法令検索「著作権法」第47条の2</a>（2026年12月30日確認）</li></ul><p class="src">掲載条件の最新情報は、販売者向けの案内でご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/household-goods/">日用雑貨のTikTok Shop｜実演と販売準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">先に「届ける物」と「画面に載せる物」を並べる</a></li><li><a href="#s2">誰に何を確かめるかを、素材ごとに書く</a></li><li><a href="#s3">商品ページ、動画、広告での使い方を確かめる</a></li><li><a href="#s4">既存の絵柄や、背景に写るものを片付ける</a></li><li><a href="#s5">版画の紹介を、届く物の順に撮る</a></li><li><a href="#s6">公開する版を、書面と送り状の手前で照合する</a></li><li><a href="#s7">現物と写真の変更が入ったら、戻る場所を決める</a></li><li><a href="#s8">素材の費用を見積もり、手戻りした時に使う枠を残す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>創作作品の販売準備</b><p>作品と写真の使用条件を持ち寄り、撮影する範囲を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=artwork-copyright">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "作品を預かれば写真も掲載できますか？", "acceptedAnswer": {"@type": "Answer", "text": "作品の販売を任せる取り決めと、提供写真を掲載する取り決めを分けて確認します。自社で撮る販売用写真に著作権法第47条の2を適用できるかは、作品を適法に販売できるか、販売の申出に使う画像か、画像に所定の措置を講じているかを確認します。"}}, {"@type": "Question", "name": "自分で撮った写真なら確認は終わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "写っている作品、人物、背景にある他の著作物も確認します。例えば依頼者の名前が入った現物は、名前の読める写真を公開する前に、使用目的を伝えて確認します。"}}, {"@type": "Question", "name": "ファンアートに作者名を入れれば販売できますか？", "acceptedAnswer": {"@type": "Answer", "text": "クレジットの表記と販売に必要な許諾は別の事項です。権利者のガイドラインがある場合は、通販や事業としての頒布が使う範囲に含まれているかを読んでください。"}}, {"@type": "Question", "name": "商品ページの写真を広告へ回せますか？", "acceptedAnswer": {"@type": "Answer", "text": "許諾や契約に広告での利用が含まれているかを見ます。配信する媒体、掲載期間、切り抜きや文字を入れる編集も確認し、回答を対象の画像と一緒に残します。"}}, {"@type": "Question", "name": "一点ずつ違う版画はどの写真を使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "選んだ現物が届く場合は、現物と購入する選択肢が対応する写真を使います。別刷りを届ける場合は、写真が一例であることと、どの部分に違いが出るのかを伝えます。"}}, {"@type": "Question", "name": "外注の見積もりには何を入れますか？", "acceptedAnswer": {"@type": "Answer", "text": "撮影当日、画像選定、色補正、切り抜き、用途追加、差し替えの作業を別々に書きます。見積もりを取るときには、掲載画面と素材の利用期間も伝えます。"}}]}</script>
+</body>
+</html>

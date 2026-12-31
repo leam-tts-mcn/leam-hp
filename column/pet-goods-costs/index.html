@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ペット用品のTikTok Shop費用｜サイズ返品・誤配送と補充の採算</title>
+<meta name="description" content="ペット用品のTikTok Shop費用を、ハーネスのサイズ差と、消耗品を補充する注文に分けて試算します。返送・交換対応の費用と定期購入の前提を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/pet-goods-costs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ペット用品のTikTok Shop費用｜サイズ返品・誤配送と補充の採算">
+<meta property="og:description" content="ペット用品のTikTok Shop費用を、ハーネスのサイズ差と、消耗品を補充する注文に分けて試算します。返送・交換対応の費用と定期購入の前提を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/pet-goods-costs/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/pet-goods-costs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ペット用品のTikTok Shop費用｜サイズ返品・誤配送と補充の採算">
+<meta name="twitter:description" content="ペット用品のTikTok Shop費用を、ハーネスのサイズ差と、消耗品を補充する注文に分けて試算します。返送・交換対応の費用と定期購入の前提を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/pet-goods-costs.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ペット用品のTikTok Shop費用｜サイズ返品・誤配送と補充の採算", "description": "ペット用品のTikTok Shop費用を、ハーネスのサイズ差と、消耗品を補充する注文に分けて試算します。返送・交換対応の費用と定期購入の前提を整理します。", "inLanguage": "ja", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/pet-goods-costs/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/pet-goods-costs.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?course_type=1&from=search&identity=1&knowledge_id=2819248507766544&role=1", "name": "TikTok Shop「定期購入」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shopの販売手数料"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ペット用品のTikTok Shop費用｜サイズ返品・誤配送と補充の採算", "item": "https://leam.co.jp/column/pet-goods-costs/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=pet-goods-costs">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ペット用品のTikTok Shop費用｜サイズ返品・誤配送と補充の採算</p><span class="cat">ペット</span><h1>ペット用品のTikTok Shop費用｜サイズ返品・誤配送と補充の採算</h1><div class="meta"><time class="upd" datetime="2026-12-31">更新日：2026年12月31日</time><time datetime="2026-12-31">公開日：2026年12月31日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="ベルトとバックルが付いた犬用ハーネスと、詰め替え用のロール二本"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V427C950 350 708 427 582 413S170 334 0 414Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="600" cy="529" rx="499" ry="54" fill="#EFF1F4" stroke="none" stroke-width="0"/><path d="M86 536h1021" fill="none" stroke="#D8DADE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 178l14 -12m14 46 16 -4M1057 136l19 6m-9 24 20 13M82 473l20 6m1002 -27 17 -8" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="111" cy="105" rx="7" ry="7" fill="#25F4EE" stroke="none" stroke-width="0"/><ellipse cx="1084" cy="239" rx="9" ry="9" fill="#25F4EE" stroke="none" stroke-width="0"/><path d="M458 110c96-32 178 1 214 78 33 74 0 127-61 160l-63 39-54 120-58-23 52-130c14-35 38-49 67-68 41-24 59-50 45-78-15-37-46-49-108-32l-46 18-34-62Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M167 361l56-115c22-47 72-82 132-112l65-32 34 67-55 27c-46 23-75 59-91 91l-78 128Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M211 366c85 10 178 28 255 68l69 34-23 61-87-36c-78-34-155-50-226-56Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M311 254c55 19 160 61 219 95l-23 57c-71-37-151-65-222-91Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M389 146l23 56 61-27-25-56Z" fill="#0B0C10" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M402 152l13 32 40-17-13-32Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M423 422l-20 60 51 20 24-60Z" fill="#0B0C10" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M437 438l-12 36 22 8 14-36Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M618 294l37 34-29 28-37-36Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M630 300l-13 13m28 3-13 15m-425 55c80 11 153 36 209 61" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M759 305c-15-41 33-72 75-60l141 39c53 15 59 102 18 125-19 10-49 10-72 4l-137-36c-25-8-40-35-25-72Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M995 293c-70-19-104 79-69 114 61 45 124-73 69-114Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M983 329c-30-11-46 36-27 43 31 11 49-34 27-43Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M752 399c-20-33 27-71 61-63l132 49c50 18 47 100 0 115-20 7-40 5-66-4l-119-45c-19-9-25-30-8-52Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M941 386c-57-16-94 76-59 107 53 42 113-64 59-107Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M932 419c-30-10-44 32-24 42 25 10 41-29 24-42Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>寸法の判断が要る用品と、同じ品を買い足す消耗品は、費用を別に見ます。</figcaption></figure>
+<p class="lead">ペット用品のTikTok Shop販売では、値引きと返金を反映した商品売上から、原価・梱包作業費・販売手数料・自社負担の送料を引いて採算を見ます。ハーネスはサイズが合わなかった返品と販売者の誤配送を分け、返送や検品、再送が生じた注文に費用を足します。補充用の消耗品は初回と継続注文を別々に計算し、定期購入を設定する場合は送料無料の条件も織り込みます。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">購入前にハーネスの測り方と調整幅を伝える</a></li><li><a href="#s2">サイズが理由の連絡と、誤配送の連絡を分ける</a></li><li><a href="#s3">誤配送で再送した場合の費用を試算する</a></li><li><a href="#s4">買い足す物は、同じ品の区別から始める</a></li><li><a href="#s5">初回値引きと、次の補充注文を別の行にする</a></li><li><a href="#s6">送料と箱の変更が重なった月は、注文で遡る</a></li><li><a href="#s7">交換用の棚と、補充用の棚を同じ勘定にしない</a></li><li><a href="#s8">後継品が出たとき、前の説明のどこまで変えるかを決める</a></li><li><a href="#s9">試算に含める時間を、担当者の役割で揃える</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>購入前にハーネスの測り方と調整幅を伝える</h2>
+<p>犬用ハーネスは、犬に合う寸法と、ベルトを伸ばした製品の長さを区別します。商品によって体のどこを測るかや、着けた時の調整の範囲が異なります。仕入れ時にメーカーの寸法図を受け取り、首のまわり、胸のまわり、胴の位置のうちどこを測る商品かを見ます。体重だけでサイズを振り分ける表は、体型の違いが伝わりません。説明書で指定された測る位置、調整範囲、留め具の位置を、実際に販売する型で確認しましょう。</p>
+<p>ベルトが伸びる範囲を記すときは、バックルを閉じた状態か開いた状態か、布の端から端なのか、体を囲む内周なのかを確かめます。ベルトを調整した後の余りがどのように収まるかは、表の文字だけでは伝わりにくい情報です。手に持った商品を上から撮り、首側と胴側のベルトが交差しないように机に置きます。犬の体に近い向きが分かるよう、背中側の金具を最初に見せ、腹側をどう回す形かを裏返して示します。異なるサイズは、同じ場所と測り方の寸法を表に載せます。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" role="img" aria-label="ハーネスの二つの測る所。首まわり、型の指定位置を測る。胴まわり、胸の指定位置を測る。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="446" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">ハーネスの二つの測る所</text><path d="M136 231c30-39 68-52 105-52h159c36 0 56-11 78-29l38 34-30 35c-23 20-44 29-78 29H237c-27 0-42 12-58 29l-52-5Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M476 153l-6-34 31 17 15 26 32 16-32 25-31-16" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M244 179c-42 11-55 39-28 84m43-83c-32 15-38 45-17 69" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409 179c-29 15-39 52-14 69m38-72c-25 12-34 46-15 69" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M473 158l-33-32m-1 0 13 3m-13-3 5 12" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M223 192l-20-53m0 0 2 14m-2-14 11 8" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">首まわり</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">型の指定位置を測る</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">胴まわり</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">胸の指定位置を測る</text></svg><figcaption>図1：メーカーの測り方に合わせ、首まわりと胴まわりを別々に確認します。</figcaption></figure>
+<p>大きさを伝える動画は30秒ほどを目安に、最初の6秒で机上の品の正面と付属品を示します。次に寸法図と同じ向きでベルトを伸ばし、長さを読む位置を見せます。15秒ごろにバックルをひとつずつ留め、留めた後に引く箇所を指で示します。最後に商品ページの該当する欄と、普段使用している用品の寸法を参照する場合に見る位置を伝えます。「首と胴はこの位置で測ります」と言えば、購入者が必要とする行動が分かります。「このサイズならどの犬にも合います」と広げる説明は使いません。実演は、実物と表示から分かる範囲にします。</p>
+<h2 id="s2"><span class="no en">02</span>サイズが理由の連絡と、誤配送の連絡を分ける</h2>
+<p>問い合わせを受けたときは、注文した型・色・サイズと、届いた物の表示、購入前に参照した寸法表、連絡理由を照合します。注文どおりの品だったが寸法が合わなかったのか、別のサイズが箱に入っていたのかで調べる場所が変わります。前者では測る位置や調整範囲の伝え方を見ます。後者では発送時の品番、ラベルを付けた位置、倉庫の棚札を照合します。割り当てたサイズが実物と違うことが分かったら、不一致の注文を出した日を特定し、他の注文まで同じ誤りがないかを確かめます。</p>
+<p>TikTok Shopの販売者向けポリシーは、破損、誤配送、説明との相違などがある場合の手続と、購入者都合の「不要になった」場合の条件を分けています。対象となる注文か、品目と商品の状態について何が求められるか、購入時の案内と注文画面で確認します。タグを切った、汚れが付いた、包装が残っていないといった情報は、返品の判定に関係する場合があるため記録します。ペット用品全体に同じ条件を当てはめず、示されている商品区分と注文の条件を見ます。</p>
+<p>問い合わせ画面で寸法の相談を受けた時点で、交換が受け付けられると約束しないようにします。実際に選べる手続が返品後の再注文なのか、交換や再送の扱いがあるのかは注文と理由を照らして確認します。採算表には、販売者が負担した内容を注文単位で入れます。再注文が別に成立したなら、返金した注文と新規の注文を一件にまとめず、どちらに費用が生じたかを追います。売上が戻ってきたように見えても、最初の箱の費用は発生している場合があるので、明細で拾います。</p>
+<h2 id="s3"><span class="no en">03</span>誤配送で再送した場合の費用を試算する</h2>
+<p>下は当社の仮の計算例です。ハーネス一件の売上を3,200円、仕入れを1,260円、最初の梱包と作業を240円と置きます。販売手数料と契約送料を引く前は1,700円です。ここでは販売者が別サイズを誤配送し、正しい商品を再送したと仮定します。注文どおりの商品が届いたもののサイズが合わなかった場合は、対象注文の返品条件と費用負担を確かめて、別の行で計算します。再送の資材と作業を240円、戻った品の検品作業を180円と仮置きすると、その作業の増分だけで420円となります。通常の1,700円と比べ、この二つを引くと1,280円です。実際にかかった返送・再送の送料、使えなくなった在庫の負担、返金や販売手数料の精算は、発生したものを別に反映します。</p>
+<div class="tw" tabindex="0" role="region" aria-label="比較表"><table><thead>
+<tr><th scope="col">費用が起きる地点</th><th scope="col">その時に拾う金額</th><th scope="col">実際の資料</th></tr>
+</thead><tbody>
+<tr><td>初回出荷</td><td>仕入れ、梱包、作業、契約送料</td><td>注文の精算、送り状、作業記録</td></tr>
+<tr><td>サイズ違いの調査</td><td>注文の照合、写真や品番の確認にかかる作業</td><td>購入者とのやり取り、倉庫の出荷控え</td></tr>
+<tr><td>返送された場合</td><td>返送で負担した送料、受け入れ検品</td><td>返送の伝票、検品表</td></tr>
+<tr><td>再送した場合</td><td>追加の資材・作業・契約送料</td><td>出荷明細、資材の伝票</td></tr>
+<tr><td>戻った品を扱う場合</td><td>再販売の可否に応じた原価の処理</td><td>受け入れの結果と在庫の履歴</td></tr>
+</tbody></table></div>
+<p>誤配送で戻った品でも、再販売できる状態かどうかで原価の扱いが変わります。戻った品を新品として出せるかは、商品や状態の基準と販売方法を確認して扱います。再送品が在庫から一つ出たなら、出荷の記録と検品した品の在庫表を結びます。販売者に起因する理由で返品する場合、TikTok Shopの販売者向けポリシーでは返送料を販売者が負担します。この例は誤配送一件を想定した仮の試算です。実際の記録では、費用の負担と金額を注文ごとの明細で確かめます。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-label="採算に使う資料を分ける。ハーネス、体と用品の寸法／サイズ返品の条件／誤配送なら再送費。補充する消耗品、型と袋の個数／初回・次回を区別／入荷日と予約在庫。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="370" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">採算に使う資料を分ける</text><rect x="31" y="120" width="278" height="214" rx="14" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="48" y="138" width="244" height="45" rx="8" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="170" y="170" font-size="27" font-weight="800" text-anchor="middle" fill="#0B0C10">ハーネス</text><text x="170" y="225" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">体と用品の寸法</text><text x="170" y="262" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">サイズ返品の条件</text><text x="170" y="299" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">誤配送なら再送費</text><rect x="331" y="120" width="278" height="214" rx="14" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><rect x="348" y="138" width="244" height="45" rx="8" fill="#EFF1F4" stroke="none" stroke-width="0"/><text x="470" y="170" font-size="27" font-weight="800" text-anchor="middle" fill="#0B0C10">補充する消耗品</text><text x="470" y="225" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">型と袋の個数</text><text x="470" y="262" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">初回・次回を区別</text><text x="470" y="299" font-size="26" font-weight="600" text-anchor="middle" fill="#0B0C10">入荷日と予約在庫</text></svg><figcaption>図2：注文どおりの品のサイズ返品と誤配送は別に記録し、補充注文の試算とも分けます。</figcaption></figure>
+<h2 id="s4"><span class="no en">04</span>買い足す物は、同じ品の区別から始める</h2>
+<p>補充する品は、一袋に入る数、ケースに取り付ける型、使用する面や向き、袋から出した状態を、初回に選ぶ品と比較します。例えば詰め替え用の袋のロールを売る場合、幅の近いロールでも芯の穴やふくらみが違えば既存のケースに収まらないことがあります。「専用」と表示する場合は、どの型に対応するかを現物とメーカー資料で確認します。出荷担当には、同じ袋数でも使い方や寸法が違う場合に取り違えない棚の表示を用意します。購入者も、袋の外から読める番号と、商品ページに載る番号を照合できるようにします。</p>
+<p>買い足す注文と、TikTok Shopの機能としての定期購入を区別します。通常の再購入は、買い手が欲しい時に同じ品を探して注文することです。TikTok Shopの定期購入を設定するときは、購入者への無料配送に同意します。対象カテゴリーのほか、出品からの日数や販売実績にも条件があります。品目が設定できるかは、対象カテゴリーの一覧だけで決めず、その商品のセラーセンターの設定画面と最新要件で確認します。使えることを確かめる前に、動画や商品ページで自動配送を約束しません。</p>
+<p>袋を一つの売り場に置いても、単体の本体だけ買いたい人と、消耗品だけ補充したい人の購入理由は異なります。撮影する場合は、補充用の袋をケースに入れる手順を見せ、ケース自体が別の場合は一緒に届くと誤解のない形にします。商品棚には詰め替えの袋を外から見分けられる向きで置き、社内の番号と画面の表示をそろえます。固定セットで販売する場合は、出品ポリシーに沿い、そのSKUで届く全ての中身を記載します。</p>
+<h2 id="s5"><span class="no en">05</span>初回値引きと、次の補充注文を別の行にする</h2>
+<p>消耗品の利益を試すときは、初回の売上と二回目以降の売上を行で分けます。当社の仮例では、値引き反映後の商品売上を初回1,600円、次回1,800円とします。どちらも仕入れ760円、梱包と作業180円なら、販売手数料と送料その他を引く前の金額は初回660円、次回860円です。初回・次回それぞれに自社が負担する契約送料と適用される販売手数料を入れます。値引き反映後の売上から同じ値引きをもう一度引かず、受注後は注文ごとに精算明細を照合します。次の注文が無かった場合にも説明できるよう、初回だけの収支と、実際に補充注文が入った場合の収支を分けます。</p>
+<p>倉庫が受け取った品物をすべて補充用に確保すると、通常注文の在庫が足りなくなる場合があります。通常の注文を受けられる数、すでに補充用として用意する数、破れた包装などで売り場へ出せない数を分け、棚にある数字から差し引きます。新しい入荷日の前に補充の注文が重なりそうなら、対象の商品の設定と補充の条件を見直します。別のサイズの袋を送って在庫不足を埋めると、購入者の使っているケースに合わないことがあるため、その変更を前提に組みません。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 403" role="img" aria-label="補充の試算と受注後の確認。品番の照合、取り付け先と袋の規格。在庫の照合、棚の数と受注済みの数。送料と割引を試算、受注後は各明細を確認。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="403" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">補充の試算と受注後の確認</text><rect x="30" y="112" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="151" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="159" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="145" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">品番の照合</text><text x="105" y="177" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">取り付け先と袋の規格</text><rect x="30" y="208" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="247" rx="17" ry="17" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="66" y="255" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="241" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">在庫の照合</text><text x="105" y="273" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">棚の数と受注済みの数</text><rect x="30" y="304" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="343" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="351" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="337" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">送料と割引を試算</text><text x="105" y="369" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">受注後は各明細を確認</text></svg><figcaption>図3：受注前に初回と継続注文の送料・割引を別々に試算し、受注後は注文ごとの精算明細と照合します。</figcaption></figure>
+<h2 id="s6"><span class="no en">06</span>送料と箱の変更が重なった月は、注文で遡る</h2>
+<p>消耗品のパックが軽くても、袋に厚みが出ると自社契約の配送区分が変わる場合があります。一袋と複数袋の発送では、封をしたあとの厚さ、同梱の紙、使う箱をそれぞれ測ります。まとめることで一注文の資材が減った場合も、単体とセットでどちらの配送が適用されたか、実際の送り状を見て表を更新します。料金の見積もりは割引や送料を当てはめる前の表だけで判断せず、明細に出た送料と販売手数料を確認します。</p>
+<p>ハーネスと消耗品を同じ倉庫が出す場合、作業の山が来る日を見ます。朝に寸法確認の問い合わせが重なり、補充注文の集荷までに間に合わないなら、採算表上の作業時間は通常時より小さく見積もっているおそれがあります。問い合わせに備えて寸法図と写真をすぐ開ける場所に置き、既に入った注文は倉庫側の控えで追います。梱包を行う人と回答する人が違うときは、どちらも同じ品番と注文番号で探せるよう共有します。</p>
+<ul><li>ハーネスは犬の測る位置、製品の調整幅、サイズの対応を現物で確かめた。</li><li>サイズ相談と商品の取り違えで、問い合わせの確認先を分けた。</li><li>消耗品の取り付け先、包装数、箱を閉じた後の寸法が表にある。</li><li>定期購入に関する商品ごとの要件と、補充で確保する在庫を照合した。</li><li>採算は初回、実際の再送、補充注文をそれぞれ明細で見直せる。</li></ul>
+<h2 id="s7"><span class="no en">07</span>交換用の棚と、補充用の棚を同じ勘定にしない</h2>
+<p>ハーネスはよく出るサイズを多めに仕入れる計画を立てる場合でも、交換や再送に使う可能性のある数を別に記録します。欠品のたびに売り場の在庫を手で増減すると、注文を受付済みなのに棚に現物がないという状態が起きます。返品が戻る見込みの数は、検品後に再販売できることを確かめてから使える在庫へ戻します。ベルトの傷み、留め具の歪み、同梱物の欠品などの確認を飛ばして棚へ入れると、別の買い手の問い合わせにつながります。保留した品の置き場と、誰が判定するかを決めておきます。</p>
+<p>補充用の商品では、入ってきた時点で、袋の印字と品番、注文に使う包装の単位を確かめます。ロール一巻きを単品で売る場合と、二巻きをひと包みにして届く場合は、在庫表の単位が違います。倉庫の箱に入った二巻きを一つと数えるなら、同じ単位を仕入れと販売と棚の計数で使います。片方の包装が破れた時に、そのまま一袋分として出すことは避け、残った品をどう扱うかは、商品ページに載せている販売単位に照らします。販売する組が変わるときは箱を閉じて外寸を測り直し、仕入れの単位と販売単位を混ぜないようにします。</p>
+<p>同じ注文で本体と補充品が二つの棚から集まる場合、どちらも同じ荷物で出る予定か、別便になるかを作業開始前に確かめます。注文を単位にして初回の利益を読むときは、発送の回数が増えた費用を見逃さないように、運送会社の控えと照合します。遠隔の倉庫と店舗で別々に在庫を持つ場合は、問い合わせが来た時にどこへ連絡するかを決め、問い合わせ対応にかかった時間も明細へ残せるようにします。</p>
+<h2 id="s8"><span class="no en">08</span>後継品が出たとき、前の説明のどこまで変えるかを決める</h2>
+<p>ハーネスの留め具や寸法体系が変わったとき、旧型の写真を見ながら新型のサイズを選ぶことのないよう、どの版がどの注文で届くかを確認します。倉庫では外袋の品番と入荷の記録を照合し、商品ページではサイズ表と測り方の画像を更新します。前の写真が付いた短い動画を商品リンクから見られる場合も、リンク先と現行品が一致しているか確認します。仕入れ先のカタログだけを見て更新した場合は、出荷する現物で調整幅とベルトの位置を確認する工程を残します。</p>
+<p>補充品の型が変わる場合は、既存の商品が買い足せなくなる日と、新しい品を販売できる日を別に記録します。互換性が確認できる場合は、確かめた型の組み合わせを商品ページに載せます。互換性がない商品を同じ品として送る取り決めは設けず、注文の記録とプラットフォームの案内で扱いを確かめます。説明済みだった内容を直すとき、すでに受けた注文にはどの表示が出ていたかを分かるように保存し、返品や問い合わせに答える人にも共有します。</p>
+<h2 id="s9"><span class="no en">09</span>試算に含める時間を、担当者の役割で揃える</h2>
+<p>試しに売るときは、商品を採寸して表を作る時間、動画の手元を撮る時間、説明の差し替え、同梱を確かめる時間、返品や再送の時の作業を記録します。通常の梱包に必要な作業だけで一件の費用を置くと、問い合わせの多い品の扱いが見えにくくなります。発売時の準備時間はまとめて別の欄に記し、受注後は各注文で発生した作業を追います。販売先を増やすときは、同じ用品を複数の売り場が案内しているか、測り方の写真と在庫数をどこから更新するかを決めます。</p>
+<p>売価や品揃えを変更する前に、どの理由で費用が増えたのかを見直します。ハーネスの返品や再送が一件あっても、箱に別サイズが入ったのなら、最初に直すのはサイズ表の文章でなく倉庫の品番の確認です。袋の補充で間違いが起きた場合も、取り付ける型の選び方が伝わらなかったのか、同じ色の袋が棚で混ざったのかを分けます。何度でも起き得る工程を直したうえで、次に測る費用の項目を決めましょう。</p>
+<p>購入済みの用品に使える消耗品を聞かれた場合は、写真だけで断定せず、ケースや本体の品番、買った時の包装、現行品の対応表を確かめます。古い型へ新しい消耗品がつくか不明なら、販売中の現物で確認するか仕入れ元の文書を参照します。その結果を商品ページに追記したら、すでにある紹介動画のリンク先と、棚に置いた対応表もそろえます。間違った案内の後から送料を見直すより、品番と使い方が買う前に分かる状態かを先に点検します。</p>
+<h2 id="faq"><span class="no en">10</span>よくある質問</h2>
+<details><summary>サイズ返品や誤配送では、どの費用を見ますか？</summary><div class="a">注文どおりの品が合わなかった場合と誤配送を分け、返送・検品・再梱包・再送など実際に発生した費用を追います。販売者に起因する返品の返送料は販売者が負担します。</div></details>
+<details><summary>体重だけでハーネスのサイズを勧められますか？</summary><div class="a">メーカーが指定する位置と、製品の調整範囲を現物で確かめます。体型によって寸法は変わるため、首と胴のどこを測るかも案内します。</div></details>
+<details><summary>ペット用品なら定期購入を設定できますか？</summary><div class="a">対象カテゴリーと出品からの日数・販売実績の条件を確かめ、セラーセンターで商品ごとの適用を確認します。設定時には購入者への無料配送に同意します。</div></details>
+<details><summary>補充注文の採算はどう測りますか？</summary><div class="a">初回と補充の注文を別にし、それぞれの実際の売上、割引、資材、契約送料、販売手数料を確認します。将来の補充回数は分かる範囲で扱います。</div></details>
+<details><summary>返品と交換は同じ手順ですか？</summary><div class="a">注文の受付理由と画面に表示される手続を確認します。返金した注文と、購入者が別に注文したものは別々の記録で見ます。</div></details>
+<details><summary>詰め替え品の見分け方をどこへ載せますか？</summary><div class="a">該当する本体の型、詰め替えの品番、袋数、現物の寸法を、購入する商品ページと動画にそろえます。倉庫も同じ番号で品を照合します。</div></details>
+<div class="ctabox"><div class="ct">ペット用品の撮影と商品ページを相談する</div><p>LEAMは、ペット用品の寸法と使い方を伝える撮影や、購入単位・付属品が分かる商品ページづくりを支援します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pet-goods-costs">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">11</span>参考情報</h2>
+<ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?course_type=1&amp;from=search&amp;identity=1&amp;knowledge_id=2819248507766544&amp;role=1" target="_blank" rel="noopener noreferrer">TikTok Shop「定期購入」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「不要になった」商品の返品</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopの販売手数料</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>（2026年12月30日確認）</li></ul><p class="src">掲載条件の最新情報は、販売者向けの案内でご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">購入前にハーネスの測り方と調整幅を伝える</a></li><li><a href="#s2">サイズが理由の連絡と、誤配送の連絡を分ける</a></li><li><a href="#s3">誤配送で再送した場合の費用を試算する</a></li><li><a href="#s4">買い足す物は、同じ品の区別から始める</a></li><li><a href="#s5">初回値引きと、次の補充注文を別の行にする</a></li><li><a href="#s6">送料と箱の変更が重なった月は、注文で遡る</a></li><li><a href="#s7">交換用の棚と、補充用の棚を同じ勘定にしない</a></li><li><a href="#s8">後継品が出たとき、前の説明のどこまで変えるかを決める</a></li><li><a href="#s9">試算に含める時間を、担当者の役割で揃える</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ペット用品の販売準備</b><p>ハーネスの寸法と、補充する消耗品の仕様・個数を確認します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pet-goods-costs">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "サイズ返品や誤配送では、どの費用を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文どおりの品が合わなかった場合と誤配送を分け、返送・検品・再梱包・再送など実際に発生した費用を追います。販売者に起因する返品の返送料は販売者が負担します。"}}, {"@type": "Question", "name": "体重だけでハーネスのサイズを勧められますか？", "acceptedAnswer": {"@type": "Answer", "text": "メーカーが指定する位置と、製品の調整範囲を現物で確かめます。体型によって寸法は変わるため、首と胴のどこを測るかも案内します。"}}, {"@type": "Question", "name": "ペット用品なら定期購入を設定できますか？", "acceptedAnswer": {"@type": "Answer", "text": "対象カテゴリーと出品からの日数・販売実績の条件を確かめ、セラーセンターで商品ごとの適用を確認します。設定時には購入者への無料配送に同意します。"}}, {"@type": "Question", "name": "補充注文の採算はどう測りますか？", "acceptedAnswer": {"@type": "Answer", "text": "初回と補充の注文を別にし、それぞれの実際の売上、割引、資材、契約送料、販売手数料を確認します。将来の補充回数は分かる範囲で扱います。"}}, {"@type": "Question", "name": "返品と交換は同じ手順ですか？", "acceptedAnswer": {"@type": "Answer", "text": "注文の受付理由と画面に表示される手続を確認します。返金した注文と、購入者が別に注文したものは別々の記録で見ます。"}}, {"@type": "Question", "name": "詰め替え品の見分け方をどこへ載せますか？", "acceptedAnswer": {"@type": "Answer", "text": "該当する本体の型、詰め替えの品番、袋数、現物の寸法を、購入する商品ページと動画にそろえます。倉庫も同じ番号で品を照合します。"}}]}</script>
+</body>
+</html>

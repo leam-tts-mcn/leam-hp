@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>靴のTikTok Shop商品ページ｜素材と寸法表の作り方</title>
+<meta name="description" content="靴のTikTok Shop商品ページを、甲・底の素材、足の寸法と靴の寸法の区別、サイズ別画像から作る手順を解説します。品質表示の対象も確認します。">
+<link rel="canonical" href="https://leam.co.jp/column/shoes-product-page/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="靴のTikTok Shop商品ページ｜素材と寸法表の作り方">
+<meta property="og:description" content="靴のTikTok Shop商品ページを、甲・底の素材、足の寸法と靴の寸法の区別、サイズ別画像から作る手順を解説します。品質表示の対象も確認します。">
+<meta property="og:url" content="https://leam.co.jp/column/shoes-product-page/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/shoes-product-page.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="靴のTikTok Shop商品ページ｜素材と寸法表の作り方">
+<meta name="twitter:description" content="靴のTikTok Shop商品ページを、甲・底の素材、足の寸法と靴の寸法の区別、サイズ別画像から作る手順を解説します。品質表示の対象も確認します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/shoes-product-page.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "靴のTikTok Shop商品ページ｜素材と寸法表の作り方", "description": "靴のTikTok Shop商品ページを、甲・底の素材、足の寸法と靴の寸法の区別、サイズ別画像から作る手順を解説します。品質表示の対象も確認します。", "inLanguage": "ja", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/shoes-product-page/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/shoes-product-page.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_03-1.html", "name": "消費者庁「家庭用品品質表示法施行規則」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_10.html", "name": "消費者庁「製品別品質表示の手引き：靴」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "靴のTikTok Shop商品ページ｜素材と寸法表の作り方", "item": "https://leam.co.jp/column/shoes-product-page/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=shoes-product-page">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 靴のTikTok Shop商品ページ｜素材と寸法表の作り方</p><span class="cat">靴</span><h1>靴のTikTok Shop商品ページ｜素材と寸法表の作り方</h1><div class="meta"><time class="upd" datetime="2026-12-31">更新日：2026年12月31日</time><time datetime="2026-12-31">公開日：2026年12月31日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="ローファーの横と底、靴に沿わせた目盛り入りの定規"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V427C950 350 708 427 582 413S170 334 0 414Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="600" cy="529" rx="499" ry="54" fill="#EFF1F4" stroke="none" stroke-width="0"/><path d="M86 536h1021" fill="none" stroke="#D8DADE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 178l14 -12m14 46 16 -4M1057 136l19 6m-9 24 20 13M82 473l20 6m1002 -27 17 -8" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="111" cy="105" rx="7" ry="7" fill="#25F4EE" stroke="none" stroke-width="0"/><ellipse cx="1084" cy="239" rx="9" ry="9" fill="#25F4EE" stroke="none" stroke-width="0"/><path d="M145 343c47-14 81-45 124-82 25-25 66-46 104-68 27-17 46-36 58-50l84 24c77 30 123 74 252 91l43 10c48 13 86 50 80 90-6 40-67 63-142 64H300c-63 0-132-13-162-38-29-23-25-33 7-41Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M137 376c76 38 144 28 242 25h408c40-4 81-15 100-38l-1 38c-16 31-57 53-115 57H298c-82-3-127-22-162-43Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M439 153c-35 36-41 43-68 54 54 18 143 18 229 1l-77-41Z" fill="#0B0C10" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 188c48 15 70 13 110 10M230 278c119 19 212 30 320 28 61-2 137-11 207-39" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M295 246c54 9 96 16 139 18l54-50-86-17-62 17Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M302 253l118 18m-202 72c111 25 265 7 311-8m29 79h244m-99 18h83" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M154 491H936v68H154Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 492v33m40-33v22m42-22v32m41-32v22m42-22v32m41-32v22m42-22v32m41-32v22m42-22v32m41-32v22m42-22v32m41-32v22m42-22v32m41-32v22m42-22v32m41-32v22m42-22v32" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M941 192c-30 76-18 128 5 184 18 44 59 57 90 20 32-38 38-100 36-141-1-43-3-95-37-132-36-41-74-7-94 69Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M956 200l92-19m-96 43 107-19m-112 45 114-20m-111 45 113-18m-106 55 99-23m-84 46 66-26m-58 45 43-18" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 554h733m137-91 47-19" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>甲と底の素材は部位で伝え、サイズはどこを測ったか見える画像を用意します。</figcaption></figure>
+<p class="lead">靴のTikTok Shop商品ページでは、甲と底の素材を部位ごとに示し、足の寸法と靴そのものの寸法を別の欄にします。サイズの数字だけを並べても、足長なのか外寸なのか分からないと選びにくくなります。販売するローファーを例に、仕入れの仕様書と現物をそろえ、向きの分かる写真と寸法表を作り、最後に選択肢と出荷する箱を照合する手順を説明します。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">商品ページを開いた直後に、選ぶ情報を出す</a></li><li><a href="#s2">仕入れ資料にある素材を、写真の部位に対応させる</a></li><li><a href="#s3">足の長さ、幅、靴底の長さを混ぜずに採寸する</a></li><li><a href="#s4">寸法表の列を決め、サイズを選ぶ箇所とつなぐ</a></li><li><a href="#s5">写真を並べる順に、見えることを一点ずつ割り当てる</a></li><li><a href="#s6">寸法表の作り方を、測る人が変わっても再現できる形にする</a></li><li><a href="#s7">読み間違いを探すときは、実際に一度選んでもらう</a></li><li><a href="#s8">目に見える情報を動画の声で繰り返す</a></li><li><a href="#s9">箱のラベルを見て、注文の組み合わせを試す</a></li><li><a href="#s10">仕入れの変更と、寸法表の更新日をそろえる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>商品ページを開いた直後に、選ぶ情報を出す</h2>
+<p>購入者が最初に知りたいのは、どの型で、履いたときにどの部分まで甲が覆われるか、色とサイズをどう選べばよいかです。正面の写真だけでは甲の深さやつま先の輪郭が見えにくいため、一覧から開いた画面で、斜め上からの写真と外側の横姿を見比べられるようにします。箱の中身と靴ひもなどの付属物があるなら、それだけを並べた画像を用意します。ローファーは脱ぎ履きする口が写る角度を確保し、靴の先や底を比較する写真でも一足の左右が同じ型とサイズであることを確認します。</p>
+<p>寸法表は商品画像の後ろに隠さず、サイズの選択肢から行き来できる位置に置きます。靴の表示サイズ、足の測り方、靴の実測を一枚に載せるときは、見出しに「表示サイズ」「足の実測」「靴の外側」など、何の数字かを先に書きます。画面が狭いと注記だけに折り返しが入り、表の行と同じ数字が探せなくなります。縦長の写真と一緒に横に広い表を置く場合は、左端にサイズの欄を置き、スマートフォンで横へ動かしたときもどの行を見ているか確認します。</p>
+<h2 id="s2"><span class="no en">02</span>仕入れ資料にある素材を、写真の部位に対応させる</h2>
+<p>甲皮は足の上を覆う面です。外から見える縁取りと大きい面で素材が違うなら、見える面を全部まとめて書く前に、仕入れ先の規格を確かめます。靴の底も、足を乗せる中敷きと、床に触れる本底が異なります。甲の材料を説明したページで、底を持ち上げた写真に「素材は合成皮革」とだけ添えると、どの部分の話かが伝わりません。甲皮、裏側、中敷き、底など、扱う商品のどの層を説明するかを記し、商品ページと写真に同じ名前を使います。</p>
+<p>家庭用品品質表示法施行規則で靴として対象になるのは、甲に合成皮革を、本底にゴム、合成樹脂またはその混合物を用い、甲と本底を接着剤で接着したものです。消費者庁の製品別の手引は、対象品の甲皮や底材の表示、取扱い上の注意、表示者の氏名または名称と住所または電話番号を示しています。仕入れ時には、材料名だけでなくどう取り付けているかを確かめ、品目に該当するかを見ます。対象の靴は、本体から容易に離れない下げ札やラベルで、甲皮と本底の表示を確認します。本底にゴムを使うものは「ゴム底」、合成樹脂または合成樹脂とゴムの混合物を使うものは「合成底」と表示します。商品ページでも甲皮と本底の欄を分け、現物表示とそろえます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" role="img" aria-label="横と下から素材を確認。横から見る、甲皮と内側を確認。下から見る、本底を仕様書と照合。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="446" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">横と下から素材を確認</text><path d="M91 190c77-17 111-61 134-57l30 19c28 16 76 22 113 26 56 7 77 24 65 41-9 17-40 26-85 26H142c-34 0-62-10-67-26Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M81 220c91 28 140 12 270 14 36 0 63-5 83-18m-252-47 43 11 47-24" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466 149c-23 20-25 55 0 88 15 18 64 19 75-4 14-28 9-56-13-80-17-20-45-24-62-4Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466 176l61-14m-65 35 72-15m-68 32 72-17m-58 35 54-16" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">横から見る</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">甲皮と内側を確認</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">下から見る</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">本底を仕様書と照合</text></svg><figcaption>図1：足の甲を覆う甲皮、足に触れる内側、地面に接する本底を仕入れ先の仕様書と照合します。</figcaption></figure>
+<p>本底がゴムか合成樹脂かを外観から見分けられない場合は、靴底のすじや色で判断しません。仕様書とラベルを照らし、輸入元や販売の責任者が出した資料に部位の記載があるかを確認します。手入れ方法の説明も、別型で使っていたものをそのまま貼らず、その靴の仕上げに合った手入れを確かめます。「耐油性」の表示を考えるなら、消費者庁の手引にある試験の条件を確認し、実物に当てはまる資料を見ます。撮影で水を落としただけで防水性を説明したり、底の見た目から滑りにくさを約束したりしないようにします。</p>
+<h2 id="s3"><span class="no en">03</span>足の長さ、幅、靴底の長さを混ぜずに採寸する</h2>
+<p>足の長さを測る案内では、かかとの後端と最も前へ出る指の先を示します。両足で測り、左右差も記録できるようにします。幅については、どの位置をどの方向に測った数字か、足囲についてはどの位置を一周した数字かを図に入れます。メーカーのサイズ表が対応する測り方を案内している場合は、その測り方を優先します。普段履いている靴と比べる案内を添える場合も、靴の外寸と自分の足の寸法を同じ意味で使わないよう、説明と単位を合わせます。</p>
+<p>外寸を測るときは、靴を平らな面に置き、靴底の外側の前端と後端に沿わせます。片方だけ高くなった面や、付属するかかとの形で基準がぶれるときは、横からの写真を見て開始位置を決めます。中敷きが外せる靴の中敷き長を載せる場合は、外した中敷きの測り方を撮ります。中敷きが外れない靴について、同じ値を外見から補いません。外寸と中敷き長は、靴の厚みや前の形が変わることで差が出るため、同じ表に入れるなら別の列で説明します。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" role="img" aria-label="足長と靴の外寸を分ける。上段の線、足の後端から先端。下段の線、靴底の外側の両端。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="446" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">足長と靴の外寸を分ける</text><path d="M164 132c-18-11-43-8-43 11 0 16 17 25 39 26l210 2c24 0 51-1 69-7 13-4 24-12 24-20 0-9-7-14-16-14s-13 5-17 8c2-12-15-18-23-10-3-10-17-12-24-4-5-8-18-7-25 0-10-7-22 0-24 5-61 3-123 15-170 3Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M121 186h342m-342-8v16m342-16v16" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 211c59-12 111-10 172-3 81 7 156-10 218-1 40 5 61 21 41 36-38 28-114 21-204 19H137c-26-1-47-5-43-17Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 279h442m-442-10v19m442-19v19" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">上段の線</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">足の後端から先端</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">下段の線</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">靴底の外側の両端</text></svg><figcaption>図2：足の実測は足の両端、靴の外寸は外側を測り、別の欄で示します。</figcaption></figure>
+<p>採寸は、見本の一足だけで済ませず、ページに掲載するサイズの現物と表の対応を確認します。同じ表示のサイズでも型の違いで形は異なります。会社で採寸した値とメーカーが公表する対応寸法が別の資料なら、どちらがどの値かを書きます。寸法を更新するときは、画像の編集前に商品番号、左右、採寸日と、厚い中敷きを外したかどうかを書き残します。複数の担当者が測って値が違う場合は、数値を平均する前にどちらがどの位置を測ったかを確認します。</p>
+<h2 id="s4"><span class="no en">04</span>寸法表の列を決め、サイズを選ぶ箇所とつなぐ</h2>
+<p>選択肢に出る値は、箱や内側の表示のサイズと対応させます。寸法表の各行にも同じ表示サイズを置き、その型について公開できる足の対応寸法と、補足で載せる靴の実測を揃えます。足幅の表記を出すときは、仕入れ先で定めた区分か、現物を測った結果かを記します。靴のつま先が細い、甲が浅いといった見え方は、足を入れない状態の図と横の写真で示せます。試着者の感想を足す場合は、何を履いてどんな動きをした時の声かを添えます。</p>
+<div class="tw" tabindex="0" role="region" aria-label="比較表"><table><thead>
+<tr><th scope="col">表の欄</th><th scope="col">買い手が知りたいこと</th><th scope="col">販売側で確認する資料</th></tr>
+</thead><tbody>
+<tr><td>選択肢のサイズ</td><td>注文で指定する数字</td><td>箱、靴の表示、SKUの一覧</td></tr>
+<tr><td>足の参考寸法</td><td>足のどこを測り、どの行を見るか</td><td>メーカーの寸法案内と採寸図</td></tr>
+<tr><td>靴底の外寸</td><td>靴の前端から後端までの外側の長さ</td><td>現物を机に置いた採寸写真</td></tr>
+<tr><td>中敷きの長さ</td><td>外せる中敷きの資料があるか</td><td>対象サイズ、測り方、現物</td></tr>
+<tr><td>幅・形の補足</td><td>足のどの辺りと比べるか</td><td>甲側と底の写真、測る位置</td></tr>
+</tbody></table></div>
+<p>表の矢印には、測った面に沿う形で始点と終点を置きます。横向きの写真で靴の外寸を示すとき、靴底より上に矢印があって、どの突き出しまで含んでいるか見えないことがあります。商品ごとに同じような図を用意する場合でも、型の変更時は、矢印が実際の端に当たっているかを確認します。測る向きをその場で撮った資料と一緒に保管しておくと、再入荷した靴を同じ位置で測れます。</p>
+<h2 id="s5"><span class="no en">05</span>写真を並べる順に、見えることを一点ずつ割り当てる</h2>
+<p>一枚目には靴全体とつま先の形が分かる写真を置き、二枚目は履き口の形と内側、三枚目は横から高さを見られる写真にします。底の写真を出すときは、撮影台の黒い布や照明の反射で床に接する面の凹凸が見えなくならないようにします。表が横に長くなる場合、最長部の測り方を細かい注記で書くより、採寸を行った場所を一枚にして、表のどの数字に対応するか記します。付属する中敷きの有無や別売りについては、靴の写真と同じ欄の近くで読めるようにします。</p>
+<p>靴の中には、横から撮った一枚ではつま先が丸く見えても、真上から見ると親指側に向けて形が細くなるものがあります。上から撮るときは、カメラをどの高さと角度に置くかを決め、足先を手前に傾けて強調しすぎないようにします。サイズを二つ並べる場合は、どちらも同じ向きに置き、写真の拡大率も合わせます。小さい品だけ撮影時に寄ると、形や太さの差が分からなくなります。色の比較を行うときも、照明、背景、画面の明るさを揃え、買い手が選択肢の色を特定できる文字を添えます。</p>
+<p>試着画像は足を入れた後の印象を伝える資料です。足を入れる前に確認する素材や寸法の資料とは用途が違います。足を入れた写真を撮る場合は、靴下の種類と、革や布が前側でどの位置まで来るかをメモします。商品ページには足を入れた時の見え方と、サイズを選ぶ時に用いる表を分けて載せます。同じ担当者が複数サイズを続けて試すときは、撮影直前に箱の表示を映し、編集の段階でもどのサイズか分かるようにします。試着見本は販売する一足と混ざらないよう、撮影が終わってから別の箱に戻します。</p>
+<h2 id="s6"><span class="no en">06</span>寸法表の作り方を、測る人が変わっても再現できる形にする</h2>
+<p>仕入れ書類で寸法が載るページを特定し、どの型に適用する表かをメモします。現物と付いている表示が同じでも、仕入れ先が足の長さを想定した表と、会社が靴のサイズを実測した表では意味が異なります。表をデータとして受け取る場合は、数値をコピーする前に単位と測り方を読みます。センチメートルとミリメートルが違う表を同じ欄に入れないようにし、基準を変更するときは数量、型、測る位置が何を指すかを保ったまま表示をそろえます。</p>
+<p>例えば靴底を測るメジャーを一人が地面の線に沿わせ、別の人が反りに沿わせれば、同じ靴でも値が変わります。商品ページに使う値は、どの方法で測ったのかを撮影資料に記します。つま先がせり上がる靴で前端を直角に机へ移して測る場合は、両端の基準点が見える角度が必要です。「定規をあてています」という説明だけでは、かかとの張り出しを含めたのか読み取れません。測った担当者がいなくても、手元の写真で同じ位置を選べるようにします。</p>
+<p>足のサイズを案内する画像には、足を固定したまま無理に指を動かす映像を入れません。床に置いた紙に両端を指し示し、左右両方を測る案内は文字と声に入れます。足囲を測る位置は靴の形やメーカーの案内に沿って示し、足幅を定規で見る動作と一画面に混ぜないようにします。メーカーに提供された参考表がその型に対応するか調べ、公開できない欄には他の型の数値をあてはめません。欠けた情報が購入判断に必要であれば、測り直してから出します。</p>
+<h2 id="s7"><span class="no en">07</span>読み間違いを探すときは、実際に一度選んでもらう</h2>
+<p>作ったばかりのページを別の担当者に見せ、足の長さを測った人として、記載してある型とサイズを一つ選んでもらいます。先に答えを説明せず、どの写真へ行き、どの行を見て、どこで迷ったかを教えてもらいます。名前の似た色が並ぶ場合は、写真と選択肢の名前の両方から同じ物を選べるかを見ます。見本のサイズの写真が全サイズ共通なら、画像の足元に見本のサイズを明記し、選ぶ品の情報は別の欄で確かめられるようにします。選んだ箱を倉庫で取り出すところまで確かめると、表示と発送の両方で同じ行を指しているか確認できます。</p>
+<h2 id="s8"><span class="no en">08</span>目に見える情報を動画の声で繰り返す</h2>
+<p>30秒程度の動画は、最初の5秒で箱の表示サイズと靴の正面を示し、次の10秒で横に置いて甲、かかとを覆う高さ、地面に接する底を見せます。15秒ごろにメジャーの先を靴底の前後に合わせ、表のどの欄に対応するか声にします。終わりは商品ページで購入サイズを選び、表を開くところを示します。名入れなど仕様が異なる場合や色の追加があった場合は、リンクする型を確認し、冒頭だけ新しい画像に差し替えた旧版を掲載しないようにします。</p>
+<p>「写真の定規は外側を測っています。足の長さは別の欄を見てください」と言えば、見ている数字を確かめられます。「このサイズなら誰でもいつものサイズで履けます」といった説明は、足の寸法や靴下の厚みが違う人に同じ結果を約束するように聞こえます。見本の着用者が靴下を履く場合は、普段の履き方と今回の条件を並べて写真に残します。どの位置に余りが出たかを試着者の言葉で示すなら、その人が選んだ型とサイズを伝えます。</p>
+<h2 id="s9"><span class="no en">09</span>箱のラベルを見て、注文の組み合わせを試す</h2>
+<p>TikTok Shopの出品ポリシーでは、同じ商品の色・サイズのバリエーションは一つの商品リストに含め、異なるモデルなど関連性のない商品を一つにまとめないよう示されています。商品ページ上で色とサイズを選び、倉庫の担当が対応する箱を迷わず取り出せるところまで試します。例えば色名が似た黒と濃い茶の場合は、写真で色を示すだけでなく、注文票の名前と箱の商品番号を照合します。左右の靴に同じ表示があることも見ます。別サイズの片足を見本として借りたら、倉庫の一足に混ざらない置き場を用意します。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 403" role="img" aria-label="サイズ表を掲載前に照合。表示タグ、箱と靴の左右を確認。寸法表、足長と靴底の外寸を別欄に。購入する欄、同じサイズの写真と照合。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="403" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">サイズ表を掲載前に照合</text><rect x="30" y="112" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="151" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="159" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="145" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">表示タグ</text><text x="105" y="177" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">箱と靴の左右を確認</text><rect x="30" y="208" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="247" rx="17" ry="17" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="66" y="255" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="241" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">寸法表</text><text x="105" y="273" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">足長と靴底の外寸を別欄に</text><rect x="30" y="304" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="343" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="351" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="337" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">購入する欄</text><text x="105" y="369" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">同じサイズの写真と照合</text></svg><figcaption>図3：足長と靴底の外寸を別欄で確かめます。中敷き長を載せる場合は、外した中敷きの測り方を添えます。</figcaption></figure>
+<ul><li>甲皮、本底、内側の素材を区別し、現物表示と仕入れ資料を読んだ。</li><li>寸法は足の参考値と靴の実測を分け、位置・方法・単位を記した。</li><li>選択肢で着用写真に使った型とサイズを特定できる。</li><li>複数色を出す場合は、各色の箱とページを開いて照合した。</li><li>返品・返金の案内を、買い手の理由と商品に適用される販売者向け条件で確認した。</li></ul>
+<p>サイズの問い合わせが来たら、注文されたサイズと商品ページの寸法の欄を先に調べます。購入者都合の「不要になった」の対象となる靴について、販売者向けの案内は、サイズなどを確かめる試着でも使用の痕跡がなく、発送時のタグと包装がそろっていることなどを条件に挙げています。買い手へ案内するときは対象注文の条件と画面に示された期間を確認します。違う靴が届いた場合や説明にない破損があった場合は、同じ理由として処理せず、注文と現物の相違を確かめて販売者向けの案内に従います。</p>
+<h2 id="s10"><span class="no en">10</span>仕入れの変更と、寸法表の更新日をそろえる</h2>
+<p>例えば前の入荷分は茶色の中敷きで、新しい分は別の色になった場合、同じ品番でも製品に変更がないかを担当者に確認します。形や素材が変わっているなら、どのサイズ・色から切り替わるかを仕入れ票と棚で確認し、ページの素材欄、箱のラベル、採寸画像を照合します。切り替え日前に注文した人へ届く靴と、後から注文した人へ届く靴が異なる場合は、注文時の情報と現物を追えるようにします。</p>
+<p>制作費は、すべてのサイズを借りる手配、左右を撮る場所、寸法表のデータ入力、採寸画像の編集、現物開封、サンプルの回収と分けます。現物を借りる費用と素材の根拠を取り寄せる手間も別に考えます。既に撮った写真で表示の場所が分かりにくいときは、型の変更がないことを確かめ、採寸線を足すのか現物を再撮影するのか決めましょう。担当者が不在でも更新できるよう、表と採寸画像が同じ版か確認する場所を記録します。</p>
+<p>採寸の問い合わせが数回続いた場合、質問の多いサイズをすぐ廃止する前に、買い手が迷った欄を確認します。足の長さの数字は見つかっていても、靴の外側と同じ意味だと思ったのかもしれません。表の数字の意味を説明する見出しと、どこを測ったかの画像を実際に使う画面で並べて見ます。寸法表の入れ替えで混乱した箇所が分かったら、販売担当だけでなく倉庫の問い合わせ担当にも共有し、同じ写真を見ながら答えられるようにします。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2>
+<details><summary>靴の本底とはどこですか？</summary><div class="a">地面と接する底の部分です。品質表示の対象となる靴では、ゴムなら「ゴム底」、合成樹脂または合成樹脂とゴムの混合物なら「合成底」と表示します。商品ページでは甲皮や中敷きの素材と分けて示します。</div></details>
+<details><summary>家庭用品品質表示法の対象となる靴は？</summary><div class="a">甲に合成皮革、本底にゴム・合成樹脂またはその混合物を使い、甲と本底を接着剤で接着した靴です。販売する型の素材と構造を確かめ、消費者庁の手引を参照します。</div></details>
+<details><summary>靴の外寸を足の長さの目安にできますか？</summary><div class="a">外寸と足の長さは測る対象が違います。足の測り方とメーカーの参考寸法を示し、靴の外寸は補足の欄に分けてください。</div></details>
+<details><summary>サイズ表に足幅を載せる時は何を確認しますか？</summary><div class="a">メーカーの区分と現物で測った値を区別します。測る位置と方向を図に示し、幅と一周の長さを混ぜないようにします。</div></details>
+<details><summary>同じ靴で色とサイズが違う場合はどうしますか？</summary><div class="a">TikTok Shopの出品ポリシーに沿って同じ商品ページで色・サイズを選べるようにし、画像と品番が選択肢に対応するか現物で確かめます。</div></details>
+<details><summary>箱のサイズ表示と商品ページが違ったらどうしますか？</summary><div class="a">商品ページの選択肢、実際の靴の表示、箱のラベル、倉庫の番号を照合し、原因が分かるまで該当する出荷を保留します。</div></details>
+<div class="ctabox"><div class="ct">靴の撮影と商品ページを相談する</div><p>LEAMは、靴の各部が分かる写真、測る位置を示した画像、購入するサイズと対応するTikTok Shopの商品ページづくりを支援します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=shoes-product-page">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">12</span>参考情報</h2>
+<ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_03-1.html" target="_blank" rel="noopener noreferrer">消費者庁「家庭用品品質表示法施行規則」</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_10.html" target="_blank" rel="noopener noreferrer">消費者庁「製品別品質表示の手引き：靴」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「不要になった」商品の返品</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー</a>（2026年12月30日確認）</li></ul><p class="src">掲載条件の最新情報は、販売者向けの案内でご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">商品ページを開いた直後に、選ぶ情報を出す</a></li><li><a href="#s2">仕入れ資料にある素材を、写真の部位に対応させる</a></li><li><a href="#s3">足の長さ、幅、靴底の長さを混ぜずに採寸する</a></li><li><a href="#s4">寸法表の列を決め、サイズを選ぶ箇所とつなぐ</a></li><li><a href="#s5">写真を並べる順に、見えることを一点ずつ割り当てる</a></li><li><a href="#s6">寸法表の作り方を、測る人が変わっても再現できる形にする</a></li><li><a href="#s7">読み間違いを探すときは、実際に一度選んでもらう</a></li><li><a href="#s8">目に見える情報を動画の声で繰り返す</a></li><li><a href="#s9">箱のラベルを見て、注文の組み合わせを試す</a></li><li><a href="#s10">仕入れの変更と、寸法表の更新日をそろえる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>靴の販売準備</b><p>現物の左右一足と仕様書を用意し、寸法表の項目を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=shoes-product-page">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "靴の本底とはどこですか？", "acceptedAnswer": {"@type": "Answer", "text": "地面と接する底の部分です。品質表示の対象となる靴では、ゴムなら「ゴム底」、合成樹脂または合成樹脂とゴムの混合物なら「合成底」と表示します。商品ページでは甲皮や中敷きの素材と分けて示します。"}}, {"@type": "Question", "name": "家庭用品品質表示法の対象となる靴は？", "acceptedAnswer": {"@type": "Answer", "text": "甲に合成皮革、本底にゴム・合成樹脂またはその混合物を使い、甲と本底を接着剤で接着した靴です。販売する型の素材と構造を確かめ、消費者庁の手引を参照します。"}}, {"@type": "Question", "name": "靴の外寸を足の長さの目安にできますか？", "acceptedAnswer": {"@type": "Answer", "text": "外寸と足の長さは測る対象が違います。足の測り方とメーカーの参考寸法を示し、靴の外寸は補足の欄に分けてください。"}}, {"@type": "Question", "name": "サイズ表に足幅を載せる時は何を確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "メーカーの区分と現物で測った値を区別します。測る位置と方向を図に示し、幅と一周の長さを混ぜないようにします。"}}, {"@type": "Question", "name": "同じ靴で色とサイズが違う場合はどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopの出品ポリシーに沿って同じ商品ページで色・サイズを選べるようにし、画像と品番が選択肢に対応するか現物で確かめます。"}}, {"@type": "Question", "name": "箱のサイズ表示と商品ページが違ったらどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品ページの選択肢、実際の靴の表示、箱のラベル、倉庫の番号を照合し、原因が分かるまで該当する出荷を保留します。"}}]}</script>
+</body>
+</html>

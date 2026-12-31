@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>キッチン用品のTikTok Shop費用｜割れ物とセット販売の採算</title>
+<meta name="description" content="陶器のキッチン用品をTikTok Shopで単品・セット販売するときの採算を、箱の外寸、仕切り、作業時間、破損時の対応から組み立てます。">
+<link rel="canonical" href="https://leam.co.jp/column/kitchenware-costs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="キッチン用品のTikTok Shop費用｜割れ物とセット販売の採算">
+<meta property="og:description" content="陶器のキッチン用品をTikTok Shopで単品・セット販売するときの採算を、箱の外寸、仕切り、作業時間、破損時の対応から組み立てます。">
+<meta property="og:url" content="https://leam.co.jp/column/kitchenware-costs/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/kitchenware-costs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="キッチン用品のTikTok Shop費用｜割れ物とセット販売の採算">
+<meta name="twitter:description" content="陶器のキッチン用品をTikTok Shopで単品・セット販売するときの採算を、箱の外寸、仕切り、作業時間、破損時の対応から組み立てます。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/kitchenware-costs.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "キッチン用品のTikTok Shop費用｜割れ物とセット販売の採算", "description": "陶器のキッチン用品をTikTok Shopで単品・セット販売するときの採算を、箱の外寸、仕切り、作業時間、破損時の対応から組み立てます。", "inLanguage": "ja", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/kitchenware-costs/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/kitchenware-costs.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shopの販売手数料"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf#page=15", "name": "消費者庁「食品、添加物等の規格基準」第3・陶磁器の溶出規格"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "キッチン用品のTikTok Shop費用｜割れ物とセット販売の採算", "item": "https://leam.co.jp/column/kitchenware-costs/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=kitchenware-costs">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › キッチン用品のTikTok Shop費用｜割れ物とセット販売の採算</p><span class="cat">キッチン</span><h1>キッチン用品のTikTok Shop費用｜割れ物とセット販売の採算</h1><div class="meta"><time class="upd" datetime="2026-12-31">更新日：2026年12月31日</time><time datetime="2026-12-31">公開日：2026年12月31日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="仕切りのある箱と、箱の手前に重ねた陶器の皿"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V427C950 350 708 427 582 413S170 334 0 414Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="600" cy="529" rx="499" ry="54" fill="#EFF1F4" stroke="none" stroke-width="0"/><path d="M86 536h1021" fill="none" stroke="#D8DADE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 178l14 -12m14 46 16 -4M1057 136l19 6m-9 24 20 13M82 473l20 6m1002 -27 17 -8" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="111" cy="105" rx="7" ry="7" fill="#25F4EE" stroke="none" stroke-width="0"/><ellipse cx="1084" cy="239" rx="9" ry="9" fill="#25F4EE" stroke="none" stroke-width="0"/><path d="M436 271L558 125h438l-104 147Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M572 146h370l-64 101H484Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M373 282h535l158 105H505Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 387h561v132H505Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M373 282l132 105v132l-132-109Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M417 301h468l113 66H518Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M575 306l100 54m22-54 92 54m-227-30h369" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M729 401h225v85H729Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M749 427h138m-138 20h101m-101 17h121" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508 392l35 19 492-6m-487 89h450" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M445 482c48-20 62-47-3-71-84-31-259-37-337 9-52 30-15 67 79 87 74 15 194 11 261-25Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M473 457c58-31 19-74-62-96-83-22-224-25-305 9-64 27-58 65-4 92 82 42 301 40 371-5Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M426 444c30-16 17-41-26-54-54-17-185-19-240 1-48 18-47 43-9 57 64 25 208 23 275-4Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369 417c-44-19-118-19-158 1m-97 46c67 25 244 31 326 3" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165 531h172m-159-13 21 16m33-11 19 12m35-13 19 12" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M970 183l21 22 41-52" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>陶器をセットにする場合は、皿の枚数に合わせて箱と仕切りを試します。</figcaption></figure>
+<p class="lead">食器などの割れ物をTikTok Shopで売るときは、売価や仕入れ値と一緒に、閉じた箱の外寸、皿同士を隔てる資材、箱詰めにかかる時間を測ります。セット販売で一度に送れる枚数が増えても、箱の規格が変わると送料と作業は変わります。皿二枚を売ったときの採算は、単品を二件受けた場合と、二枚セット一件で送った場合で比べます。仕入れ、資材、梱包作業、送料、販売手数料を差し引き、撮影や試し梱包の初期費用は別に見積もります。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">売価を決める前に、単品とセットを一箱ずつ詰める</a></li><li><a href="#s2">販売手数料と送料を入れる前の残額を出す</a></li><li><a href="#s3">箱の外寸と作業の時間を測り、見積もりに直す</a></li><li><a href="#s4">セットは箱の中身から商品ページを作る</a></li><li><a href="#s5">破損した箱一件を、通常の発送費と分けて見る</a></li><li><a href="#s6">初回の注文を受ける前に、判断を止める条件を決める</a></li><li><a href="#s7">箱を変えるときは、単価と現場の動きの両方を見る</a></li><li><a href="#s8">釉薬と個体差の説明を、検品する目印にする</a></li><li><a href="#s9">初期費用を回収する計算は、注文ごとの欄からつなぐ</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>売価を決める前に、単品とセットを一箱ずつ詰める</h2>
+<p>陶器の皿は、直径だけを測っても、箱の大きさは決まりません。縁の立ち上がりと底の高台の形を見て、縁に力がかからない位置で皿を支えます。同じ皿を重ねると高さが単純に倍になるとは限らず、仕切りを挟んだ状態で測り直す必要があります。別柄の皿を組み合わせるときは、絵柄が違うだけか、縁の角度や重さも違うかを現物で確かめます。目視では同じ大きさでも、上の皿の高台が下の皿に触れ、輸送中に傷がつくことがあります。</p>
+<p>単品の箱では、外箱の角と皿の縁との間を見ます。二枚をセットで入れるときは、皿と皿、皿とふた、皿と側面の三つの接点を確かめます。中身が動かないことだけで詰めすぎを判断しないようにします。ふたを軽く閉じただけで内側の資材が皿を押し付けるなら、箱を深くするか資材の位置を変えて試します。外箱をテープで閉じた状態で寸法を測ると、底や側面が膨らむ形も確認できます。片手で押さえないとふたが閉まらない荷姿は、工程が増えるため作業時間の見積もりにも反映させます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" role="img" aria-label="二枚の皿を箱の中で分ける。皿の縁、上下の皿を離す。箱のふた、閉めても皿を押さない。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="446" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">二枚の皿を箱の中で分ける</text><path d="M82 130H557V275H82Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 146h439v13H100Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 247h424v12H108Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174 178c71 17 226 17 292 0-25 29-114 32-146 32s-118-3-146-32Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129 211h383v13H129Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174 227c67 14 220 15 292 0-32 21-96 23-146 23s-111-2-146-23Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">皿の縁</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">上下の皿を離す</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">箱のふた</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">閉めても皿を押さない</text></svg><figcaption>図1：縁が触れる位置と、ふた側・底側の隙間を試し梱包で点検します。</figcaption></figure>
+<p>梱包を撮影するときは、資材を置く順番と、皿を取り出す順番を同じ箱で撮ります。撮影に使った試験箱と、実際に送る箱の版を分けて記録し、販売ページで梱包を見せるなら出荷時に近い状態の画を使います。外箱に別のサイズの箱を使う場合は、仕切りが動かないか一度箱を開けて確かめます。試験に使った資材が手配できなくなったときは、代用品の厚みと置く位置を図に足し、梱包する担当が以前の配置のまま作業しないようにします。</p>
+<h2 id="s2"><span class="no en">02</span>販売手数料と送料を入れる前の残額を出す</h2>
+<p>採算表は、単品なら一箱で出る費用、セットならセット一箱で出る費用を基準に作ります。売上から仕入れ、梱包資材、注文ごとの作業費を引き、その残りから販売手数料、契約送料、注文ごとのその他の負担を引きます。撮影、商品ページ作成、初回の試し梱包などは別に積み上げます。一回で発生する費用と注文が入るたびに発生する費用を同じ列に入れると、売れる件数を変えるたびに原価まで動いて見えるためです。</p>
+<p>下の数字は陶器を売る場合の当社の仮の計算例です。税込・税抜などは自社で同じ基準にそろえて入力します。販売手数料の適用額はセラーセンターの最新案内と自社注文の明細で確認し、送料には実際の荷姿と配送先に対する自社の契約額を入れます。販売手数料や配送費の額は下の表では仮置きせず、比較に必要な分として別欄にしています。値引きや購入者が払った配送料があるときは、売価だけで注文精算を読み取らず、明細の内訳で照合しましょう。</p>
+<div class="tw" tabindex="0" role="region" aria-label="比較表"><table><thead>
+<tr><th scope="col">陶器を送る単位</th><th scope="col">計算前に置く売上</th><th scope="col">先に差し引く内訳</th><th scope="col">手数料と送料を引く前</th></tr>
+</thead><tbody>
+<tr><td>皿一枚を一箱で送る</td><td>2,700円</td><td>仕入れ980円＋資材170円＋作業150円＝1,300円</td><td>1,400円</td></tr>
+<tr><td>皿二枚を一箱で送る</td><td>4,500円</td><td>仕入れ1,960円＋資材320円＋作業260円＝2,540円</td><td>1,960円</td></tr>
+<tr><td>単品を別注文で二箱送る</td><td>5,400円</td><td>一箱1,300円×二箱＝2,600円</td><td>2,800円</td></tr>
+</tbody></table></div>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 434" role="img" aria-label="皿二枚が売れたときの差。単品を別注文で二箱、手数料・送料の控除前 2,800円。二枚セットを一箱、手数料・送料の控除前 1,960円。控除前の差、単品二件が840円多い。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect width="640" height="434" rx="18" fill="#F6F7F9"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10"/><text x="44" y="60" font-size="29" font-weight="800" fill="#FFFFFF">皿二枚が売れたときの差</text><rect x="31" y="112" width="578" height="84" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="57" y="146" font-size="28" font-weight="750" fill="#0B0C10">単品を別注文で二箱</text><text x="57" y="178" font-size="26" font-weight="550" fill="#0B0C10">手数料・送料の控除前 2,800円</text><rect x="31" y="212" width="578" height="84" rx="12" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="57" y="246" font-size="28" font-weight="750" fill="#0B0C10">二枚セットを一箱</text><text x="57" y="278" font-size="26" font-weight="550" fill="#0B0C10">手数料・送料の控除前 1,960円</text><rect x="31" y="312" width="578" height="84" rx="12" fill="#D8FFFD" stroke="#D8DADE" stroke-width="2"/><text x="57" y="346" font-size="28" font-weight="750" fill="#0B0C10">控除前の差</text><text x="57" y="378" font-size="26" font-weight="550" fill="#0B0C10">単品二件が840円多い</text></svg><figcaption>図2：当社の仮の計算例。ほかの負担が同じなら、セットの手数料と送料が単品二件より840円を超えて安いとき、控除後の残額はセットが上回ります。</figcaption></figure>
+<p>手数料と送料を引く前の残額は、単品二件で2,800円、二枚セット一件で1,960円です。その他の負担が同じとすると、二枚セットの手数料と送料が単品二件の合計より840円を超えて安いとき、セットの残額が上回ります。差が840円なら残額は同じです。送り先や契約によって送料が変わる場合は、想定する送り先ごとに計算します。</p>
+<h2 id="s3"><span class="no en">03</span>箱の外寸と作業の時間を測り、見積もりに直す</h2>
+<p>販売者向けの出品ポリシーは、セラーセンターの指示に沿って梱包品の重量と寸法を正確に示すよう求めています。まず手元で、商品に掛ける包装、箱、仕切り、同梱物、テープ、送り状まで実際の発送と同じ状態にして測ります。外寸・重量を配送の契約で使う区分に当て、単品とセットで箱の規格が切り替わるかを確認します。重量だけ見て配送費が同じと思っていても、縁を守るために厚い箱を採用した場合、外寸により料金区分が変わることがあります。</p>
+<p>作業時間を測る日は、食器を仕入れ箱から出す、釉薬の面や縁を検品する、資材を折る、皿を詰める、ラベルを付けるまでの順を決めます。一度だけ作業者を呼んで梱包し、作業時間が短かったという判断に使わず、同じ条件で通常の出荷に近い順を試します。決まった仕切りを事前に折っておく案では、先に折った人の時間と、折った資材を保管する場所が必要です。作業当日だけが短くなって見える場合は、資材の準備時間も費用に含めます。</p>
+<p>二枚セット用の箱があると、箱を組む段取りは一定になります。一方、種類の違う皿を同じセットに含めると、取り違えを防ぐために品番を読む時間が増えます。仕入れ時の検品と注文後のセット組みを別の人が担当するときは、皿の裏にある識別情報と表から見た柄を倉庫で見比べられるようにします。品目を増やす前に、同じ台に似た皿を並べても見落とさず作業が終わるかを試します。チェックにかけた時間を記したうえで、在庫を増やすときに検品台や資材の管理がどう変わるかを見積もります。</p>
+<h2 id="s4"><span class="no en">04</span>セットは箱の中身から商品ページを作る</h2>
+<p>TikTok Shopの出品ポリシーでは、セットの内容を各SKUに明記するよう求めています。二枚セットを売る場合は「二枚セット」と表示したうえで、皿の種類、柄と枚数、サイズと同梱物を、購入する選択肢から確認できる形にします。色の違いがある場合は実際に選べる構成と画像が一致しているかを見ます。撮影に使ったカトラリーや皿立てをセットにしない場合は、商品だけを手前に並べた写真を用意し、見本の食卓写真と別にします。販売する箱を開けて何が入っているか見せると、届く内容を判断しやすくなります。</p>
+<p>30秒ほどの紹介動画なら、はじめに箱を開けて皿を一枚ずつ取り出し、売る枚数を見せます。次に一枚を横から撮り、縁の開き方と厚み、重ねるときに接する場所を示します。18秒ごろに盛り付けの例へ切り替え、最後に実際の付属品と取扱説明へ戻ります。動画の最初に食卓の景色を入れたい場合も、写っている品ごとに販売する物と飾りが区別できるように画を切ります。口頭では「こちらの皿を二枚お届けします」と伝え、内容を曖昧にする「写真の物が全部付きます」といった表現を避けます。</p>
+<p>使える機器については、本体表示や取扱説明書の範囲で説明します。取り扱う皿の一部だけに条件がある場合、同じシリーズの別の皿へ横展開する前に仕様を見ます。例えば装飾や表面の仕上げが別の仕様になったとき、前に撮った実演動画の表示をそのまま出すと、別の商品に同じ使い方ができると読まれます。箱詰めの画だけを使い回す場合でも、セット構成の変化や仕切りの変更があれば、その条件に合う画を撮り直します。</p>
+<h2 id="s5"><span class="no en">05</span>破損した箱一件を、通常の発送費と分けて見る</h2>
+<p>販路を始める時点で破損がどの程度起きるか分からない場合、率を仮に入れるより、一箱の破損で何が発生するかを順番に書き出します。TikTok Shopの販売者向け返品ポリシーでは、商品の破損や欠陥と、荷物の破損や誤配送などの理由が示されています。実際の受付理由、注文画面上の対応、配送会社の契約を確かめ、当該注文で負担した返送、交換品の梱包、再発送、処分などを記録します。「不要になった」を理由とする依頼は、破損や説明との違いと区別し、対象注文と商品の状態を販売者向けの案内に照らします。</p>
+<p>外側の箱がへこんでいるか、仕切りが潰れているか、皿の縁と底のどちらに欠けがあるかで、出荷時の記録を調べる場所が変わります。受け取った荷物の写真を求める場合は、商品を取り出すよう一律に案内せず、割れた状態の品に触れない位置から撮れるものを確認します。どの面が壊れているかを比較できれば、仕切りを増やすのか、ふた側の空間を見直すのか、箱そのものの仕様が合わないのかを検討しやすくなります。破損に応じて対応する費用は、実際の明細で確かめてから採算表に足します。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 403" role="img" aria-label="破損した一箱を調べる。写真の場所を照合、外箱・仕切り・皿の縁。出荷時点と比べる、資材と箱の版を確認。追加費用を記録、返送・再梱包・再発送。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="403" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">破損した一箱を調べる</text><rect x="30" y="112" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="151" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="159" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">1</text><text x="105" y="145" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">写真の場所を照合</text><text x="105" y="177" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">外箱・仕切り・皿の縁</text><rect x="30" y="208" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="247" rx="17" ry="17" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="66" y="255" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">2</text><text x="105" y="241" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">出荷時点と比べる</text><text x="105" y="273" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">資材と箱の版を確認</text><rect x="30" y="304" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="343" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="351" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">3</text><text x="105" y="337" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">追加費用を記録</text><text x="105" y="369" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">返送・再梱包・再発送</text></svg><figcaption>図3：到着時の状態、出荷時の記録、実際の負担の順に照合します。</figcaption></figure>
+<p>例えば同じ二枚セットを再度詰めて送り、売り物の二枚を新たに使った場合、仮の例では商品と梱包・作業で2,540円が追加で出ます。再発送の送料や返送の負担、返金があった場合の精算は実際の取引の扱いに沿って追加で確認します。この試算は再送という一場面の支出を見積もるためのもので、どの注文でも同じ対応になるという前提は置きません。配送会社へ請求できる費用は、確定する前に売上や回収見込みの欄へ加えないようにします。</p>
+<h2 id="s6"><span class="no en">06</span>初回の注文を受ける前に、判断を止める条件を決める</h2>
+<p>皿の裏にある識別、箱に貼るラベル、商品ページの選択肢を一度照合し、注文内容を見た担当者が迷わず同じ組み合わせを出せることを確かめます。出荷を止める条件には、注文の柄と現物が違う、箱の在庫が尽きた、包材の版が違う、箱が規格を超えたなど、現場で見て判断できる事柄を書きます。在庫を切らした柄の代わりに別の柄を入れる運用にせず、販売画面の在庫と注文の扱いを確認します。試験に使用した皿を販売在庫に戻すときも、縁の欠けや傷がないかを確認して、撮影中の表示との食い違いを防ぎます。</p>
+<ul><li>食器として販売する陶器は、用途と形状に対応する溶出規格を品番ごとの資料で確認した。</li><li>一枚・二枚とも、実際の箱で外寸・総重量・個別の資材費を測った。</li><li>販売手数料と契約送料を、使う販売条件と発送方法で採算の表に入れた。</li><li>「二枚セット」の選択肢から、受け取る二枚の柄とサイズを確認できる。</li><li>皿の縁と高台、仕切りとふたが触れる位置を試し梱包で見た。</li><li>破損の連絡を受けた場合に、外箱と荷姿の記録から発送分を探せる。</li></ul>
+<p>初回の試験では、写真を用意した費用と、実際に出荷して残った額を別に見ます。結果を見直すときは、箱の費用が上がった原因、作業時間が長くなった工程、問い合わせになった商品説明をそれぞれ確認します。撮り直しで解決するのか、セットの組み方や配送契約を見直すのかが分かれば、次に増やす種類の判断ができます。</p>
+<h2 id="s7"><span class="no en">07</span>箱を変えるときは、単価と現場の動きの両方を見る</h2>
+<p>外箱の仕入れに最小発注数がある場合、箱単価が下がる見積もりでも、収納場所と使い切るまでの時間を一緒に考えます。二枚セットだけに使う箱を発注して、そのセットの組み合わせをすぐ入れ替えると、仕切りの形や深さが合わなくなる場合があります。仕入れ先に候補を出す際は、皿の直径、重なり方、入れる資材と外寸を実際の箱で見せます。小さい設備で組み立てるときは、隣の注文と資材が混ざらない台の広さも確かめます。</p>
+<p>売上が同じでも、セットを組み直すたびに開梱と再検品が発生すれば、帳面に出ていない時間が増えます。組んだセットを先に在庫にする場合は、何が入っているか外から照合できる番号を付けます。注文後に組む場合は、倉庫が二枚を取り出して確認する時間と場所を確保します。どちらにするかは、注文の入り方、箱の在庫、検品が入った時の止めやすさを見て決めます。</p>
+<h2 id="s8"><span class="no en">08</span>釉薬と個体差の説明を、検品する目印にする</h2>
+<p>陶器の皿を撮影する際は、釉薬の濃淡や点のような模様を、照明の反射や箱の中で生じた傷と分けて見られるようにします。仕入れ時に受け入れる個体差を供給元の資料で確認し、販売ページではどの面で起こりやすいかを写真で示します。普通の個体差として説明するのは、実物と仕様書で根拠を確かめた範囲です。縁の欠けを釉薬の模様として扱わないよう、検品のときには皿を正面だけでなく、縁を横から見て周囲を一周確かめます。食器として出す陶器は、深さや容量、加熱調理用かどうかなどに応じ、食品衛生法に基づく陶磁器の規格を確認します。販売する品番に対応する試験成績書などでカドミウム・鉛の溶出規格への適合を照合します。縁の欠けや釉薬の外観は、受け入れ時と発送前に別途検品します。</p>
+<p>撮影用に柄が整った一枚を選ぶ場合、買い手が実際に受け取る皿の範囲を説明できるかを先に確かめます。箱を開けたときに同じセットに入っていた二枚の色の見え方が異なるなら、二枚を同じ光の下で並べた写真も撮っておきます。その組み合わせが届く場合は注文で選ぶ内容と写真を一致させ、柄の出方に幅がある仕様なら、どこに差があるのかを確認用の別の写真で見せます。写真の色調整で模様の幅が見えにくくなる場合は、担当者が通常の光の下で現物を見直し、掲載画像と揃うように編集を調整します。</p>
+<p>問い合わせを受けたときは、購入者が手にした皿と、発送時に確認した皿の記録が結び付くようにします。例えば二枚セットの片方だけに不具合の申告があった場合、注文番号と二枚の区別、梱包内の位置、購入者が撮れる範囲の写真の情報を確認します。似た柄を入れた場合は、単品の写真番号を共用せず、それぞれの柄の確認用写真を持っておきます。注文後に検品を始めて気付いた問題と、配送後に初めて見える問題を切り分ければ、撮影、仕入れ、梱包のどこで手を入れるか判断しやすくなります。</p>
+<h2 id="s9"><span class="no en">09</span>初期費用を回収する計算は、注文ごとの欄からつなぐ</h2>
+<p>撮影や説明用のサンプル、撮影中に一度開けて使う包装、箱の試作といった準備費は、初回にまとめてかかります。注文一件の売上から注文ごとの費用を引き、準備費の回収に回せる額を出します。同じ条件で販売が続くと仮に置き、初期費用を一件あたりの回収額で割ります。端数は一件単位で切り上げます。回収に回せる額がゼロ以下の場合、その販売条件で件数を増やしても初期費用を回収できません。注文が少ない段階では、セット組みに要する時間を販売が落ち着いた日の作業で測り、注文が重なる日の工程についても別に確かめます。追加の梱包台や保管場所を手配する額は、すでに使っている箱の購入代に紛れないよう、増分として計算します。</p>
+<p>販売価格を見直す前には、どの表の値が変わったのかを特定します。例えば箱の変更で増えたのが資材だけなのか、外寸の区分と組み立て時間も変わったのかで、手を入れる先は異なります。セットの売価を見直す判断に進む場合も、単品の荷姿とどれだけ共通の資材を使えるか見ます。費用の変更を商品ページの公開日と同じ日で記録しておくと、新旧の注文が混ざっていても、どの費用条件で集計したか振り返れます。</p>
+<h2 id="faq"><span class="no en">10</span>よくある質問</h2>
+<details><summary>割れ物のセットは、単品より採算がよくなりますか？</summary><div class="a">箱ごとの売上から仕入れ、資材、作業、送料、販売手数料などを控除して比べます。同じ二枚を比べる場合は、単品一箱ではなく単品二箱と二枚セット一箱で試算します。</div></details>
+<details><summary>送料は皿の寸法で見積もれますか？</summary><div class="a">閉じた外箱の寸法と、資材や同梱物を含む重量を測ります。それを自社の配送契約の区分に当て、送り先ごとに適用額を確かめます。</div></details>
+<details><summary>セットの箱に何が入るかはどこへ書きますか？</summary><div class="a">購入するSKUごとに種類、枚数、柄、同梱品を示します。盛り付けで使う小物が付かない場合は、セットだけの写真を別に置きます。</div></details>
+<details><summary>初回に破損率を採算表へ入れますか？</summary><div class="a">実績が無い段階では、再梱包、再発送、返送、返金などが必要になった一件の費用を整理します。実際に発生した費用は、注文や配送の記録と照らして更新します。</div></details>
+<details><summary>破損連絡があったときは何を見ますか？</summary><div class="a">注文の明細、購入者が受け取った箱の状態、皿と仕切りの写真、出荷時の箱と資材の記録を照合します。受付と費用の扱いは販売者向けの案内および契約条件を確認します。</div></details>
+<details><summary>同じ形の皿なら梱包を流用できますか？</summary><div class="a">縁と高台の形、重さ、重ねたときの厚み、箱の中で動く方向を実物で確認します。資材や箱を変えたら、閉じた外箱の外寸と総重量、梱包にかかる時間を測り直します。</div></details>
+<div class="ctabox"><div class="ct">キッチン用品の撮影と商品ページを相談する</div><p>LEAMは、割れ物を含むキッチン用品について、届く内容が伝わる撮影と、セットごとの商品ページづくりを支援します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=kitchenware-costs">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">11</span>参考情報</h2>
+<ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopの販売手数料</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop顧客注文のキャンセル、返品及び返金に関するポリシー</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf#page=15" target="_blank" rel="noopener noreferrer">消費者庁「食品、添加物等の規格基準」第3・陶磁器の溶出規格</a>（2026年12月30日確認）</li></ul><p class="src">掲載条件の最新情報は、販売者向けの案内でご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">売価を決める前に、単品とセットを一箱ずつ詰める</a></li><li><a href="#s2">販売手数料と送料を入れる前の残額を出す</a></li><li><a href="#s3">箱の外寸と作業の時間を測り、見積もりに直す</a></li><li><a href="#s4">セットは箱の中身から商品ページを作る</a></li><li><a href="#s5">破損した箱一件を、通常の発送費と分けて見る</a></li><li><a href="#s6">初回の注文を受ける前に、判断を止める条件を決める</a></li><li><a href="#s7">箱を変えるときは、単価と現場の動きの両方を見る</a></li><li><a href="#s8">釉薬と個体差の説明を、検品する目印にする</a></li><li><a href="#s9">初期費用を回収する計算は、注文ごとの欄からつなぐ</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>キッチン用品の販売準備</b><p>現物の箱詰めと、販売単位ごとのページ案を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=kitchenware-costs">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "割れ物のセットは、単品より採算がよくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "箱ごとの売上から仕入れ、資材、作業、送料、販売手数料などを控除して比べます。同じ二枚を比べる場合は、単品一箱ではなく単品二箱と二枚セット一箱で試算します。"}}, {"@type": "Question", "name": "送料は皿の寸法で見積もれますか？", "acceptedAnswer": {"@type": "Answer", "text": "閉じた外箱の寸法と、資材や同梱物を含む重量を測ります。それを自社の配送契約の区分に当て、送り先ごとに適用額を確かめます。"}}, {"@type": "Question", "name": "セットの箱に何が入るかはどこへ書きますか？", "acceptedAnswer": {"@type": "Answer", "text": "購入するSKUごとに種類、枚数、柄、同梱品を示します。盛り付けで使う小物が付かない場合は、セットだけの写真を別に置きます。"}}, {"@type": "Question", "name": "初回に破損率を採算表へ入れますか？", "acceptedAnswer": {"@type": "Answer", "text": "実績が無い段階では、再梱包、再発送、返送、返金などが必要になった一件の費用を整理します。実際に発生した費用は、注文や配送の記録と照らして更新します。"}}, {"@type": "Question", "name": "破損連絡があったときは何を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文の明細、購入者が受け取った箱の状態、皿と仕切りの写真、出荷時の箱と資材の記録を照合します。受付と費用の扱いは販売者向けの案内および契約条件を確認します。"}}, {"@type": "Question", "name": "同じ形の皿なら梱包を流用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "縁と高台の形、重さ、重ねたときの厚み、箱の中で動く方向を実物で確認します。資材や箱を変えたら、閉じた外箱の外寸と総重量、梱包にかかる時間を測り直します。"}}]}</script>
+</body>
+</html>

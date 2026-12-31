@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ペットケア用品のTikTok Shop動画｜手順と嫌がる場面への配慮</title>
+<meta name="description" content="ペット用ブラシのTikTok Shop動画で、持ち方、手入れの手順、撮影を切り上げる場面を伝える方法を解説します。道具だけの補足撮影と商品ページの照合も扱います。">
+<link rel="canonical" href="https://leam.co.jp/column/pet-care-video/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ペットケア用品のTikTok Shop動画｜手順と嫌がる場面への配慮">
+<meta property="og:description" content="ペット用ブラシのTikTok Shop動画で、持ち方、手入れの手順、撮影を切り上げる場面を伝える方法を解説します。道具だけの補足撮影と商品ページの照合も扱います。">
+<meta property="og:url" content="https://leam.co.jp/column/pet-care-video/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/pet-care-video.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ペットケア用品のTikTok Shop動画｜手順と嫌がる場面への配慮">
+<meta name="twitter:description" content="ペット用ブラシのTikTok Shop動画で、持ち方、手入れの手順、撮影を切り上げる場面を伝える方法を解説します。道具だけの補足撮影と商品ページの照合も扱います。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/pet-care-video.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ペットケア用品のTikTok Shop動画｜手順と嫌がる場面への配慮", "description": "ペット用ブラシのTikTok Shop動画で、持ち方、手入れの手順、撮影を切り上げる場面を伝える方法を解説します。道具だけの補足撮影と商品ページの照合も扱います。", "inLanguage": "ja", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/pet-care-video/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/pet-care-video.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=1134978877638418&lang=ja-JP", "name": "TikTok Shop「ショッピング動画でよくある7つのコンテンツ違反」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ペットケア用品のTikTok Shop動画｜手順と嫌がる場面への配慮", "item": "https://leam.co.jp/column/pet-care-video/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=pet-care-video">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ペットケア用品のTikTok Shop動画｜手順と嫌がる場面への配慮</p><span class="cat">ペット</span><h1>ペットケア用品のTikTok Shop動画｜手順と嫌がる場面への配慮</h1><div class="meta"><time class="upd" datetime="2026-12-31">更新日：2026年12月31日</time><time datetime="2026-12-31">公開日：2026年12月31日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="布の上に置いたピン付きブラシと、手入れの台の横に座る垂れ耳の犬"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V427C950 350 708 427 582 413S170 334 0 414Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="600" cy="529" rx="499" ry="54" fill="#EFF1F4" stroke="none" stroke-width="0"/><path d="M86 536h1021" fill="none" stroke="#D8DADE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 178l14 -12m14 46 16 -4M1057 136l19 6m-9 24 20 13M82 473l20 6m1002 -27 17 -8" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="111" cy="105" rx="7" ry="7" fill="#25F4EE" stroke="none" stroke-width="0"/><ellipse cx="1084" cy="239" rx="9" ry="9" fill="#25F4EE" stroke="none" stroke-width="0"/><path d="M126 477l148-55 388 12-59 101-416 20Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M737 284c-10-63 37-100 104-82 51 15 78 61 91 103 57 19 96 47 104 100 5 34-6 64-30 83H730c-31 0-37-37-8-49l26-10-11-93Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M994 425c76 0 101-40 66-77-8-11 0-25 17-18 86 53 64 144-59 157" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M841 320l14 112c35 11 45 30 36 56m-106 0c-11-31 5-57 16-87" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M798 224c-56-43-101-82-131-44-35 44-21 161 36 184 41 17 61-52 79-70" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M708 323c-28-17-28-58-25-84" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M774 242c15-86 126-102 173-29 19 27 23 48 18 64 36 3 56 23 46 41-16 26-55 31-93 29-64-2-148-43-144-105Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M877 250a8 8 0 1 0 0 .5Z" fill="#0B0C10" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M998 290c10 10 8 21-8 30-23-6-28-28-18-33Z" fill="#0B0C10" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M965 332c-13 4-25 1-33-7" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272 268c-23-19-24-52 4-67 40-23 158-26 238 4 44 16 60 49 41 77-9 15-26 27-50 34l-11 104c-2 24-18 38-39 37-26-1-42-18-41-39l10-95c-63-4-119-28-152-55Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M291 249c-8-24 76-52 165-32 62 14 88 42 62 58-45 27-201 16-227-26Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M325 248v-30m29 37v-40m28 43v-44m30 49v-48m30 49v-44m31 42v-37m29 30v-19" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M449 420c-1-18 3-52 8-69m-7 94 14-12" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>ブラシを先に手元で撮り、犬が離れられる場所を空けておきます。</figcaption></figure>
+<p class="lead">ペット用ブラシのTikTok Shop動画は、持つ向き、実際に使う短い場面、道具の片付け方を映します。犬や猫が顔をそらしたり、立って離れたりしたときは、その場で手を止めます。撮れなかった説明はブラシだけの映像で補えます。犬用の手動ブラシを例に、撮影前に確かめる製品表示、動物が自由に離れられる画角、商品ページにつながる短い台本を作ります。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">最初にブラシだけを机に置く</a></li><li><a href="#s2">その場から離れられる撮影場所にする</a></li><li><a href="#s3">犬が離れたら、手を引いて撮影を止める</a></li><li><a href="#s4">短い動画を撮る順と、買う人が見る順を分ける</a></li><li><a href="#s5">片付ける場面を切らず、使い終わりを見せる</a></li><li><a href="#s6">カメラを引く場面と、手元に寄る場面を決める</a></li><li><a href="#s7">撮影した映像を、引き渡す前に用途ごとに見る</a></li><li><a href="#s8">商品ページは、手元に置く説明書から作る</a></li><li><a href="#s9">撮り直す物と、編集で足せる物を見積もる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>最初にブラシだけを机に置く</h2>
+<p>ブラシをペットに近づける前に、商品を机に置き、正面、斜め、裏側を順に撮ります。持ち手のどこを握るのか、どの面が毛に触れるのか、ピンの面の端がどこまでかを説明します。付属するカバーや取り外しできる部品がある場合は、外すところと元に戻すところを撮ります。似た形の別色や別のピンの形の見本を使う際は、動画に登場する品の仕様と商品ページの選択肢が対応していることを確認します。画面の中央に置いた物が購入する品だと理解されるので、比較のために置く道具は用途を示した別の場面に分けます。</p>
+<p>手元を撮るときは、担当者の手のひらと一緒に映して大きさをつかめるようにします。比較に使う手の大きさは人で違うため、商品ページには現物で測った寸法も記します。ピン先を横から撮ると、形と向きが正面写真より見やすくなります。外した毛をまとめる仕組みがある商品なら、ボタンの場所と、説明書に沿って操作する向きを示します。押した後に外れる部品を手の陰に隠さず、同梱されている物を先に並べておきます。水で洗えるかどうかは、販売する製品の取扱説明で確認できる範囲を伝えます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" role="img" aria-label="ブラシの持つ所と触れる面。持ち手、握る指と向きを見せる。ピンの面、斜めから並びと向き。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="446" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">ブラシの持つ所と触れる面</text><path d="M128 189c0-40 69-67 167-67 100 0 164 27 164 67s-64 63-164 63-167-23-167-63Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M451 180l100 15q32 6 21 22-7 15-37 10l-101-16Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 189c0-30 73-48 141-48 71 0 136 18 136 48s-66 44-136 44-141-14-141-44Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198 196v-23m35 27v-41m38 45v-48m38 47v-46m37 42v-38m39 34v-24" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">持ち手</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">握る指と向きを見せる</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">ピンの面</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">斜めから並びと向き</text></svg><figcaption>図1：持ち手とピンの面は、ブラシを犬に近づける前に撮ります。</figcaption></figure>
+<p>購入する人がよく見たいのは、使っている間ずっと手を添える必要があるのか、片付けで何を外すのかという具体です。机で持ち替える場面に、手元と柄を同じ画面に収めます。ピンの表面を映すときは、反射で先端の輪郭が白く飛ばないよう斜めから光を当てます。ピンの硬さを伝える目的で大きく押し曲げると、通常の使用より強い動きを見せることになります。触れる面を見せるカットと、製品の説明書に沿って扱うカットを分けましょう。</p>
+<h2 id="s2"><span class="no en">02</span>その場から離れられる撮影場所にする</h2>
+<p>撮影場所は、家で使い慣れた床の近くなどから選び、犬が人や機材の隙間を抜けなくても離れられる通路を空けます。機材係は撮影前に床のコード、照明の脚、台本を置く場所を点検します。動物のそばでカメラやマイクを動かさなくても、ブラシを持つ手と犬の顔の向きが見える画角を作ります。画角の端に犬が離れる方向を入れておくと、止めた場面で何が起きたか伝えやすくなります。犬の出入りを映すために、慣れていない狭い台や滑る床に移す必要はありません。</p>
+<p>飼い主や普段の世話をする人が、撮影を続けるか決めます。ブラシを手に持った時点で犬が離れたら、使う場面を撮らずに道具の説明へ移ります。顔を背ける、体の向きを変える、立ち上がって距離を取るといった動きを見たら、手を止めることを撮影前に関係者で共有します。反応を分類して理由をつけるより、距離を取った動きに合わせて撮影を終える方が進行を揃えやすくなります。戻ってきた場合も「撮り切る」前提にせず、普段の世話の流れを飼い主と確かめます。</p>
+<p>音声は動物がいる場所で無理に録り直しません。スタッフが長い説明をその場で何度も繰り返すと、待ち時間が増えます。ブラシを手から離す音や作業している場面は必要な分だけ収録し、製品名や部品の説明は後から静かな場所で重ねられます。撮影が早く止まったときに備え、犬がいなくても成立する別の台本を先に用意します。動物の場面を少なくした版でも購入前に必要な情報が残るか、台本の段階で点検しておきます。</p>
+<h2 id="s3"><span class="no en">03</span>犬が離れたら、手を引いて撮影を止める</h2>
+<p>撮影前に通り道を空け、犬が顔をそらしたり離れたりしたら、ブラシをすぐ引いて撮影を止めます。手を引く動きがすでに映っていれば、そこで手入れを終えたことが分かる範囲で使います。不足した説明は机の上で収録します。犬の動きの理由を推測したり、止めた場面を撮り直したりする必要はありません。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 403" role="img" aria-label="通り道を空けてから撮る。撮影前に通路を確保、人と機材を先に外す。犬が離れたら止める、ブラシを体から離す。道具だけを撮る、補足は台に置いて収録。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="403" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">通り道を空けてから撮る</text><rect x="30" y="112" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="151" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="159" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">1</text><text x="105" y="145" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">撮影前に通路を確保</text><text x="105" y="177" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">人と機材を先に外す</text><rect x="30" y="208" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="247" rx="17" ry="17" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="66" y="255" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">2</text><text x="105" y="241" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">犬が離れたら止める</text><text x="105" y="273" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">ブラシを体から離す</text><rect x="30" y="304" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="343" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="351" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">3</text><text x="105" y="337" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">道具だけを撮る</text><text x="105" y="369" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">補足は台に置いて収録</text></svg><figcaption>図2：人と機材を先に通り道から外します。犬が離れ始めたらブラシを引き、残りは道具だけで撮ります。</figcaption></figure>
+<div class="tw" tabindex="0" role="region" aria-label="比較表"><table><thead>
+<tr><th scope="col">画面で見えたこと</th><th scope="col">撮る側の動き</th><th scope="col">動画に残す内容</th></tr>
+</thead><tbody>
+<tr><td>顔の向きを変えて距離を取る</td><td>ブラシを引き、撮影を止める</td><td>すでに撮れた停止の動き</td></tr>
+<tr><td>立ち上がって離れる</td><td>追って撮らず、道具は台に戻す</td><td>手元だけに切り替える場面</td></tr>
+<tr><td>台本の動作まで進まない</td><td>ブラシを当てずに持ち方を説明する</td><td>ピンの面と持つ位置の寄り</td></tr>
+<tr><td>撮影の音や周囲の人が気になる</td><td>機材を増やさず、動物の場面を終える</td><td>静かな場所で録った声</td></tr>
+</tbody></table></div>
+<p>編集担当にも止めた理由と、どこから手元に切り替えたかを伝えます。無理に撮影を進めていないことが分かる場面の直後に、別の日のブラッシングの映像をつなぐと、同じ場面が続いたように見える場合があります。別に用意した説明は「ブラシを台に置いて説明します」と入りを変えます。ブラシに残った毛を映す必要がある場合も、その日に撮った場面の結果と、手順を説明するため置いた見本を取り違えないようにします。</p>
+<h2 id="s4"><span class="no en">04</span>短い動画を撮る順と、買う人が見る順を分ける</h2>
+<p>約35秒の構成例では、最初の5秒でブラシを机に置き、ピンの面を斜めから見せます。次の8秒で柄を持つ指を映し、普段使う向きに手を返します。13秒以降は犬が離れられる位置で、飼い主が普段の使い方を短く説明します。犬が離れたときはそこで動作を止め、机に戻したブラシで手入れを見せます。残りは、説明書で確認できる清掃の方法と、外した部品をどこへ置くかで終えます。犬が出ない版でも、実際のブラシの向きと片付けは残ります。</p>
+<p>台本には写る事実までを書きます。「この面を毛に当てて、今日はここで手を止めます」「柄の端に外せる部品があるので、説明書に沿って外します」と話すと、動画の動きと同じ内容になります。「どの子にも使えます」や「これ一つで手入れが終わります」のように範囲を広げる表現は避けます。対象の動物や毛の種類についてメーカーの表示がある場合は、どの型の説明かを明記します。動物ごとの反応は、見えた動作までを淡々と紹介します。</p>
+<p>動画でブラシの使い方を伝える目印には、ピン、柄、ブラシに収まる部品など、商品と一緒に使う物を選びます。撮影用の布を使った場合は、商品に含まれるように見える正面のカットに出し続けないようにします。複数色の写真がある商品でも、別の形をしたブラシを「色違い」と呼ぶ前に選択肢の仕様を照合します。TikTok Shopの販売者向け案内では、動画の外観や素材、数量などと出品商品の情報を一致させることを求めています。動画から商品ページを開いたときに、商品名を読み直さずに同じ道具だと確かめられるかを見ます。</p>
+<h2 id="s5"><span class="no en">05</span>片付ける場面を切らず、使い終わりを見せる</h2>
+<p>使い終わりの説明は、動物を画面から外した後で撮ります。使ったブラシのピンと、手入れのため取り外せる部品の位置を近くから映し、どの向きに戻すかを示します。外した毛を置いた皿や容器が別売りの道具の場合、同梱の見本として画面に出さないようにします。洗浄、乾燥、収納について説明書に指示がある場合は、濡らしてよい部分と乾かす手順が合うかを確認します。水洗いできない道具を洗面台に持ち込んだ映像から始めると、洗えるように読めることがあるので、保管場所を先に決めてから撮ります。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 403" role="img" aria-label="編集で残す三つの情報。持つ向き、ピンの面と手元。止めた場面、離れる様子と引いた手。片付け方、外した毛と保管場所。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="403" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">編集で残す三つの情報</text><rect x="30" y="112" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="151" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="159" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="145" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">持つ向き</text><text x="105" y="177" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">ピンの面と手元</text><rect x="30" y="208" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="247" rx="17" ry="17" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="66" y="255" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="241" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">止めた場面</text><text x="105" y="273" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">離れる様子と引いた手</text><rect x="30" y="304" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="343" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="351" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">✓</text><text x="105" y="337" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">片付け方</text><text x="105" y="369" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">外した毛と保管場所</text></svg><figcaption>図3：手に持つ方向、止めた場面、掃除後の置き方を動画の中で切らずに確認します。</figcaption></figure>
+<p>ブラシを拭く場面のきれいさを見せたいときは、編集で手の動きを速めすぎず、どこに布を当てたか読み取れる長さを残します。飼い主が使い方を説明しながら動かした映像と、机上で説明書に沿って見せる補足映像を時間順に混ぜる場合は、視聴者が同じ動作の続きと取り違えないようにします。例えば「ここからはお手入れの説明です」と声を入れれば、犬が再び画面に戻る必要はありません。動画の表紙で持ち手を切り抜かないことも確認します。</p>
+<h2 id="s6"><span class="no en">06</span>カメラを引く場面と、手元に寄る場面を決める</h2>
+<p>引きのカットでは、ブラシを引く手と犬の進む方向が画面の端で切れていないかを確認します。背中だけの接写では、犬が前へ動いた時に手を止めたのか、追ってブラシを当てたのかが分かりません。手元のアップは犬が場を離れた後で撮ります。机の縁を画面に入れれば、使い方の補足が机上の説明だと伝わり、犬にもう一度同じ動きをしてもらう必要がなくなります。二つの画角は、編集時にも並べて役割を確かめます。</p>
+<p>撮影中に犬の顔と道具のどちらに焦点を合わせるか迷う場面では、動きが分かる広さを優先します。道具のラベルやピンが小さくて読めなければ、後から机で同じ型を撮り直します。机の映像を撮るときは、犬の場面で左手に持った道具を、次の場面で急に右手に持ち替えたように見せないため、撮影の目的を言葉で切り替えます。手入れをする人が左利きの場合は、人が正面から持つ画と、画面の中で商品を左右に返す画を混ぜず、どちらの面が肌側を向くかに焦点を当てます。</p>
+<p>商品名とブラシの向きを字幕で出すときは、手の動きに字幕が重ならない位置を選びます。動物が離れる場面に長い文章を載せると、読み終える前に止めた動作が切り替わります。字幕は「手を止める」など、実際の行動が分かる短い言葉にします。手順を詳しく読む資料はページに置き、動画で全部を説明しようとしません。音声を消して確認する際も、動作を止める場面が商品を使い続ける場面と混ざらないか見直します。</p>
+<h2 id="s7"><span class="no en">07</span>撮影した映像を、引き渡す前に用途ごとに見る</h2>
+<p>制作担当と販売担当が別の場合は、撮ったままの動画、字幕を入れた動画、商品ページの一番目に置く画像をひとまとめにして共有します。原稿の言い方が正しくても、手入れ用の部品の写真が別の型なら、買い手は同じ部品が届くと受け取ることがあります。納品時は、手元の映像に写った型を本体側の番号で確認し、販売担当がリンク先の品番と照らします。撮影の中で使った敷物や容器が商品の付属品と思われないかも確認します。</p>
+<p>飼い主へ完成した映像を見せる場合は、使用中の姿だけでなく、離れた後に映像がどこへ切り替わるかも見てもらいます。字幕に説明を足すときに、行動へ別の意味を付けないようにします。例えば動物が向きを変えた映像は、その時の体の動きを説明するまでにとどめます。商品を使い続けたことや日常の様子を勝手に言葉で補いません。別のアカウントや媒体で同じ映像を使うなら、撮影時の合意と利用の範囲を確認します。</p>
+<p>音が映像の意味を変える場合もあります。ブラシを下ろした直後に大きい音を足すと、道具の操作に驚いて離れたように見えるかもしれません。現場音を残す版と説明の声を重ねた版を見比べ、どちらも手順が読み取れるか確認します。工数に限りがある日は、見栄えを調整する前に、道具と動物の位置、手を止めた場面、付属品が届く範囲を確認します。後から商品ページの説明を直したなら、掲載済み動画の字幕にも同じ変更が要るか確認が必要です。</p>
+<h2 id="s8"><span class="no en">08</span>商品ページは、手元に置く説明書から作る</h2>
+<p>商品ページでは、本体の形、寸法、仕様で指定された使い方、同梱する物、清掃や保管の条件を整理します。犬が映った動画を見てからページを開いた人にも、違う色や型の選択肢がどれか分かるよう、手に持った写真の横に色名と商品番号を置きます。一枚の画像で複数の部品を見せる場合、付属と別売りを別の欄にして誤読を防ぎます。紙の説明書にしか載らない情報がある場合も、購入前に知っておきたい扱い方や注意は、確かめた範囲で本文へ入れます。</p>
+<ul><li>ブラシのピンの面と持ち手が同じ映像に入り、動画から販売する型を特定できる。</li><li>動物が離れられる画角を取り、止めるとき誰が手を引くかを合意した。</li><li>撮らなかった工程を、道具だけの映像で説明できる台本がある。</li><li>片付けは商品に付く取扱説明と一致し、別売品が一緒に届くように見えない。</li><li>音声、表紙、商品ページの説明を読んで、動物の反応を製品の効果に結び付けていない。</li></ul>
+<p>よく起きる失敗は、撮影見本のラベルが光って読めず、よく似たシリーズの別型を商品リンクに選ぶことです。書き出した動画と商品番号を同じ画面で開き、ピンの並びと柄の側面を照合します。毛を外す機能のある型とない型が並ぶなら、機能に言及した動画がどの商品へ向いているか最後まで追います。商品の更新があった場合は、掲載済みの動画にも旧型の動きが残るので、商品ページを直した日の確認先に加えます。</p>
+<h2 id="s9"><span class="no en">09</span>撮り直す物と、編集で足せる物を見積もる</h2>
+<p>制作の見積もりには、現物の手配、飼い主との打ち合わせ、背景と機材の設置、机上の補足、字幕と声の収録、商品ページの照合をそれぞれ入れます。動物を長く待たせる撮影を前提にして費用を組まず、使う場面が短くても成立する構成を用意します。機材や出演先を追加する見積もりは、必要になった旨を共有してから組み直します。編集が終わってから水洗いできるか不明だと分かった場合は、撮影者の記憶だけで決めず、販売する型の説明書を確認します。使用条件が違った素材は、音声の修正で足りるか、映像ごと差し替えるかを決めます。</p>
+<p>公開後に「毛を取った後にどこを洗うか」「片手で部品を外せるか」といった質問が来たら、商品の仕様を調べ、次に撮る補足を絞ります。実際の商品を触って確かめた動作が動画に欠けていた場合は、人と机だけで撮り足せます。犬が動画に出た方が見やすい場面かを毎回考え、必要な場面だけを先に決めます。この分け方なら、前回より長くブラシを使う場面を撮る前に、情報の不足を直せます。</p>
+<p>商品を紹介する相手に渡す資料は、宣伝文のひな形より先に、販売する型の写真と取扱説明を入れます。同じ現物を用意できない場合は、撮影用の見本を送る手間と送料を別に見積もります。草稿の音声に事実より強い表現が入ったら、どの動作なら画面で示せるのかを撮影担当と確認します。商品への質問が多い点を選び、握り方、清掃、保管などの一つを主題にした短い補足にまとめます。</p>
+<h2 id="faq"><span class="no en">10</span>よくある質問</h2>
+<details><summary>動物が映らない動画でも説明できますか？</summary><div class="a">ブラシ本体、ピン、持ち手、同梱品を先に見せ、説明書に沿って机で扱い方を説明します。動物が離れた後の部分も、道具と声だけで構成できます。</div></details>
+<details><summary>離れた直後はどう撮りますか？</summary><div class="a">通り道は撮影前に空けておきます。犬が離れ始めたらブラシをすぐ引いて撮影を止め、残りの説明は机に置いた道具で撮ります。</div></details>
+<details><summary>色違いの見本を動画に使えますか？</summary><div class="a">動画で使った型を確かめ、購入する選択肢の色や仕様と一致するようにします。形や部品の働きが異なる型は、同じ品として紹介しないよう照合します。</div></details>
+<details><summary>使用後の片付けは何を見せますか？</summary><div class="a">説明書で確認できる、毛の外し方、外した部品を戻す順、保管する場所を映します。洗える範囲が分からない場合は取扱説明書を確認します。</div></details>
+<details><summary>台本に書く説明はどう選びますか？</summary><div class="a">商品説明や実物で確かめられる持つ位置と手入れの手順を選びます。誰にでも同じように使えるという説明は入れず、画面で映した使い方を声にします。</div></details>
+<details><summary>撮影費用はどう分けますか？</summary><div class="a">商品の手配、撮影場所、当日の収録、追加の手元撮影、音声と字幕、商品ページとの照合を見積もりの別項目にします。</div></details>
+<div class="ctabox"><div class="ct">ペットケア用品の撮影と商品ページを相談する</div><p>LEAMは、ペットケア用品の道具の形や使う順番が伝わる撮影と、動画に登場する品を確かめられる商品ページづくりを支援します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pet-care-video">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">11</span>参考情報</h2>
+<ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=1134978877638418&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「ショッピング動画でよくある7つのコンテンツ違反」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>（2026年12月30日確認）</li></ul><p class="src">掲載条件の最新情報は、販売者向けの案内でご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">最初にブラシだけを机に置く</a></li><li><a href="#s2">その場から離れられる撮影場所にする</a></li><li><a href="#s3">犬が離れたら、手を引いて撮影を止める</a></li><li><a href="#s4">短い動画を撮る順と、買う人が見る順を分ける</a></li><li><a href="#s5">片付ける場面を切らず、使い終わりを見せる</a></li><li><a href="#s6">カメラを引く場面と、手元に寄る場面を決める</a></li><li><a href="#s7">撮影した映像を、引き渡す前に用途ごとに見る</a></li><li><a href="#s8">商品ページは、手元に置く説明書から作る</a></li><li><a href="#s9">撮り直す物と、編集で足せる物を見積もる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ペットケア用品の販売準備</b><p>道具の使い方と、動物を映さずに伝えられる場面を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pet-care-video">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "動物が映らない動画でも説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "ブラシ本体、ピン、持ち手、同梱品を先に見せ、説明書に沿って机で扱い方を説明します。動物が離れた後の部分も、道具と声だけで構成できます。"}}, {"@type": "Question", "name": "離れた直後はどう撮りますか？", "acceptedAnswer": {"@type": "Answer", "text": "通り道は撮影前に空けておきます。犬が離れ始めたらブラシをすぐ引いて撮影を止め、残りの説明は机に置いた道具で撮ります。"}}, {"@type": "Question", "name": "色違いの見本を動画に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "動画で使った型を確かめ、購入する選択肢の色や仕様と一致するようにします。形や部品の働きが異なる型は、同じ品として紹介しないよう照合します。"}}, {"@type": "Question", "name": "使用後の片付けは何を見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "説明書で確認できる、毛の外し方、外した部品を戻す順、保管する場所を映します。洗える範囲が分からない場合は取扱説明書を確認します。"}}, {"@type": "Question", "name": "台本に書く説明はどう選びますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品説明や実物で確かめられる持つ位置と手入れの手順を選びます。誰にでも同じように使えるという説明は入れず、画面で映した使い方を声にします。"}}, {"@type": "Question", "name": "撮影費用はどう分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品の手配、撮影場所、当日の収録、追加の手元撮影、音声と字幕、商品ページとの照合を見積もりの別項目にします。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>スポーツウェアのTikTok Shop動画｜動きとサイズを示す</title>
+<meta name="description" content="スポーツウェアのTikTok Shop動画で、腕を上げる、膝を曲げる、ポケットを使う動きを見せ、着用サイズと服の実寸を伝える方法を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/sportswear-video/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="スポーツウェアのTikTok Shop動画｜動きとサイズを示す">
+<meta property="og:description" content="スポーツウェアのTikTok Shop動画で、腕を上げる、膝を曲げる、ポケットを使う動きを見せ、着用サイズと服の実寸を伝える方法を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/sportswear-video/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/sportswear-video.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="スポーツウェアのTikTok Shop動画｜動きとサイズを示す">
+<meta name="twitter:description" content="スポーツウェアのTikTok Shop動画で、腕を上げる、膝を曲げる、ポケットを使う動きを見せ、着用サイズと服の実寸を伝える方法を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/sportswear-video.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "スポーツウェアのTikTok Shop動画｜動きとサイズを示す", "description": "スポーツウェアのTikTok Shop動画で、腕を上げる、膝を曲げる、ポケットを使う動きを見せ、着用サイズと服の実寸を伝える方法を解説します。", "inLanguage": "ja", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/sportswear-video/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/sportswear-video.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2707587427927825&lang=ja-JP", "name": "TikTok Shopコンテンツ・ポリシー"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=1134978877638418&lang=ja-JP", "name": "TikTok Shop「ショッピング動画でよくある7つのコンテンツ違反」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop出品ポリシー"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_03.html", "name": "消費者庁「製品別品質表示の手引き：上衣」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_04.html", "name": "消費者庁「製品別品質表示の手引き：ズボン」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_show.html", "name": "消費者庁「繊維製品の表示について」"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "スポーツウェアのTikTok Shop動画｜動きとサイズを示す", "item": "https://leam.co.jp/column/sportswear-video/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=sportswear-video">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › スポーツウェアのTikTok Shop動画｜動きとサイズを示す</p><span class="cat">スポーツ</span><h1>スポーツウェアのTikTok Shop動画｜動きとサイズを示す</h1><div class="meta"><time class="upd" datetime="2026-12-31">更新日：2026年12月31日</time><time datetime="2026-12-31">公開日：2026年12月31日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="腕を上げた人のトレーニング用上衣と、横に広げたファスナー付き上衣とパンツ"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V427C950 350 708 427 582 413S170 334 0 414Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="600" cy="529" rx="499" ry="54" fill="#EFF1F4" stroke="none" stroke-width="0"/><path d="M86 536h1021" fill="none" stroke="#D8DADE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 178l14 -12m14 46 16 -4M1057 136l19 6m-9 24 20 13M82 473l20 6m1002 -27 17 -8" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="111" cy="105" rx="7" ry="7" fill="#25F4EE" stroke="none" stroke-width="0"/><ellipse cx="1084" cy="239" rx="9" ry="9" fill="#25F4EE" stroke="none" stroke-width="0"/><path d="M228 106c0-49 38-73 76-73s80 26 80 73-32 90-80 90-76-41-76-90Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M233 118c-13-55 29-85 75-85 45 0 75 27 76 61l-39-19-62 27-50 16Z" fill="#0B0C10" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M237 196c-48-23-68-78-92-130L106 80c16 80 46 144 104 181l4 145h174l10-141c57-32 93-100 126-170l-39-23c-29 53-70 112-111 125l-19-23c-26 18-68 24-96 13Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99 79l-12-36 34-16 27 37m336 8 15-43 40 20-15 45" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263 203c23 35 58 46 86 0m-35 38v157" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 331l45-26m97 25-43-25m-117 80h178" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M214 406l-20 72 32 95h63l-13-81 31-51 24 54-4 78h65l14-98-22-69Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229 570h59l-13 26h-80m135-26h64l21 25h-97" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M663 166l79-48 35 39 43-39 78 48 64 114-59 35-32-47v218H676V272l-30 47-63-34Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M743 122l35 36-26 47-40-69m108-14-42 34 23 49 43-67" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M777 164v315m-88-36h172m-164-82 48-47m101 47-46-47" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M974 345h151v67l-19 161h-50l-7-128-12 128h-49l-16-159Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M974 374h149m-126 37 24-20m66 0 21 17m-60-32v62" fill="none" stroke="#0B0C10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>同じ動きの前後を撮り、腕を上げた時の袖口と膝を曲げた時の裾を見せます。</figcaption></figure>
+<p class="lead">スポーツウェアのTikTok Shop動画は、腕を上げる、膝を曲げる、ポケットから物を出すといった動きで、袖や裾がどこへ移るかを見せます。着用した人の体の寸法と衣服そのものの実寸を分け、同じ型の隣のサイズを比較する場合は着る条件を揃えます。上衣とトレーニング用のパンツを例に、撮る動き、サイズの伝え方、動画と商品ページの一致を確認する方法を説明します。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">動きの目的は、服の位置の変化を見せること</a></li><li><a href="#s2">服の寸法と、着た人の寸法を分けて書く</a></li><li><a href="#s3">隣のサイズを試すときは、片方だけ条件を変えない</a></li><li><a href="#s4">35秒の台本は、動きとサイズを同じ画面にする</a></li><li><a href="#s5">ポケットを試す時は、中身を入れたまま動いて見る</a></li><li><a href="#s6">動きに合わせて、生地の見え方と照明を揃える</a></li><li><a href="#s7">素材と手入れの説明は、動画で見えない情報を補う</a></li><li><a href="#s8">撮影・販売・倉庫で同じ型を選べるか試す</a></li><li><a href="#s9">購入者からの質問を、次に見るカットへ戻す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>動きの目的は、服の位置の変化を見せること</h2>
+<p>腕を体の横に下ろした姿から始め、前へ上げた時と戻した時の袖口を映します。どの角度でどの服を着たかが分かれば、見ている人は手首と袖の位置を比べられます。上衣の裾が動く場面では、腕だけを切り取ると腰との位置関係が分かりません。横から腰と手首が同時に入るよう画角を広げます。立った姿と腕を上げた姿の間でカメラの高さを変えると、裾がどれほど動いたか見えにくくなります。三脚を同じ高さに置き、床の決まった位置から動きます。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" role="img" aria-label="腕を上げた時に見る二点。袖口、手首との位置を比べる。上衣の裾、腰との位置を比べる。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="446" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">腕を上げた時に見る二点</text><path d="M153 239h102l10 43h-42l-19-14-17 14h-45Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M424 239h103l10 43h-44l-18-14-19 14h-43Z" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 150c0-18 13-31 32-31s32 13 32 31-13 31-32 31-32-13-32-31Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M439 155c0-19 13-31 31-31 19 0 33 12 33 31 0 19-14 31-33 31-18 0-31-12-31-31Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129 234l-20 12 11 16 22-13m135-15 22 12-10 16-23-13" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M358 131l-16-20 14-11 14 18m199 16 13-20 16 10-14 22" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M177 183l-61 42 20 31 43-25v38h59v-38l42 23 18-28-64-43-26 17Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M442 180l-35-22-32-44-24 17 43 65 42 26 2 27h62l7-27 42-27 41-63-22-16-38 47-28 17-30 23Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M251 257h30m218-8h37" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M307 206h28m0 0-9-7m9 7-9 7" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">袖口</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">手首との位置を比べる</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">上衣の裾</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">腰との位置を比べる</text></svg><figcaption>図1：腕を上げた前後で、袖口と上衣の裾がどこへ移動したか見ます。</figcaption></figure>
+<p>パンツの膝を曲げるときは、膝、腰、足首が一つの画面に入る位置を選びます。裾が床を引きずる長さか見たい場面と、膝を曲げた時に裾がどこへ来るかの場面は撮り分けます。体を大きくひねる見せ方は、服の動きと体の動きのどちらに注目してよいか分かりにくくなります。着用者に無理のない動きで、立つ、軽く曲げる、戻るの順をゆっくり映すと、視聴者が服の位置を追えます。運動の上達や身体の変化について、映像で説明を足す必要はありません。</p>
+<p>ポケットを撮るときは、開口の位置、入れた物、閉じられるかを見せます。スマートフォンを入れるなら、端がポケットから出るか、ファスナーが閉まるかを実物で確認します。着用する人が動く前と後で、入れた物の位置が変わった場合はその場面も残します。全ての機器が入るかどうかは、機器の大きさとポケットの作りが違うので、実演に使用した物の寸法と型を示します。中に入れずに見せる小物は、購入する商品に一緒に届くような画角に置かないようにします。</p>
+<h2 id="s2"><span class="no en">02</span>服の寸法と、着た人の寸法を分けて書く</h2>
+<p>着丈、身幅、袖の長さは、上衣を平らに置いて、実際に測る点を資料にします。身幅は平置きした上衣の横幅を測ります。一周の寸法を載せる場合は、身幅とは別の欄に示します。パンツの股下を測るなら、股の縫い目の位置と裾の端を示します。腰のゴムがある場合は、平らに置いた状態の幅と、引いた状態の幅を混ぜず、どの状態の値か記します。測る担当者が違っても同じ数字を追えるよう、メジャーを当てた写真を一つの品番にひも付けます。仕入れ先の表を載せる場合は、何を測った値かをその資料で確かめます。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 446" role="img" aria-label="服を平らに置いて測る。上衣、着丈と身幅を分ける。パンツ、股下の始点と裾。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="446" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">服を平らに置いて測る</text><path d="M150 138l56-23 35 24 35-24 56 23 36 54-33 19-32-26v90H178v-90l-32 26-33-19Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 138h27m-12 0v136m-10-136h20m-20 136h20" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M182 231h117m-117-9v18m117-18v18" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409 117H540v39l-9 126h-44l-12-94-13 94h-45l-8-126Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410 145h128m-89 1v40l26 4" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M481 191v88m-6-88h12m-12 88h12" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="288" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="321" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">上衣</text><text x="238" y="321" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">着丈と身幅を分ける</text><rect x="31" y="346" width="578" height="49" rx="8" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><text x="55" y="379" font-size="26" font-weight="750" text-anchor="start" fill="#0B0C10">パンツ</text><text x="238" y="379" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">股下の始点と裾</text></svg><figcaption>図2：上衣は着丈と身幅、パンツは股下を測る位置を現物の形で示します。</figcaption></figure>
+<p>体の寸法を紹介する場合は、着用者に説明して公開できる内容を決めます。身長だけでは袖の長さや肩の余裕を判断できないので、比較に必要で本人が示せる範囲の寸法を使います。数値を出さない場合も、着用したサイズと上衣の裾の位置、インナーの種類などから着た状態が分かるようにします。肌に着ける物と、その上から着る外衣ではサイズの意味が異なります。動画でインナーを重ねた時は、着用条件に入れて、服一枚の形と頻繁に切り替えないようにします。</p>
+<div class="tw" tabindex="0" role="region" aria-label="比較表"><table><thead>
+<tr><th scope="col">比べる部位</th><th scope="col">服で確かめる点</th><th scope="col">動画に出す条件</th></tr>
+</thead><tbody>
+<tr><td>袖</td><td>袖口と肩の縫い目</td><td>腕を下ろした時・上げた時の同じ着用サイズ</td></tr>
+<tr><td>上衣の裾</td><td>どの位置から着丈を測ったか</td><td>腰が画面に入り、腕の動きの前後が見える</td></tr>
+<tr><td>パンツの膝と裾</td><td>股下の始点と歩いた時の裾</td><td>膝を曲げる前後と、合わせた靴</td></tr>
+<tr><td>ポケット</td><td>開く位置、深さ、留め具</td><td>中に入れた物の実物と、その時の状態</td></tr>
+</tbody></table></div>
+<h2 id="s3"><span class="no en">03</span>隣のサイズを試すときは、片方だけ条件を変えない</h2>
+<p>同じ上衣で二つのサイズを比べるときは、着用者、下に着た物、動きの範囲、カメラの向きを揃えます。小さい方だけ腕を大きく振ると、袖の差なのか腕の動きの差なのか分かりません。腕を上げた到達点を目印にし、自然に戻るところまで撮ります。床に足を置く位置も目印を敷き、パンツの横から膝を曲げる場面では裾と足の甲が同じように入る画角を揃えます。動作を調整する必要がある場合は、二つのサイズとも撮影した条件を書きます。</p>
+<p>腰を覆う位置の違いは、着用者の姿勢が垂直か少し前へ曲がっているかで変わります。各サイズで立ったときの裾を先に撮り、同じ動作をした後の位置と見比べます。インナーのすそを出すか入れるかを変えていると、服の重なりを見ている人が誤ってサイズ差だと思うことがあります。合わせる衣類を固定できない場合は、比較ではなく各サイズの着用例として切り分けます。撮影したファイル名にも、着用した型と条件を記しておきます。</p>
+<p>編集では、速い動きの場面の途中だけを切り出して、衣服が引っ張られた状態を過剰に示さないようにします。運動の成果の比較に見える演出をつける必要はありません。全体が分かる距離で姿勢の前後を置き、後半だけ袖を拡大するときは同じ時点を選びます。試した人のコメントは、手首が見えた、裾が靴に触れた、ポケットがここまで開いたといった、見える情報へ結び付けます。誰が着ても同じ位置になるように説明せず、撮影の条件を伝えます。</p>
+<h2 id="s4"><span class="no en">04</span>35秒の台本は、動きとサイズを同じ画面にする</h2>
+<p>冒頭の6秒では立って上衣とパンツの形を見せ、着用サイズを表示します。次の8秒で横から腕を上げ、袖口と上衣のすそを映します。続けて膝を曲げる場面は、腰から靴までを入れて裾の位置を確認します。25秒ほどで立つ姿勢に戻し、ポケットを開く手元を挟みます。最後に商品ページの寸法表と、着用した型の品番を示します。途中で別のサイズや色に替える場合は、切り替えた直後に画面の文字も変えます。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 403" role="img" aria-label="立つ・動く・同じ姿勢に戻る。立った姿、袖・腰・裾の位置を映す。日常の動作、腕と膝をゆっくり動かす。姿勢を戻す、着用サイズを再表示。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="403" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="44" y="60" font-size="29" font-weight="800" text-anchor="start" fill="#FFFFFF">立つ・動く・同じ姿勢に戻る</text><rect x="30" y="112" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="151" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="159" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">1</text><text x="105" y="145" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">立った姿</text><text x="105" y="177" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">袖・腰・裾の位置を映す</text><rect x="30" y="208" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="247" rx="17" ry="17" fill="#EFF1F4" stroke="#0B0C10" stroke-width="2"/><text x="66" y="255" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">2</text><text x="105" y="241" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">日常の動作</text><text x="105" y="273" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">腕と膝をゆっくり動かす</text><rect x="30" y="304" width="580" height="83" rx="13" fill="#FFFFFF" stroke="#D8DADE" stroke-width="2"/><ellipse cx="66" cy="343" rx="17" ry="17" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="66" y="351" font-size="23" font-weight="750" text-anchor="middle" fill="#0B0C10">3</text><text x="105" y="337" font-size="28" font-weight="750" text-anchor="start" fill="#0B0C10">姿勢を戻す</text><text x="105" y="369" font-size="25" font-weight="550" text-anchor="start" fill="#0B0C10">着用サイズを再表示</text></svg><figcaption>図3：動作の始めと終わりを同じ画角に置き、服が動く位置を確認します。</figcaption></figure>
+<p>台本で「このサイズを着て、腕を上げた時に手首がこの位置まで見えます」と言えば、実演の条件と事実が分かります。「運動で体が変わります」のように服で結果が出る説明を入れる必要はありません。生地の乾きやすさを説明するときは、その製品の資料と測定条件を確認します。「はっ水」と表示する場合は、対象品の表生地が消費者庁の手引に示された試験で所定の水準を満たすことを確認し、洗濯でその性質が失われる製品にはその旨を添えます。動画で水をかける場面は、確認済みの表示と試験条件の範囲で説明します。服に何が起きているか、その映像で示せる範囲を選びます。</p>
+<p>撮影中に動きが早くなって服の縫い目が読み取れない場合は、動作を大きくするより、撮影する場所を変え、同じ動きをゆっくり行います。服の表面の状態は別に明るい台で撮り、袖や膝で何が起きたか分かる画と切り替えます。字幕で布の位置を説明するときは、袖口や裾そのものを隠さない場所に置きます。スマートフォンで表紙を見た時にも、着用した服の上と下のどちらを売る動画か確認します。上下を着た映像でパンツだけを販売する場合は、そのことを冒頭と商品ページの両方で読めるようにします。</p>
+<h2 id="s5"><span class="no en">05</span>ポケットを試す時は、中身を入れたまま動いて見る</h2>
+<p>上衣の胸ポケットと腰のポケットでは、手を入れる向きと、入れた物が動く方向が違います。口のある位置を上から撮り、物を入れるときに手がどこへ向くかを横から見せます。鍵や薄いケースを見本にするなら、実際に撮影した物の大きさと、入れた状態で留め具が閉まったかを記します。同じ品でも、仕切りのある方と広い方では入れた物の位置が変わるので、使ったポケットを着用画像の中で示します。ファスナーを動かした時に引き手が服の内側に当たるか確認したい場合は、その面が見えるようカメラ位置を下げます。</p>
+<p>走り込んだ時の性能を説明する場面を作らなくても、立ってから膝を曲げ、元へ戻る間にポケットの口と中身がどう動いたかを確認できます。入れた物が口から見えてくるなら、ファスナーを開けた状態で撮ったのか、閉めきれなかったのかを区別します。物をたくさん入れたことを伝えるために、口が大きく開いた場面だけを見せると、閉じて持ち歩けるかという質問に答えられません。見本を取り出したところも撮影し、動画の中で使った物と実際に付属する物を区別します。</p>
+<h2 id="s6"><span class="no en">06</span>動きに合わせて、生地の見え方と照明を揃える</h2>
+<p>濃い色の上衣で折り目が見えにくいときは、背景まで暗くせず、横から光を当てて袖と胴の輪郭を出します。別のサイズだけ撮影後に輪郭を細く見えるよう調整すると、同じ衣服の比較として正確に見えません。二つを並べる場合は、同じ立ち位置と照明を使い、色を補正するなら現物を見ながら調整します。袖の先や裾が画面の端にかかった部位は、写真の拡大率を揃えるために切り落とす必要がない位置へ、撮影時に人を動かします。</p>
+<p>生地を手で広げる場面は、どこをつかんだか、どの方向へ動かしたかを見せます。着用者の体で伸びている所を説明したい場合は、実際に着用した状態の映像を別に置きます。生地だけを強く引いて撮った映像を、日常の動作で同じ幅まで伸びると説明する素材にはしません。部分によって裏地や補強がある場合は、同じ上衣でも伸び方や見え方が違うので、どの位置の話かを先に決めます。手元で確かめた生地を映し、商品ページでは繊維の組成と取り扱いの表示を参照できるようにします。</p>
+<p>撮り直しの要否は、用途ごとに判断します。丈の測り方だけが説明できていないなら、同じ服を机に置いてメジャーを当てる画を撮ります。動いた時の変化の見え方に問題があるなら、立ち位置とカメラを元の条件に揃えて撮り直します。色やシリーズが変わっている場合は、動いているカットだけを別の服へ差し替えず、使用する画像と商品ページの説明を一緒に点検します。</p>
+<h2 id="s7"><span class="no en">07</span>素材と手入れの説明は、動画で見えない情報を補う</h2>
+<p>着用した映像だけでは、裏地の有無、繊維の組成、洗濯の表示を読み取れません。上衣の内側、パンツのウエスト内側などにある表示を確かめ、商品説明に対応する項目を載せます。消費者庁の手引では、トレーニングウエア上衣が「上衣」に含まれます。対象となる衣類は品目の定義を確認し、繊維の組成、家庭洗濯等の取扱方法、表示者の氏名または名称と住所または電話番号の扱いを、該当品目の原文に照らします。腰を隠して着ることが前提の衣料など、形や着方が異なる品を同じ分類として扱わないようにします。</p>
+<p>上下セットなら、上衣とパンツの素材や取り扱いが異なることがあります。片方のラベルだけを見て両方同じと判断せず、洗濯の記号と素材の説明をそれぞれ読みます。裏地や詰物の仕様は、部位の違いや品目の対象を確認し、現物表示と仕入れ資料を照合します。色によって材料や別布の部分が異なる場合は、色を選んだ後に見える説明の欄も確認します。TikTok Shopの出品ポリシーでは、同じ商品のサイズや色を同じ商品リストの選択肢として扱うよう案内しているため、動画から開いた購入画面で該当する選択肢を探せるかを見ます。</p>
+<p>仕入れ先の表に素材の通称がある場合は、表示で使う名称と取り違えないようにします。製造元の資料を一度受け取った後に入荷分が変わった場合、動画のサンプルと出荷する現物の表示が同じとは限りません。素材を見せる寄りの画像をすでに撮っていたら、新しい現物と並べて同じ部位かを確認します。洗濯での扱いを説明する場合、家で一度手洗いした経験だけを条件として広げず、製品に記載された取扱方法を確認します。</p>
+<h2 id="s8"><span class="no en">08</span>撮影・販売・倉庫で同じ型を選べるか試す</h2>
+<p>撮影に使った型番が分かるよう、着替える前に箱や下げ札を見ます。商品ページへのリンクを作る担当は、注文する色とサイズ、着用した服、セットに含む服を照合します。倉庫が同じ色名の別型を持っている場合は、上衣とパンツを順に取り出して箱の表示と見比べます。見本の入荷が先だった場合、販売する品に見本が混ざらないように、試着後は置く場所を分けます。違う型が動画に出ていたことが分かったら、リンク先だけ変える前に、どのカットのどの服が説明と合わなかったかを調べます。</p>
+<ul><li>動く前と戻った姿の両方が入り、袖や裾が字幕で隠れていない。</li><li>着用サイズと服の実寸を分け、別サイズは同じ動きで比べた。</li><li>上下や色が変わる場所で、画面に記載した型も変更した。</li><li>服の現物表示と商品説明を照合し、裏側や取扱表示の資料を確認した。</li><li>動画の説明で、運動の結果や撮っていない条件まで話していない。</li></ul>
+<p>撮影費の項目には、着用するサイズの手配、撮影場所、服を平らに採寸する台、着用者との条件の確認、映像から切り出す画像、字幕や寸法表の編集を入れます。服を入れ替えた際にどの寸法から測るかが分かるようにしておくと、全体の撮り直しが必要か、測った写真と短い動作だけを補えばよいか判断しやすくなります。撮影見本は販売分と区別し、サイズタグ、洗濯表示、セットの入り数、使用した状態を記録します。</p>
+<h2 id="s9"><span class="no en">09</span>購入者からの質問を、次に見るカットへ戻す</h2>
+<p>「袖が短くなりますか」と聞かれた場合、撮影した角度が正面しかなく、横からの手首との位置が分かりにくかった可能性があります。着用サイズを確かめてから、腕を上げる前と上げた後を同じ距離で横から見せます。「ポケットに物が入りますか」と聞かれた場合は、どんな物が入ったかと、口が閉じたことまでを示す場面を探します。実物で確かめていない品については、そのまま大丈夫と答えず、開口部や深さなど確認できる項目を案内します。</p>
+<p>撮影する商品を追加する時は、何が同じでもどこが違うのかを仕様書と現物で見ます。裾の幅が違うパンツは、前に撮ったズボンと同じように靴へかぶるとは限りません。同じ動きを撮るなら、どこに違いがあるか見えるように靴と撮影場所を揃えます。問い合わせの内容によっては、短い動画を新しく撮らず、平らに置いた服の実寸の画像を商品ページへ足すだけで伝えられます。新しい画像と以前の動画の内容が食い違っていないか公開前に確認します。</p>
+<p>着用後の姿だけを長く見せると、動作を簡単に編集したのか、比較した条件が違うのか分かりにくくなります。実際の動きを一続きで確認できる短い場面を選び、どのサイズだったかを声で話してから動き始めます。途中で音を消して見ても、着用の条件が画面に残るように字幕の位置を調整します。撮影を依頼する相手へは、動きの速さや飾りの量を指定する前に、見せたい袖、裾、ポケットの位置を現物の写真で共有します。</p>
+<h2 id="faq"><span class="no en">10</span>よくある質問</h2>
+<details><summary>運動の場面は何を撮ればよいですか？</summary><div class="a">腕を上げ下げする、膝を曲げる、物をポケットに入れる場面で、袖口と裾の位置がどう変わるかを映します。前後を同じ画角で撮ると見比べやすくなります。</div></details>
+<details><summary>隣のサイズをどう比較しますか？</summary><div class="a">着用者、インナー、靴、動きの範囲、撮影する角度を揃えます。動く前後に着用した型とサイズを画面で確認できるようにします。</div></details>
+<details><summary>服の実寸をどこから測りますか？</summary><div class="a">服を平らに置き、型ごとの仕様に沿って上衣の着丈と身幅、パンツの股下などを測ります。身幅は上衣の横幅です。一周の寸法や着用者の体の寸法は別の欄にします。</div></details>
+<details><summary>ポケットにはスマートフォンが入ると説明できますか？</summary><div class="a">実演に使った物の大きさと、入れた状態、口が閉まるかを示します。形の異なる機器まで同じように使えると広げず、商品の実寸を確認できるようにします。</div></details>
+<details><summary>動画の着用見本と販売する品の色が違う場合は？</summary><div class="a">先に現物と商品ページを照合し、動画で実際に映した色と、購入する選択肢の色が区別できるようにします。型や仕様が違えば、該当する品を撮り直します。</div></details>
+<details><summary>上下で取扱いは同じですか？</summary><div class="a">上衣とパンツの現物表示をそれぞれ確認します。素材や洗濯等の取扱いが異なる場合は、商品ページでも部位や品目を分けて示します。</div></details>
+<div class="ctabox"><div class="ct">スポーツウェアの撮影と商品ページを相談する</div><p>LEAMは、スポーツウェアを着て動いたときの袖口や裾が伝わる動画と、着用サイズや服の実寸を確認できる商品ページづくりを支援します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=sportswear-video">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div>
+<h2><span class="no en">11</span>参考情報</h2>
+<ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2707587427927825&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shopコンテンツ・ポリシー</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=1134978877638418&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「ショッピング動画でよくある7つのコンテンツ違反」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop出品ポリシー</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_03.html" target="_blank" rel="noopener noreferrer">消費者庁「製品別品質表示の手引き：上衣」</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_04.html" target="_blank" rel="noopener noreferrer">消費者庁「製品別品質表示の手引き：ズボン」</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/household_goods/guide/fiber/fiber_show.html" target="_blank" rel="noopener noreferrer">消費者庁「繊維製品の表示について」</a>（2026年12月30日確認）</li></ul><p class="src">掲載条件の最新情報は、販売者向けの案内でご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">動きの目的は、服の位置の変化を見せること</a></li><li><a href="#s2">服の寸法と、着た人の寸法を分けて書く</a></li><li><a href="#s3">隣のサイズを試すときは、片方だけ条件を変えない</a></li><li><a href="#s4">35秒の台本は、動きとサイズを同じ画面にする</a></li><li><a href="#s5">ポケットを試す時は、中身を入れたまま動いて見る</a></li><li><a href="#s6">動きに合わせて、生地の見え方と照明を揃える</a></li><li><a href="#s7">素材と手入れの説明は、動画で見えない情報を補う</a></li><li><a href="#s8">撮影・販売・倉庫で同じ型を選べるか試す</a></li><li><a href="#s9">購入者からの質問を、次に見るカットへ戻す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>スポーツウェアの販売準備</b><p>着用する型とサイズを決め、動いて見える部位と寸法を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=sportswear-video">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "運動の場面は何を撮ればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "腕を上げ下げする、膝を曲げる、物をポケットに入れる場面で、袖口と裾の位置がどう変わるかを映します。前後を同じ画角で撮ると見比べやすくなります。"}}, {"@type": "Question", "name": "隣のサイズをどう比較しますか？", "acceptedAnswer": {"@type": "Answer", "text": "着用者、インナー、靴、動きの範囲、撮影する角度を揃えます。動く前後に着用した型とサイズを画面で確認できるようにします。"}}, {"@type": "Question", "name": "服の実寸をどこから測りますか？", "acceptedAnswer": {"@type": "Answer", "text": "服を平らに置き、型ごとの仕様に沿って上衣の着丈と身幅、パンツの股下などを測ります。身幅は上衣の横幅です。一周の寸法や着用者の体の寸法は別の欄にします。"}}, {"@type": "Question", "name": "ポケットにはスマートフォンが入ると説明できますか？", "acceptedAnswer": {"@type": "Answer", "text": "実演に使った物の大きさと、入れた状態、口が閉まるかを示します。形の異なる機器まで同じように使えると広げず、商品の実寸を確認できるようにします。"}}, {"@type": "Question", "name": "動画の着用見本と販売する品の色が違う場合は？", "acceptedAnswer": {"@type": "Answer", "text": "先に現物と商品ページを照合し、動画で実際に映した色と、購入する選択肢の色が区別できるようにします。型や仕様が違えば、該当する品を撮り直します。"}}, {"@type": "Question", "name": "上下で取扱いは同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "上衣とパンツの現物表示をそれぞれ確認します。素材や洗濯等の取扱いが異なる場合は、商品ページでも部位や品目を分けて示します。"}}]}</script>
+</body>
+</html>
