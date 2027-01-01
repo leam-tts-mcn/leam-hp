@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>ペットフードのTikTok Shop出店｜表示と販売条件の確認</title>
+<meta name="description" content="犬・猫用ペットフードのTikTok Shop出店で必要な5項目の日本語表示、カテゴリーの審査資料、期限と在庫の照合を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/pet-food-labeling/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="ペットフードのTikTok Shop出店｜表示と販売条件の確認">
+<meta property="og:description" content="犬・猫用ペットフードのTikTok Shop出店で必要な5項目の日本語表示、カテゴリーの審査資料、期限と在庫の照合を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/pet-food-labeling/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/pet-food-labeling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ペットフードのTikTok Shop出店｜表示と販売条件の確認">
+<meta name="twitter:description" content="犬・猫用ペットフードのTikTok Shop出店で必要な5項目の日本語表示、カテゴリーの審査資料、期限と在庫の照合を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/pet-food-labeling.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ペットフードのTikTok Shop出店｜表示と販売条件の確認", "description": "犬・猫用ペットフードのTikTok Shop出店で必要な5項目の日本語表示、カテゴリーの審査資料、期限と在庫の照合を解説します。", "inLanguage": "ja", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/pet-food-labeling/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/pet-food-labeling.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/petfood/pdf/Petfood-Leaflet.pdf#page=3", "name": "農林水産省「ペットフード安全法のリーフレット」表示基準"}, {"@type": "WebPage", "url": "https://www.env.go.jp/nature/dobutsu/aigo/petfood/qa.html", "name": "環境省「ペットフード安全法Q&amp;A」"}, {"@type": "WebPage", "url": "https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/index.html", "name": "農林水産省「動物用医薬品等に該当するか否かの考え方」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop「制限付き商品」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop「禁止商品と対象外商品」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&lang=ja-JP", "name": "TikTok Shop「カテゴリーの許可の申請」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop「出品ポリシー」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&lang=ja-JP", "name": "TikTok Shop「不要になった」商品の返品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&lang=ja-JP", "name": "TikTok Shop「顧客注文のキャンセル、返品及び返金に関するポリシー」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2819248507766544", "name": "TikTok Shop「定期購入」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shop「販売手数料」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=4295762620581648&lang=en", "name": "TikTok Shop「TikTokが資金提供するプロモーション」"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "ペットフードのTikTok Shop出店｜表示と販売条件の確認", "item": "https://leam.co.jp/column/pet-food-labeling/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=pet-food-labeling">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › ペットフードのTikTok Shop出店｜表示と販売条件の確認</p><span class="cat">ペット</span><h1>ペットフードのTikTok Shop出店｜表示と販売条件の確認</h1><div class="meta"><time class="upd" datetime="2027-01-01">更新日：2027年1月1日</time><time datetime="2027-01-01">公開日：2027年1月1日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="犬用と猫用を区別して並べたフードの袋と、包装裏面の表示欄"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V412C946 375 802 415 592 424S170 360 0 415Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 519q490 -38 1001 0q-517 78 -1001 0Z" fill="#EFF1F4" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 528h995" fill="none" stroke="#DFE0E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 138l16 -10m-20 56 20 3m872 -56 23 11m-14 31 17 16m-924 250 23 8m932 -8 23-9" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 152h304l-17 50 47 276-62 31H155l-44-30 59-278Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 173h288m-264 37h246m-273 217h295m-267 47h222" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M182 228h241l23 183H151Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 263c-31-34-70-15-72 24-5 41 20 68 70 68 51 0 78-29 74-68-4-42-44-57-72-24Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 263q-50 -44-57 8q-3 56 44 60m92-68q55 -45 59 10q3 52-43 60" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 300h2m48 0h2m-31 22q10 10 20 0" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M488 135h351l-22 48 47 300-49 27H508l-38-28 44-300Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M509 160h310m-287 34h268m-285 249h305m-292 34h273" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M542 225h246l24 200H519Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M574 351v-91l46 40q48-28 90 0l45-40v94q-7 54-91 55q-82-2-90-58Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M627 345h1m73 0h1m-49 21q11 8 25 0m-82-6-23 8m170-8 20 8" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M876 229l158 11v257l-158-10Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M898 274l110 7m-110 32 110 7m-110 32 110 7m-110 32 110 7m-110 32 110 7" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M893 465l78 4m14-11 18 16" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>犬用と猫用の表示を先に確かめ、実際に出荷する包装を撮影します。</figcaption></figure>
+<p class="lead">犬・猫用ペットフードをTikTok Shopで販売するなら、出品するカテゴリーを選び、必要な承認と書類を確認し、実際の包装にある日本語表示の五項目をそろえます。仕入れ品を小分けして再包装した商品は出品候補から外します。療法食や身体に関わる表現は、売る前に農林水産省の案内と所管窓口で該当性を確認します。ここでは市販の犬・猫用フードを正規包装のまま国内で販売する場合を扱います。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">出品する袋を一つ決めて、カテゴリーと照合する</a></li><li><a href="#s2">容器包装の五項目を、画面へ写す前に読む</a></li><li><a href="#s3">製造・輸入の届出と、自社で販売する役割を分ける</a></li><li><a href="#s4">療法食と広告の表現は、商品を受け入れる前に調べる</a></li><li><a href="#s5">ロットの期限と、包装の改版を別々に記録する</a></li><li><a href="#s6">撮影は、届く袋と表示の読み方に絞る</a></li><li><a href="#s7">定期購入と返品は、通常の注文と分けて判断する</a></li><li><a href="#s8">出荷費用は、袋を包んだ後の条件で計算する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<h2 id="s1"><span class="no en">01</span>出品する袋を一つ決めて、カテゴリーと照合する</h2>
+<p>まず仕入れを検討する袋を一つ選び、形状、対象動物、容量、販売単位、包装の状態を控えます。TikTok Shopの販売者向け「制限付き商品」にはペット用品の欄があり、ペットフードについて法令上の必須項目を写した商品ラベルの画像、該当する場合の飼料事業に関する届出、原材料、生産者名・原産国、正味重量などの情報が挙げられています。制限付きの商品に当たる場合は事前承認が必要です。出品時に表示される手続を確認し、承認が必要なまま別のカテゴリーへ載せないようにします。</p>
+<p>「禁止商品と対象外商品」では、法令の表示や包装の要件を満たさない品や、小分けして再包装した品が禁止例に挙がっています。環境省のQ&amp;Aでは、店舗でばら売りする場合も必要な表示を販売業者が行うと案内していますが、店頭の扱いをTikTok Shopの出品へそのまま当てはめません。店内で大袋を開け、少量を分けた試供用の品は、そのまま通販用のSKUにしないようにします。販売用の小容量が必要なら、仕入れ先が正規に用意する包装の単位から候補を選びます。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 397" role="img" aria-label="ラベルの前に出品条件を見る。正規包装を確認、小分け再包装品は外す。カテゴリーを照合、制限付きなら事前承認。現物の画像を用意、犬用・猫用と日本語表示。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="397" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">ラベルの前に出品条件を見る</text><rect x="31" y="108" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="130" width="38" height="38" rx="19" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="70" y="157" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">1</text><text x="112" y="140" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">正規包装を確認</text><text x="112" y="170" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">小分け再包装品は外す</text><rect x="31" y="201" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="223" width="38" height="38" rx="19" fill="#F6F7F9" stroke="#0B0C10" stroke-width="2"/><text x="70" y="250" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">2</text><text x="112" y="233" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">カテゴリーを照合</text><text x="112" y="263" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">制限付きなら事前承認</text><rect x="31" y="294" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="316" width="38" height="38" rx="19" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="70" y="343" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">3</text><text x="112" y="326" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">現物の画像を用意</text><text x="112" y="356" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">犬用・猫用と日本語表示</text></svg><figcaption>図1：禁止対象、カテゴリーの手続、現物ラベルの順に確かめます。</figcaption></figure>
+<p>同じ名前で犬用と猫用があるときは、仕入れ先の写真だけを使って袋を選ばず、現物の品番と表示を確かめます。似た色の袋は真上から並べて撮ると、袋の端にある対象動物の印字が隠れることがあります。正面の全体と裏面の表示を別々に収録し、画像一覧からどちらを売るページか分かるようにします。倉庫では犬用と猫用の位置を分け、入荷時の包装画像を棚の記録に対応させます。撮影に持ち出した見本の袋は、販売予定の在庫と混ざらない位置に置いておきます。</p>
+<h2 id="s2"><span class="no en">02</span>容器包装の五項目を、画面へ写す前に読む</h2>
+<p>農林水産省と環境省の案内によると、犬・猫用の販売用ペットフードは、名称、賞味期限、原材料名、原産国名、事業者名と住所の五項目を日本語で表示する必要があります。名称は、商品名だけで対象動物が明らかかを確認します。分かりにくい場合は、名称欄などに犬用、猫用、両方が対象なら犬用・猫用と表示されているかを見ます。表示の場所はすべてが一か所に収まるとは限りません。賞味期限だけが底の折り返しに印字される品などは、画像の撮影時に折り目と影で見えなくならないようにします。</p>
+<p>原材料名は、原則として使った原材料を添加物も含めて記載します。農林水産省の手引では、甘味料や着色料、保存料など該当する添加物で、添加物名に用途名を添える扱いを案内しています。仕入れ元の一覧にある略記を商品ページへ写すときは、販売する包装にある情報と同じ範囲かを確かめます。原産国名は製品に実質的な変更をもたらす最終加工工程を終えた国です。袋を詰め替えた場所や、仕入れ伝票の発送元から決めません。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 508" role="img" aria-label="日本語で確認する五項目。名称、商品名・必要なら犬用等を併記。賞味期限、出荷する包装の表示。原材料名、添加物を含めて確認。原産国名、実質的な最終加工国。事業者、種別・氏名か名称・住所。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="508" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">日本語で確認する五項目</text><rect x="32" y="108" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="117" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="150" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">名称</text><text x="228" y="150" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">商品名・必要なら犬用等を併記</text><rect x="32" y="186" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="195" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="228" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">賞味期限</text><text x="228" y="228" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">出荷する包装の表示</text><rect x="32" y="264" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="273" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="306" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">原材料名</text><text x="228" y="306" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">添加物を含めて確認</text><rect x="32" y="342" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="351" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="384" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">原産国名</text><text x="228" y="384" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">実質的な最終加工国</text><rect x="32" y="420" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="429" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="462" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">事業者</text><text x="228" y="462" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">種別・氏名か名称・住所</text></svg><figcaption>図2：商品名で対象動物が不明なら併記します。事業者は製造・輸入・販売の種別も確認します。</figcaption></figure>
+<div class="tw" role="region" aria-label="確認表" tabindex="0"><table><thead><tr><th scope="col">包装の確認欄</th><th scope="col">商品登録前に照らす箇所</th><th scope="col">誤りやすい違い</th></tr></thead><tbody><tr><td>日本語の名称</td><td>商品名で対象動物が分かるか。不明なら名称欄等の併記</td><td>犬・猫の写真や商品名の印象だけで決める</td></tr><tr><td>賞味期限</td><td>袋の印字と、期限の印字位置を示す説明</td><td>撮影した袋と実際に出す袋のロット違い</td></tr><tr><td>原材料名</td><td>一括表示欄と現行の規格書</td><td>新旧の配合、容量ごとの表示版</td></tr><tr><td>原産国名</td><td>包装と仕入れ品の規格書</td><td>加工国と発送元を混同</td></tr><tr><td>事業者名・住所</td><td>表示責任を持つ事業者の種別・氏名または名称・住所</td><td>問い合わせ先の電話番号だけで済ませる</td></tr></tbody></table></div>
+<p>事業者欄は、製造業者、輸入業者または販売業者のうち表示内容に責任を持つ者について、その区分と氏名または名称、住所を確かめます。販売店が問い合わせを受ける電話番号は、住所の代わりになりません。製造を依頼した会社と販売する会社が別の場合は、表示の責任を持つ事業者に質問が届く手順を決めます。包装の記載を見直す必要が出たら、商品ページの文字だけ差し替える前に、どのロットから包装が切り替わるかを先に調べます。</p>
+<p>商品ページに表示画像を追加するときは、画像の上から値段の札や説明文を重ねて、原材料や住所を隠さないようにします。画像を拡大しなくても探せるよう、商品説明には対象動物、内容量、原材料の欄を用意します。表示を全文転記する場合は、行が隣の製品から入っていないことを別の担当に確かめてもらいます。袋の正面のデザインしか変わっていないと思っていても、原材料欄、内容量、表示責任者を照合してから同じ説明を使います。</p>
+<h2 id="s3"><span class="no en">03</span>製造・輸入の届出と、自社で販売する役割を分ける</h2>
+<p>農林水産省の事業者向け資料では、犬・猫用の販売用ペットフードを製造または輸入する事業者に事業者の届出が必要と案内しています。国内で流通している正規包装品を仕入れて販売する業務と、自社が製造・輸入する業務には違いがあります。誰がどの役割を担うかを、仕入れ先・規格書・包装の表示から特定します。プラットフォームが出品時に求める資料については、その品と販売者の役割に該当するかをセラーセンターで確認します。委託製造を始めるなら、既存の小売の資料だけで足りると考えず所管へ照会します。</p>
+<p>販売する袋の裏面に表示があるというだけで、登録に必要な資料が一式そろうとは限りません。出品時に使用する画像、表示欄にある責任事業者、仕入れた商品の品番を同じ記録で追います。容量違いで包装の版が変わる場合は、代表の大袋の写真を小袋の資料に流用しません。取引先から資料を受け取ったら、いつ届いたものか、何の品番に適用するか、改版の連絡先を控えます。承認の手続そのものは、該当するカテゴリーの案内に従って進めます。</p>
+<h2 id="s4"><span class="no en">04</span>療法食と広告の表現は、商品を受け入れる前に調べる</h2>
+<p>用途が限定される食事療法向けの製品は、商品名だけで通常のフードと同じ扱いにしません。農林水産省は、原材料、使用目的、表示や販売時の説明などから動物用医薬品等への該当性を検討するよう案内しています。疑問があるときは、同省の案内に沿って所管の都道府県の薬務主管課へ、販売する包装と規格書、動画で予定する説明を示して確認します。判断が付くまでは、商品ページや広告に身体への作用を説明する文を入れず、出品の可否も保留にします。</p>
+<p>TikTok Shopの禁止・対象外の案内には、未承認の動物向け医薬品をはじめ、動物向けの医薬品に関係する対象外例も記載されています。フードとして仕入れができることと、出品カテゴリーで扱えることは別々に確認します。仕入れ元から紹介文をもらった場合も、その文章が販売する袋の用途と合うか、その説明を公開する場面に適切かを見ます。出演者へ渡す台本は、承認した事実だけをまとめ、撮影当日に口頭で新しい説明を付け加えないようにします。</p>
+<p>製品について質問を受けた場合は、実際のラベルや規格書で確認した項目を案内します。個々の動物の食事選択や給与の判断が絡む相談は、販売担当が台本や口コミから答えを作らず、製品の相談先や獣医師などの専門家へつなぎます。以前に同じ名前の商品を紹介できた場合も、新しい配合や対象区分が加われば確認をやり直します。商品説明と動画の字幕の両方について、確かめた範囲から離れていないかを公開前に読みます。</p>
+<h2 id="s5"><span class="no en">05</span>ロットの期限と、包装の改版を別々に記録する</h2>
+<p>袋のデザインは同じでも、入荷するロットで賞味期限は変わります。登録時には、賞味期限が袋のどこに印字されるかを写真で示し、出荷する時点では現物にある日付と注文画面の案内を照合します。撮影日の印字をそのまま現行在庫の期限として使わないよう、写真が示しているのが印字位置か、実際に出荷するロットの日付かを区別します。期限の読めない袋は、他の同じ商品から日付を推測せず、仕入れ先と倉庫の記録を照合してから販売に回します。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 374" role="img" aria-label="表示を変える場面を分ける。包装が改版、原材料と事業者、撮影画像と商品欄、新旧の出荷対象。期限だけ更新、現物の印字、出荷するロット、購入前の期限案内。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="374" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">表示を変える場面を分ける</text><rect x="30" y="116" width="280" height="218" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="44" y="134" width="252" height="48" rx="9" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="170" y="166" text-anchor="middle" fill="#0B0C10" font-size="26" font-weight="800">包装が改版</text><text x="170" y="224" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">原材料と事業者</text><text x="170" y="258" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">撮影画像と商品欄</text><text x="170" y="292" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">新旧の出荷対象</text><rect x="330" y="116" width="280" height="218" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="344" y="134" width="252" height="48" rx="9" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="470" y="166" text-anchor="middle" fill="#0B0C10" font-size="26" font-weight="800">期限だけ更新</text><text x="470" y="224" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">現物の印字</text><text x="470" y="258" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">出荷するロット</text><text x="470" y="292" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">購入前の期限案内</text></svg><figcaption>図3：ラベルの改版とロットの更新では、確認する場所が違います。</figcaption></figure>
+<p>包装が改版した場合は、期限だけでなく、原材料、対象動物、内容量、表示した事業者を見直します。新旧の袋を同時に保管している場合は、注文時に表示されていた内容と届く袋が一致するよう、在庫とページの切り替え時点を合わせます。写真に見える範囲だけが変更になった場合も、紹介動画の表紙で旧包装が表示されていないかを確かめます。買い手から届いた袋の表示が違うと連絡が来たときは、注文日時と出荷したロットから順に照合します。</p>
+<p>包装が切り替わったら、新しい袋の入荷日と商品ページの変更日をそれぞれ残します。切り替え前後の注文に違う袋が届いたときに調べられるよう、出荷したロットと結び付け、仕入れ・出荷・商品登録の担当で同じ履歴を参照します。</p>
+<h2 id="s6"><span class="no en">06</span>撮影は、届く袋と表示の読み方に絞る</h2>
+<p>約30秒の動画は、最初に未開封の袋を正面から見せ、犬用か猫用かと内容量を示します。次の場面では裏面をゆっくり返し、原材料と表示責任者の欄がどこか映します。中ほどで賞味期限の印字位置を示し、最後に購入する容量と袋数を並べます。口頭なら「この袋の期限は底の印字で確認できます」と、実際に見える位置を伝えます。台詞は、現物表示で確認できる犬用・猫用と対象の範囲にそろえます。</p>
+<p>粒の形が分かる動画を作る場合は、撮影用の一袋だけを開け、販売分とは区別します。器に入れた量を給与の目安として見せるなら、包装にある条件との対応が必要です。撮影のために置いた量なら、粒の形を見せる場面だと説明し、量の判断は包装の案内に戻します。出演者が普段使う器や計量器が同梱する品に見えないよう、届く袋だけの画を別に入れます。</p>
+<p>撮影費用には、容量違いの見本をそろえる手間、開封用に使う一袋、ラベルを読める照明、裏面と底を撮る時間、字幕の確認を入れます。包装改版が予定されている場合は、表の写真を生かせるのか、裏面や字幕まで撮り直すのかを先に見積もります。印字の場所が袋ごとに違う場合は、どの容量で違うかまで記録し、撮影担当と商品登録担当が同じ現物を見られるようにします。</p>
+<h2 id="s7"><span class="no en">07</span>定期購入と返品は、通常の注文と分けて判断する</h2>
+<p>TikTok Shopの定期購入は、対象カテゴリーに加え、出品後の日数や販売実績等の要件があります。設定時には購入者への無料配送に同意するため、機能を使う商品では、初回と継続注文それぞれの割引や自社負担の配送費を採算に入れます。買い手が好きな時に通常注文で買い足す場合とは区別します。対象となるかは商品ごとにセラーセンターで確かめます。通常販売を始めただけで定期購入や無料配送を約束する案内は出しません。</p>
+<p>販売者向け「不要になった」商品の返品では、ペットフードが購入者都合の返品対象外のカテゴリーとして示されています。商品が違った、袋が破れていた、説明と届いた品が一致しないという連絡は、購入者都合と分け、該当注文を販売者向け返品ポリシーで確認します。袋が破れていると連絡されたら、届いた箱と袋の状態、注文された容量、出荷したロットを集めます。同じロットから別の袋も出ている場合は、保管時の状態や外装を見直し、仕入れ元へ照会できるよう控えます。</p>
+<ul><li>販売する未開封品の品番と、出品カテゴリー・審査資料が対応している。</li><li>犬用・猫用と日本語の五項目を包装で確認し、写真からも探せる。</li><li>販売する容量と袋数がSKU・商品ページ・梱包作業で一致している。</li><li>期限の掲載内容と出荷するロットを照合でき、包装改版時の担当が決まっている。</li><li>定期購入を使う場合、無料配送の条件と初回・継続注文の採算を確認した。</li></ul>
+<h2 id="s8"><span class="no en">08</span>出荷費用は、袋を包んだ後の条件で計算する</h2>
+<p>仕入れ原価、保護材、外箱、梱包作業、契約送料、販売手数料を注文単位で見積もります。外箱を閉じて測った重量と寸法を使い、容量や袋数が変わる場合はそれぞれの箱を測ります。送料・手数料は実際に適用される契約や販売者向けの最新案内を確認します。二袋を同梱すると外箱の底に重みが集中する場合は、送料を決める前に包装がこすれない位置を見ます。購入者の画面で送料無料と表示される注文でも、TikTok Shop負担の配送料割引が適用される場合があります。注文の明細で配送費と割引を照合し、販売者が実際に負担する額を記録します。</p>
+<p>よくある失敗は、容量を変更した際に、裏面写真は小袋のまま、梱包担当だけが大袋を出す状態です。修正箇所を探すには、現物の日本語表示、選択肢、梱包の指示書を一度に開けるようにします。商品ページだけで容量を直すのではなく、出荷用の品番と棚札を照合し、説明の写真が同じ型を示すかも見ます。次の入荷で別ロットになったときは、記録された手順を使って期限を再確認します。複数袋を一件で発送する場合と、同じ数量を単品の複数注文で発送する場合を比べると、梱包後の寸法と配送費がどう変わるかを把握できます。</p>
+<p>単品と複数袋を同時に扱うなら、在庫の引き当てと写真を分けて試します。例えば１袋ずつ封がされた商品を扱う場合、現場の棚には単品の箱と複数袋の発送用の箱を離して置き、注文票を見た人が必要な数量を読み上げてから取り出します。複数袋を入れる箱の写真だけでは袋数が見えにくいため、未開封の袋をすべて並べた写真を選択肢に使い、表面から内容量が読めるようにします。倉庫で外箱だけを開けて検品する場面と、内容物そのものを開けて詰め直すことも区別します。異なるロットを同じ発送箱に入れる可能性があるなら、複数袋の販売ページに案内した残り期間と、最も早く期限を迎える袋の表示を突き合わせてから封をします。</p>
+<p>初日の確認には、出荷担当が販売ページを見ながら単品と複数袋を一つずつ梱包する方法があります。どちらも販売ページの写真と袋数が一致し、手元の期限が案内どおりで、注文票から犬用・猫用を一度で判別できるかを記録します。担当者が人に聞かないと選べなかった項目は、注意書きで補う前に選択肢の名前や倉庫側の印字を調整します。</p>
+<h2 id="faq"><span class="no en">09</span>よくある質問</h2>
+<details><summary>犬・猫用フードに必要な日本語表示は何ですか？</summary><div class="a">名称、賞味期限、原材料名、原産国名、事業者の氏名または名称と住所です。商品名で対象動物が明らかでなければ、犬用・猫用などを併記します。両方を対象とする品もあります。事業者は製造者・輸入者・販売者のいずれかの種別も確認します。</div></details>
+<details><summary>小分けしたフードをTikTok Shopに出せますか？</summary><div class="a">TikTok Shopは小分けして再包装した商品を禁止例に挙げています。仕入れ先の正規包装のまま売れる品を候補にします。</div></details>
+<details><summary>事業者の届出はどこで確認しますか？</summary><div class="a">自社が製造・輸入するのか、国内で流通する包装品を仕入れて売るのかを整理します。行政上の届出と、セラーセンターで該当する提出資料をそれぞれ確かめます。</div></details>
+<details><summary>療法食を紹介する場合はどこに確認しますか？</summary><div class="a">農林水産省の動物用医薬品等への該当性の案内を読み、必要に応じて所管の都道府県の薬務主管課へ現物表示と説明の内容を示します。TikTok Shopの出品条件も品目ごとに確かめます。</div></details>
+<details><summary>定期購入に設定すると送料はどうなりますか？</summary><div class="a">設定時に購入者への無料配送に同意します。対象商品かを確かめ、初回と継続の注文で自社が負担する送料と割引を別々に見積もります。</div></details>
+<details><summary>袋が破れていたという連絡も購入者都合ですか？</summary><div class="a">破損の連絡は購入者都合と分けます。注文、受け取った箱や袋、出荷したロットを照合し、販売者向け返品ポリシーで処理を確認します。</div></details>
+<div class="ctabox"><div class="ct">ペットフードの撮影と商品ページを相談する</div><p>LEAMは、ペットフードの現物ラベルと出品条件を確認したうえで、販売する包装が伝わる撮影と商品ページづくりを支援します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pet-food-labeling">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">10</span>参考情報</h2><ul class="source-list"><li><a href="https://www.maff.go.jp/j/syouan/tikusui/petfood/pdf/Petfood-Leaflet.pdf#page=3" target="_blank" rel="noopener noreferrer">農林水産省「ペットフード安全法のリーフレット」表示基準</a>（2026年12月30日確認）</li><li><a href="https://www.env.go.jp/nature/dobutsu/aigo/petfood/qa.html" target="_blank" rel="noopener noreferrer">環境省「ペットフード安全法Q&amp;A」</a>（2026年12月30日確認）</li><li><a href="https://www.maff.go.jp/j/syouan/tikusui/yakuzi/y_import/index.html" target="_blank" rel="noopener noreferrer">農林水産省「動物用医薬品等に該当するか否かの考え方」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「制限付き商品」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「禁止商品と対象外商品」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「カテゴリーの許可の申請」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「出品ポリシー」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2733826024113921&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「不要になった」商品の返品</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2735097048762128&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「顧客注文のキャンセル、返品及び返金に関するポリシー」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2819248507766544" target="_blank" rel="noopener noreferrer">TikTok Shop「定期購入」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「販売手数料」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=4295762620581648&amp;lang=en" target="_blank" rel="noopener noreferrer">TikTok Shop「TikTokが資金提供するプロモーション」</a>（2026年12月30日確認）</li></ul><p class="src">販売条件は、出品時に販売者向けの最新の案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">出品する袋を一つ決めて、カテゴリーと照合する</a></li><li><a href="#s2">容器包装の五項目を、画面へ写す前に読む</a></li><li><a href="#s3">製造・輸入の届出と、自社で販売する役割を分ける</a></li><li><a href="#s4">療法食と広告の表現は、商品を受け入れる前に調べる</a></li><li><a href="#s5">ロットの期限と、包装の改版を別々に記録する</a></li><li><a href="#s6">撮影は、届く袋と表示の読み方に絞る</a></li><li><a href="#s7">定期購入と返品は、通常の注文と分けて判断する</a></li><li><a href="#s8">出荷費用は、袋を包んだ後の条件で計算する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>ペットフードの販売準備</b><p>包装、商品規格書、出品カテゴリーを用意し、撮影と表示を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=pet-food-labeling">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "犬・猫用フードに必要な日本語表示は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "名称、賞味期限、原材料名、原産国名、事業者の氏名または名称と住所です。商品名で対象動物が明らかでなければ、犬用・猫用などを併記します。両方を対象とする品もあります。事業者は製造者・輸入者・販売者のいずれかの種別も確認します。"}}, {"@type": "Question", "name": "小分けしたフードをTikTok Shopに出せますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopは小分けして再包装した商品を禁止例に挙げています。仕入れ先の正規包装のまま売れる品を候補にします。"}}, {"@type": "Question", "name": "事業者の届出はどこで確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "自社が製造・輸入するのか、国内で流通する包装品を仕入れて売るのかを整理します。行政上の届出と、セラーセンターで該当する提出資料をそれぞれ確かめます。"}}, {"@type": "Question", "name": "療法食を紹介する場合はどこに確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "農林水産省の動物用医薬品等への該当性の案内を読み、必要に応じて所管の都道府県の薬務主管課へ現物表示と説明の内容を示します。TikTok Shopの出品条件も品目ごとに確かめます。"}}, {"@type": "Question", "name": "定期購入に設定すると送料はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "設定時に購入者への無料配送に同意します。対象商品かを確かめ、初回と継続の注文で自社が負担する送料と割引を別々に見積もります。"}}, {"@type": "Question", "name": "袋が破れていたという連絡も購入者都合ですか？", "acceptedAnswer": {"@type": "Answer", "text": "破損の連絡は購入者都合と分けます。注文、受け取った箱や袋、出荷したロットを照合し、販売者向け返品ポリシーで処理を確認します。"}}]}</script>
+</body>
+</html>

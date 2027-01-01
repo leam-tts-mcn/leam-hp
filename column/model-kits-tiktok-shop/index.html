@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>模型・工作キットはTikTok Shopで売れる？制作工程を見せる</title>
+<meta name="description" content="模型・工作キットのTikTok Shop販売で、同梱する接着剤・塗料の出品可否と配送条件を分け、組み立ての難しさや必要な道具を動画で伝える方法を紹介します。">
+<link rel="canonical" href="https://leam.co.jp/column/model-kits-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="模型・工作キットはTikTok Shopで売れる？制作工程を見せる">
+<meta property="og:description" content="模型・工作キットのTikTok Shop販売で、同梱する接着剤・塗料の出品可否と配送条件を分け、組み立ての難しさや必要な道具を動画で伝える方法を紹介します。">
+<meta property="og:url" content="https://leam.co.jp/column/model-kits-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/model-kits-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="模型・工作キットはTikTok Shopで売れる？制作工程を見せる">
+<meta name="twitter:description" content="模型・工作キットのTikTok Shop販売で、同梱する接着剤・塗料の出品可否と配送条件を分け、組み立ての難しさや必要な道具を動画で伝える方法を紹介します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/model-kits-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "模型・工作キットはTikTok Shopで売れる？制作工程を見せる", "description": "模型・工作キットのTikTok Shop販売で、同梱する接着剤・塗料の出品可否と配送条件を分け、組み立ての難しさや必要な道具を動画で伝える方法を紹介します。", "inLanguage": "ja", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/model-kits-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/model-kits-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop「禁止商品と対象外商品」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?article_type=agreement&identity=1&knowledge_id=2987512164255504&oec_region=JP&oec_site=default", "name": "TikTok Shop「販売者利用規約」"}, {"@type": "WebPage", "url": "https://www.post.japanpost.jp/question/dangerous-goods-search/detail.php?detail_id=175&lang=_ja", "name": "国内配送事業者の「航空危険物等品名検索」接着剤"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/product_safety/kodomo/pdf/kodomo_seller.pdf#page=2", "name": "経済産業省「乳幼児用玩具の販売規制」"}, {"@type": "WebPage", "url": "https://www.meti.go.jp/product_safety/consumer/pdf/2025Jan_block_setumei.pdf#page=16", "name": "経済産業省「乳幼児用玩具の範囲」"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "模型・工作キットはTikTok Shopで売れる？制作工程を見せる", "item": "https://leam.co.jp/column/model-kits-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=model-kits-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 模型・工作キットはTikTok Shopで売れる？制作工程を見せる</p><span class="cat">おもちゃ</span><h1>模型・工作キットはTikTok Shopで売れる？制作工程を見せる</h1><div class="meta"><time class="upd" datetime="2027-01-01">更新日：2027年1月1日</time><time datetime="2027-01-01">公開日：2027年1月1日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="組み立てる木の小屋と分けて並べた板のイラスト"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V412C946 375 802 415 592 424S170 360 0 415Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 519q490 -38 1001 0q-517 78 -1001 0Z" fill="#EFF1F4" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 528h995" fill="none" stroke="#DFE0E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 138l16 -10m-20 56 20 3m872 -56 23 11m-14 31 17 16m-924 250 23 8m932 -8 23-9" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M426 324 L595 269 L780 325 L605 393 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M426 324 V493 L605 553 V393 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M605 393 L780 325 V490 L605 553 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 328 L541 180 L677 230 L605 393 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M541 180 L705 123 L804 322 L677 230 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M610 395 L678 239 L799 328" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M463 390 L522 409 V467 L463 448 Z" fill="#DFE0E2" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M646 429 L708 406 V512 L646 531 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M737 382 L761 372 V414 L737 424 Z" fill="#DFE0E2" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 377 L224 325 L381 377 L238 431 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 377 V401 L238 456 L381 404 V377 M238 431 V456" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129 378 L228 342 L331 378 L236 413 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 196 L257 151 L339 190 L225 235 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 196 V217 L225 257 L339 211 V190 M225 235 V257" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M883 319 L1066 245 L1128 278 L944 352 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M883 319 V345 L944 378 L1128 304 V278 M944 352 V378" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M866 439 L1023 387 L1113 428 L955 484 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M866 439 V464 L955 511 L1113 452 V428 M955 484 V511" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 511 H249 M900 548 H1120" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M954 399 L979 390 M922 410 L946 402" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>小屋の完成形と、箱を開けた状態の違いを撮影前に記録します。</figcaption></figure>
+<p class="lead">模型・工作キットは、同梱品を含めてTikTok Shopの出品条件を満たし、国内に配送できる商品なら販売を試せます。売れ行きを見るには、まず一つのキットで、完成形、箱の中身、組み立てに迷いやすい一工程を見せます。買う人が作業を想像できるかを確かめ、商品ページで必要な道具と届く部材を説明します。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">同梱の液体まで出品条件を確認する</a></li><li><a href="#s2">配送会社の引受と航空搭載を分けて調べる</a></li><li><a href="#s3">対象年齢と注意表示を出品と動画に反映する</a></li><li><a href="#s4">完成形から箱の中身へ戻る撮影順</a></li><li><a href="#s5">工程を見た人が買う前に選べるページにする</a></li><li><a href="#s6">初回の出荷と不足部品の対応を試す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<p>例えば木の小屋を組み立てるキットでは、完成品の写真のほか、壁の溝と床板がどうつながるかを手元で映すと、道具を用意してゆっくり組む工作か、差し込みを中心に進める工作かが伝わります。この記事では接着剤・塗料を同梱しない差し込み式の小屋を撮影例に使います。動画中で使う道具まで箱に入っているように見せないことも、商品選びを助ける大切な点です。</p>
+<h2 id="s1"><span class="no en">01</span>同梱の液体まで出品条件を確認する</h2>
+<p>TikTok Shopの禁止商品ポリシーは、安全上のリスクがある商品を禁止し、例として可燃性物質や有毒な化学物質などを挙げています。キット本体が木や紙でも、付属する溶剤、接着剤、塗料が該当する場合はセットのまま出品できません。「工作用」「少量」「水で洗える」といった表面の文言だけで可否を決めず、現物の表示と、必要に応じて仕入先の安全データシート（SDS）で品名・型番を確かめます。</p>
+<p>禁止商品に当たらない場合でも、販売者利用規約第6.1条で定義される危険物を販売・出品するには、TikTok Shopから明示的な書面許可が必要です。配送会社が荷物を引き受けることは、販売の許可にはなりません。ショップの出品条件を先に整理してから、使う配送方法を確かめます。</p>
+<p>SDSを取り寄せる場合は、キットの品番だけで依頼を終えず、付属品の容器にある製品名、品番とメーカー名を渡します。ケースだけ変わった別処方の部材や、途中で添付品が置き換わった在庫が混じることがあるからです。資料の製品名と手元の品名が一致しなければ、資料発行元に照会します。シートが用意できないことや仕入先の回答を得ていないことを、危険物に該当しない根拠には使いません。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" role="img" aria-label="動画を作る前にそろえる資料。同梱品、外箱と現物で液体の有無を確かめる。出品条件、禁止の該当性と危険物の販売許可。国内配送、引受条件・配送委託の同意を確認。年齢と注意、包装と説明書の記載を照合。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="490" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">動画を作る前にそろえる資料</text><rect x="31" y="108" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="130" width="38" height="38" rx="19" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="70" y="157" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">✓</text><text x="112" y="140" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">同梱品</text><text x="112" y="170" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">外箱と現物で液体の有無を確かめる</text><rect x="31" y="201" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="223" width="38" height="38" rx="19" fill="#F6F7F9" stroke="#0B0C10" stroke-width="2"/><text x="70" y="250" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">✓</text><text x="112" y="233" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">出品条件</text><text x="112" y="263" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">禁止の該当性と危険物の販売許可</text><rect x="31" y="294" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="316" width="38" height="38" rx="19" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="70" y="343" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">✓</text><text x="112" y="326" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">国内配送</text><text x="112" y="356" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">引受条件・配送委託の同意を確認</text><rect x="31" y="387" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="409" width="38" height="38" rx="19" fill="#F6F7F9" stroke="#0B0C10" stroke-width="2"/><text x="70" y="436" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">✓</text><text x="112" y="419" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">年齢と注意</text><text x="112" y="449" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">包装と説明書の記載を照合</text></svg><figcaption>図1：禁止品は候補から外し、規約上の危険物は販売許可と配送の条件をそれぞれ確かめます。</figcaption></figure>
+<div class="tw" role="region" aria-label="確認表" tabindex="0"><table><thead><tr><th scope="col">箱を開けて照合するもの</th><th scope="col">開く資料・見る箇所</th><th scope="col">次に取る行動</th></tr></thead><tbody><tr><td>接着剤・塗料</td><td>付属容器の表示と対応する安全資料</td><td>出品禁止の該当性と危険物の販売許可を確認</td></tr><tr><td>板材・小部品</td><td>外箱と説明書の同梱一覧</td><td>撮影見本と販売品が一致するかを確認</td></tr><tr><td>小さな子ども向けの品</td><td>設計対象・包装・注意表示</td><td>該当する年齢・表示の規制を確認</td></tr></tbody></table></div>
+<p>セットの組み方を途中で変えると、以前に撮った版の動画、入荷している在庫、販売する選択肢が食い違いやすくなります。例えば同じ完成形の「部材のみ」と「接着剤付き」は、片方の条件を両方へ当てはめず、各構成で可否を見ます。素材に撮影用の試作品を使ったなら、外箱と同一の製品で部品の数と包材を確認した上で、内容の写真は販売品に差し替えます。</p>
+<p>比較のため、仮に同じ小屋の組み立てキットを二つの構成で仕入れるとします。一方は木の部材と説明書だけ、もう一方は木の部材と塗料入りです。棚札に「小屋キット」としか書かれていないと、写真用に前者を開けて確認しても、注文時に後者を手に取ってしまいます。仕入先の品番と外箱に入った品目を表に取り、液体がない製品だけで先に販売できるかを決めます。液体入りに限定して出品条件を照会する場合、商品ページで使おうとした画像の控えと、出品する構成そのものの製品資料を添えます。</p>
+<p>接着剤・塗料以外でも、動作に使う電源や仕上げ用品が付く製品なら、販売品の箱を開けて同梱の一覧を更新します。仕入先の一枚の写真に出ていた備品が別売ということもあるため、商品名に「セット」と記載する場合はその範囲を買い手に説明します。資料にあるシリーズ共通一覧から、実際には入らない品目を除き、構成別の画像を用意します。撮影の後で構成を選ぶと、発売しない版だけ映像がそろってしまうことがあります。</p>
+<h2 id="s2"><span class="no en">02</span>配送会社の引受と航空搭載を分けて調べる</h2>
+<p>出品できると分かった後にも、配送で運べるかという確認が残ります。配送会社があるサービスで引き受けることは、ショップでの出品許可を意味しません。逆にショップで出品可能でも、販売者が選んだ便や届け先で、付属する液体を運べると決まるわけではありません。利用する発送手段を決めて、引受、航空搭載、品名欄の記載条件を確認します。</p>
+<p>国内配送事業者の「航空危険物等品名検索」には、接着剤の国内引受には引火点が30℃を超えること、国内の航空搭載には60℃を超えることを確かめ、いずれもその旨を品名欄に記すとあります。使用後に凝固した物は同じ案内で航空搭載が可能とされています。同社の接着剤に関する案内なので、塗料や別の配送会社には当てはめず、内容品に合う引受条件と約款を調べます。</p>
+<p>プラットフォームが手配する配送には、販売・出品の許可とは別に、販売者利用規約の別紙1が適用されます。この別紙では、危険物を委託するにはTikTok Shopによる事前の明示的な書面同意が必要で、輸送には関係法令も適用されるとされています。配送の同意によって、出品が禁止された品を販売できるようになるわけではありません。荷物の正確な内容を申告し、可否が確認できるまでは発送可能な在庫として登録しません。発送担当には、仕入担当から口頭で伝えるだけでなく、使用できる便、申告する内容品名、適用する品番の一覧を渡します。</p>
+<p>通常の配送と航空搭載とで判断が違う例があるため、試しに近隣へ届いたことだけを根拠に、他の地域も同じ配送設定にしないことが大切です。倉庫が複数ある場合も、利用している便の契約と出荷元が同一とは限りません。新しい倉庫へ移すときや配送会社を変更したときは、商品の配合が同じでも配送の確認をやり直します。地域によって実際に使える配送手段を確認できない場合は、その手段を選ぶと届くように見える案内を控えます。</p>
+<h2 id="s3"><span class="no en">03</span>対象年齢と注意表示を出品と動画に反映する</h2>
+<p>経済産業省は、主に家庭で出生後36か月未満の乳幼児が遊ぶことを目的に設計された乳幼児用玩具について、対象製品の販売に子供PSCマークが必要となる規制を案内しています。対象年齢と使用上の注意の表示も求められます。同省の販売者向け資料では、2025年12月25日より前に製造・輸入された製品には当該規制が適用されない旨を示しています。扱う現品がどの条件に当たるか、製造・輸入時期とともに確認します。</p>
+<p>３歳以上の使用を前提に設計された模型キットは、同省の資料で乳幼児用玩具からの除外例に挙がります。ただし、構造や広告、説明書から３歳未満向けと認められる場合は対象となり得ます。箱に印刷した数字だけで決めず、対象年齢の根拠、メーカーが示す注意の内容、動画に出演する人や実際の使い方の説明にずれがないかを確認します。乳幼児が遊んでいる映像を、画をにぎやかにするために差し込まないようにします。</p>
+<p>小部品がある工作では、完成品だけを見せると、箱を開けたときの部材の小ささが伝わりません。対象年齢や注意の説明は、商品ページの仕様欄と外箱の写真にそろえて掲載します。撮影準備では部品を種類別の皿に並べ、大人の手元で大きさと形を見せます。すべてのキットに同じ注意を足す方法では、刃物の使用有無や必要な作業場所など商品によって違う条件が埋もれます。</p>
+<p>年齢や取り扱いの表示が旧包装と新包装で違う場合、どちらが出荷されるかを確認します。対象年齢を表す数値のほか、保護者の付き添い、道具の扱い、部品の保管についてメーカーが示す条件を包装と説明書から拾います。制限が強くなった理由や適用ロットが分からないときは、ページ上で条件を推測せず、新旧の外箱を並べてメーカーへ確認します。分かった内容は、小さな文字を拡大しないと読めない写真だけに任せず、仕様欄で読み取れるようにします。</p>
+<h2 id="s4"><span class="no en">04</span>完成形から箱の中身へ戻る撮影順</h2>
+<p>工作キットの動画では、完成形を最初に映し、観客が形を理解したところで箱の中身を示します。小屋の作例では、板がバラバラの状態と、壁一面を取り付けた状態を交互に見せる構成が考えられます。壁板をはめる向きが撮影者の指の下に隠れたら、工程が簡単に見えるだけで、自分が組む場面を想像できません。接合部へカメラの角度を変え、溝と突起が両方見えるカットを撮ります。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 463" role="img" aria-label="手元で見せる接合箇所。差し込む前、溝と突起の向きを見せる。組み上げた後、溝と突起が接合した位置を映す。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="463" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">手元で見せる接合箇所</text><path d="M52 166 H132 V182 H159 V210 H132 V228 H52 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M207 166 H283 V228 H207 V210 H224 V182 H207 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M362 166 H459 V182 H484 V210 H459 V228 H362 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M459 166 H585 V228 H459 V210 H484 V182 H459 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M294 196 H338 M325 183 L339 196 L325 209" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="172" y="137" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="750">接合前</text><text x="473" y="137" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="750">接合後</text><rect x="30" y="305" width="580" height="48" rx="8" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><text x="54" y="339" text-anchor="start" fill="#0B0C10" font-size="26" font-weight="800">差し込む前</text><text x="244" y="339" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">溝と突起の向きを見せる</text><rect x="30" y="362" width="580" height="48" rx="8" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><text x="54" y="396" text-anchor="start" fill="#0B0C10" font-size="26" font-weight="800">組み上げた後</text><text x="244" y="396" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">溝と突起が接合した位置を映す</text></svg><figcaption>図2：接合前は溝と突起の向きを示し、接合後は板がつながった箇所を映します。</figcaption></figure>
+<p>小屋の室内に別の小物を置いて仕上がりを撮るなら、外した状態も映します。別添の色紙を貼った例なら、完成品の画像に「撮影用の装飾」と明記し、装飾を足す前の仕上がりの写真も用意します。箱から出した素材の色と塗装済みの作例が違う場合、買い手が箱を開けて初めて気づかないよう、同じ背景と照明で撮って色の差が分かるようにします。</p>
+<div class="tw" role="region" aria-label="確認表" tabindex="0"><table><thead><tr><th scope="col">撮影の区間</th><th scope="col">実際に映すもの</th><th scope="col">視聴者が確認できること</th></tr></thead><tbody><tr><td>０〜３秒</td><td>完成品を前から横へ向ける</td><td>完成形の奥行き</td></tr><tr><td>３〜８秒</td><td>部材・説明書・付属品を並べる</td><td>箱に入って届く物。別途用意する工具には別の表示を付ける</td></tr><tr><td>８〜16秒</td><td>二枚の板を合わせる前から接合後まで</td><td>向きと接合箇所</td></tr><tr><td>16〜24秒</td><td>屋根を載せた完成形と商品ページの案内</td><td>完成時の形と追加確認先</td></tr></tbody></table></div>
+<p>この構成は撮影の時間配分の例です。動画が24秒で終わることを制作所要時間にはしません。時間を案内するなら、初めて組む担当者が説明書を読み始めるところから作業を記録し、中断や待ち時間を集計対象にするかを先に決めます。測っていない工程は動画の下に所要時間を出さず、作業の数や道具の準備など確かめられた内容を示します。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 508" role="img" aria-label="組み立ての動画で映す順番。完成形、正面・側面と仕上がり。箱の中身、部材・説明書・付属品。別途用意、同梱しない工具は別に示す。接合、向きが分かる一工程。仕上げ、省いた工程は文字で補う。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="508" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">組み立ての動画で映す順番</text><rect x="32" y="108" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="117" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="150" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">完成形</text><text x="228" y="150" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">正面・側面と仕上がり</text><rect x="32" y="186" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="195" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="228" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">箱の中身</text><text x="228" y="228" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">部材・説明書・付属品</text><rect x="32" y="264" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="273" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="306" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">別途用意</text><text x="228" y="306" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">同梱しない工具は別に示す</text><rect x="32" y="342" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="351" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="384" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">接合</text><text x="228" y="384" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">向きが分かる一工程</text><rect x="32" y="420" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="429" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="462" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">仕上げ</text><text x="228" y="462" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">省いた工程は文字で補う</text></svg><figcaption>図3：別に使う工具は箱の中身と分け、使う場面に「別途用意」と表示します。</figcaption></figure>
+<p>映像の編集では、組み始めたときの盤面と完成直前の盤面を別に残します。差し込んだ後に裏側から押さえる工程があるなら、接合の寄りカットだけで完了したように編集しません。時間の都合で工程を飛ばすときは、説明書のどの作業を省いたかを、購入の判断に関係する範囲で画面に添えます。持ち替えの様子が分かる少し引いたカットがあると、指先の寄りだけでは見えない素材の大きさや、作業台に置き直す場面を伝えられます。</p>
+<p>香りや質感など映像だけでは確かめにくいことを説明する場合は、メーカーの仕様か撮影した現品の観察まで範囲を示します。木目が個体ごとに違う製品では、撮影小屋の木目の配置が届く商品にも同じように現れる説明を避けます。写真を揃えるときは大きさの基準になる物を一つ決め、撮影用の比較物を販売セットに含めるように見せないよう、写真の補足文も確認します。</p>
+<h2 id="s5"><span class="no en">05</span>工程を見た人が買う前に選べるページにする</h2>
+<p>購入ページの上部には、商品名に続けて完成サイズ、対象年齢、箱に入るもの、別途必要なものを並べます。届いた状態の寸法からは、組み上げて棚に載るかを判断できません。外箱の寸法は発送・保管用、完成寸法は置き場所を考えるための寸法、と欄の名前を変えます。仕上げに塗装が必要な製品では、色を選んで塗る工程と、製品が塗装済みかどうかを分けて示します。</p>
+<p>撮影の「箱の中身」カットを流用する場合は、動画では画面外だった部品まで商品写真に入れます。基本セットと拡張セットがあるときは、同じ完成写真だけで両方を選ばせず、追加で届く板や部材を並べた写真を拡張側に付けます。仕入単位の箱に複数セットが入っている場合は、出荷単位を撮影時の並びから外さないよう担当者同士で印を付けます。</p>
+<p>説明書の完成図だけを見る担当と、実際に作る担当で、追加工具の認識が違うことがあります。商品の構成を知らない社内の人に、動画と販売ページだけを渡し、今机に用意する物を一度書き出してもらいます。同梱されない道具まで入っていると思われたら、画像の近くに「別途用意」の表示を置き、動画でも開封直後に同じ情報を出します。事前に工具を選ぶ必要のない品は、その製品の確認済みの仕様に合わせて表示します。</p>
+<h2 id="s6"><span class="no en">06</span>初回の出荷と不足部品の対応を試す</h2>
+<p>同梱品の一覧を用意したら、初回は倉庫の販売品を一箱選び、入荷ラベルから出荷する組み合わせまで追い、完成まで試作します。撮影途中で失敗した部材を予備品に交換した場合は、販売品にも予備があるかを確かめます。別箱から取り出した部品を使って撮った完成例を、そのまま購入ページの同梱写真として使うと、箱を開けた人が不足と感じることがあります。</p>
+<p>問い合わせを受けたときは、「どの部位か」「説明書の部品番号は何か」「箱のロットはどこにあるか」を聞けるように決めます。部品の不足と、抜き型の中に取り残した部品を見つけられないことでは、案内が異なります。購入者が一度で部品を示せるよう、商品ページのよくある質問で説明書の部品番号の見つけ方と窓口を示します。個別の誤使用を勧めず、使用上の注意が分からない場面ではメーカー資料に沿って案内します。</p>
+<p>出荷担当が見る梱包メモには、現物の包装を開けずに構成を見分けられる項目を置きます。版ごとの識別が外装に出ていない場合は、検品で設定した棚札を使い、混在した箱から出荷しない手順にします。複数個をまとめて買った注文を想定し、箱数と部材数を同じ見出しにしないことも大切です。配送区分が変わる品を同時に出す場合は、同梱発送の可否を担当便であらためて確認し、仮の作業例をそのまますべての注文に当てはめません。</p>
+<p>余った少量の部品を別袋に入れ直して販売用の箱に足すような調整は、登録時の構成と実際の内容の不一致を生みます。足りないと分かった時点で仕入先の交換手順へ戻り、使える在庫だけを分けます。返品された品を再度出荷できるかの判断も、開封や欠品の有無が分かる担当者が行い、同梱の液体があった場合は配送会社に条件を確かめます。原価を見積もるときは、未開封の販売品と試作・撮影で開封する見本の費用を分け、部品照合、緩衝材、サイズ別の国内送料の項目を置きます。配送条件により必要な便が変わる場合は、使える便を確定してから見積もりに反映します。</p>
+<p>動画を変える順番は質問の内容を見て決めます。箱の中身についての質問が多ければ、部材を広げた静止画の確認を先に行い、差し込みの向きが伝わらなければ手元のカットを撮り直します。出品や配送の条件に変更が見つかった場合は対象の販売を先に確認し、公開するかを決めてから動画を直します。組み立てを映すことと、安心して発送できる商品を販売することを、同じ品番で結び付けておくと対応しやすくなります。</p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2>
+<details><summary>接着剤が少しだけ入る工作キットは出品できますか？</summary><div class="a">量だけでは判断できません。禁止品に当たる同梱品が入ったセットは出品できず、規約上の危険物を販売・出品する場合はTikTok Shopの明示的な書面許可が必要です。</div></details>
+<details><summary>配送会社が引き受ければTikTok Shopでも販売できますか？</summary><div class="a">配送の引受とは別に、出品ポリシーと規約上の販売条件を満たす必要があります。TikTok Shopが手配する配送で危険物を送る場合は、委託前の明示的な書面同意と関係法令への適合も必要です。</div></details>
+<details><summary>３歳以上と書けば乳幼児用玩具の規制対象から外れますか？</summary><div class="a">設計、構造、広告、説明書も確認します。表示が３歳以上でも、実際に３歳未満の乳幼児の使用を意図していると認められる場合は対象となり得ます。</div></details>
+<details><summary>最初の動画では完成形と作業のどちらを先に見せますか？</summary><div class="a">まず完成形を見せ、その直後に箱の中身と迷いやすい工程を映します。小屋の例では板の溝と突起の向きが見えるカットを用意します。</div></details>
+<details><summary>制作時間は短く編集した動画から案内できますか？</summary><div class="a">編集後の尺と実際の制作時間は別です。時間を示す場合は作業の区間と待ち時間の扱いをそろえて、実際に組み立てた記録を使います。</div></details>
+<details><summary>装飾に使った別売品はどう扱いますか？</summary><div class="a">別売であることがその画像で分かるようにし、同梱品だけの作例も用意します。仕様欄には別途必要な工具と、任意の装飾用具を区別して記載します。</div></details>
+<div class="ctabox"><div class="ct">模型・工作キットの撮影と商品ページを相談する</div><p>実際に販売するキットを使い、動きで伝える工程と商品ページに残す同梱品・注意表示を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=model-kits-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「禁止商品と対象外商品」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?article_type=agreement&amp;identity=1&amp;knowledge_id=2987512164255504&amp;oec_region=JP&amp;oec_site=default" target="_blank" rel="noopener noreferrer">TikTok Shop「販売者利用規約」</a>（2026年12月30日確認）</li><li><a href="https://www.post.japanpost.jp/question/dangerous-goods-search/detail.php?detail_id=175&amp;lang=_ja" target="_blank" rel="noopener noreferrer">国内配送事業者の「航空危険物等品名検索」接着剤</a>（2026年12月30日確認）</li><li><a href="https://www.meti.go.jp/product_safety/kodomo/pdf/kodomo_seller.pdf#page=2" target="_blank" rel="noopener noreferrer">経済産業省「乳幼児用玩具の販売規制」</a>（2026年12月30日確認）</li><li><a href="https://www.meti.go.jp/product_safety/consumer/pdf/2025Jan_block_setumei.pdf#page=16" target="_blank" rel="noopener noreferrer">経済産業省「乳幼児用玩具の範囲」</a>（2026年12月30日確認）</li></ul><p class="src">販売条件は、出品時に販売者向けの最新の案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/toys-hobby/">おもちゃ・ホビーのTikTok Shop｜ライブで売れる理由と準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">同梱の液体まで出品条件を確認する</a></li><li><a href="#s2">配送会社の引受と航空搭載を分けて調べる</a></li><li><a href="#s3">対象年齢と注意表示を出品と動画に反映する</a></li><li><a href="#s4">完成形から箱の中身へ戻る撮影順</a></li><li><a href="#s5">工程を見た人が買う前に選べるページにする</a></li><li><a href="#s6">初回の出荷と不足部品の対応を試す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>模型・工作キットの販売準備</b><p>同梱品と配送の条件を先にそろえ、手元の映像で組み立て方が伝わる構成にします。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=model-kits-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "接着剤が少しだけ入る工作キットは出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "量だけでは判断できません。禁止品に当たる同梱品が入ったセットは出品できず、規約上の危険物を販売・出品する場合はTikTok Shopの明示的な書面許可が必要です。"}}, {"@type": "Question", "name": "配送会社が引き受ければTikTok Shopでも販売できますか？", "acceptedAnswer": {"@type": "Answer", "text": "配送の引受とは別に、出品ポリシーと規約上の販売条件を満たす必要があります。TikTok Shopが手配する配送で危険物を送る場合は、委託前の明示的な書面同意と関係法令への適合も必要です。"}}, {"@type": "Question", "name": "３歳以上と書けば乳幼児用玩具の規制対象から外れますか？", "acceptedAnswer": {"@type": "Answer", "text": "設計、構造、広告、説明書も確認します。表示が３歳以上でも、実際に３歳未満の乳幼児の使用を意図していると認められる場合は対象となり得ます。"}}, {"@type": "Question", "name": "最初の動画では完成形と作業のどちらを先に見せますか？", "acceptedAnswer": {"@type": "Answer", "text": "まず完成形を見せ、その直後に箱の中身と迷いやすい工程を映します。小屋の例では板の溝と突起の向きが見えるカットを用意します。"}}, {"@type": "Question", "name": "制作時間は短く編集した動画から案内できますか？", "acceptedAnswer": {"@type": "Answer", "text": "編集後の尺と実際の制作時間は別です。時間を示す場合は作業の区間と待ち時間の扱いをそろえて、実際に組み立てた記録を使います。"}}, {"@type": "Question", "name": "装飾に使った別売品はどう扱いますか？", "acceptedAnswer": {"@type": "Answer", "text": "別売であることがその画像で分かるようにし、同梱品だけの作例も用意します。仕様欄には別途必要な工具と、任意の装飾用具を区別して記載します。"}}]}</script>
+</body>
+</html>

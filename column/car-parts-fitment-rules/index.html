@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>車用品のTikTok Shop出店｜適合車種と法規確認の分け方</title>
+<meta name="description" content="車用品をTikTok Shopで販売する前に、制限付きカテゴリーの出品条件、装着できる車種と保安基準の違い、商品ページで伝える型式・年式・除外条件を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/car-parts-fitment-rules/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="車用品のTikTok Shop出店｜適合車種と法規確認の分け方">
+<meta property="og:description" content="車用品をTikTok Shopで販売する前に、制限付きカテゴリーの出品条件、装着できる車種と保安基準の違い、商品ページで伝える型式・年式・除外条件を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/car-parts-fitment-rules/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/car-parts-fitment-rules.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="車用品のTikTok Shop出店｜適合車種と法規確認の分け方">
+<meta name="twitter:description" content="車用品をTikTok Shopで販売する前に、制限付きカテゴリーの出品条件、装着できる車種と保安基準の違い、商品ページで伝える型式・年式・除外条件を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/car-parts-fitment-rules.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "車用品のTikTok Shop出店｜適合車種と法規確認の分け方", "description": "車用品をTikTok Shopで販売する前に、制限付きカテゴリーの出品条件、装着できる車種と保安基準の違い、商品ページで伝える型式・年式・除外条件を整理します。", "inLanguage": "ja", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/car-parts-fitment-rules/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/car-parts-fitment-rules.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop「制限付き商品」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop「禁止商品と対象外商品」"}, {"@type": "WebPage", "url": "https://www.mlit.go.jp/jidosha/carinf/rcl/faq_sub/answer003.html", "name": "国土交通省「道路運送車両の保安基準とは何ですか」"}, {"@type": "WebPage", "url": "https://www.mlit.go.jp/jidosha/jidosha/tenkenseibi/huseikaizou/h1/h1-2/", "name": "国土交通省「不正改造の具体例」"}, {"@type": "WebPage", "url": "https://wwwtb.mlit.go.jp/hokkaido/q%26a/q%26a2/index.html", "name": "北海道運輸局「業務に関係する主なQ&amp;A」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop「出品ポリシー」の複数商品のリスト"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "車用品のTikTok Shop出店｜適合車種と法規確認の分け方", "item": "https://leam.co.jp/column/car-parts-fitment-rules/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=car-parts-fitment-rules">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 車用品のTikTok Shop出店｜適合車種と法規確認の分け方</p><span class="cat">車</span><h1>車用品のTikTok Shop出店｜適合車種と法規確認の分け方</h1><div class="meta"><time class="upd" datetime="2027-01-01">更新日：2027年1月1日</time><time datetime="2027-01-01">公開日：2027年1月1日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="車の後部と品番資料、測定具のイラスト"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V412C946 375 802 415 592 424S170 360 0 415Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 519q490 -38 1001 0q-517 78 -1001 0Z" fill="#EFF1F4" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 528h995" fill="none" stroke="#DFE0E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 138l16 -10m-20 56 20 3m872 -56 23 11m-14 31 17 16m-924 250 23 8m932 -8 23-9" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M223 356 L260 272 Q273 242 332 222 L450 179 Q522 159 638 166 L751 192 Q791 203 838 266 L912 284 Q980 296 989 349 L992 413 Q992 446 947 456 H266 Q213 456 214 419 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253 330 H949 M228 398 H971" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M426 232 Q532 190 618 200 L713 218 Q743 223 773 267 H375 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M574 201 V265 M537 295 H584" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M239 343 H323 V368 H234 Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M859 310 L942 324 L958 349 H857 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M321 424 A70 70 0 1 0 461 424 A70 70 0 1 0 321 424" fill="#0B0C10" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 424 A39 39 0 1 0 430 424 A39 39 0 1 0 352 424" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M766 424 A70 70 0 1 0 906 424 A70 70 0 1 0 766 424" fill="#0B0C10" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M797 424 A39 39 0 1 0 875 424 A39 39 0 1 0 797 424" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 123 H273 L302 158 V287 H89 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M273 123 V158 H302 M118 180 H255 M118 209 H255 M118 237 H204 M118 264 H178" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M951 100 H1101 V140 H1008 V230 H951 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M979 155 V174 M979 191 V209 M1024 122 V139 M1058 122 V139" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M124 502 H1090 M154 538 H375 M866 538 H1061" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204 488 V516 M264 488 V516 M940 488 V516 M1004 488 V516" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M587 286 V395 H714 M482 455 H750" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 81 H227 M1019 183 H1122" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>車種固有の条件は、対象の現物と資料の両方を用意して照合します。</figcaption></figure>
+<p class="lead">車用品をTikTok Shopで販売するときは、出品できるカテゴリーか、部品が対象車両に装着できるか、装着後の車両が公道使用の基準を満たすかを分けて確認します。商品ページにはメーカー資料で確認できた型式・年式・装備の条件と除外例を載せ、装着後の基準に関する判断が必要な商品は、品番をそろえてメーカーや管轄窓口に相談できるようにします。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">出品資格・車種適合・法規確認の順に進める</a></li><li><a href="#s2">法人限定とタイヤ・関連用品の追加条件</a></li><li><a href="#s3">車種名が重なるときは購入者が確認できる項目を増やす</a></li><li><a href="#s4">保安基準は装着後の車両の状態で確認する</a></li><li><a href="#s5">商品ページには対象・除外・問い合わせの順で置く</a></li><li><a href="#s6">出荷前と問い合わせ時に同じ根拠へ戻る</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<p>制限付きの自動車・オートバイ商品は法人セラーが対象です。タイヤやエアバルブなどは「タイヤおよび関連用品」の追加条件に従います。このカテゴリーでは中古品や再生品を出品できません。先に商品ごとの出品資格を見極めると、撮影したのに販売ページを出せない手戻りを減らせます。ここでは車内トレーを商品ページの例に、尾灯を法規確認が要る部品の例にして、取り扱いを決めてから注文を受けるまでを整理します。</p>
+<h2 id="s1"><span class="no en">01</span>出品資格・車種適合・法規確認の順に進める</h2>
+<p>仕入れ担当から品番が来たら、最初に商品名、包装の品番表示、目的、取付位置、仕入先の資料名を一つの行にまとめます。「車用」のような検索語では、タイヤ関連用品と車内収納用品を見分けられません。メーカーの分類と商品の実体を基に販売者向けのカテゴリー説明を読み、審査が必要な場合は承認の確認まで商品公開を保留します。</p>
+<p>次に、その品番がどんな車両側の条件を前提とするかをメーカー資料で確認します。車種名が一致しても、年度途中の変更やグレードによる専用パネルの違いが記載されていれば、ページも範囲を絞ります。物理的な装着の条件を拾った後に、公道使用の判断が必要な対象を分けます。走行や灯火に関わる部品は、資料にある確認先まで同じ行に控えると、問い合わせを受けたときに撮影担当の判断で回答する場面を避けられます。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-label="車用品を出品する前の照合。出品資格、カテゴリー・申請・資料。車種適合、商品品番と車両側の条件。法規確認、装着後の状態と相談先。掲載、対象・除外・購入前の確認。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="430" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">車用品を出品する前の照合</text><rect x="32" y="108" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="117" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="150" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">出品資格</text><text x="228" y="150" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">カテゴリー・申請・資料</text><rect x="32" y="186" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="195" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="228" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">車種適合</text><text x="228" y="228" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">商品品番と車両側の条件</text><rect x="32" y="264" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="273" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="306" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">法規確認</text><text x="228" y="306" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">装着後の状態と相談先</text><rect x="32" y="342" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="351" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="384" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">掲載</text><text x="228" y="384" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">対象・除外・購入前の確認</text></svg><figcaption>図1：３種類の照合結果を先に残すと、何を購入者へ案内できるかが決まります。</figcaption></figure>
+<div class="tw" role="region" aria-label="確認表" tabindex="0"><table><thead><tr><th scope="col">照合</th><th scope="col">判断に使うもの</th><th scope="col">出品表に残す内容</th></tr></thead><tbody><tr><td>出品資格</td><td>販売者向けカテゴリー説明</td><td>申請要否、提出物、承認状況</td></tr><tr><td>車種適合</td><td>メーカー資料と販売品の現物</td><td>品番、型式、年式、装備、除外</td></tr><tr><td>法規確認</td><td>国交省の基準、メーカー資料</td><td>装着後に確認すべき事項、相談先</td></tr></tbody></table></div>
+<p>承認通知、メーカー資料、撮影の記録は取得した日を別々に控えます。仕入先から新しい版が届いたとき、何を確認し直したかが残っていれば、旧在庫まで一律に同じ説明へ置き換える事故を防げます。品番が同じでも仕様変更があるとの連絡を受けたら、変更前後を判別できる識別情報から確認します。</p>
+<h2 id="s2"><span class="no en">02</span>法人限定とタイヤ・関連用品の追加条件</h2>
+<p>TikTok Shopの「制限付き商品」では、自動車・オートバイ商品を法人セラーに限定しています。ボディ、フレーム、バンパー、ベルトなどの部品は商品ポートフォリオ写真などの書類提出が求められ、商品仕様、適用モデル、製造元・原産地、使用方法や安全上の注意、アフターサービスの方針などを正確に開示するよう案内しています。電気用品安全法上の電気用品に該当する商品には、該当するPSEの要件も確認します。</p>
+<p>タイヤの欄は自動車・バイク用タイヤに加え、エアバルブ、空気圧を監視するTPMSセンサー、ホイールカバーなども対象に挙げています。このカテゴリーで中古品や再生品の販売はできません。販売できる商品は、TikTok Shopが指定するブランドの正規品です。運営実績とアフターサービスの体制に加え、所定の事業目的を含む履歴事項全部証明書、使用許諾書、該当する認証が求められます。倉庫に未使用の在庫が残っている場合でも、仕入れを決める前に、対象ブランドと使用許諾書などの最新の提出要件を公式案内で確かめてください。</p>
+<p>禁止商品には、交通安全法規や要件を回避・妨害する製品も挙げられています。禁止商品に該当する場合は出品できません。必要事項を商品説明に書けば承認の代わりになるわけでもありません。商品名や仕入先の呼び方だけでは区分がつかない場合、販売者向け窓口への問い合わせには製品仕様と実際の用途を添えます。出品条件の最新版は出品時に公式案内で確認してください。</p>
+<h2 id="s3"><span class="no en">03</span>車種名が重なるときは購入者が確認できる項目を増やす</h2>
+<p>例えば車内トレーに前期型用と後期型用があり、見た目が似ている場合を考えます。まずメーカー適合表から、車両の型式、対象年式、グレード、センターコンソールの装備の有無など、区分に使われている項目を抜き出します。そのうち買い手が実車で見分けられる条件は、位置を示した画像と同じ言葉で書きます。メーカーが年式判定に使う年月が分からない場合、初度登録年月と製造年月を置き換えて表に載せる前に、どちらを指すかをメーカーに確認します。</p>
+<p>商品側の大きさを記載するときは、測定箇所も添えます。トレーの入口幅は開口部の左右の内縁間で測ります。最大幅はトレーのもっとも広い箇所の外縁間です。底面の長さも別の項目として扱います。撮影時に矢印を引く方向と商品ページの「幅」「奥行き」の定義を合わせます。幅が収まるように見えても、角の形や開閉部の位置で干渉することがあるので、寸法はメーカー適合表を読むための補助として扱います。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 463" role="img" aria-label="取付位置と測る範囲の伝え方。入口幅、開口部の左右の内縁間。最大幅、最も広い位置の外縁間。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="463" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">取付位置と測る範囲の伝え方</text><path d="M155 150 H485 L560 230 L477 263 H163 L80 230 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M182 174 H458 L511 224 L458 246 H182 L129 224 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M182 174 H458 M182 166 V182 M458 166 V182" fill="none" stroke="#0B0C10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 230 V278 M560 230 V278 M80 271 H560" fill="none" stroke="#B6173C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="320" y="133" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="750">入口幅</text><text x="320" y="298" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="750">最大幅</text><rect x="30" y="305" width="580" height="48" rx="8" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><text x="54" y="339" text-anchor="start" fill="#0B0C10" font-size="26" font-weight="800">入口幅</text><text x="244" y="339" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">開口部の左右の内縁間</text><rect x="30" y="362" width="580" height="48" rx="8" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><text x="54" y="396" text-anchor="start" fill="#0B0C10" font-size="26" font-weight="800">最大幅</text><text x="244" y="396" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">最も広い位置の外縁間</text></svg><figcaption>図2：入口幅と最大幅は測る位置が異なります。車両側の段差や開閉部は現車で別に確認します。</figcaption></figure>
+<p>適合表では「対象」「対象外」「資料に記載がない」を区別します。たとえば同じ型式でも純正の可動式ふたが付いた仕様が対象外なら、一覧の下端に押し込まず、該当する型式と同じ行に書きます。資料にない年式を問い合わせられた場合は、車齢や外観から当てはめず、メーカーに品番を示して確認します。顧客から写真を受け取る必要があるときは対象部位だけを尋ね、車検証全体や車台番号を公開コメントへ載せるよう案内しません。</p>
+<p>販売者向けの出品ポリシーでは、同じモデルの色・サイズなどのバリエーションは一つの商品ページにまとめ、異なるモデルを一つのページにまとめることはできません。前期用と後期用が別モデルなら各ページに登録し、それぞれに適合表を添えます。仕入れ側の適合表で複数の車種を一つの欄にまとめている場合も、販売ページの並びは購入者に合わせます。車種名を選んだあとに年式を探す構造なら、表の行も同じ順にし、選択肢には棚で読める品番を併記します。出荷担当者が注文票とラベルを見比べて取り違えに気づけるように、別型式用の写真は同じ角度で撮り、違う形状の箇所にだけ目印を入れます。</p>
+<p>一例として、倉庫の仮の商品台帳には前期用と後期用が一行ずつあり、前期用の販売対象を「型式A、前期、可動式ふたなし」、後期用を「型式A、後期、純正パネル装着車」とします。この記号と条件は比較のための例です。前期と分かっても、可動式ふたの有無を確認できないまま前期用を選べる画面なら、適合表の読み取る順番が選択画面に反映されていません。対象・除外の双方が分かる写真を用意し、ふたの形を十分に確認できる大きさで見せます。前期と後期で仕入先の基準となる年式区分が異なる車種なら、画面上の言葉も単に「前期」「後期」でそろえず、資料に対応する年月や装備を書きます。</p>
+<p>車種名と装備までは共通なのに、取付位置が左右で別品番になる場合もあります。まず左右をどの向きから見た呼び方か明記し、位置のイラストは同じ視点で描きます。正面から車体を見た写真に購入者の席からの向きを示す矢印が重なると、画像と選択欄で逆に見えることがあります。撮影時には位置比較の画像を一枚作り、商品登録画面でも縮小したときに向きの目印を読めるかを点検します。</p>
+<p>設計上の対象と在庫の内訳は、買い手に伝える前に個別に確認します。メーカーが右用だけを後継品へ切り替えたとき、仕入担当者が商品ページの全写真を置き換えると、左用にも新しい形の写真が出ることがあります。各選択肢が参照する画像ファイルを品番ごとにひも付け、一つだけ入れ替えた場合に他の選択肢で何が表示されるかも見ます。商品同梱の適合説明が古い場合は、ページだけでなく、到着後の問い合わせ時に渡す資料も点検します。</p>
+<h2 id="s4"><span class="no en">04</span>保安基準は装着後の車両の状態で確認する</h2>
+<p>国土交通省の説明では、道路運送車両の保安基準は車両の構造と装置について、安全確保と環境保全のために定められています。装置を取り付けた結果として車両が基準に適合しなくなるものは不正改造に当たり、基準に適合しない状態で公道を走行できません。物がはまるという結果だけで、公道で使えると案内できるわけではありません。</p>
+<p>例えば尾灯については、国土交通省が道路運送車両の保安基準第37条を挙げ、灯光色は赤色であることを示しています。装着できる灯体でも、点灯したときの色が違えば、この条件を満たしません。また赤色という一項目だけで取り付け後のすべての基準を満たしたと判断することもできません。商品名に「取り付け可能」と書くときは、それがメーカー適合表に示された車両への装着条件なのか、他の説明まで含むのかを点検します。</p>
+<p>販売者がページへ載せるのは、確認済みの部品品番、メーカー資料に記載された適用範囲、指定された取り付け・使用上の条件、相談先です。すでに車両側を変更している場合など、個別の車両で判断が要るときは、メーカー、取り付けを依頼する整備事業者、管轄の運輸支局等の検査・整備担当に相談できるようにします。相談用の控えには部品の図面や仕様資料の版を付け、撮影車の一例を根拠として別の車の可否を回答しません。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 374" role="img" aria-label="買う前に読む情報の分け方。取付けの照合、商品品番、車両の型式と年式、グレードと部位。公道使用の確認、装着後の状態、対象の保安基準、必要に応じ相談。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="374" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">買う前に読む情報の分け方</text><rect x="30" y="116" width="280" height="218" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="44" y="134" width="252" height="48" rx="9" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="170" y="166" text-anchor="middle" fill="#0B0C10" font-size="26" font-weight="800">取付けの照合</text><text x="170" y="224" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">商品品番</text><text x="170" y="258" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">車両の型式と年式</text><text x="170" y="292" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">グレードと部位</text><rect x="330" y="116" width="280" height="218" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="344" y="134" width="252" height="48" rx="9" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="470" y="166" text-anchor="middle" fill="#0B0C10" font-size="26" font-weight="800">公道使用の確認</text><text x="470" y="224" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">装着後の状態</text><text x="470" y="258" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">対象の保安基準</text><text x="470" y="292" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">必要に応じ相談</text></svg><figcaption>図3：車種や装備から調べる取り付け条件と、装着後の車両で確かめる公道使用の条件を分けます。</figcaption></figure>
+<p>法規の説明を更新する人と、商品選択肢を変える人が別の部署なら、片方だけで公開できないようにした方が現場で扱いやすくなります。メーカーの対象車種が増えたときは、写真に映した装備の前提や安全上の注意も読み直します。前提に変更がなければ既存素材を使い、変わる箇所が一つでもあれば、その画面と台詞だけを取り直せるように素材を分けておきます。</p>
+<h2 id="s5"><span class="no en">05</span>商品ページには対象・除外・問い合わせの順で置く</h2>
+<p>ページを開いた買い手が最初に探すのは、買おうとしている品番が自分の車に合う条件です。商品名の近くに車種・型式の識別情報を置き、続けて車載部の条件と除外装備を示します。掲載するメーカー名と原産地、付属品、使用上の注意は仕入先資料と販売品の表示を照合します。箱に含まれない取り付け部品を写真に使う場合は、その写真の中でも参考品と分かるようにします。</p>
+<p>社内のページ点検では、担当者に二つの選択肢を見せ、資料の「どの行」を読んで購入したかを聞きます。仮に利用予定の車両が前期型で可動式ふた付きの場合、説明の先頭だけを読んでカートへ進んでしまうなら、除外を末尾から型式の近くへ移します。反対に、型式と装備が確認できた人まで問い合わせに流れるなら、表の写真を拡大し、位置を示す言葉と選択名を対応させます。</p>
+<p>ショート動画が対象範囲の説明に使えるのは、どの車両側の条件を映しているか、その場で示せるときです。次は、車内トレーを停車中に撮る場合の当社の構成例です。撮影用の実車を用意できない場合は、部品単体と製品資料で確認できる内容までに絞り、車両側との合い方を想像の映像で埋めません。</p>
+<div class="tw" role="region" aria-label="確認表" tabindex="0"><table><thead><tr><th scope="col">尺</th><th scope="col">映すもの</th><th scope="col">字幕の役割</th></tr></thead><tbody><tr><td>０〜４秒</td><td>取り付け位置と品番ラベル</td><td>どの品番の映像かを知らせる</td></tr><tr><td>４〜10秒</td><td>入口と奥側、ふたのない撮影例</td><td>照合すべき箇所を示す</td></tr><tr><td>10〜16秒</td><td>実物と測定位置の寄り</td><td>幅を測った両端を示す</td></tr><tr><td>16〜22秒</td><td>適合表と除外装備の欄</td><td>商品ページで確認する行へ案内</td></tr></tbody></table></div>
+<p>接触の有無を見せたいときは、部品だけの寄りと空間全体の画をつなげ、片方の映像でしか分からない条件を字幕だけに頼らないようにします。取付作業が別途必要な商品は、その作業まで動画で教える範囲とするかをメーカー資料に沿って決めます。専門作業が前提の商品は、購入後に気づくことがないよう商品名近くの条件欄へ記載します。</p>
+<p>投稿前には、動画を音を消して１回だけ再生し、映像中の条件と商品リンク先の条件が一致しているかを確かめます。型式や装備の説明を字幕の最終画面まで出さない構成の場合、冒頭だけを見た人にはどの車の例か分かりません。対象が一部の仕様に限られる商品では、冒頭から「撮影車の条件」を短く載せ、適合表に進んだ人が同じ項目名を見つけられるようにします。メーカーの適合更新が入った場合にも旧投稿から誘導が続くため、投稿日と使った資料の版を記録しておきます。</p>
+<h2 id="s6"><span class="no en">06</span>出荷前と問い合わせ時に同じ根拠へ戻る</h2>
+<p>注文票に同じ車種名が並んだときにも出荷棚で区別できるよう、色や通称より商品品番で照合します。箱にある品番と選択肢の品番、商品写真に写っているラベルが同じかを抜き取りで見ます。外装がそっくりな二つの箱を並べ、注文票を持った人が迷うようなら、棚札に対象型式と選択肢の名前を入れると違う箱を手に取った段階で気づきやすくなります。</p>
+<p>問い合わせの記録は「型式が分からない」「装備の差が判別できない」「装着後の公道使用を知りたい」など、購入者が止まった項目を残します。車種の質問が増えたからといって、適合一覧を広げる判断には使いません。資料の根拠が増えたときに適合表を追記し、問い合わせで位置が分からなかったときには写真を変えます。質問の種類に合わせて修正先を変える方が、ページ内の同じ注意を増やすより伝わりやすくなります。</p>
+<p>返品や欠品が起きた場合の窓口も出品前に用意します。たとえば正しい選択肢で買ったのに箱に異なる品番が入っていた場合と、選択肢の説明で対象外装備が読み取れなかった場合では調べる場所が違います。前者は出荷記録、後者は購入時に見られた商品ページと問い合わせ時の対応を確認します。現時点のページだけで判断すると、修正前の説明を読んだ購入者への対応を誤ることがあります。見積もりには、品番ごとの仕入れと梱包、実際の荷物の配送費、適合問い合わせを受ける担当の作業時間を入れます。メーカーの資料が年式ごとに分かれる品は、初回のページ制作と資料更新の工数を分けておくと、品番を増やす判断に使えます。</p>
+<p>受注開始前に一度、商品を知らない社内の人に、対象車の条件と別年式の条件をそれぞれ渡して注文直前まで進めてもらいます。対象車の人だけが選択肢を自分で決められ、範囲外の人は問い合わせ先を見つけられれば、ページの情報が意図どおり使えています。購入者へ必要な聞き取り項目だけを案内できるよう、回答文にも品番・型式・対象装備の欄を置きます。</p>
+<p>まず一つの品番を決め、出品資格、メーカーが示す車種適合、装着後に確認が必要な条件を一枚にそろえてください。販売品と撮影品が異なる場合は差分を記録し、未確認の装備や個別車両の判断が残ったら、公開前に資料の発行元または相談窓口へ戻します。</p>
+<h2 id="faq"><span class="no en">07</span>よくある質問</h2>
+<details><summary>個人セラーでも自動車・オートバイ商品を出品できますか？</summary><div class="a">TikTok Shopの制限付き商品ポリシーでは、自動車・オートバイ商品を法人セラーに限定しています。該当する商品カテゴリーと申請の要件を先に確認します。</div></details>
+<details><summary>中古タイヤや再生タイヤは販売できますか？</summary><div class="a">「タイヤおよび関連用品」カテゴリーでは中古品・再生品を出品できません。この枠で扱えるのはTikTok Shop指定のブランドの正規品で、使用許諾書など所定の書類や運営体制も必要です。</div></details>
+<details><summary>車種名が合えばそのまま選んでもらえますか？</summary><div class="a">メーカーの適合表に従い、型式、対象年式、グレード、装備などで対象を絞ります。同じ車種でも装備による除外があるときは、該当する車種と同じ行に書きます。</div></details>
+<details><summary>部品単体の幅を測れば適合の目安になりますか？</summary><div class="a">寸法はメーカー適合表を読む補助です。トレーなら、入口幅は開口部の左右の内縁間、最大幅は最も広い位置の外縁間で測ります。段差や開閉部があるときは、位置が分かる写真を添えます。</div></details>
+<details><summary>装着できる尾灯なら公道で使えますか？</summary><div class="a">国土交通省が示す尾灯の灯光色は赤色で、装着後の車両には該当する保安基準が適用されます。部品の取り付け可否と装着後の基準への適合は分けて確認します。</div></details>
+<details><summary>資料にない年式や変更済みの車両はどこに相談しますか？</summary><div class="a">適合資料の範囲はメーカーへ、取り付け後の個別条件は取り付けを依頼する整備事業者や管轄の運輸支局等へ相談します。商品品番と仕様資料を手元に置くと事情を伝えやすくなります。</div></details>
+<div class="ctabox"><div class="ct">車用品の撮影と商品ページを相談する</div><p>車種別の資料をもとに、車用品の適合表、選択肢、撮影で映す取付部位を整理します。まず、扱う品番とメーカー資料の版をお聞かせください。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=car-parts-fitment-rules">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">08</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「制限付き商品」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「禁止商品と対象外商品」</a>（2026年12月30日確認）</li><li><a href="https://www.mlit.go.jp/jidosha/carinf/rcl/faq_sub/answer003.html" target="_blank" rel="noopener noreferrer">国土交通省「道路運送車両の保安基準とは何ですか」</a>（2026年12月30日確認）</li><li><a href="https://www.mlit.go.jp/jidosha/jidosha/tenkenseibi/huseikaizou/h1/h1-2/" target="_blank" rel="noopener noreferrer">国土交通省「不正改造の具体例」</a>（2026年12月30日確認）</li><li><a href="https://wwwtb.mlit.go.jp/hokkaido/q%26a/q%26a2/index.html" target="_blank" rel="noopener noreferrer">北海道運輸局「業務に関係する主なQ&amp;A」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「出品ポリシー」の複数商品のリスト</a>（2026年12月30日確認）</li></ul><p class="src">販売条件は、出品時に販売者向けの最新の案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/car-bike-goods/">車・バイク用品のTikTok Shop｜取り付け動画と保安基準の確認</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">出品資格・車種適合・法規確認の順に進める</a></li><li><a href="#s2">法人限定とタイヤ・関連用品の追加条件</a></li><li><a href="#s3">車種名が重なるときは購入者が確認できる項目を増やす</a></li><li><a href="#s4">保安基準は装着後の車両の状態で確認する</a></li><li><a href="#s5">商品ページには対象・除外・問い合わせの順で置く</a></li><li><a href="#s6">出荷前と問い合わせ時に同じ根拠へ戻る</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>車用品の販売準備</b><p>出品条件・車種適合・装着後の法規確認を分け、買い手が手元の車と照合できる商品ページにします。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=car-parts-fitment-rules">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "個人セラーでも自動車・オートバイ商品を出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopの制限付き商品ポリシーでは、自動車・オートバイ商品を法人セラーに限定しています。該当する商品カテゴリーと申請の要件を先に確認します。"}}, {"@type": "Question", "name": "中古タイヤや再生タイヤは販売できますか？", "acceptedAnswer": {"@type": "Answer", "text": "「タイヤおよび関連用品」カテゴリーでは中古品・再生品を出品できません。この枠で扱えるのはTikTok Shop指定のブランドの正規品で、使用許諾書など所定の書類や運営体制も必要です。"}}, {"@type": "Question", "name": "車種名が合えばそのまま選んでもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "メーカーの適合表に従い、型式、対象年式、グレード、装備などで対象を絞ります。同じ車種でも装備による除外があるときは、該当する車種と同じ行に書きます。"}}, {"@type": "Question", "name": "部品単体の幅を測れば適合の目安になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "寸法はメーカー適合表を読む補助です。トレーなら、入口幅は開口部の左右の内縁間、最大幅は最も広い位置の外縁間で測ります。段差や開閉部があるときは、位置が分かる写真を添えます。"}}, {"@type": "Question", "name": "装着できる尾灯なら公道で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "国土交通省が示す尾灯の灯光色は赤色で、装着後の車両には該当する保安基準が適用されます。部品の取り付け可否と装着後の基準への適合は分けて確認します。"}}, {"@type": "Question", "name": "資料にない年式や変更済みの車両はどこに相談しますか？", "acceptedAnswer": {"@type": "Answer", "text": "適合資料の範囲はメーカーへ、取り付け後の個別条件は取り付けを依頼する整備事業者や管轄の運輸支局等へ相談します。商品品番と仕様資料を手元に置くと事情を伝えやすくなります。"}}]}</script>
+</body>
+</html>
