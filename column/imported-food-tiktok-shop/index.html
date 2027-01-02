@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>輸入食品のTikTok Shop出店｜国内販売の準備と表示の点検</title>
+<meta name="description" content="国内に在庫がある輸入食品をTikTok Shopに出品する前に、日本語の食品表示、原産国名、輸入者、販売カテゴリー、ロット・期限を現物と照合します。">
+<link rel="canonical" href="https://leam.co.jp/column/imported-food-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="輸入食品のTikTok Shop出店｜国内販売の準備と表示の点検">
+<meta property="og:description" content="国内に在庫がある輸入食品をTikTok Shopに出品する前に、日本語の食品表示、原産国名、輸入者、販売カテゴリー、ロット・期限を現物と照合します。">
+<meta property="og:url" content="https://leam.co.jp/column/imported-food-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/imported-food-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="輸入食品のTikTok Shop出店｜国内販売の準備と表示の点検">
+<meta name="twitter:description" content="国内に在庫がある輸入食品をTikTok Shopに出品する前に、日本語の食品表示、原産国名、輸入者、販売カテゴリー、ロット・期限を現物と照合します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/imported-food-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "輸入食品のTikTok Shop出店｜国内販売の準備と表示の点検", "description": "国内に在庫がある輸入食品をTikTok Shopに出品する前に、日本語の食品表示、原産国名、輸入者、販売カテゴリー、ロット・期限を現物と照合します。", "inLanguage": "ja", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/imported-food-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/imported-food-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop「制限付き商品：食品・飲料」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop「禁止商品と対象外商品」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&lang=ja-JP", "name": "TikTok Shop「カテゴリーの許可の申請」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop「出品ポリシー」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2819248507766544", "name": "TikTok Shop「定期購入」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/information/pamphlets/assets/food_labeling_cms201_261030_02.pdf", "name": "消費者庁「早わかり食品表示ガイド」令和8年10月版"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms203_261130_03.pdf#page=7", "name": "消費者庁「食品表示制度について」一般用加工食品の主な義務表示事項"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy", "name": "消費者庁「食物アレルギー表示に関する情報」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf", "name": "消費者庁「インターネット販売における食品表示の情報提供に関するガイドブック」"}, {"@type": "WebPage", "url": "https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/kyokatodokede/files/todokede_tebiki202610.pdf", "name": "東京都「食品関係営業届出の手引」"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms201_261118_01.pdf#page=6", "name": "消費者庁「第２回令和８年度食品表示懇談会」加工食品の表示様式"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/information/pamphlets/assets/food_labeling_cms201_261120_01.pdf#page=22", "name": "消費者庁「早わかり食品表示ガイド」基準別記様式1の⑥"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "輸入食品のTikTok Shop出店｜国内販売の準備と表示の点検", "item": "https://leam.co.jp/column/imported-food-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=imported-food-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 輸入食品のTikTok Shop出店｜国内販売の準備と表示の点検</p><span class="cat">食品</span><h1>輸入食品のTikTok Shop出店｜国内販売の準備と表示の点検</h1><div class="meta"><time class="upd" datetime="2027-01-02">更新日：2027年1月2日</time><time datetime="2027-01-02">公開日：2027年1月2日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="クラッカーの箱と裏面ラベル、国内出荷用の段ボールのイラスト"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V412C946 375 802 415 592 424S170 360 0 415Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 519q490 -38 1001 0q-517 78 -1001 0Z" fill="#EFF1F4" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 528h995" fill="none" stroke="#DFE0E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 138l16 -10m-20 56 20 3m872 -56 23 11m-14 31 17 16m-924 250 23 8m932 -8 23-9" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M119 209 L377 168 L474 216 L214 263 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119 209 V464 L214 511 V263 Z" fill="#DFE0E2" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M214 263 L474 216 V468 L214 511 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 283 L452 245 V449 L236 489 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263 302 L418 277 M263 326 L418 301" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284 391 L336 349 L397 377 L345 424 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M311 393 L312 394 M329 379 L330 380 M351 372 L352 373 M350 398 L351 399 M370 386 L371 387" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 193 L718 218 V474 L505 446 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M529 225 L691 244 M529 253 L690 272 M529 281 L691 300 M529 314 L691 333 M529 345 L691 364 M529 379 L650 394 M529 410 L620 421" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M755 318 L1011 273 L1123 330 L863 382 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M755 318 V459 L863 516 V382 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M863 382 L1123 330 V460 L863 516 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M807 309 L915 365 L951 359 L840 302 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M914 365 V411 L950 402 V358" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M992 410 L1087 391 V430 L992 450 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1012 420 L1067 409 M1012 436 L1050 429" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 526 H702 M851 541 H1120" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M608 160 L720 175" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>日本語の表示が付いた包装と、発送する商品を同じロットで照合します。</figcaption></figure>
+<p class="lead">TikTok Shopで輸入食品を売るときは、国内の仕入先から受け取った包装済みの在庫を使い、日本語の食品表示、原産国名、輸入業者、期限を現物でそろえます。適切な表示がない食品、賞味期限や消費期限が切れた食品、小分けして再包装した商品は、販売者向けポリシー上出品できません。出品申請を進める前に、商品カテゴリーの条件と、写真に写す包装が実際の出荷品と同じかを見ておきます。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">国内在庫の状態と食品カテゴリーを先に照合する</a></li><li><a href="#s2">食品表示は届く包装で読む</a></li><li><a href="#s3">商品ページは購入前と到着時の情報をつなぐ</a></li><li><a href="#s4">開封や味の動画は販売品を特定できる順に撮る</a></li><li><a href="#s5">入荷したロットの違いを出品と倉庫に戻す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<p>ここでは、店頭でも売れる包装に入った常温のクラッカーを国内の仕入先から仕入れ、国内の購入者へ届ける例で考えます。味の紹介だけを先に作ると、アレルゲンや期限、どの味の商品が届くかといった、購入者が知りたいことが後回しになりやすいものです。そのため、動画を撮るのは、まず一品の日本語表示と実物を照合してからにします。</p>
+<h2 id="s1"><span class="no en">01</span>国内在庫の状態と食品カテゴリーを先に照合する</h2>
+<p>輸入品の外装は、全体のデザインが同じでも、国内向けに付けられた日本語表示の版が違う場合があります。撮影サンプルの表示が正しくても、棚に置いた商品が別の表示なら、両方を同じ説明で販売できるとは限りません。</p>
+<p>撮影の前に、同じ品番の現物を棚から出してください。納品書や仕入先の品番と並べ、商品名、内容量、味の種類、入荷量、ロット、期限を見分けられるように控えます。</p>
+<p>TikTok Shopの「制限付き商品」では、食品・飲料などは、出品前に安全性・コンプライアンスに関する書類の提出が必要となる場合があります。必須情報を含む商品ラベルの画像、原材料や期限、該当する注意事項の提示も案内されています。申請が必要なカテゴリーなら、先に承認を得ます。</p>
+<p>販売者の側では、包装が配送に適しているか、保管から到着までの日数を見込んで残りの保存期限が妥当かも確かめます。</p>
+<p>日本の法令に照らして必要な表示がない商品は、「禁止商品と対象外商品」で出品禁止例に挙がっています。正しいラベルを商品ページに書き起こしても、現物の表示を確かめる作業は残ります。賞味期限切れと消費期限切れの食品、不正に加工・改変された食品、安全上の理由でリコール等の対象となった食品も、販売者向けポリシーの禁止例です。</p>
+<p>小分けして再包装した商品も、同じ案内で禁止例になっています。箱入りのクラッカーを撮るために開封したら、その箱は撮影用に取り分け、開けていない在庫を出荷します。入荷した箱から小袋へ詰め直して出品する運用は使いません。</p>
+<p>食品衛生法上の営業の手続きは、TikTok Shopの審査とは別です。東京都の食品関係営業届出の手引では、常温で長期間保存しても腐敗・変敗等による食品衛生上の危害のおそれがない包装食品の販売業を、許可や届出が不要な業種に挙げています。</p>
+<p>扱う品目がこの条件に合うか、加工作業や冷蔵の保管を伴うかなどで営業上の扱いが変わる場合は、営業場所を所管する保健所に、現物の包装、食品の種類、作業内容を伝えて確かめます。その回答が得られても、ショップの承認は別途確認します。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" role="img" aria-label="国内在庫の確認から受注・出荷まで。仕入と在庫、国内の取引記録・未開封の包装。日本語表示、原産国名・輸入業者・期限など。出品可否、審査・表示・梱包・残りの期限。受注と出荷、選択肢と実物のロットを照合。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="490" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">国内在庫の確認から受注・出荷まで</text><rect x="31" y="108" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="130" width="38" height="38" rx="19" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="70" y="157" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">1</text><text x="112" y="140" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">仕入と在庫</text><text x="112" y="170" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">国内の取引記録・未開封の包装</text><rect x="31" y="201" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="223" width="38" height="38" rx="19" fill="#F6F7F9" stroke="#0B0C10" stroke-width="2"/><text x="70" y="250" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">2</text><text x="112" y="233" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">日本語表示</text><text x="112" y="263" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">原産国名・輸入業者・期限など</text><rect x="31" y="294" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="316" width="38" height="38" rx="19" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="70" y="343" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">3</text><text x="112" y="326" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">出品可否</text><text x="112" y="356" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">審査・表示・梱包・残りの期限</text><rect x="31" y="387" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="409" width="38" height="38" rx="19" fill="#F6F7F9" stroke="#0B0C10" stroke-width="2"/><text x="70" y="436" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">4</text><text x="112" y="419" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">受注と出荷</text><text x="112" y="449" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">選択肢と実物のロットを照合</text></svg><figcaption>図1：禁止事項を確認した上で審査と出荷準備へ進み、受注後は現物のロットを照合します。</figcaption></figure>
+<p>定期購入も、販売者向け案内では食品・飲料が対象カテゴリーに挙がっています。ただ、商品ごとに対象となる要件があり、それを満たすか分からない時点では定期便を案内しません。設定には購入者への無料配送に同意する項目もあります。単発注文の配送条件をそのまま使わず、継続配送の費用と在庫の補充を先に確かめます。</p>
+<h2 id="s2"><span class="no en">02</span>食品表示は届く包装で読む</h2>
+<p>食品表示基準に沿う日本語表示があるかを確かめます。一般用加工食品で見る主な項目は、食品の名称、原材料名、添加物、内容量、消費期限または賞味期限、保存方法、表示内容に責任を持つ食品関連事業者の氏名または名称と住所です。輸入品では、さらに原産国名、輸入業者の名称・氏名と営業所の所在地も見ます。</p>
+<p>表示責任者の名称・住所と輸入業者の情報が同一で、同じ内容を省略できる場合などもあります。こうした制度上の扱いは、消費者庁の食品表示ガイド等に沿って確認します。</p>
+<p>輸入品の原産国名は、国内で製造・加工された食品の原料原産地名と同じ意味ではありません。海外で製造されたクラッカーの原産国名を見ただけで、小麦などの原材料がすべてその国で採れたとは説明しません。</p>
+<p>台本で国の名前を出すなら、包装に記載された原産国名なのか、仕入先資料で別に確かめた原材料の産地なのかを区別します。輸入業者の国内住所も、製造場所としては紹介しません。</p>
+<p>アレルゲンは、品番や味ごとに見てください。同じシリーズでも、味を変えると原材料とアレルゲンが変わることがあるためです。消費者庁は、容器包装された加工食品で特定原材料を含む旨の表示を義務付けています。小麦を使ったクラッカーなら、小麦を含むことが読める表示を確認します。</p>
+<p>原材料名を写真に載せるときは、後ろの括弧書きや添加物欄まで入れます。見出しだけで切れていると、その画像だけでは判断できません。</p>
+<p>栄養成分表示は、一般用の容器包装入り加工食品で原則必要です。熱量、たんぱく質、脂質、炭水化物、ナトリウムを食塩相当量に換算した量を確認し、何ｇ当たり・一袋当たりなど、表示の基準単位も読み取ります。品目や販売条件による例外もあるため、見当たらない情報があれば、自分で補わずに仕入先の仕様書と消費者庁のガイドを確認します。食品ごとの追加表示がある場合は、品目別の要件も見ます。</p>
+<div class="tw" role="region" aria-label="確認表" tabindex="0"><table><thead><tr><th scope="col">照合する情報</th><th scope="col">作業者が見る場所</th><th scope="col">変更があった場合</th></tr></thead><tbody><tr><td>原産国名と輸入業者</td><td>日本語ラベルと仕入資料</td><td>出品文と撮影素材を照合し直す</td></tr><tr><td>原材料・添加物・アレルゲン</td><td>選んだ味の現物の表示と仕様書</td><td>別の味の情報を表示しない</td></tr><tr><td>内容量と栄養成分の単位</td><td>本体の一括表示と栄養成分欄</td><td>包装単位とセット数を見直す</td></tr><tr><td>期限・保存条件</td><td>一括表示欄の位置案内、現物の期限印字、入荷記録</td><td>出荷可能なロットを分ける</td></tr></tbody></table></div>
+<p>ラベルから書き写すときは、数字と一緒に単位を見ます。一箱当たりで示す栄養成分を100ｇ当たりの値として載せると、数値自体を正しく写していても説明が変わります。「１袋」や「１食」も、包装の中で何を指すかを明記します。内容量が個包装の数で表現される場合、販売ページの「６袋」が個包装の個数なのか、外箱の販売単位なのかも確かめます。</p>
+<h2 id="s3"><span class="no en">03</span>商品ページは購入前と到着時の情報をつなぐ</h2>
+<p>原材料、アレルゲン、保存方法、内容量、原産国名などは、包装写真の小さな文字だけに頼らず、取引条件や品目に応じて商品欄でも見つけやすくすると、買い手が検討しやすくなります。消費者庁のインターネット販売のガイドブックは、こうしたEC上の食品情報提供を充実させるための参考資料です。容器包装に対する食品表示の要件とは、別の取り組みとして考えます。</p>
+<p>TikTok Shopの出品ポリシーは、同じ商品の味・容量などの違いを一つのページの選択肢に登録し、固定セットの内訳をSKUごとに明示するよう求めています。たとえば大袋と小袋を同じ商品ページに並べ、本文に大袋の内容量だけを書いているなら、小袋の選択肢にも分かりやすい量の記載が必要です。商品名と品番が同じに見えても、内容量が変わったときは写真とテキストを更新します。</p>
+<p>一袋当たりの熱量と、複数袋のセット全体の重量は混ぜないようにし、比較させる画像の単位と数を一致させます。写真に置いた皿や飲み物は、販売する食品に含むかどうかが分かるようにします。</p>
+<figure data-layout="部位"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 463" role="img" aria-label="日本語ラベルと期限の位置を撮る。側面、一括表示欄で期限の場所を見る。底面、箱に印字された期限を読む。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="463" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">日本語ラベルと期限の位置を撮る</text><path d="M114 130 L246 113 L337 151 L203 177 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 130 V236 L203 274 V177 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 177 L337 151 V247 L203 274 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M221 192 L317 172 V231 L221 251 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 203 L306 188 M232 215 L306 201 M232 227 L306 213" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M391 177 L512 150 L583 188 L463 216 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M391 177 V224 L463 264 L583 234 V188 M463 216 V264" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 187 L513 171 L544 188 L472 205 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470 186 L502 178 M486 193 L518 185" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="305" width="580" height="48" rx="8" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><text x="54" y="339" text-anchor="start" fill="#0B0C10" font-size="26" font-weight="800">側面</text><text x="244" y="339" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">一括表示欄で期限の場所を見る</text><rect x="30" y="362" width="580" height="48" rx="8" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><text x="54" y="396" text-anchor="start" fill="#0B0C10" font-size="26" font-weight="800">底面</text><text x="244" y="396" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">箱に印字された期限を読む</text></svg><figcaption>図2：販売する箱の側面にある記載場所の案内と、底面の日付を撮ります。</figcaption></figure>
+<p>賞味期限を他の事項と一括で表示するのが難しく、箱の別の面に印字する場合は、一括表示欄に記載場所を示します。底面に印字するクラッカーの箱なら、側面の欄に「賞味期限：箱の底面に記載」などの案内があり、底面の日付も読めることを見て、二つの面を同じ箱で撮影します。</p>
+<p>日付の順番が異なる海外の印字は、仕入先に確認し、日本語ラベルが示す表記と照合してから案内します。</p>
+<p>写真の日付は、現在出荷する在庫の期限と異なる場合があります。期限が印刷された位置を写真で説明するなら、撮影したロットが例であることと、注文時の期限案内がどこにあるかを同じ箇所で示します。</p>
+<p>ページに特定の日付や到着時の残り期間を書く場合は、出荷する現物で満たせるかをロット単位で確かめます。入荷時と到着時では残り期間が違うため、倉庫での保管と配送にかかる日数も考慮します。賞味期限か消費期限かは、表示されている名称どおりに書きます。</p>
+<p>ページができたら、スマートフォン相当の幅で開き、注文する前に「どの味」「いくつ」「何が原材料に入っているか」「どの条件で保管するか」が見つかるかを確かめます。画像の順番によっては、外装と一緒に載せた裏面のラベルまで購入者がたどり着けないことがあります。アレルゲンや保存方法は商品欄に載せ、拡大しなくても読める状態にして、動画からそこへ案内します。</p>
+<p>保存方法の問い合わせには、商品欄の言葉で答えます。冷暗所で保存するよう表示がある商品に、一律で「どこでも常温」と答えることは避けます。未開封の期間に適用される条件と、開封後に関する注意がある場合は、期間と状態を区別して案内します。</p>
+<h2 id="s4"><span class="no en">04</span>開封や味の動画は販売品を特定できる順に撮る</h2>
+<p>クラッカーを紹介する動画の構成例です。冒頭の４秒で未開封の箱の正面を映し、何味かが分かるようにします。次の７秒で一箱の中身を皿に出し、大きさや個包装の有無を見せます。続く７秒は、日本語表示の位置と、原材料など購入前に確認できる情報を示します。最後の６秒で届く数量を伝え、商品ページへつなげます。</p>
+<p>食感は、撮影担当者が現物を食べた感想として話します。特定の体質の人にも適する、という解釈につながる言い方はしないようにします。</p>
+<p>二種類の味を同じ皿に載せると、片方だけを販売している場合に、両方が同梱されるように見えることがあります。別の味も映すならカットを切り分け、冒頭でどの味を出品する動画かを示します。選択肢の名称と字幕の名称が同じなら、視聴者が商品ページを開いた後に味を確かめやすくなります。</p>
+<p>届く単位が一箱なのに、撮影の皿に二箱分を盛り付けたなら、使用した箱数と販売の箱数を明記します。「並んでいるものがすべて届く」と理解されないよう、ページの数量欄と動画の最後の案内を合わせます。</p>
+<p>撮影品のうち販売在庫に戻すのは、外箱やラベルだけを撮った未開封品です。仕入の包装が保たれ、表示が汚れていないかを現物で見てから戻します。</p>
+<h2 id="s5"><span class="no en">05</span>入荷したロットの違いを出品と倉庫に戻す</h2>
+<p>仕入先から包装の変更を知らされたときは、写真に写っている面だけでなく、原材料・添加物・アレルゲン、原産国、輸入業者、期限と保存方法を現品で確認します。原材料や輸入業者が変わるロットと、期限の印字だけが更新されたロットでは、直す場所が違います。</p>
+<p>ロットを選ばず出荷しているときに、旧品と新しい品の表示が違うと分かったら、まず対象の在庫を止めます。そのうえで、販売ページで案内した条件と一致する在庫から販売を再開できるかを確かめます。止めたロットは、発送できる棚から分けて置きます。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-label="入荷内容が変わった時の照合。原材料、添加物・アレルゲンも確認。輸入業者、名称・営業所所在地を照合。期限、表示と出荷時の残り期間。対応、出荷を止めて表示と在庫確認。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="430" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">入荷内容が変わった時の照合</text><rect x="32" y="108" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="117" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="150" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">原材料</text><text x="228" y="150" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">添加物・アレルゲンも確認</text><rect x="32" y="186" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="195" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="228" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">輸入業者</text><text x="228" y="228" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">名称・営業所所在地を照合</text><rect x="32" y="264" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="273" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="306" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">期限</text><text x="228" y="306" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">表示と出荷時の残り期間</text><rect x="32" y="342" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="351" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="384" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">対応</text><text x="228" y="384" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">出荷を止めて表示と在庫確認</text></svg><figcaption>図3：入荷した商品で違いを見つけたら、どの説明を見直すかと、その在庫を出せるかを確認します。</figcaption></figure>
+<p>味違いを同時に入荷するなら、箱の短辺に品名が出る向きで棚へ置き、似た外装でも表示を読んで取り出せるようにします。在庫管理番号は、同じ味で包装だけ違う場合と、内容が違う場合の扱いを決めてから作ります。購入者から連絡があったときに、どの入荷元のどのロットを出荷したかを追えるよう、仕入・倉庫・受注の情報も結び付けておきます。</p>
+<p>常温保存品であっても、包装に直射日光や高温多湿を避ける記載があれば、その条件に沿う保管場所と出荷前の取り扱いを決めます。配送中に外箱が潰れやすい商品なら、通常の出荷箱に入れて動きが大きくならないかも見ます。</p>
+<p>温度管理が必要な別の品目に広げる際は、同じ配送方式を当てはめる前に、表示、カテゴリーの条件、対応便を確かめ直します。</p>
+<p>購入者から「写真と原材料が違う」と連絡が来た場合は、写真の品番と注文された品番、届いた現物の日本語ラベルを比べます。見た目の変化だけと考えて販売を続けず、現行在庫と今出ている説明が一致しない可能性がある間は、追加出荷を止めます。仕入先には対象ロットと包装の写真を示し、公開情報をどの現物に合わせるかを確認します。判断していない安全性や摂取の可否について、購入者に推測で答えません。</p>
+<p>費用は、仕入額、検品の作業、梱包資材、契約の送料、販売手数料、期限が近い在庫の取り扱いに分けて見積もります。</p>
+<p>始めるときは一つの品番に絞り、販売資格、ラベルの確認日、撮影した包装、出荷するロットを同じ記録に載せます。日本語表示に不明な点があれば、仕入先や所管の窓口に確認します。登録するのは、ショップの最新の条件にも照らして、国内から出せる在庫だけです。</p>
+<h2 id="faq"><span class="no en">06</span>よくある質問</h2>
+<details><summary>国内で在庫を持つ輸入食品はすべて出品できますか？</summary><div class="a">食品カテゴリーの要件と現物の日本語表示を確かめます。包装が配送に適し、保管・配送を見込んで残りの保存期限が妥当かも見ます。法定表示がない食品や期限切れの食品は出品できません。</div></details>
+<details><summary>商品ページに日本語で説明すれば、包装の表示がなくても売れますか？</summary><div class="a">一般向けの包装済み加工食品では、食品表示基準に沿う包装上の日本語表示が必要です。賞味期限を一括で表示するのが難しく別の場所に印字する場合は、一括表示欄にその場所を示します。商品ページには購入前に確認できる情報を掲載します。</div></details>
+<details><summary>原産国名が分かれば、原材料の産地も同じと書けますか？</summary><div class="a">原産国名と原材料の産地は別の情報です。原材料の産地も説明する場合は、包装または仕入先の資料で根拠を確かめます。</div></details>
+<details><summary>食品の場合は必ず営業許可や届出が必要ですか？</summary><div class="a">常温で長期間保存しても食品衛生上の危害のおそれがない包装食品の販売業など、要件に合えば許可や届出が不要な業種があります。品目と作業の内容を所管の保健所に伝えて、該当する手続きを確認します。</div></details>
+<details><summary>輸入したクラッカーを小分けして再包装した物は扱えますか？</summary><div class="a">TikTok Shopは小分け再包装した商品を禁止例に挙げています。この記事の例では国内で仕入れた包装を開けず、そのまま販売します。</div></details>
+<details><summary>定期購入を設定するときは配送にどんな条件がありますか？</summary><div class="a">対象商品ごとの利用要件を確認します。販売者向け案内では定期購入を設定する際に、購入者へ無料配送を提供することへの同意を求めています。</div></details>
+<div class="ctabox"><div class="ct">輸入食品の撮影と商品ページを相談する</div><p>輸入食品の販売品と日本語表示の写真をもとに、出品時の資料、商品ページの情報、国内出荷で見る項目を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=imported-food-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">07</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「制限付き商品：食品・飲料」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「禁止商品と対象外商品」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=13591970645776&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「カテゴリーの許可の申請」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「出品ポリシー」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2819248507766544" target="_blank" rel="noopener noreferrer">TikTok Shop「定期購入」</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/information/pamphlets/assets/food_labeling_cms201_261030_02.pdf" target="_blank" rel="noopener noreferrer">消費者庁「早わかり食品表示ガイド」令和8年10月版</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms203_261130_03.pdf#page=7" target="_blank" rel="noopener noreferrer">消費者庁「食品表示制度について」一般用加工食品の主な義務表示事項</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy" target="_blank" rel="noopener noreferrer">消費者庁「食物アレルギー表示に関する情報」</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/information/guideline/assets/food_labeling_cms202_221202_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁「インターネット販売における食品表示の情報提供に関するガイドブック」</a>（2026年12月30日確認）</li><li><a href="https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/kyokatodokede/files/todokede_tebiki202610.pdf" target="_blank" rel="noopener noreferrer">東京都「食品関係営業届出の手引」</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/meeting_materials/assets/food_labeling_cms201_261118_01.pdf#page=6" target="_blank" rel="noopener noreferrer">消費者庁「第２回令和８年度食品表示懇談会」加工食品の表示様式</a>（2026年12月30日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/information/pamphlets/assets/food_labeling_cms201_261120_01.pdf#page=22" target="_blank" rel="noopener noreferrer">消費者庁「早わかり食品表示ガイド」基準別記様式1の⑥</a>（2026年12月30日確認）</li></ul><p class="src">販売条件は、出品時に販売者向けの最新の案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/food/">食品・飲料のTikTok Shop｜試食・期限・温度帯の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">国内在庫の状態と食品カテゴリーを先に照合する</a></li><li><a href="#s2">食品表示は届く包装で読む</a></li><li><a href="#s3">商品ページは購入前と到着時の情報をつなぐ</a></li><li><a href="#s4">開封や味の動画は販売品を特定できる順に撮る</a></li><li><a href="#s5">入荷したロットの違いを出品と倉庫に戻す</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>輸入食品の販売準備</b><p>国内在庫の日本語ラベル、食品カテゴリーの条件、発送するロットを対応させます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=imported-food-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国内で在庫を持つ輸入食品はすべて出品できますか？", "acceptedAnswer": {"@type": "Answer", "text": "食品カテゴリーの要件と現物の日本語表示を確かめます。包装が配送に適し、保管・配送を見込んで残りの保存期限が妥当かも見ます。法定表示がない食品や期限切れの食品は出品できません。"}}, {"@type": "Question", "name": "商品ページに日本語で説明すれば、包装の表示がなくても売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "一般向けの包装済み加工食品では、食品表示基準に沿う包装上の日本語表示が必要です。賞味期限を一括で表示するのが難しく別の場所に印字する場合は、一括表示欄にその場所を示します。商品ページには購入前に確認できる情報を掲載します。"}}, {"@type": "Question", "name": "原産国名が分かれば、原材料の産地も同じと書けますか？", "acceptedAnswer": {"@type": "Answer", "text": "原産国名と原材料の産地は別の情報です。原材料の産地も説明する場合は、包装または仕入先の資料で根拠を確かめます。"}}, {"@type": "Question", "name": "食品の場合は必ず営業許可や届出が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "常温で長期間保存しても食品衛生上の危害のおそれがない包装食品の販売業など、要件に合えば許可や届出が不要な業種があります。品目と作業の内容を所管の保健所に伝えて、該当する手続きを確認します。"}}, {"@type": "Question", "name": "輸入したクラッカーを小分けして再包装した物は扱えますか？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok Shopは小分け再包装した商品を禁止例に挙げています。この記事の例では国内で仕入れた包装を開けず、そのまま販売します。"}}, {"@type": "Question", "name": "定期購入を設定するときは配送にどんな条件がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "対象商品ごとの利用要件を確認します。販売者向け案内では定期購入を設定する際に、購入者へ無料配送を提供することへの同意を求めています。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>画集はTikTok Shopで売れる？判型と紙面紹介の準備</title>
+<meta name="description" content="TikTok Shopで画集を紹介する前に、新品と中古の販売条件、判型・重さ・製本の測り方、紙面を撮影する際の許諾、発送する版の示し方を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/art-books-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="画集はTikTok Shopで売れる？判型と紙面紹介の準備">
+<meta property="og:description" content="TikTok Shopで画集を紹介する前に、新品と中古の販売条件、判型・重さ・製本の測り方、紙面を撮影する際の許諾、発送する版の示し方を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/art-books-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/art-books-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="画集はTikTok Shopで売れる？判型と紙面紹介の準備">
+<meta name="twitter:description" content="TikTok Shopで画集を紹介する前に、新品と中古の販売条件、判型・重さ・製本の測り方、紙面を撮影する際の許諾、発送する版の示し方を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/art-books-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "画集はTikTok Shopで売れる？判型と紙面紹介の準備", "description": "TikTok Shopで画集を紹介する前に、新品と中古の販売条件、判型・重さ・製本の測り方、紙面を撮影する際の許諾、発送する版の示し方を解説します。", "inLanguage": "ja", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/art-books-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/art-books-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shop「販売手数料：書籍・雑誌・オーディオ」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop「出品ポリシー」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop「制限付き商品：中古品 - その他」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop「禁止商品と対象外商品」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/chosakuken/keiyaku_manual/1_1_2.html", "name": "文化庁「著作権契約マニュアル：利用許諾契約」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/taisetsu/point/index.html", "name": "文化庁「ここが知りたい著作権」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/", "name": "文化庁「他人の著作物を利用したい場合など」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915868047105&lang=ja-JP", "name": "TikTok Shop「トラフィックのリダイレクト」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915867260673&lang=ja-JP", "name": "TikTok Shop「未成年者出演コンテンツと未成年者向けコンテンツ」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/h21_hokaisei/", "name": "文化庁「著作権法改正等について」美術・写真の譲渡等の申出"}, {"@type": "WebPage", "url": "https://www.no-trouble.caa.go.jp/pdf/20230421la02_07.pdf#page=9", "name": "消費者庁「通信販売における返品特約の表示についてのガイドライン」"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "画集はTikTok Shopで売れる？判型と紙面紹介の準備", "item": "https://leam.co.jp/column/art-books-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=art-books-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 画集はTikTok Shopで売れる？判型と紙面紹介の準備</p><span class="cat">本</span><h1>画集はTikTok Shopで売れる？判型と紙面紹介の準備</h1><div class="meta"><time class="upd" datetime="2027-01-02">更新日：2027年1月2日</time><time datetime="2027-01-02">公開日：2027年1月2日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="大判の画集を閉じた状態と開いた状態、定規のイラスト"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V412C946 375 802 415 592 424S170 360 0 415Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 519q490 -38 1001 0q-517 78 -1001 0Z" fill="#EFF1F4" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 528h995" fill="none" stroke="#DFE0E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 138l16 -10m-20 56 20 3m872 -56 23 11m-14 31 17 16m-924 250 23 8m932 -8 23-9" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 297 L439 170 L620 251 L308 384 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 297 V410 L308 501 V384 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M308 384 L620 251 V365 L308 501 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M147 326 L289 405 V471 L147 395 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 411 L601 292 M330 433 L601 315 M330 454 L598 339" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M567 220 Q657 192 741 235 L874 285 Q823 273 758 289 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M741 235 Q852 162 978 190 L1102 247 Q1017 247 874 285 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M567 220 V305 L747 392 Q799 366 874 375 V285 Q825 275 758 289 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M874 285 Q980 242 1102 247 V336 Q1003 335 874 375 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M897 296 L995 267 L1040 276 L945 308 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M881 337 L1008 300 M624 283 L738 339 M624 306 L716 351" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M630 491 L1048 398 L1083 428 L666 529 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M682 488 L696 502 M736 475 L748 489 M791 463 L805 477 M846 450 L858 464 M900 438 L914 452 M954 425 L969 442 M1009 412 L1023 429" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 524 H332 M816 540 H1068" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M931 149 L1053 174 M875 152 L925 165" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>画集を置く場所を考えられるよう、判型と重さは現物を確かめます。</figcaption></figure>
+<p class="lead">新品の紙の画集は、書籍カテゴリーの出品条件を満たせばTikTok Shopで販売できます。中古の画集は扱いが別で、専用枠への招待と、出品前の承認が必要です。買う人には、棚に収めるときの外寸と重さ、机で開いたときの見開き幅、函や別冊の有無を伝えます。紙面を映したい場合は、現物の販売に使う画像と、作品を動画で観賞してもらうための素材を分けて準備します。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">中古の出品枠と、版ごとの函や別冊を確かめる</a></li><li><a href="#s2">閉じた本で測る数値と開いて測る数値を分ける</a></li><li><a href="#s3">出品画像と、作品を見せる映像を分ける</a></li><li><a href="#s4">動画と商品ページを閉じた本から組み立てる</a></li><li><a href="#s5">角の状態、梱包、出荷する版を確かめる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<p>大判の通常版、小さな普及版、函付きの別版。画集は、同じ作品名で並ぶと版どうしが混ざりやすい商品です。この記事では、撮影する版と測る場所を先に決めて、買う人が本を置く場所を思い浮かべられるようにする方法を紹介します。</p>
+<h2 id="s1"><span class="no en">01</span>中古の出品枠と、版ごとの函や別冊を確かめる</h2>
+<p>販売者向け案内には「書籍・雑誌・オーディオ」のカテゴリーがあります。新品の紙の画集は、実際に届ける内容を出品ポリシーに沿って商品ページに書きます。電子で渡すだけの画集は、無形の商品の対象外規定に該当します。</p>
+<p>画集は同じ題名でも、初刷と改訂版、函入り版と通常版などで、装丁や絵の収録範囲が違うことがあります。展示していた見本や出版社から借りた紙面を使うなら、その版が買い手に届く版と一致するかを先に確かめます。</p>
+<p>古書の画集が入るのは「中古品 - その他」の出品枠です。招待を受けたショップが、有効な古物商許可などの書類を提出し、出品前の承認を得て使います。</p>
+<p>出所不明・確認不能の品、明らかな欠陥または重大な欠陥がある品、実際の状態と説明が違う品は、この枠でも出品できません。箱の汚れ、カバーの傷み、別冊の欠品のように、写真では分かりにくいことも商品詳細に書きます。</p>
+<p>たとえば、解説用の別紙が手元にない画集が二冊あったとします。一冊は途中で紛失したもの、もう一冊は発売時から別紙が付かなかった版なら、商品説明で伝える事実は違います。函も、元から付かない版と、欠けている個体があります。検品に入る前に、その版の発売時の内訳を控えておいてください。</p>
+<p>新品の函付き版と中古の本体のみを両方売る場合は、片方の説明がもう片方の在庫に及ばないように、版・状態・付属品を個別に控えます。</p>
+<p>中古枠の案内では、購入者都合による返品を受け付けない扱いが示されています。一方、届いた画集が説明した版や状態と違う場合は購入者都合に含めず、該当注文について返品・返金の条件を確認します。販売者が返品特約を設ける場合は、消費者庁のガイドラインに沿って、商品ページと注文の最終確認画面で見つけやすく表示されるかを確認します。</p>
+<h2 id="s2"><span class="no en">02</span>閉じた本で測る数値と開いて測る数値を分ける</h2>
+<p>棚に収めたい人が知りたいのは閉じた外寸で、机に開いて眺めたい人が知りたいのは見開きの横幅と置く向きです。この二つは別の数字として測ります。</p>
+<p>閉じた本は、高さ、幅、背の厚み、重さを量ります。函付きなら、本体だけの数字と、函に入れた状態の数字の両方が要ります。函を含む寸法が書誌情報に載っていなければ、倉庫からその版を出して測ります。定規やはかりの写真には、測っているのが函なのか本体なのかを図注で添えます。</p>
+<p>表紙が本文より外に張り出している本は、平らに置いて最も外側を測ります。幅と高さの呼び方は、背をどちらに置いて測るかを決めてから使います。横長の画集と縦長の画集を並べるときは、どちらも実際に読む向きに置き、寸法の矢印もその向きにそろえます。片方を90度回転させた写真で寸法だけを比べても、机のどちら側に余裕が必要かは伝わりません。</p>
+<figure data-layout="測る"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 463" role="img" aria-label="閉じた本の寸法・重さと、見開き幅。閉じた本、高さ・幅・厚み・重さ。開いた本、見開き幅と開き方。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="463" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">閉じた本の寸法・重さと、見開き幅</text><path d="M91 120 H261 L289 141 V246 H91 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M111 143 H254 V227 H111 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 262 H292 M79 252 V273 M292 252 V273" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M355 155 Q417 132 478 164 Q530 129 583 138 V239 Q524 236 478 265 Q418 234 355 246 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M478 164 V265 M355 280 H583 M355 270 V290 M583 270 V290" fill="none" stroke="#0B0C10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="305" width="580" height="48" rx="8" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><text x="54" y="339" text-anchor="start" fill="#0B0C10" font-size="26" font-weight="800">閉じた本</text><text x="244" y="339" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">高さ・幅・厚み・重さ</text><rect x="30" y="362" width="580" height="48" rx="8" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><text x="54" y="396" text-anchor="start" fill="#0B0C10" font-size="26" font-weight="800">開いた本</text><text x="244" y="396" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">見開き幅と開き方</text></svg><figcaption>図1：本を閉じた状態で外寸と重さを、無理なく開いた状態で見開き幅を確認します。</figcaption></figure>
+<div class="tw" role="region" aria-label="確認表" tabindex="0"><table><thead><tr><th scope="col">測定・確認する対象</th><th scope="col">測り方と範囲</th><th scope="col">購入者の使い道</th></tr></thead><tbody><tr><td>閉じた本体</td><td>表紙の端から端までと背の厚み</td><td>棚に入る高さと幅を考える</td></tr><tr><td>函に収めた本</td><td>函を含む外側と重さ</td><td>保管する形と持ったときの重さを確かめる</td></tr><tr><td>開いた本</td><td>無理なく開いたときの最大幅</td><td>机に広げたときに使う範囲を考える</td></tr><tr><td>梱包した荷物</td><td>梱包材を含む寸法と重量</td><td>発送サービスのサイズを確認する</td></tr></tbody></table></div>
+<p>当社の仮の例で見てみます。本体を閉じた幅が24cm、函を含む幅が25cm、無理なく開いたときの横幅が46cmだったとします。函ごと棚に入れる人に伝える値は25cm、机の上で必要な幅の説明に使う値は46cmです。見開きの幅は、閉じた本の幅を２倍にして出すのではなく、開きの角度や背の形に応じて、読むときの状態で測ります。</p>
+<p>同じ判型でも、表紙の硬い上製本と、柔らかい表紙の画集とでは、机の上での開き方が変わります。ページを広げ切れると書く前に、実物を開いて、どこまで自然に開くかを撮って示します。背に力を加えて平らにした一枚を載せると、買い手が同じように開けると誤解する可能性があります。スタンドで支えて撮ったときは、撮影用の道具であることも書き添えます。</p>
+<p>重量は、本体だけなのか、函や付録も一緒に載せたのか、発送用の梱包まで含むのかで変わります。数字の横には、何を載せて量ったかを書きます。小さな秤では、はみ出した本が机に触れていないかも見ます。</p>
+<p>棚への収まりでは、棚板の間の高さが問題になる場合と、棚の奥行きが問題になる場合があります。背を外へ向けて立てるのと平積みにするのとで、照らし合わせる寸法が変わるので、図には置き方も描いておきます。保管の向きや積み重ね方について出版社の案内がある場合は、それに従います。</p>
+<p>撮影メモに「全体」とだけ書いてあると、梱包後の荷物なのか、函入りの商品なのかが読み取れません。「函に入れた画集」「発送箱を含む荷物」と、測った物の名前で書いておきます。数値を直したときは、写真に加えた数値と動画の字幕も一緒に直します。</p>
+<h2 id="s3"><span class="no en">03</span>出品画像と、作品を見せる映像を分ける</h2>
+<p>適法に販売できる本の表紙などに含まれる美術・写真を、販売の申出に必要な範囲で掲載するときは、著作権法第47条の2の対象となる場合があります。ただし、画像の大きさや表示精度などの条件があり、図版を鑑賞してもらう動画まで一律に認められるわけではありません。売る本がどれかを示す画像と、作品を見てもらう動画は、使い道の違う素材として分けます。条件の詳しい見方は「書籍のTikTok Shop動画」で確認できます。</p>
+<p>どの図版を使うかが決まる前に、判型や製本の違いだけを伝える構成も用意します。机の中心に本を置いて、閉じた厚みと背の形を撮り、その横に函を置きます。測定値と版名も一緒に出して、外観の説明だけでどの版か分かるようにします。書影を使うなら、その可否は先に確認します。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 374" role="img" aria-label="図版を映す場合と外観だけの場合。使える図版を映す、指定されたページ、使える範囲と媒体、必要なクレジット。外観で伝える情報、寸法・閉じた厚み、製本と開き方、函や別冊の有無。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="374" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">図版を映す場合と外観だけの場合</text><rect x="30" y="116" width="280" height="218" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="44" y="134" width="252" height="48" rx="9" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="170" y="166" text-anchor="middle" fill="#0B0C10" font-size="26" font-weight="800">使える図版を映す</text><text x="170" y="224" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">指定されたページ</text><text x="170" y="258" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">使える範囲と媒体</text><text x="170" y="292" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">必要なクレジット</text><rect x="330" y="116" width="280" height="218" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="344" y="134" width="252" height="48" rx="9" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="470" y="166" text-anchor="middle" fill="#0B0C10" font-size="26" font-weight="800">外観で伝える情報</text><text x="470" y="224" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">寸法・閉じた厚み</text><text x="470" y="258" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">製本と開き方</text><text x="470" y="292" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">函や別冊の有無</text></svg><figcaption>図2：図版は利用できる範囲で使います。外観の映像だけでも、版、開き方、付属品を確かめられます。</figcaption></figure>
+<p>背を手前に置いた写真と、厚みを横から示す写真は、どの版も同じ角度でそろえておくと見比べられます。机の照明がカバーに映り込むと、透明なカバーの傷と光の筋が区別しにくくなります。傷を見せるための写真では、光源の向きを変え、通常の写真では見えない角も写します。</p>
+<p>判型だけを選びたい人に、何ページも続けて図版を読めるように流す必要はありません。許諾済みの表紙全体、閉じた本の厚み、右開きか左開きか、箱から出す部分の動き。この中から、何を伝えるための一枚かを決めて絞ります。</p>
+<p>紙面の色は、撮影機材と視聴側の画面で見え方が変わります。映像で見えた色が、全員に同じように見えるとは案内しないようにします。</p>
+<p>判型の違う二冊を売るときは、紹介する題材が同じなのか、図版の収録範囲や別冊も違うのかを、出版社の案内で一度確かめます。見開きの画像を並べなくても、買う前に知りたい差は文字で示せます。</p>
+<h2 id="s4"><span class="no en">04</span>動画と商品ページを閉じた本から組み立てる</h2>
+<p>当社の動画例では、０〜５秒で閉じた本と置き場所を映し、５〜11秒で高さと幅を測った方向を示します。11〜18秒は背と表紙の接合と、函が付く版なら函から本を抜くところです。18〜25秒で使ってよい図版または本の外観を映し、届く版へ案内します。</p>
+<p>図版の照会が終わっていない場合でも、本の厚みと閉じた寸法、版の違いまでで一本の動画になります。</p>
+<p>「函から取り出せる」と「函を外して発送する」は、意味が違います。映像で本を函から抜いて見せたら、函が付属するかどうかを商品ページに明記します。展示用の台や台座が発送品に含まれないことも、動画説明と商品詳細の両方に書きます。</p>
+<p>本体と函の厚みを続けて見せる場面は、同じ机、同じ角度で撮り、途中でカメラの倍率を変えないようにします。</p>
+<p>商品ページの写真は、どの版が届くかを示す素材から始め、外寸と重さ、函と本体の違い、付属品と続けます。表紙の素材は許可されたものを使い、商品名とISBN、出版社の公式書誌をもとに、実物の版と一致させます。</p>
+<p>図版の掲載が認められた場合は、掲載するページの数、掲載期間、必要な氏名表示を記録します。別版への付け替えや再投稿のときに、素材の条件が変わらないかも確かめます。</p>
+<p>大判の上製本を一色の背景で撮ったとき、本の端が画面に収まっていないと、大きい本だとは察せても、紙面の縦横比や机に必要な幅は分かりません。本体の端を画面に残し、定規を入れた写真を一枚用意します。手に取る場面なら、片手で持ち続ける演出より、机に置くまでを映すほうが、買い手は自分の置き場所を考えやすくなります。</p>
+<p>小さなスマートフォンの画面で、寸法と装丁が読めるかも見てください。寸法の数字が本のタイトルに重なるなら、写真の下に文字で書きます。</p>
+<p>予約案内の投稿を再入荷の知らせに切り替えるときは、届く在庫の版と日時、許諾された素材の掲載期間を確かめます。図版や表紙を予約時の条件だけで掲載していた場合は、同じ投稿を再利用できるかを掲載先とともに照会します。</p>
+<p>版が変わったことは、商品説明に寸法を足すだけでは伝わりません。届く版の名称と画像もそろえ、商品リンクが以前の版へつながっていないかを、購入者と同じ画面から開いて見ておきます。</p>
+<p>販売動画では、大人が机に画集を置く手元を映し、注文につながる説明も大人の読者に向けます。公式の動画・ライブ向け案内では、未成年者が宣伝する場合の条件に、商品との直接の関連と、同一画面での大人の出演があります。また、FAQは未成年者が商品を紹介・使用・提示する動画等を制作・共有しないよう案内しています。子どもに購入を勧めたり、保護者に買ってもらうよう促したりする演出は入れません。</p>
+<p>外部の展覧会サイトや試し読みへの誘導も、販売動画やコメントには入れません。判型や付属品を知りたい人は、TikTok Shopの商品欄へ案内します。</p>
+<h2 id="s5"><span class="no en">05</span>角の状態、梱包、出荷する版を確かめる</h2>
+<p>重い画集では、外装がきれいでも、梱包の中で本の角が当たることがあります。実際に使う梱包材を入れてみて、本が箱の中で大きく動かないか、書籍や函の角に梱包材の力が集中しないかを確かめます。箱の寸法と重さは、この出荷する状態にしてから測り、登録する梱包情報と照合します。撮影に使った本と出荷する本の照合も、商品を登録する前に済ませます。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-label="商品ページと荷物の確認。版の照合、ISBN・通常版や限定版。付属品、函・別冊・購入時の内訳。状態、撮影品と出荷する現品。梱包、角と厚み・梱包後の寸法。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="430" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">商品ページと荷物の確認</text><rect x="32" y="108" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="117" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="150" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">版の照合</text><text x="228" y="150" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">ISBN・通常版や限定版</text><rect x="32" y="186" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="195" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="228" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">付属品</text><text x="228" y="228" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">函・別冊・購入時の内訳</text><rect x="32" y="264" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="273" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="306" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">状態</text><text x="228" y="306" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">撮影品と出荷する現品</text><rect x="32" y="342" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="351" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="384" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">梱包</text><text x="228" y="384" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">角と厚み・梱包後の寸法</text></svg><figcaption>図3：撮影した版と発送品で、付属品・状態・梱包を照合します。</figcaption></figure>
+<p>本と函と冊子を一緒に送る場合、函に本を戻す向きや冊子を入れる位置は、撮影のときの並べ方とは別に決めます。別冊がある版と単体の版では、同じ題名でも発送サイズが違う場合があります。梱包後の寸法は、選択肢ごとに測ります。</p>
+<p>中古の一点物なら、角の傷やカバーの波打ちの写真がどの個体のものか、後からたどれるようにしておきます。写真に写した角と反対の角に別の傷が見つかったら、ページの記載が足りるかを見直します。</p>
+<p>著しい欠陥に当たるか確認できないときは、販売者向け窓口へ状況を示します。状態説明に載せれば出品できる、と決めつけないようにします。</p>
+<p>到着後に問い合わせがあり、函の営業用サンプルと製品の函が違っていたと分かったら、素材の照合からやり直します。紙面の色合いについて聞かれたときは、画面による見え方の違いも踏まえ、出版社の情報に形状や印刷仕様があるかを見るところから始めます。</p>
+<p>費用を比べるときは、函入りか本体のみかで梱包後の寸法・重量を確かめてから、使う配送便の実額を調べます。角の保護材、梱包の作業時間、写真・図版が有償の場合の利用料も、別々の項目として仕入額に足します。</p>
+<p>紙面紹介の可否がまだ分からない画集でも、本体と函の外寸、重さ、届く版は、先に一冊分そろえておけます。図版が使えると分かったら、確認できた範囲で足します。判型と製本の情報は、図版がなくても買い手が選べる位置に残します。</p>
+<h2 id="faq"><span class="no en">06</span>よくある質問</h2>
+<details><summary>新品の画集と中古の画集をどのように出品しますか？</summary><div class="a">新品は紙の書籍として出品条件を照合します。中古画集は「中古品 - その他」枠への招待、有効な古物商許可などの書類、事前承認が要ります。函や別冊は版と個体に沿って表示します。</div></details>
+<details><summary>画集の大きさはどこを測ると伝わりますか？</summary><div class="a">本体を閉じた高さ・幅・厚みと、無理なく開いたときの見開き幅を分けます。函付きは、函を含む外寸と重さも別に示します。</div></details>
+<details><summary>手に持って自社で撮った画集なら図版を使えますか？</summary><div class="a">現物を売りに出す画像と、作品を鑑賞させる映像に分けて考えます。前者には著作権法第47条の2の条件が関係する場合があります。後者を含めた画像の確認手順は「書籍のTikTok Shop動画」で紹介しています。</div></details>
+<details><summary>画集の紙面の掲載が間に合わない場合は何を撮れますか？</summary><div class="a">利用できる範囲の外観と、閉じた本の寸法、厚み、製本、函や別冊の有無を撮ります。商品ページでは販売する版との一致を確かめます。</div></details>
+<details><summary>見開き幅は閉じた本の幅を２倍にして使えますか？</summary><div class="a">背の形や開き方が影響するため、無理なく開いた状態を実測します。表示する値には本をどの状態で測ったかを添えます。</div></details>
+<details><summary>重い画集の梱包で何を確認しますか？</summary><div class="a">発送する本と付属品がそろい、箱の中で大きく動かず角に力が集中しないかを見ます。梱包後に荷物の寸法と重量も測ります。</div></details>
+<div class="ctabox"><div class="ct">画集の撮影と商品ページを相談する</div><p>画集の現物と利用条件が確認できた素材をもとに、判型、製本、付属品を写真と商品ページで伝える方法を整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=art-books-tiktok-shop">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">07</span>参考情報</h2><ul class="source-list"><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「販売手数料：書籍・雑誌・オーディオ」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「出品ポリシー」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「制限付き商品：中古品 - その他」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「禁止商品と対象外商品」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/chosakuken/keiyaku_manual/1_1_2.html" target="_blank" rel="noopener noreferrer">文化庁「著作権契約マニュアル：利用許諾契約」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/taisetsu/point/index.html" target="_blank" rel="noopener noreferrer">文化庁「ここが知りたい著作権」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/" target="_blank" rel="noopener noreferrer">文化庁「他人の著作物を利用したい場合など」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915868047105&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「トラフィックのリダイレクト」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915867260673&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「未成年者出演コンテンツと未成年者向けコンテンツ」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/h21_hokaisei/" target="_blank" rel="noopener noreferrer">文化庁「著作権法改正等について」美術・写真の譲渡等の申出</a>（2026年12月30日確認）</li><li><a href="https://www.no-trouble.caa.go.jp/pdf/20230421la02_07.pdf#page=9" target="_blank" rel="noopener noreferrer">消費者庁「通信販売における返品特約の表示についてのガイドライン」</a>（2026年12月30日確認）</li></ul><p class="src">販売条件は、出品時に販売者向けの最新の案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">中古の出品枠と、版ごとの函や別冊を確かめる</a></li><li><a href="#s2">閉じた本で測る数値と開いて測る数値を分ける</a></li><li><a href="#s3">出品画像と、作品を見せる映像を分ける</a></li><li><a href="#s4">動画と商品ページを閉じた本から組み立てる</a></li><li><a href="#s5">角の状態、梱包、出荷する版を確かめる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>画集の販売準備</b><p>閉じた本の寸法と版の違いを確認し、映せる素材の範囲で図版の紹介方法を決めます。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=art-books-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "新品の画集と中古の画集をどのように出品しますか？", "acceptedAnswer": {"@type": "Answer", "text": "新品は紙の書籍として出品条件を照合します。中古画集は「中古品 - その他」枠への招待、有効な古物商許可などの書類、事前承認が要ります。函や別冊は版と個体に沿って表示します。"}}, {"@type": "Question", "name": "画集の大きさはどこを測ると伝わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "本体を閉じた高さ・幅・厚みと、無理なく開いたときの見開き幅を分けます。函付きは、函を含む外寸と重さも別に示します。"}}, {"@type": "Question", "name": "手に持って自社で撮った画集なら図版を使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "現物を売りに出す画像と、作品を鑑賞させる映像に分けて考えます。前者には著作権法第47条の2の条件が関係する場合があります。後者を含めた画像の確認手順は「書籍のTikTok Shop動画」で紹介しています。"}}, {"@type": "Question", "name": "画集の紙面の掲載が間に合わない場合は何を撮れますか？", "acceptedAnswer": {"@type": "Answer", "text": "利用できる範囲の外観と、閉じた本の寸法、厚み、製本、函や別冊の有無を撮ります。商品ページでは販売する版との一致を確かめます。"}}, {"@type": "Question", "name": "見開き幅は閉じた本の幅を２倍にして使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "背の形や開き方が影響するため、無理なく開いた状態を実測します。表示する値には本をどの状態で測ったかを添えます。"}}, {"@type": "Question", "name": "重い画集の梱包で何を確認しますか？", "acceptedAnswer": {"@type": "Answer", "text": "発送する本と付属品がそろい、箱の中で大きく動かず角に力が集中しないかを見ます。梱包後に荷物の寸法と重量も測ります。"}}]}</script>
+</body>
+</html>

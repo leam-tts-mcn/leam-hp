@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>美容サプリはTikTok Shopで売れる？表示の区分と売り方</title>
+<meta name="description" content="美容サプリはTikTok Shopで売れるのか。健康の売上上位100店の合計は2026年11月30日時点の直近30日で約4.5億円（当社集計）。機能を表示できる区分と動画で言える範囲を整理します。">
+<link rel="canonical" href="https://leam.co.jp/column/beauty-supplements-tiktok-shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="美容サプリはTikTok Shopで売れる？表示の区分と売り方">
+<meta property="og:description" content="美容サプリはTikTok Shopで売れるのか。健康の売上上位100店の合計は2026年11月30日時点の直近30日で約4.5億円（当社集計）。機能を表示できる区分と動画で言える範囲を整理します。">
+<meta property="og:url" content="https://leam.co.jp/column/beauty-supplements-tiktok-shop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/beauty-supplements-tiktok-shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="美容サプリはTikTok Shopで売れる？表示の区分と売り方">
+<meta name="twitter:description" content="美容サプリはTikTok Shopで売れるのか。健康の売上上位100店の合計は2026年11月30日時点の直近30日で約4.5億円（当社集計）。機能を表示できる区分と動画で言える範囲を整理します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/beauty-supplements-tiktok-shop.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "美容サプリはTikTok Shopで売れる？表示の区分と売り方", "description": "美容サプリはTikTok Shopで売れるのか。健康の売上上位100店の合計は2026年11月30日時点の直近30日で約4.5億円（当社集計）。機能を表示できる区分と動画で言える範囲を整理します。", "inLanguage": "ja", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/beauty-supplements-tiktok-shop/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/beauty-supplements-tiktok-shop.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/foods_with_function_claims/", "name": "消費者庁：機能性表示食品について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/foods_with_nutrient_function_claims/", "name": "消費者庁：栄養機能食品について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/food_labeling/foods_for_specified_health_uses/", "name": "消費者庁：特定保健用食品について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/", "name": "消費者庁：健康増進法・誇大表示の禁止"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/assets/representation_cms213_241001_01.pdf", "name": "消費者庁：健康食品に関する景品表示法及び健康増進法上の留意事項について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/assets/representation_cms213_261204_01.pdf", "name": "消費者庁：インターネットにおける健康食品等の虚偽・誇大表示に対する改善指導について（令和8年7月〜9月）"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", "name": "厚生労働省：医薬品等の広告規制について"}, {"@type": "WebPage", "url": "https://www.mhlw.go.jp/content/000658257.pdf", "name": "厚生労働省：医薬品の範囲に関する基準の一部改正について（令和2年3月31日 薬生発0331第33号）"}, {"@type": "WebPage", "url": "https://www.hokeniryo.metro.tokyo.lg.jp/anzen/kenko_shokuhin/ken_syoku/kanshi/youhou.html", "name": "東京都保健医療局：医薬品的な用法用量について"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/", "name": "消費者庁：インターネット上の広告表示"}, {"@type": "WebPage", "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/", "name": "消費者庁：ステルスマーケティングに関するQ&amp;A"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop：日本向け制限付き商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop：禁止商品と対象外商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229353233&lang=ja-JP", "name": "TikTok Shop：体重管理商品"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721464349722369&lang=ja-JP", "name": "TikTok Shop：カテゴリー販売資格を申請するにはどうすればよいですか？"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2241772836407057&lang=ja-JP", "name": "TikTok Shop：誤解を招く主張（健康および美容製品）"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=8930905478137601&lang=ja-JP", "name": "TikTok Shop：健康および美容品セラー：キャンペーンシーズンポリシーのヒントとコツ"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "美容サプリはTikTok Shopで売れる？表示の区分と売り方", "item": "https://leam.co.jp/column/beauty-supplements-tiktok-shop/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=beauty-supplements-tiktok-shop">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 美容サプリはTikTok Shopで売れる？表示の区分と売り方</p><span class="cat">健康</span><h1>美容サプリはTikTok Shopで売れる？表示の区分と売り方</h1><div class="meta"><time class="upd" datetime="2027-01-02">更新日：2027年1月2日</time><time datetime="2027-01-02">公開日：2027年1月2日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="サプリメントの瓶、個包装の包、カプセル、確認表のイラスト"><rect width="1200" height="630" fill="#FFFFFF"/><path d="M0 0H1200V330C1020 370 800 290 610 320S190 380 0 300Z" fill="#F6F7F9"/><ellipse cx="600" cy="540" rx="520" ry="38" fill="#ECEEF1"/><rect x="160" y="220" width="220" height="290" rx="26" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="196" y="160" width="148" height="66" rx="12" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="160" y="310" width="220" height="120" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><path d="M196 350H344M196 390H300" fill="none" stroke="#C9CBD0" stroke-width="9" stroke-linecap="round"/><path d="M450 200L470 190L490 200L510 190L530 200V440H450Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round"/><path d="M560 200L580 190L600 200L620 190L640 200V440H560Z" fill="#FFECF0" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round"/><path d="M670 200L690 190L710 200L730 190L750 200V440H670Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5" stroke-linejoin="round"/><path d="M470 250H510M580 250H620M690 250H730" fill="none" stroke="#FE2C55" stroke-width="8" stroke-linecap="round"/><path d="M500 524H550A22 22 0 0 0 550 480H500Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M500 480A22 22 0 0 0 500 524Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="5"/><path d="M640 524H690A22 22 0 0 0 690 480H640Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M640 480A22 22 0 0 0 640 524Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="5"/><rect x="840" y="160" width="250" height="330" rx="16" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><rect x="905" y="138" width="120" height="44" rx="12" fill="#EFF1F4" stroke="#0B0C10" stroke-width="5"/><rect x="872" y="222" width="30" height="30" rx="5" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M920 237H1060" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round"/><rect x="872" y="294" width="30" height="30" rx="5" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M920 309H1060" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round"/><rect x="872" y="366" width="30" height="30" rx="5" fill="#FFFFFF" stroke="#0B0C10" stroke-width="5"/><path d="M920 381H1060" fill="none" stroke="#D8DADE" stroke-width="9" stroke-linecap="round"/><path d="M876 236L884 245L900 226" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M876 308L884 317L900 298" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="588" r="3" fill="#D8DADE"/><circle cx="230" cy="588" r="3" fill="#D8DADE"/><circle cx="352" cy="588" r="3" fill="#D8DADE"/><circle cx="474" cy="588" r="3" fill="#D8DADE"/><circle cx="596" cy="588" r="3" fill="#D8DADE"/><circle cx="718" cy="588" r="3" fill="#D8DADE"/><circle cx="840" cy="588" r="3" fill="#D8DADE"/><circle cx="962" cy="588" r="3" fill="#D8DADE"/><circle cx="1084" cy="588" r="3" fill="#D8DADE"/></svg><figcaption>美容サプリは、表示の区分と1回分の形を確かめてから紹介へ（LEAM作成）</figcaption></figure><p class="lead">美容サプリは、TikTok Shopの「健康」の売れ筋に並ぶ商品群の1つです。当社集計では、健康の売上上位100店の売上の合計は、2026年11月30日時点の直近30日で約4.5億円でした。これから売る方に先に確かめてほしいのは、その商品が機能を表示できる区分かどうかです。区分によって動画で言える範囲が変わり、紹介する人に渡す依頼文も変わります。</p><div class="learn"><div class="lt">▼ この記事でわかること</div><ul><li>健康の売り場の規模（当社集計）と、美容サプリが比べられる相手</li><li>機能を表示できる区分と、動画で避ける言い方</li><li>包・粒・液体の見せ方と、紹介者で広げるかライブで売るかの選び方</li></ul></div><nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">美容サプリはTikTok Shopで売れているか：健康の売り場の規模</a></li><li><a href="#s2">売る前に決める「表示の区分」：機能を書ける商品と書けない商品</a></li><li><a href="#s3">動画で言える範囲：避ける言い方と、代わりに見せるもの</a></li><li><a href="#s4">包・粒・液体：形で変わる見せ方</a></li><li><a href="#s5">2つの売り方：紹介者で広げる商品と、ライブと商品カードで売る商品</a></li><li><a href="#s6">起用する人への依頼文と、紹介料率の決め方</a></li><li><a href="#s7">価格は「何日分」と「1日あたり」で見せる</a></li><li><a href="#s8">体調についての問い合わせと、連絡先の表示</a></li><li><a href="#s9">出品前の確認：ラベル画像と書類をそろえる</a></li><li><a href="#s10">初回の設計：区分と形を1つに絞って確かめる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><h2 id="s1"><span class="no en">01</span>美容サプリはTikTok Shopで売れているか：健康の売り場の規模</h2><p>この約4.5億円は、11月1日〜11月30日の売上です。上位100店に入らない店の分は含まないので、健康の売り場全体はこれより大きくなります。一方、11月は年末に向けたセールが重なりやすい月でもあります。普段の月の規模として使うなら、その分を差し引いて読んでください。</p><p>同じ売り場には、ビタミンやミネラルなど毎日の栄養を補うサプリも並び、買う人は両方を見比べて選びます。肌や髪の悩みに寄り添う言葉を使いたくなる商品ほど、表示できる範囲が狭いことも、先に押さえておきます。</p>
+<h2 id="s2"><span class="no en">02</span>売る前に決める「表示の区分」：機能を書ける商品と書けない商品</h2><p>区分は、まずラベルの表示で確かめます。売れ筋の美容サプリでも、商品名に栄養機能食品や機能性表示食品と書いた商品は多くなく、名前だけでは分かりません。確かめた区分は、商品ページの冒頭に書きます。</p>
+<p>消費者庁は、特定保健用食品・栄養機能食品・機能性表示食品以外の食品には、食品の持つ効果や機能を表示できないと示しています（食品表示基準第9条）。容器包装などの表示についての決まりですが、動画や商品ページの言葉も、次の章で触れる医薬品医療機器等法や健康増進法の対象になります。区分が無い健康食品なら、動画やページで機能を語ることはできません。味や飲み方、成分の量といった事実を中心に組み立てることになります。</p><p>3つの区分は、国の関わり方が違います。特定保健用食品は、食品ごとに国の審査を受けて許可を得ます。機能性表示食品には国の審査がなく、事業者が自らの責任で科学的根拠を消費者庁に届け出ます。届け出た内容は、誰でも消費者庁のウェブサイトで確認できます。</p>
+<p>栄養機能食品は、個別の許可申請が要らない自己認証の制度です。1日の摂取目安量に含まれる栄養成分の量が基準の上限と下限の間にあることと、注意事項の表示が条件になっています。</p>
+<p>このうち機能性表示食品は、制度の見直しが続いています。消費者庁は2024年の紅麹関連製品の事案を受けて今後の対応をまとめ、2025年10月1日にも食品表示基準の改正と届出の手引きを案内しています（2026年11月26日確認）。仕入れる商品がこの区分なら、販売を始める前に、消費者庁の検索で最新の届出情報を見ておいてください。</p><div class="tw"><table><thead><tr><th>区分</th><th>国の関わり</th><th>表示できること</th><th>動画で気をつけること</th></tr></thead><tbody><tr><td>特定保健用食品</td><td>食品ごとに国が審査し許可する</td><td>許可された保健の用途</td><td>許可の範囲を超えて言わない</td></tr><tr><td>機能性表示食品</td><td>事業者が届け出る（国の審査なし）</td><td>届け出た機能性</td><td>届出の内容と同じ言い方にとどめる</td></tr><tr><td>栄養機能食品</td><td>自己認証（成分量が基準の範囲内）</td><td>定められた栄養成分の機能と注意事項</td><td>機能と一緒に注意事項も伝える</td></tr><tr><td>その他の食品（健康食品）</td><td>なし</td><td>食品の効果や機能は表示できない</td><td>味・飲み方・成分の量など事実に寄せる</td></tr></tbody></table></div><p class="cap">食品の表示の区分と、動画で言える範囲（消費者庁の案内をもとにLEAM作成）</p><h2 id="s3"><span class="no en">03</span>動画で言える範囲：避ける言い方と、代わりに見せるもの</h2><p>動画では、ラベルに書かれた事実を見せます。実物を手に取って、目安として書かれた量、味、持ち歩きやすさ、成分の名前と配合量を示します。飲む場面は、朝の支度のときや外出先など、生活のどこで飲んでいるかとして紹介します。体の変化を語らなくても、続けやすさは映像で伝えられます。</p>
+<p>反対に、問題になりやすいのが、肌や体の変化を約束する言葉です。病気の治療や予防をうたうと、食品であっても医薬品のような効能の広告として扱われるおそれがあります。医薬品医療機器等法は、承認を受けていない医薬品の名称や効能の広告を禁じています（第68条）。厚生労働省の「医薬品の範囲に関する基準」は、医師や学者の談話、経験談を引用して効能をほのめかすことも、医薬品的な効能効果の暗示に含めています。</p><p>健康増進法も、食品として販売する物の広告などで、健康の保持増進の効果について著しく事実に相違する表示や、著しく人を誤認させる表示を禁じています（第65条第1項）。</p>
+<p>消費者庁が健康食品について景品表示法と健康増進法の留意事項をまとめた資料では、この効果に、体を美しく見せる、肌や髪を健やかに保つといった美容の効果も含まれます。「美肌、美白効果が得られます」「皮膚にうるおいを与えます」が例に挙がっています。医師などの談話や体験談を引用する形も、効果の表示に当たります。</p>
+<p>消費者庁が2026年12月4日に公表した、インターネット上の健康食品の表示への改善指導でも、「美肌・美白効果」「肌のハリと弾力を保つ」といった文言が指摘されています。「個人の感想です」と添えても、効果をうたう内容そのものは変わりません。</p><p>TikTok Shopも、健康・美容の商品の表示について独自の方針を出しています。美白や豊胸など体の組織に影響するという表示は、はっきり言う場合だけでなく、キャッチフレーズや体験談でほのめかす場合も認めていません。そうした効果を示す使用前と後の比較も、原則として使えません。</p>
+<p>主張の裏付けに使えるのは、商品パッケージに印刷された文言や、トクホの許可表示のように公的な許可・届出を示す表示です。ただし、パッケージの文言そのものが法令に反している場合は、読み上げないよう求めています。セラー向けの案内には「〜をサポートする」のような言い換えの例もありますが、これはTikTok Shop側の目安です。区分の無い商品でその言い方を使えるかは、日本の法令に照らして判断します。</p>
+<p>飲む時期と量にも決まりがあります。先ほどの厚生労働省の基準は、飲む時期・間隔・量を定める書き方を、原則として医薬品的な用法用量とみなしています。区分の無い健康食品で「寝る前に」「毎食後に」のように時期を決めたり、「1日○粒飲んでください」と量を言い切ったりすると、医薬品と受け取られるおそれがあります。</p>
+<p>では、量はどう書けばよいのでしょうか。東京都保健医療局の解説では、食品であることを明示したうえで「目安として1日○粒」のように目安の量を示す書き方や、飲み物に溶かすといった食べ方・作り方の説明は、医薬品的とはみなさないとしています。栄養機能食品は時期や量を書けますが、「食前」「食後」「食間」は引き続き使えません。機能性表示食品は、届け出た摂取の方法どおりに伝えます。</p><p>ライブやコメントで「肌に効きますか」と聞かれたときの答えも、決めておきます。区分の無い商品なら、効果については答えられないと伝えて、配合している成分と量をラベルで示します。機能性表示食品なら、届け出た表示の文をそのまま読みます。言い換えたり補ったりしないことが、配信者を守ることにもなります。</p><div class="tw"><table><thead><tr><th>避ける言い方の型</th><th>理由</th><th>代わりに見せるもの</th></tr></thead><tbody><tr><td>病名や症状を挙げて、治る・防ぐと言う</td><td>医薬品のような効能の広告になる</td><td>目安の量と、飲んでいる生活の場面</td></tr><tr><td>「飲むだけで痩せる」など体の変化を約束する</td><td>誇大な表示になるおそれ。TikTok Shopでは、減量を主な訴求にした商品はポリシー上対象外で出品できない</td><td>味と、持ち歩きやすさ</td></tr><tr><td>「医師もすすめる」</td><td>医師の談話で効能をほのめかす表示になる</td><td>ラベルにある成分名と配合量</td></tr><tr><td>使う前と後の写真を並べる</td><td>体の変化を表示したことになる。TikTok Shopの方針でも、美白などの使用前と後の比較は原則として使えない</td><td>包を開けて1日分を見せる手元</td></tr><tr><td>「寝る前に」「毎食後に」など飲む時期を決める</td><td>医薬品的な用法用量とみなされるおそれ</td><td>生活のどの場面で飲んでいるか</td></tr><tr><td>区分に無い機能を言い足す</td><td>表示できる範囲を超える</td><td>届け出た表示や基準の文言そのまま</td></tr></tbody></table></div><p class="cap">美容サプリの動画で避ける言い方と、代わりに見せるもの（LEAM作成）</p><h2 id="s4"><span class="no en">04</span>包・粒・液体：形で変わる見せ方</h2><p>美容サプリの売れ筋には、1回分ずつ包に入ったスティックやショット、粒・カプセル、液体、粉やケーキなど食品の形をした商品が並びます。</p>
+<p>包の商品は、開けて口に入れるまでが数秒で終わるため、短い動画に収まります。売れ筋には、レモンやマスカットなどの味を商品名に入れ、飲んだときの反応を見せる作りの商品もあります。味の感想は効果の表示にあたらないので、紹介する人も話しやすい部分です。</p>
+<p>粒やカプセルは、飲み込みやすさを購入前によく聞かれます。目安として書かれた1日分の粒を手のひらに出して、大きさと一緒に見せます。液体なら、1本の量と保存の仕方、薄めて飲む商品なら薄める割合も示します。どの形でも、ラベルの一括表示を画面に映せる構成にしておくと、成分を聞かれたときにその場で答えられます。</p><p>形は発送にも関わります。包や粒の商品は常温で送れるものが多いのですが、液体は重く、瓶なら割れない梱包が要ります。保存方法と賞味期限の位置はラベルの写真で示し、直射日光や高温を避けるといった注意がラベルにあれば、ページにも同じ文を書きます。</p><h2 id="s5"><span class="no en">05</span>2つの売り方：紹介者で広げる商品と、ライブと商品カードで売る商品</h2><p>美容サプリの売り方は、大きく2つに分かれます。1つは、手に取りやすい価格の商品を多くのクリエイターに紹介してもらい、動画とライブで広げる売り方です。もう1つは、価格の高い商品を、少数の配信者のライブと商品カード（検索や店の一覧から開く商品ページ）で、時間をかけて説明する売り方です。</p><p>自社がどちらに近いかは、価格と、説明に必要な時間で選びます。紹介者で広げるなら、誰が話しても同じ言葉になる依頼文と、短い動画で伝わる味や飲み方の見せ方が要ります。ライブと商品ページで売るなら、成分や1日あたりの価格を説明できる配信の台本と、コメントの質問に答える担当をそろえます。</p><h2 id="s6"><span class="no en">06</span>起用する人への依頼文と、紹介料率の決め方</h2><p>美容サプリは、店の発信だけでなく、クリエイターの紹介からも売れる商品です。紹介する人が多いほど、言ってはいけない言葉が混ざる機会も増えます。</p><p>依頼文の項目は、この章の終わりの表にまとめました。言ってよい文言は、そのままの形で載せます。体験を話してもらう場合は、肌や体の変化ではなく、味や続けた日数、生活のどの場面で飲んでいるかに話題を寄せてもらいます。「寝る前に飲む」のように飲む時期を決める言い方も避けてもらいます。</p><p>依頼した投稿には、事業者の依頼による紹介だと分かる表示も入れてもらいます。消費者庁は、広告であることを隠した表示を、景品表示法の違反になるステルスマーケティングとして説明しています。</p><p>紹介料率は商品ごとに幅があり、紹介する人は同じ売り場の他の商品の率と比べて引き受けるかを決めます。高いほど人は集まりやすいものの、率を上げても言ってはいけない言葉が増えては意味がありません。率は、販売手数料や1日あたりの価格から逆算して続けられる水準に置き、依頼文の確認に応じてくれる人を優先して選びます。</p><div class="tw"><table><thead><tr><th>依頼文の項目</th><th>書く内容</th></tr></thead><tbody><tr><td>商品の区分</td><td>特定保健用食品・機能性表示食品・栄養機能食品・それ以外のどれか</td></tr><tr><td>言ってよい文言</td><td>許可・届出・基準の文言をそのままの形で</td></tr><tr><td>言わない型</td><td>病名、治る・防ぐ、体の変化の約束、医師のすすめ、使う前後の比較、飲む時期の指定（「寝る前に」「食後に」など）</td></tr><tr><td>体験の話し方</td><td>味、続けた日数、生活のどの場面で飲んでいるか、持ち歩き方</td></tr><tr><td>広告の表示</td><td>依頼による紹介であることを、見て分かる位置に</td></tr><tr><td>投稿前の確認</td><td>台本と表示を事前に送ってもらう</td></tr></tbody></table></div><p class="cap">美容サプリの紹介を依頼するときの依頼文の項目（LEAM作成）</p><h2 id="s7"><span class="no en">07</span>価格は「何日分」と「1日あたり」で見せる</h2>
+<p>美容サプリは、30包・30粒のように1か月分を1単位にした商品が多く、価格だけを並べると量の違う商品と比べられません。買う人は、値段だけでなく量と続けやすさで比べています。ページには「◯日分」と「1日あたり◯円」を書きます。</p>
+<p>健康の売れ筋にはセット・まとめ売りの商品も多く、セットどうしで比べられる場面がよくあります。まとめ買いのセットなら、1日あたりの価格がいくら下がるかも示します。</p><p>セットの割引を見せるときは、比べている単品の価格で実際に売っていた記録を残しておきます。消費者庁は、販売価格や送料などの取引条件を正確かつ明りょうに表示する必要があると示しています。初回だけの割引なら、2回目以降の価格もページに並べて書きます。</p><h2 id="s8"><span class="no en">08</span>体調についての問い合わせと、連絡先の表示</h2><p>妊娠中・授乳中の人、薬を飲んでいる人、持病のある人から「飲んでも大丈夫ですか」と聞かれたら、販売者は可否を判断せず、医師や薬剤師に相談するよう案内します。商品担当、問い合わせ窓口、ライブの配信者で、この答えを同じ文にそろえておきましょう。配信の台本にも入れておくと、配信者がその場で言葉を探さずに済みます。</p>
+<p>消費者庁は機能性表示食品について、体調に異変を感じたら速やかに摂取をやめて医師に相談するよう消費者に呼びかけ、商品の包装には事業者の連絡先として電話番号が表示されていると案内しています。商品ページとライブの固定コメントにも同じ連絡先を書き、動画を見た人がたどり着けるようにします。</p><h2 id="s9"><span class="no en">09</span>出品前の確認：ラベル画像と書類をそろえる</h2><p>書類より先に、出品できる商品かどうかを、TikTok Shopの禁止商品と対象外商品の案内で確かめます。禁止商品には「医薬品およびサプリメント（禁止）」という項目があり、処方薬やワクチンと並んで、禁止成分を含むサプリメントが例に挙がっています。医療上の承認なく重い病気を治せるとうたうサプリメントも禁止商品です。</p>
+<p>原材料では、麻の実（ヘンプシード）の油を含むヘンプ由来の食品が、禁止商品に挙がっています（2026年12月30日確認）。オメガ3の原料に麻の実の油を使う商品もあるので、原材料の欄を見ておいてください。</p>
+<p>減量だけを目的にした商品や、減量を主な訴求にして売る商品は「体重管理商品」としてポリシー上対象外とされ、今後も販売を認める予定はないと書かれています。ダイエット用のサプリや減量飲料として売ることはできません。</p><p>美容サプリは、食品として売ることが前提です。同じ案内には「医薬品およびサプリメント（一時的に対象外）」という項目もあります。例に挙がっているのは一般用医薬品や生薬・漢方薬などですが、項目名には「サプリメント」の語が入っています。一方で体重管理商品の案内は、体重管理の主張をしない限り販売できる商品の例に、健康サプリメントやコラーゲンドリンクを挙げています。</p><p>そこで、食品の形の美容サプリがこの項目に当たるかを、当社がTikTok Shopのセラーサポートに確かめました。2026年12月24日の回答では、当たるのは特定の病気の治療を目的とした医薬品・ワクチン・治療薬と、禁止成分を含むサプリメントでした。回答は、禁止の項目と一時的に対象外の項目を分けて答えたものではありません。</p>
+<p>あわせて、減量について誤解を招く主張や、筋肉増強の誇張を避けるよう案内がありました。健康管理や美容の言葉を宣伝に使う場合は、裏付けになる合理的な証拠が要ります。</p><p>この回答は、個別の商品の出品を約束するものではありません。カテゴリーは商品の特性に合わせて店が選び、最後はカテゴリー販売資格を申請して、その結果で確かめます。申請はセラーセンター（デスクトップ版）の資格認定センターから行い、結果はメールとメッセージセンターで届きます。</p><p>TikTok Shopの日本向けの案内では、食品・飲料・栄養補助食品を販売する場合、出品の前に安全性と法令への適合を示す書類の提出を求められることがあります。法令で求められる情報を含む商品ラベルの画像も、出品要件として挙げられています（2026年11月26日確認）。保存期限、製造日、原材料、警告の項目も並んでいます。</p>
+<p>ページの文字にも、区分ごとの文を書き写します。機能性表示食品なら届出番号と届け出た表示の文言、栄養機能食品なら機能を表示する栄養成分の名前と、基準で決められた機能と注意事項の文です。届け出た内容が変更されたときは、ページと依頼文を同じ日に直します。</p><div class="tw"><table><thead><tr><th>確かめること</th><th>内容</th><th>担当</th></tr></thead><tbody><tr><td>区分</td><td>ラベルで区分を確かめ、ページの冒頭に書く</td><td>商品担当</td></tr><tr><td>出品できる商品か</td><td>禁止・対象外に当たらないか、減量を主な訴求にしていないか、カテゴリー販売資格の申請の結果</td><td>商品担当</td></tr><tr><td>ラベル画像</td><td>一括表示・注意事項・連絡先が読める写真</td><td>商品担当</td></tr><tr><td>表示の文言</td><td>届出・基準の文言をそのまま写す</td><td>撮影者とは別の人</td></tr><tr><td>価格</td><td>何日分と1日あたりの価格、比べる価格の記録</td><td>販売担当</td></tr><tr><td>依頼文</td><td>言わない型と広告の表示が入っている</td><td>起用担当</td></tr><tr><td>問い合わせ</td><td>体調の質問への答えの文がそろっている</td><td>窓口と配信担当</td></tr></tbody></table></div><p class="cap">美容サプリの出品前の確認表（LEAM作成）</p><h2 id="s10"><span class="no en">10</span>初回の設計：区分と形を1つに絞って確かめる</h2><p>初回は、区分と形を1つずつに絞ります。たとえば、区分を確かめた包の商品1つを、味の違いが分かる2種類で用意し、言ってよい文言を共有した紹介者に試してもらいます。最初から多くの人に配ると、依頼文の不足が見つかったときに直す範囲が広がります。</p><p>見る数字は、動画から商品ページへの移動、注文、体調や飲み方の問い合わせです。30日分の商品なら、初回の購入から1か月前後で2回目の注文が来るかを見ると、続けて飲まれているかが分かります。言ってはいけない言葉が投稿に混ざったら、売上が伸びていても先に投稿を直してもらいます。</p><p>健康の売り場には、同じ成分や同じ形の商品が多く並びます。上位の店と同じ商品を同じ見せ方で並べても、比べられたときに選ぶ理由が残りません。区分の表示、味、1日あたりの価格のうち、どれで違いを出すかを決めておきます。</p>
+<p>紹介者や在庫を増やすのは、年末に向けたセールの後も注文が続いているか、2回目の注文が来ているかを見てからにします。</p>
+<h2 id="faq"><span class="no en">11</span>よくある質問</h2><div class="faq"><details><summary>美容サプリはTikTok Shopで売れていますか？</summary><div class="a">当社集計では、健康の売上上位100店の売上の合計は、2026年11月30日時点の直近30日（11月1日〜11月30日）で約4.5億円でした。上位100店に入らない店の売上は含みません。美容サプリはその売れ筋に並ぶ商品群の1つで、売る前に機能を表示できる区分かどうかを確かめます。</div></details><details><summary>健康食品の効果を動画で話してもいいですか？</summary><div class="a">特定保健用食品・栄養機能食品・機能性表示食品以外の食品には、食品の持つ効果や機能を表示できないと消費者庁が示しています（食品表示基準第9条）。この決まりは容器包装などの表示についてのものですが、動画で話す言葉も医薬品医療機器等法や健康増進法の対象になります。区分の無い健康食品は、味・飲み方・成分の量など事実を中心に紹介します。</div></details><details><summary>機能性表示食品と栄養機能食品はどう違いますか？</summary><div class="a">機能性表示食品は、事業者が自らの責任で科学的根拠を消費者庁に届け出る制度で、国の審査はありません。栄養機能食品は、1日の摂取目安量に含まれる栄養成分の量が基準の範囲内にあれば、定められた機能と注意事項を表示できる自己認証の制度です。</div></details><details><summary>紹介する人に「肌の調子が良くなった」と話してもらえますか？</summary><div class="a">体の変化を語る体験談は、商品の効果を示す表示として受け取られるため避けます。「個人の感想です」と添えても内容は変わりません。味、続けた日数、生活のどの場面で飲んでいるかに話題を寄せてもらい、「寝る前に」「食後に」のように飲む時期を決める言い方も避けます。</div></details><details><summary>美容サプリの紹介料率はどう決めればよいですか？</summary><div class="a">紹介料率は、紹介する人が同じ売り場の他の商品と比べて引き受けるかを決める材料になります。販売手数料や1日あたりの価格から逆算して続けられる率に置き、率を上げるより、依頼文の確認に応じてくれる人を選ぶことを優先します。</div></details><details><summary>美容サプリの価格はどう見せればよいですか？</summary><div class="a">1か月分を1単位にした商品が多いため、ページには「◯日分」と「1日あたり◯円」を書きます。まとめ買いのセットは1日あたりの価格がいくら下がるかを示し、比べている単品の価格で実際に売っていた記録を残します。初回だけの割引なら、2回目以降の価格も並べて書きます。</div></details></div><div class="ctabox"><div class="ct">美容サプリの表示の区分と、紹介者への依頼文を一緒に整えます</div><p>区分の確認、動画で言える範囲、包・粒・液体ごとの見せ方、1日あたりの価格の書き方、体調の問い合わせへの答え方までを、商品に合わせて整理します。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=beauty-supplements-tiktok-shop">美容サプリの売り方を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">12</span>参考情報</h2><ul class="source-list"><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/foods_with_function_claims/" target="_blank" rel="noopener noreferrer">消費者庁：機能性表示食品について</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/foods_with_nutrient_function_claims/" target="_blank" rel="noopener noreferrer">消費者庁：栄養機能食品について</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/food_labeling/foods_for_specified_health_uses/" target="_blank" rel="noopener noreferrer">消費者庁：特定保健用食品について</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/" target="_blank" rel="noopener noreferrer">消費者庁：健康増進法・誇大表示の禁止</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/assets/representation_cms213_241001_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁：健康食品に関する景品表示法及び健康増進法上の留意事項について</a>（2026年12月10日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/assets/representation_cms213_261204_01.pdf" target="_blank" rel="noopener noreferrer">消費者庁：インターネットにおける健康食品等の虚偽・誇大表示に対する改善指導について（令和8年7月〜9月）</a>（2026年12月10日確認）</li><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html" target="_blank" rel="noopener noreferrer">厚生労働省：医薬品等の広告規制について</a>（2026年11月26日確認）</li><li><a href="https://www.mhlw.go.jp/content/000658257.pdf" target="_blank" rel="noopener noreferrer">厚生労働省：医薬品の範囲に関する基準の一部改正について（令和2年3月31日 薬生発0331第33号）</a>（2026年12月10日確認）</li><li><a href="https://www.hokeniryo.metro.tokyo.lg.jp/anzen/kenko_shokuhin/ken_syoku/kanshi/youhou.html" target="_blank" rel="noopener noreferrer">東京都保健医療局：医薬品的な用法用量について</a>（2026年12月10日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/internet/" target="_blank" rel="noopener noreferrer">消費者庁：インターネット上の広告表示</a>（2026年11月26日確認）</li><li><a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/" target="_blank" rel="noopener noreferrer">消費者庁：ステルスマーケティングに関するQ&amp;A</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：日本向け制限付き商品</a>（2026年11月26日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：禁止商品と対象外商品</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229353233&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：体重管理商品</a>（2026年12月10日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721464349722369&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：カテゴリー販売資格を申請するにはどうすればよいですか？</a>（2026年12月10日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2241772836407057&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：誤解を招く主張（健康および美容製品）</a>（2026年12月10日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=8930905478137601&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop：健康および美容品セラー：キャンペーンシーズンポリシーのヒントとコツ</a>（2026年12月10日確認）</li></ul><p class="src">市場の数字は、当社が毎営業日蓄積しているデータを当社で集計した値です。健康は、2026年11月30日時点の直近30日（11月1日〜11月30日）の売上上位100店の売上の合計で、上位100店に入らない店の売上は含みません。金額は2桁に丸めています。当社が支援する店の売上も集計に含みます。制度と販売条件は、参考情報に挙げた公式資料の各確認日時点の内容です。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/supplements/">健康食品のTikTok Shop｜表現と動画企画の準備</a></b><span>このジャンルの前提を既存の解説で確認する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">美容サプリはTikTok Shopで売れているか：健康の売り場の規模</a></li><li><a href="#s2">売る前に決める「表示の区分」：機能を書ける商品と書けない商品</a></li><li><a href="#s3">動画で言える範囲：避ける言い方と、代わりに見せるもの</a></li><li><a href="#s4">包・粒・液体：形で変わる見せ方</a></li><li><a href="#s5">2つの売り方：紹介者で広げる商品と、ライブと商品カードで売る商品</a></li><li><a href="#s6">起用する人への依頼文と、紹介料率の決め方</a></li><li><a href="#s7">価格は「何日分」と「1日あたり」で見せる</a></li><li><a href="#s8">体調についての問い合わせと、連絡先の表示</a></li><li><a href="#s9">出品前の確認：ラベル画像と書類をそろえる</a></li><li><a href="#s10">初回の設計：区分と形を1つに絞って確かめる</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>美容サプリの販売を相談</b><p>区分と依頼文、見せ方を整理します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=beauty-supplements-tiktok-shop">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "美容サプリはTikTok Shopで売れていますか？", "acceptedAnswer": {"@type": "Answer", "text": "当社集計では、健康の売上上位100店の売上の合計は、2026年11月30日時点の直近30日（11月1日〜11月30日）で約4.5億円でした。上位100店に入らない店の売上は含みません。美容サプリはその売れ筋に並ぶ商品群の1つで、売る前に機能を表示できる区分かどうかを確かめます。"}}, {"@type": "Question", "name": "健康食品の効果を動画で話してもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "特定保健用食品・栄養機能食品・機能性表示食品以外の食品には、食品の持つ効果や機能を表示できないと消費者庁が示しています（食品表示基準第9条）。この決まりは容器包装などの表示についてのものですが、動画で話す言葉も医薬品医療機器等法や健康増進法の対象になります。区分の無い健康食品は、味・飲み方・成分の量など事実を中心に紹介します。"}}, {"@type": "Question", "name": "機能性表示食品と栄養機能食品はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "機能性表示食品は、事業者が自らの責任で科学的根拠を消費者庁に届け出る制度で、国の審査はありません。栄養機能食品は、1日の摂取目安量に含まれる栄養成分の量が基準の範囲内にあれば、定められた機能と注意事項を表示できる自己認証の制度です。"}}, {"@type": "Question", "name": "紹介する人に「肌の調子が良くなった」と話してもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "体の変化を語る体験談は、商品の効果を示す表示として受け取られるため避けます。「個人の感想です」と添えても内容は変わりません。味、続けた日数、生活のどの場面で飲んでいるかに話題を寄せてもらい、「寝る前に」「食後に」のように飲む時期を決める言い方も避けます。"}}, {"@type": "Question", "name": "美容サプリの紹介料率はどう決めればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "紹介料率は、紹介する人が同じ売り場の他の商品と比べて引き受けるかを決める材料になります。販売手数料や1日あたりの価格から逆算して続けられる率に置き、率を上げるより、依頼文の確認に応じてくれる人を選ぶことを優先します。"}}, {"@type": "Question", "name": "美容サプリの価格はどう見せればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "1か月分を1単位にした商品が多いため、ページには「◯日分」と「1日あたり◯円」を書きます。まとめ買いのセットは1日あたりの価格がいくら下がるかを示し、比べている単品の価格で実際に売っていた記録を残します。初回だけの割引なら、2回目以降の価格も並べて書きます。"}}]}</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTLWMWXHQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTLWMWXHQQ');
+</script>
+<script>
+/* 2026-11-13 戦略2（江﨑さん承認 11/12）：記事から「問い合わせ」「クリエイター募集」「LINE」へ進んだ数を記事ごとに数える。
+   ・GA4 の event＝column_cta_click（cta＝contact/mcn/line、article＝記事の slug、link_url＝行き先）
+   ・最初に来たページ（lp）と最後に読んだ記事（leam_col）をセッション中だけ覚える
+     → 問い合わせフォームの流入元の行と、募集ページの LINE ボタンの event に記事名が載る */
+(function () {
+  var m = location.pathname.match(/^\/column\/([^\/]+)\/?$/), art = m ? m[1] : 'column_index';
+  try {
+    if (!sessionStorage.getItem('leam_src')) {
+      var q = new URLSearchParams(location.search), k = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+       'fbclid', 'gclid', 'ttclid', 'msclkid', 'yclid'].forEach(function (n) {
+        var v = q.get(n); if (v) k[n] = v.slice(0, 120); });
+      if (document.referrer) { try { k.ref = new URL(document.referrer).hostname; } catch (e) {} }
+      k.lp = location.pathname;
+      sessionStorage.setItem('leam_src', JSON.stringify(k));
+    }
+    if (m) sessionStorage.setItem('leam_col', art);
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var own = a.hostname === location.hostname || /(^|\.)leam\.co\.jp$/.test(a.hostname), c = '';
+    if (own && /^\/contact\/?$/.test(a.pathname)) c = 'contact';
+    else if (own && /^\/mcn\/?$/.test(a.pathname)) c = 'mcn';
+    else if (/^(line\.me|lin\.ee)$/.test(a.hostname) || (own && /^\/line\/?$/.test(a.pathname))) c = 'line';
+    if (!c) return;
+    gtag('event', 'column_cta_click', {
+      cta: c, article: art, link_url: a.href.slice(0, 200),
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+<title>書籍のTikTok Shop動画｜転載・朗読と権利確認の進め方</title>
+<meta name="description" content="TikTok Shopの書籍動画で、紙面の転載・録音した朗読・ライブ配信を分け、許諾の範囲と掲載先をカットごとに確認する方法を解説します。">
+<link rel="canonical" href="https://leam.co.jp/column/book-video-copyright/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社LEAM">
+<meta property="og:title" content="書籍のTikTok Shop動画｜転載・朗読と権利確認の進め方">
+<meta property="og:description" content="TikTok Shopの書籍動画で、紙面の転載・録音した朗読・ライブ配信を分け、許諾の範囲と掲載先をカットごとに確認する方法を解説します。">
+<meta property="og:url" content="https://leam.co.jp/column/book-video-copyright/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://leam.co.jp/ogp/column/book-video-copyright.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="書籍のTikTok Shop動画｜転載・朗読と権利確認の進め方">
+<meta name="twitter:description" content="TikTok Shopの書籍動画で、紙面の転載・録音した朗読・ライブ配信を分け、許諾の範囲と掲載先をカットごとに確認する方法を解説します。">
+<meta name="twitter:image" content="https://leam.co.jp/ogp/column/book-video-copyright.png">
+<link rel="icon" href="https://leam.co.jp/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://leam.co.jp/apple-touch-icon.png">
+
+<style>
+  :root{
+    /* 配色D（TikTok 標準・赤主／シアンは補助）2026-08-30 決定 */
+    --paper:#ffffff; --wash:#F4F6F8; --ink:#0B0C10; --ink2:#3A3F46; --ink3:#646C7A;
+    --line:#E3E6EA; --accent:#FE2C55; --accent-d:#B01D36; --accent-wash:#FFECF0;
+    --ok:#0A6E68; --ok-wash:#EDF6F5; --warn:#8A5A00; --warn-wash:#FBF3E2;
+    /* 赤は「塗り・罫線」用。文字とボタンには --accent-d を使う */
+    --btn:#B01D36; --link:#0B0C10; --mark:#FFE3A6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+    font-size:16.5px;line-height:2.0;-webkit-font-smoothing:antialiased}
+  .en{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--link)}
+    /* 下線は本文の散文リンクだけ。目次・ボタン・ロゴ・パンくずには付けない */
+    article p:not(.crumb):not(.lead) > a:not([class]),
+    article li > a:not([class]),
+    article td > a:not([class]){border-bottom:1px solid rgba(11,12,16,.26)}
+    article a:not([class]):hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+    nav.toc-inline ol li > a,nav.toc-side ol li > a,.toc-side ol li > a,
+    p.crumb > a{border-bottom:none}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hbar{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:12px 20px}
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+    .logo .lmk{width:21px;height:auto;display:block;flex:none}
+    .logo .lnm{font-family:Inter,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.065em;padding-left:.065em}
+    .meta .lmk{width:16px;height:auto;display:inline-block;vertical-align:-3.5px;margin-right:5px}
+  .hcat{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  @media(max-width:430px){.hcat{display:none}}
+  .hbtn{margin-left:auto;white-space:nowrap;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13.5px;border-radius:8px;padding:9px 18px}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+  @media(min-width:1000px){.shell{grid-template-columns:minmax(0,1fr) 300px}}
+  article{max-width:720px;min-width:0}
+
+  .crumb{font-size:12px;color:var(--ink3);margin:22px 0 10px}
+  .crumb a{color:var(--ink3);text-decoration:none}
+  .cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-d);background:var(--accent-wash);
+    border-radius:999px;padding:3px 12px;letter-spacing:.04em}
+  h1{font-size:clamp(24px,4.4vw,33px);font-weight:900;line-height:1.55;margin:12px 0 10px;text-wrap:balance;letter-spacing:.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink3);align-items:center;margin-bottom:26px}
+  .meta .upd{font-weight:700;color:var(--ink2)}
+
+  .lead{font-size:16px;color:var(--ink2)}
+  .lead strong{color:var(--ink)}
+
+  .learn{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .learn .lt{font-weight:900;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .learn ul{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+  .learn li{margin:4px 0}
+
+  .ctabox{border:1.5px solid var(--accent);border-radius:14px;padding:22px;margin:26px 0;background:linear-gradient(180deg,#fff,var(--accent-wash))}
+  .ctabox .ct{font-weight:900;font-size:16.5px;margin-bottom:4px}
+  .ctabox p{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .ctabox .row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 22px;font-size:14.5px;text-align:center}
+  .btn-p{background:var(--btn);color:#fff;box-shadow:0 4px 12px rgba(176,29,54,.24)}
+  .btn-g{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+
+  .toc-inline{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0}
+  .toc-inline .tt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .toc-inline ol{margin:0;padding-left:1.4em;font-size:14.5px}
+  .toc-inline li{margin:5px 0}
+  .toc-inline ol ol{font-size:13px;color:var(--ink3);margin-top:4px}
+  .toc-inline a{color:var(--ink2);text-decoration:none}
+  .toc-inline a:hover{color:var(--accent-d)}
+  @media(min-width:1000px){.toc-inline{display:none}}
+
+  h2{font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.6;margin:60px 0 18px;padding-top:14px;
+    border-top:3px solid var(--ink);text-wrap:balance;scroll-margin-top:80px}
+  h2 .no{color:var(--accent-d);font-family:Inter,sans-serif;margin-right:10px}
+  h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;padding-left:12px;border-left:4px solid var(--line);line-height:1.6;scroll-margin-top:80px}
+  p{margin:0 0 18px}
+  strong{font-weight:700}
+    .hl{background:linear-gradient(transparent 70%,var(--mark) 70%)}
+
+  .tw{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:520px}
+  th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
+  td{border:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  tr:nth-child(even) td{background:var(--wash)}
+  td.y{color:var(--ok);font-weight:700}
+  td.n{color:var(--ink3)}
+  td.num{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif}
+
+  .box{border-radius:12px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+  .box .bt{font-weight:900;font-size:13.5px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .box p{margin:0;color:var(--ink2)}
+  .box-point{background:var(--ok-wash);border:1px solid #BFE3D4}
+  .box-point .bt{color:var(--ok)}
+  .box-warn{background:var(--warn-wash);border:1px solid #EAD9A8}
+  .box-warn .bt{color:var(--warn)}
+
+  .steps{counter-reset:st;margin:22px 0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 22px 52px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:34px;height:34px;
+    border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:42px;bottom:2px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
+  .steps p{font-size:14px;color:var(--ink2);margin:0}
+
+  figure{margin:26px 0}
+  figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  .faq{margin:20px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:15px 30px 15px 0;list-style:none;position:relative;line-height:1.7}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:2px;top:13px;color:var(--ink3);font-weight:900;font-size:18px}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{font-size:14px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 0 16px}
+
+  .author{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:20px;margin:40px 0;background:var(--wash)}
+  .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:Inter,sans-serif;font-weight:700;letter-spacing:.055em;font-size:12.5px}
+  .author b{font-size:15px}
+  .author p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+  .rel{margin:36px 0}
+  .rel .rt{font-family:Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--ink3);margin-bottom:12px}
+  .relgrid{display:grid;gap:12px}
+  @media(min-width:640px){.relgrid{grid-template-columns:repeat(3,1fr)}}
+  .relcard{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;background:#fff}
+  .relcard .rc{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink3);background:var(--wash);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+  .relcard b{display:block}
+  .relcard span{color:var(--ink3);font-size:12px}
+
+  .src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+
+  aside.rail{display:none}
+  @media(min-width:1000px){
+    aside.rail{display:block}
+    .railbox{position:sticky;top:76px}
+    .toc-side{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+    .toc-side .tt{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:10px}
+    .toc-side ol{margin:0;padding-left:1.3em;font-size:13px;line-height:1.8}
+    .toc-side li{margin:6px 0}
+    .toc-side a{color:var(--ink2);text-decoration:none}.toc-side ol a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+    .toc-side a:hover{color:var(--accent-d)}
+    .railcta{margin-top:12px;background:var(--ink);border-radius:12px;padding:18px 20px;color:#fff}
+    .railcta b{font-size:14px;display:block;margin-bottom:4px}
+    .railcta p{font-size:12px;color:#C9CBD4;margin:0 0 12px}
+    .railcta .btn{width:100%;padding:11px}
+  }
+
+  footer.site{border-top:1px solid var(--line);margin-top:60px;padding:28px 20px 40px;font-size:12.5px;color:var(--ink3);text-align:center}
+
+.summary-grid{display:grid;gap:10px;margin:22px 0}.summary-item{background:#FDEEF1;border-left:4px solid #E8324A;border-radius:8px;padding:12px 16px;font-size:14px}.source-list li{margin:8px 0}.hero-art text{font-family:'Noto Sans JP',sans-serif}
+@media(max-width:480px){article figure[data-layout]{margin-inline:-12px} article figure[data-layout] figcaption{margin-inline:12px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "書籍のTikTok Shop動画｜転載・朗読と権利確認の進め方", "description": "TikTok Shopの書籍動画で、紙面の転載・録音した朗読・ライブ配信を分け、許諾の範囲と掲載先をカットごとに確認する方法を解説します。", "inLanguage": "ja", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://leam.co.jp/column/book-video-copyright/"}, "author": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/"}, "publisher": {"@type": "Organization", "name": "株式会社LEAM", "url": "https://leam.co.jp/", "logo": {"@type": "ImageObject", "url": "https://leam.co.jp/icon-512.png"}}, "image": {"@type": "ImageObject", "url": "https://leam.co.jp/ogp/column/book-video-copyright.png", "width": 1200, "height": 630}, "citation": [{"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/seminar/2025/pdf/94270801_03.pdf#page=30", "name": "文化庁「図書館等職員著作権実務講習会：視聴覚資料の利用等」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/chosakuken/keiyaku_manual/1_1_2.html", "name": "文化庁「著作権契約マニュアル：利用許諾契約」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/taisetsu/point/index.html", "name": "文化庁「ここが知りたい著作権」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/", "name": "文化庁「他人の著作物を利用したい場合など」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&lang=ja-JP", "name": "TikTok Shop「知的財産ポリシー」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=1134978877638418&lang=ja-JP", "name": "TikTok Shop「ショッピング動画でよくあるコンテンツ違反」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&lang=ja-JP", "name": "TikTok Shop「販売手数料：書籍・雑誌・オーディオ」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&lang=ja-JP", "name": "TikTok Shop「制限付き商品：中古品 - その他」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&lang=ja-JP", "name": "TikTok Shop「禁止商品と対象外商品」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&lang=ja-JP", "name": "TikTok Shop「出品ポリシー」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/bunka_gyosei/kibankyoka/faq/index.html", "name": "文化庁「文化芸術活動に関する法的問題についてよくあるご質問」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915868047105&lang=ja-JP", "name": "TikTok Shop「トラフィックのリダイレクト」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915867260673&lang=ja-JP", "name": "TikTok Shop「未成年者出演コンテンツと未成年者向けコンテンツ」"}, {"@type": "WebPage", "url": "https://seller-jp.tiktok.com/university/essay?knowledge_id=600891219576592&lang=ja-JP", "name": "TikTok Shop「低品質コンテンツを避ける4つのポイント」"}, {"@type": "WebPage", "url": "https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/h21_hokaisei/pdf/21_houkaisei_kokuji_kaisetsu.pdf#page=19", "name": "文化庁「著作権法改正の解説」画集等の譲渡の申出"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": "https://leam.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "TikTok Shop 実践コラム", "item": "https://leam.co.jp/column/"}, {"@type": "ListItem", "position": 3, "name": "書籍のTikTok Shop動画｜転載・朗読と権利確認の進め方", "item": "https://leam.co.jp/column/book-video-copyright/"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="leamBadge"><circle cx="50" cy="50" r="50" fill="#0B0C10"/><text x="50" y="50" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="28" letter-spacing="1.5">LEAM</text></g>
+<clipPath id="leamHex"><polygon points="50,0 100,29 100,87 50,116 0,87 0,29"/></clipPath>
+<g id="leamMark"><g clip-path="url(#leamHex)">
+<rect width="100" height="116" fill="#dfe0e2"/>
+<polygon points="0,34 50,63 100,34 100,116 0,116" fill="#c2c3c6"/>
+<polygon points="0,46 50,75 100,46 100,116 0,116" fill="#96989c"/>
+<polygon points="0,58 50,87 100,58 100,116 0,116" fill="#5e6064"/>
+<polygon points="0,70 50,99 100,70 100,116 0,116" fill="#111215"/>
+</g></g></defs></svg>
+
+<div class="hbar"><a class="logo" href="https://leam.co.jp/" aria-label="株式会社LEAM ホームへ"><svg class="lmk" viewBox="0 0 100 116" aria-hidden="true"><use href="#leamMark"/></svg><span class="lnm">LEAM</span></a><span class="hcat">TikTok Shop 実践コラム</span><a class="hbtn" href="https://leam.co.jp/contact/?src=column&amp;a=book-video-copyright">無料相談</a></div>
+<div class="shell">
+<article><p class="crumb"><a href="https://leam.co.jp/">TOP</a> › <a href="https://leam.co.jp/column/">コラム</a> › 書籍のTikTok Shop動画｜転載・朗読と権利確認の進め方</p><span class="cat">本</span><h1>書籍のTikTok Shop動画｜転載・朗読と権利確認の進め方</h1><div class="meta"><time class="upd" datetime="2027-01-02">更新日：2027年1月2日</time><time datetime="2027-01-02">公開日：2027年1月2日</time><span>執筆：<svg class="lmk" viewBox="0 0 100 100" aria-hidden="true"><use href="#leamBadge"/></svg>株式会社LEAM 編集部</span></div><figure style="margin:0 0 26px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" style="width:100%;height:auto;display:block;border-radius:14px" role="img" aria-label="開いた本、マイク、動画画面のイラスト"><rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0 0H1200V412C946 375 802 415 592 424S170 360 0 415Z" fill="#F6F7F9" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 519q490 -38 1001 0q-517 78 -1001 0Z" fill="#EFF1F4" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 528h995" fill="none" stroke="#DFE0E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 138l16 -10m-20 56 20 3m872 -56 23 11m-14 31 17 16m-924 250 23 8m932 -8 23-9" fill="none" stroke="#FE2C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 363 Q234 299 386 357 Q528 288 660 342 V502 Q507 469 386 531 Q240 476 115 510 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M386 357 V531" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M139 384 Q239 334 361 377 V485 Q245 441 139 470 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409 377 Q528 324 638 358 V467 Q523 443 409 486 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 398 Q249 374 320 398 M166 425 Q246 401 320 424 M170 452 Q242 432 296 453" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M439 398 Q520 369 600 389 M439 423 Q519 394 607 416 M438 448 Q502 427 566 444" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340 111 H744 Q762 111 762 129 V296 H340 Z" fill="#F6F7F9" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M365 135 H737 V268 H365 Z" fill="#FFFFFF" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M498 157 L498 247 L584 202 Z" fill="#FE2C55" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M371 282 H550 M606 282 H710" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M784 229 Q784 171 840 171 Q896 171 896 229 V343 Q896 394 840 394 Q784 394 784 343 Z" fill="#25F4EE" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M797 229 H822 M797 261 H822 M797 294 H822 M797 328 H822" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M753 313 V343 Q753 428 840 428 Q928 428 928 343 V314" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M840 428 V505 M780 505 H901" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M942 231 Q982 256 982 307 Q982 356 945 380" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M970 199 Q1029 238 1032 305 Q1032 373 981 409" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M999 167 Q1075 218 1077 308 Q1077 390 1014 446" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M708 523 H1048 M1009 489 H1108" fill="none" stroke="#0B0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>紙面・朗読・投稿先を撮る前に分け、確認する素材を特定します。</figcaption></figure>
+<p class="lead">出版社から「表紙の画像は使ってよい」と言われていても、それだけでは、挿絵を映し、本文を朗読し、広告に転用できるとは決まりません。書籍を紹介するTikTok Shop動画では、紙面の撮影・転載、本文の朗読、収録した素材の公開を分けて、カットごとに確かめます。撮る前に、版と使用箇所、映像・音声のどちらで使うか、載せるアカウントと媒体、掲載期間を書き出してください。確認が取れていないカットは、現物の版や判型を説明する画面と、自社で書いた紹介に切り替えます。</p>
+<nav class="toc-inline" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">販売する版と、映像・朗読に使う版を照合する</a></li><li><a href="#s2">読む・映す・配信するを具体的な行為に分ける</a></li><li><a href="#s3">権利確認表をカットに結び付ける</a></li><li><a href="#s4">本文を読まない版を並行して準備する</a></li><li><a href="#s5">公開前・終了時に残っている素材を確認する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<p>著者本人が動画に出られるという場合も、それだけで挿絵や朗読、広告への転用ができるとは決まりません。告知を無料で視聴できることも、著作物の利用条件とは別の話です。</p>
+<p>映せる範囲を配信の当日になって決めると、その場の出演者に判断が集まりやすくなります。撮る前に決めて、商品登録の担当と撮影の担当が同じ記録を見られるようにしておきます。</p>
+<h2 id="s1"><span class="no en">01</span>販売する版と、映像・朗読に使う版を照合する</h2>
+<p>撮影用の見本と、実際に発送する本は、同じ版でしょうか。まずISBNを照合します。表紙や朗読だけ旧版を使う場合は、紙面や翻訳が同じかも先に調べます。旧版の本文を朗読できても、加筆された版の文章まで同じ許諾の対象になるとは限りません。</p>
+<p>一度作った動画を複数の版に使い回したいときは、話している内容を比べます。たとえば、撮影した最新版だけに付録が入っているなら、同じ書名の旧版へ動画をつなぎ直すと説明が合いません。ライブの場合は、紹介する冊数と販売ページの選択肢を、台本と商品登録画面で突き合わせます。</p>
+<p>出品の条件は、新品と中古で違います。新品の紙の本は、書籍カテゴリーの出品条件を確かめてから動画にひも付けます。中古本を紹介する企画は、「中古品 - その他」の招待を受けたショップで、有効な古物商許可等をそろえ、出品前の承認を得てから進めます。</p>
+<p>中古本では、状態を示すための写真を、在庫の品番や個体の記録と対応させます。状態を説明する必要がある場合でも、紙面を映す理由と利用の範囲は個別に確かめます。</p>
+<h2 id="s2"><span class="no en">02</span>読む・映す・配信するを具体的な行為に分ける</h2>
+<p>紙面が読める静止画像を撮り、別の画面に貼り付ける場合は、写した文章や図版の複製と、ネットでの公衆送信が関係します。文化庁の著作権契約マニュアルには、複製する了解だけではネットに掲載できない例が示されています。画像を出版社から受け取った場合も、どの告知で使えるのか、元の素材を変えずに使う条件があるのかを聞いておきます。</p>
+<p>ライブで本文を朗読するなら、許諾が要るかを確かめます。人前で保護期間内の本文を朗読する行為には、口述の権利が関係します。著作権法第38条第１項は非営利・無料・無報酬などを条件とするため、視聴が無料でも、販売目的の朗読には使えません。</p>
+<p>文化庁の講習資料が絵本の例で示すように、同項の例外は録音・録画による複製やネット配信にも及びません。別の例外が適用されるかを確認し、該当しなければ、朗読や配信に必要な許諾を得ます。</p>
+<p>後で保存しないライブでも、配信の条件は確かめておきます。配信者がその場で読む計画なら、扱う部分と視聴できる場所も権利確認に含めます。</p>
+<p>保存したアーカイブや、切り出した動画は、生配信とは利用する場面が変わります。別の人が後で投稿するなら、同じ音声データでも公開する人や期間が違ってきます。配信の許諾に事後公開が入っているかは、使い方を具体的に伝えて確認してください。</p>
+<figure data-layout="順番"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" role="img" aria-label="公開する素材を一カットずつ確認。素材を特定、版・ページ・音声の範囲を記録。使用先を明記、投稿・ライブ・保存・広告。条件と照合、加工・表示名・期限を確認。公開前に照合、動画の最終版と商品リンク。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="490" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">公開する素材を一カットずつ確認</text><rect x="31" y="108" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="130" width="38" height="38" rx="19" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="70" y="157" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">1</text><text x="112" y="140" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">素材を特定</text><text x="112" y="170" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">版・ページ・音声の範囲を記録</text><rect x="31" y="201" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="223" width="38" height="38" rx="19" fill="#F6F7F9" stroke="#0B0C10" stroke-width="2"/><text x="70" y="250" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">2</text><text x="112" y="233" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">使用先を明記</text><text x="112" y="263" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">投稿・ライブ・保存・広告</text><rect x="31" y="294" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="316" width="38" height="38" rx="19" fill="#25F4EE" stroke="#0B0C10" stroke-width="2"/><text x="70" y="343" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">3</text><text x="112" y="326" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">条件と照合</text><text x="112" y="356" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">加工・表示名・期限を確認</text><rect x="31" y="387" width="578" height="81" rx="10" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="51" y="409" width="38" height="38" rx="19" fill="#F6F7F9" stroke="#0B0C10" stroke-width="2"/><text x="70" y="436" text-anchor="middle" fill="#0B0C10" font-size="23" font-weight="800">4</text><text x="112" y="419" text-anchor="start" fill="#0B0C10" font-size="27" font-weight="800">公開前に照合</text><text x="112" y="449" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">動画の最終版と商品リンク</text></svg><figcaption>図1：紙面に映る絵や文と、音声で読む本文を別々に記録してから、掲載先と期限を結び付けます。</figcaption></figure>
+<p>朗読の許諾に、字幕まで含まれるとは限りません。仮に音声だけの朗読が認められ、文字で表示する利用は含まれない場合、自動で生成した字幕をそのまま公開しないようにします。字幕を入れる担当には、話者が自分の言葉で話す区間と、許諾を得て本文を朗読する区間を分けて渡します。</p>
+<p>収録中に、台本にない一節を読んでしまったらどうするか。その発言をそのまま使えるかを確かめ、使えなければ、紹介の部分だけを録り直します。</p>
+<p>ライブでは、購入者の質問をきっかけに、スタッフが見開きをカメラに近づけることがあります。見せる予定のページに含まれなければ、その場では商品ページで確認できる書誌や内容の概要を案内し、必要な許諾は後で確かめます。本文を読み上げてほしいというコメントにも、配信用の台本と同じ範囲で応じます。</p>
+<p>公開済みの試し読み画像を動画に使う場合も、掲載元の公開と、販売者が転載する条件は別に確かめます。TikTok Shopの動画・ライブやコメントから、外部の試し読みへ誘導するリンク、サイトの案内、QRコードは入れません。</p>
+<p>引用として使うことを検討するなら、自分たちの解説が主になっているかを見ます。使えるのは、すでに公表された著作物のうち、解説に必要な箇所です。目的に照らして必要な範囲か、使い方は公正な慣行に沿うかも確かめ、出所を示します。引用部分だと視聴者が分かるよう、画面では枠や出典表示、音声では読み始めと読み終わりの区切りを使います。</p>
+<p>作品の鑑賞や朗読そのものが動画の中心なら、数秒に縮めるだけで引用として扱えるとは判断しません。</p>
+<p>最後に、表紙です。適法に販売できる書籍の表紙などに美術や写真の著作物があり、現物を売りに出すために画像を載せる場合には、著作権法第47条の2の適用を検討できます。画像の大きさや表示精度などの条件も確認します。</p>
+<p>文化庁の解説は、画集の商品の紹介に必要なページを越えて画像が広く及ぶ場合を、適用から外れ得る例に挙げています。作品を鑑賞させるための動画に使うときは、その用途で許諾を得られるか、別の例外が適用されるかを調べます。</p>
+<h2 id="s3"><span class="no en">03</span>権利確認表をカットに結び付ける</h2>
+<p>社内の表には、素材名、書籍の版、対象ページ・文・作家、希望する使い方、許諾条件、参照先を書きます。紙面の写真なら開いた第何ページか、朗読ならどの版のどの段落か、録画なら誰のアカウントにいつまで出すか。ここまで具体的にしてから、下の表のような単位で権利者に照会します。</p>
+<div class="tw" role="region" aria-label="確認表" tabindex="0"><table><thead><tr><th scope="col">素材と用途の例</th><th scope="col">照会に入れる単位</th><th scope="col">回答を反映する先</th></tr></thead><tbody><tr><td>表紙画像を商品写真に使う</td><td>版・画像ファイル・商品ページ</td><td>表示名とトリミング条件</td></tr><tr><td>見開きを投稿で映す</td><td>ページ・表示区間・投稿者</td><td>該当カットと掲載の期限</td></tr><tr><td>一節を生配信で読む</td><td>対象範囲・朗読者・配信媒体</td><td>配信台本、想定問答</td></tr><tr><td>収録の一部を広告に使う</td><td>短縮版・字幕・広告の掲載先</td><td>切り出し素材と利用期間</td></tr></tbody></table></div>
+<p>出版社が著者の窓口である場合にも、付録の写真や表紙の絵に関する契約をどこまで扱えるかは尋ねてください。１枚の回答で全画像が使えるとは判断せず、回答に示された対象と実際の素材が一致しているかを見ます。手元の別版に同じイラストが載っていても、両方とも使えるとは決まりません。書名のほか、出版社、ISBN、対象ページで版を照らし合わせます。</p>
+<p>たとえば、メールで表紙を送った後、別便で「広告は個別確認」と返事が来たとします。「確認済み」とだけ書いた表では、誰が、どの質問に対して、何を了解したかが分かりません。後から来た条件も素材表に書き足して、古い回答だけを見た担当が判断を誤らないようにします。</p>
+<p>出演者のアカウントでも紹介する場合は、契約でその出演者に利用を認められるかを、掲載先と用途を示して確認します。広告や他の媒体に使う素材も、条件に含まれるかを確かめます。</p>
+<p>TikTok Shopの低品質コンテンツの案内では、一つの完成動画は一つのアカウントに投稿するよう求めています。店の動画を渡してそのまま投稿してもらうのではなく、出演者の分は別に撮影し、その人の説明、画面構成、撮影角度を変えてください。</p>
+<figure data-layout="チェック"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 508" role="img" aria-label="切り出す前に見直す条件。画面は商品写真・動画・サムネイル。朗読・録音は読む箇所と収録の用途。字幕は本文の文字表示の可否。掲載者は店と第三者。期限は公開開始日と取り下げ日。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="508" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">切り出す前に見直す条件</text><rect x="32" y="108" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="117" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="150" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">画面</text><text x="228" y="150" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">商品写真・動画・サムネイル</text><rect x="32" y="186" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="195" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="228" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">朗読・録音</text><text x="228" y="228" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">読む箇所と収録の用途</text><rect x="32" y="342" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="351" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="384" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">掲載者</text><text x="228" y="384" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">店の投稿・第三者の投稿</text><rect x="32" y="420" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="429" width="168" height="49" rx="7" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="126" y="462" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">期限</text><text x="228" y="462" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">公開開始日と取り下げ日</text><rect x="32" y="264" width="576" height="68" rx="9" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="42" y="273" width="168" height="49" rx="7" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="126" y="306" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="800">字幕</text><text x="228" y="306" text-anchor="start" fill="#0B0C10" font-size="25" font-weight="650">本文の文字表示の可否</text></svg><figcaption>図2：朗読・録音と字幕の条件を分け、公開先・投稿者・期限を照合します。</figcaption></figure>
+<p>長い動画から一部分を切り出すと、字幕で出した氏名表示が残らないことがあります。元の映像では末尾にだけ出していたクレジットが短縮版にも必要とされていれば、位置を確認して入れ直します。画角が変わってクレジット欄が画面の外へ出る場合や、画像の一部しか映さない加工が新しい条件に反する場合もあります。切り出した動画も、書き出した最終版で見直しましょう。</p>
+<p>撮影用に白黒コピーを発注するなら、そのコピー自体を作る許諾の範囲も確かめておきます。台本の確認表に本文を書き写すのは作業に必要な分にとどめ、社外への説明には、丸ごと添付する代わりに、対象ページと開始・終了の箇所を示します。</p>
+<h2 id="s4"><span class="no en">04</span>本文を読まない版を並行して準備する</h2>
+<p>許諾の返事を待つ間に、本文を読まない構成も作っておきます。たとえば当社の25秒の台本では、最初の５秒に「旅行前に地域の歴史を読みたい」といった、書籍を探す状況を置きます。次の８秒で、出版社の案内等で確かめた題材を自分の言葉で紹介し、７秒で版、判型、付録を示します。最後の５秒は商品ページへの誘導です。</p>
+<p>映像は、利用を確認した外観の素材と、自分たちで描いた地図の代わりになる場面メモなどです。書籍に載っている地図を模写したり、文をそのまま読んだりしなくても、選ぶ基準は示せます。</p>
+<figure data-layout="比べる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 374" role="img" aria-label="回答待ちの素材を差し替える。照会時の元案、見開きの静止画、本文の朗読、紙面を使うサムネイル。確認中の差し替え、書誌情報の画面、自分で書いた紹介、利用確認済みの画像。" style="width:100%;height:auto;display:block;font-family:Noto Sans JP,Hiragino Sans,sans-serif"><rect x="0" y="0" width="640" height="374" rx="18" fill="#F6F7F9" stroke="none" stroke-width="0"/><rect x="18" y="18" width="604" height="64" rx="14" fill="#0B0C10" stroke="none" stroke-width="0"/><text x="42" y="60" text-anchor="start" fill="#FFFFFF" font-size="29" font-weight="800">回答待ちの素材を差し替える</text><rect x="30" y="116" width="280" height="218" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="44" y="134" width="252" height="48" rx="9" fill="#25F4EE" stroke="none" stroke-width="0"/><text x="170" y="166" text-anchor="middle" fill="#0B0C10" font-size="26" font-weight="800">照会時の元案</text><text x="170" y="224" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">見開きの静止画</text><text x="170" y="258" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">本文の朗読</text><text x="170" y="292" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">紙面を使うサムネイル</text><rect x="330" y="116" width="280" height="218" rx="12" fill="#FFFFFF" stroke="#DFE0E2" stroke-width="2"/><rect x="344" y="134" width="252" height="48" rx="9" fill="#F6F7F9" stroke="none" stroke-width="0"/><text x="470" y="166" text-anchor="middle" fill="#0B0C10" font-size="26" font-weight="800">確認中の差し替え</text><text x="470" y="224" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">書誌情報の画面</text><text x="470" y="258" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">自分で書いた紹介</text><text x="470" y="292" text-anchor="middle" fill="#0B0C10" font-size="25" font-weight="650">利用確認済みの画像</text></svg><figcaption>図3：差し替えた構成でも、版・冊数・付録で、リンク先の商品を特定できます。</figcaption></figure>
+<p>紙面を見せない動画で何を話すかは、買い手の迷いに合わせて選びます。題名が似た複数冊で迷う人には、版と付録。会期中の展覧会を訪ねる人には、画集に収録された題材と、会場でしか見られない展示の区別。読み始めたい人には、出版社が示す分野です。動画の印象から内容を推測して説明を増やさず、その版の書誌を根拠にします。</p>
+<p>差し替えを想定する場合は、朗読の音声、司会者の紹介、周辺の環境音は、撮影時に別の素材にします。同じ音声に本文の朗読と書誌情報が入っていると、途中を編集で切った際に、買い手が聞き取れない一文が残ることがあります。許諾を得られなかったときは、司会者による紹介に差し替え、映像には手元にある商品の書誌情報を使います。</p>
+<p>投稿用の画はすべて入れ替えたのに、先に作ったサムネイルだけが残る場合もあります。見開きのキャプチャを使う予定だったサムネイルは点検し、許諾のない素材を外します。自動で生成した字幕に、前の音声の文字が残っていないかも見ます。</p>
+<p>収録現場に原本を持ち込むと、台本の説明に困った人が、確認のため紙面を開くことがあります。使えるページが限定されているときは、出品情報と、確認対象のページだけの指示を手元に置きます。利用できるか不明な素材は、録画や撮影自体についても、必要な範囲を事前に確認します。</p>
+<p>それでも紙面が映り込んだときは、モザイクで伏せたから使えると一律に判断せず、紙面が入らないカットに撮り直す方法を取れます。</p>
+<p>出演者を決めるときは、紹介を大人の担当にします。TikTok Shopの公式本文には、未成年者が宣伝するなら商品と直接関連し、大人も同一画面に出演する条件が示されています。一方、同ページのFAQは、未成年者が商品を紹介・使用・提示する素材を制作・共有しないよう案内しています。未成年者向けの購入案内は入れず、子どもに購入や保護者へのおねだりを促す台詞も置かない構成にします。</p>
+<h2 id="s5"><span class="no en">05</span>公開前・終了時に残っている素材を確認する</h2>
+<p>公開前には、完成した映像を最初から最後まで見て、許諾済みの版、ページ、使い方に合うかを照会表と突き合わせます。台本だけを読んでも、編集で足した字幕や表紙の拡大は分かりません。特に見ておきたいのは、予告の数秒と商品リンク先です。商品ページを付け替えた場合は、動画で紹介した版との一致をもう一度照合します。</p>
+<p>紙面を表示する期間に条件がある場合は、公開を始められる日と掲載を終える日を控えておき、終了日にどの素材を取り下げるかを、公開時に決めます。投稿だけを消しても、同じ切り出しが広告入稿や他の担当者の公開ページに残ることがあります。商品リンクを外しただけで、投稿画像の掲載がなくなるわけでもありません。</p>
+<p>出版社から、掲載範囲が変わったと途中で連絡が来ることもあります。そのときは、はじめに新規投稿を止め、次にすでに公開されているページやアーカイブを一覧から確認します。動画の停止後も販売を続けるなら、商品詳細だけで本の版と状態が分かるかを点検します。別版の在庫へ切り替えるときは、注文が反映される商品ページと、発送する版が一致しているかも見ます。</p>
+<p>配信の見積もりには、図版や朗読の利用料が生じる場合の額のほか、録音や字幕を作る時間、差し替えカットの制作、期限が来た素材を下げる作業も入れておきます。複数の媒体で使う企画では、利用範囲の条件を確かめてから撮影の本数を決めます。</p>
+<h2 id="faq"><span class="no en">06</span>よくある質問</h2>
+<details><summary>自分で本のページを撮影すれば転載できますか？</summary><div class="a">撮影による記録とネットに公開する利用は分けて確認します。自分で撮った画像でも、写した文章や図版を使う条件と掲載先を確かめます。</div></details>
+<details><summary>無料のライブであれば朗読できますか？</summary><div class="a">視聴が無料でも販売目的の朗読には著作権法第38条第１項を使えません。同項の例外は録音・録画やネット配信にも及びません。保護期間内の本文を使う場合は、適用される別の例外を確認し、該当しなければ必要な許諾を得ます。</div></details>
+<details><summary>配信を許諾された回の録画を後日投稿できますか？</summary><div class="a">生配信、録音・録画、アーカイブの公開、短い動画への切り出しを分けます。投稿者、掲載先、期間まで当初の条件に含まれているかを確認します。</div></details>
+<details><summary>出版社から表紙ファイルを受け取ったら広告に使えますか？</summary><div class="a">商品写真と広告などで利用条件が異なることがあります。版とファイル、使う媒体、加工や氏名表示、期間を示して広告利用も確かめます。</div></details>
+<details><summary>中古本を紹介する動画を作る前に確認することは何ですか？</summary><div class="a">制限付きの中古書籍の枠から招待を受け、出品前の承認を得ているかを見ます。有効な古物商許可などの必要書類に加え、動画に映す現物と商品ページ、実際に発送する個体を照合します。</div></details>
+<details><summary>許諾の回答が間に合わないときはどうしますか？</summary><div class="a">未確認の紙面や朗読を使わず、書誌情報と自分で書いた紹介、利用条件を確認した画像に切り替えます。サムネイルと商品ページにも該当素材が残っていないか確認します。</div></details>
+<div class="ctabox"><div class="ct">書籍の撮影と商品ページを相談する</div><p>使用予定の書籍、画像、音声と掲載先をお聞かせください。公開条件が確かめられた素材で、撮影と商品ページを組み立てます。</p><div class="row"><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=book-video-copyright">商品の準備を相談する</a><a class="btn btn-g" href="https://leam.co.jp/service/">支援内容を見る</a></div></div><div class="author"><div class="av">LEAM</div><div><b>株式会社LEAM 編集部</b><p>TikTok Shopコンサルティングと、TikTok Shop特化MCN（クリエイター事務所）を運営。市場データを毎営業日自動で蓄積し、商品選定・クリエイター起用・広告運用を一次データに基づいて支援しています。中国・Douyinのライブコマース市場の知見をもとに、日本での立ち上げを逆算して設計します。</p></div></div><h2><span class="no en">07</span>参考情報</h2><ul class="source-list"><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/seminar/2025/pdf/94270801_03.pdf#page=30" target="_blank" rel="noopener noreferrer">文化庁「図書館等職員著作権実務講習会：視聴覚資料の利用等」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/chosakuken/keiyaku_manual/1_1_2.html" target="_blank" rel="noopener noreferrer">文化庁「著作権契約マニュアル：利用許諾契約」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/taisetsu/point/index.html" target="_blank" rel="noopener noreferrer">文化庁「ここが知りたい著作権」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/" target="_blank" rel="noopener noreferrer">文化庁「他人の著作物を利用したい場合など」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2727520119195408&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「知的財産ポリシー」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=1134978877638418&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「ショッピング動画でよくあるコンテンツ違反」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=96782861174545&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「販売手数料：書籍・雑誌・オーディオ」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229222161&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「制限付き商品：中古品 - その他」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721296229418769&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「禁止商品と対象外商品」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2721827428976385&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「出品ポリシー」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/bunka_gyosei/kibankyoka/faq/index.html" target="_blank" rel="noopener noreferrer">文化庁「文化芸術活動に関する法的問題についてよくあるご質問」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915868047105&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「トラフィックのリダイレクト」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=2715915867260673&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「未成年者出演コンテンツと未成年者向けコンテンツ」</a>（2026年12月30日確認）</li><li><a href="https://seller-jp.tiktok.com/university/essay?knowledge_id=600891219576592&amp;lang=ja-JP" target="_blank" rel="noopener noreferrer">TikTok Shop「低品質コンテンツを避ける4つのポイント」</a>（2026年12月30日確認）</li><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/h21_hokaisei/pdf/21_houkaisei_kokuji_kaisetsu.pdf#page=19" target="_blank" rel="noopener noreferrer">文化庁「著作権法改正の解説」画集等の譲渡の申出</a>（2026年12月30日確認）</li></ul><p class="src">販売条件は、出品時に販売者向けの最新の案内をご確認ください。</p><div class="rel"><div class="rt">RELATED ─ あわせて読みたい</div><div class="relgrid"><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/tiktok-shop-fees/">TikTok Shopの手数料はいくら？カテゴリー別の料率</a></b><span>適用条件を確認しながら費用を整理する</span></div><div class="relcard"><span class="rc">関連する実務</span><b><a href="https://leam.co.jp/column/creator-brief-template/">TikTok Shopのクリエイターブリーフの作り方</a></b><span>紹介の依頼内容を具体的にする</span></div></div></div></article><aside class="rail"><div class="railbox"><nav class="toc-side" aria-label="目次"><div class="tt">CONTENTS</div><ol><li><a href="#s1">販売する版と、映像・朗読に使う版を照合する</a></li><li><a href="#s2">読む・映す・配信するを具体的な行為に分ける</a></li><li><a href="#s3">権利確認表をカットに結び付ける</a></li><li><a href="#s4">本文を読まない版を並行して準備する</a></li><li><a href="#s5">公開前・終了時に残っている素材を確認する</a></li><li><a href="#faq">よくある質問</a></li></ol></nav><div class="railcta"><b>書籍の販売準備</b><p>素材ごとに掲載先・使う範囲・期限を確かめ、使えるカットで商品を紹介します。</p><a class="btn btn-p" href="https://leam.co.jp/contact/?src=column&amp;a=book-video-copyright">無料相談する</a></div></div></aside></div><footer class="site">株式会社LEAM ─ TikTok Shop 実践コラム　<a href="https://leam.co.jp/">会社サイト</a>　<a href="https://leam.co.jp/mcn/">クリエイター募集</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自分で本のページを撮影すれば転載できますか？", "acceptedAnswer": {"@type": "Answer", "text": "撮影による記録とネットに公開する利用は分けて確認します。自分で撮った画像でも、写した文章や図版を使う条件と掲載先を確かめます。"}}, {"@type": "Question", "name": "無料のライブであれば朗読できますか？", "acceptedAnswer": {"@type": "Answer", "text": "視聴が無料でも販売目的の朗読には著作権法第38条第１項を使えません。同項の例外は録音・録画やネット配信にも及びません。保護期間内の本文を使う場合は、適用される別の例外を確認し、該当しなければ必要な許諾を得ます。"}}, {"@type": "Question", "name": "配信を許諾された回の録画を後日投稿できますか？", "acceptedAnswer": {"@type": "Answer", "text": "生配信、録音・録画、アーカイブの公開、短い動画への切り出しを分けます。投稿者、掲載先、期間まで当初の条件に含まれているかを確認します。"}}, {"@type": "Question", "name": "出版社から表紙ファイルを受け取ったら広告に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "商品写真と広告などで利用条件が異なることがあります。版とファイル、使う媒体、加工や氏名表示、期間を示して広告利用も確かめます。"}}, {"@type": "Question", "name": "中古本を紹介する動画を作る前に確認することは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "制限付きの中古書籍の枠から招待を受け、出品前の承認を得ているかを見ます。有効な古物商許可などの必要書類に加え、動画に映す現物と商品ページ、実際に発送する個体を照合します。"}}, {"@type": "Question", "name": "許諾の回答が間に合わないときはどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "未確認の紙面や朗読を使わず、書誌情報と自分で書いた紹介、利用条件を確認した画像に切り替えます。サムネイルと商品ページにも該当素材が残っていないか確認します。"}}]}</script>
+</body>
+</html>
